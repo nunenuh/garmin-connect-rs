@@ -1,0 +1,6 @@
+/target
+**/*.rs.bk
+# never commit real Garmin tokens or credentials
+oauth1_token.json
+oauth2_token.json
+.env
