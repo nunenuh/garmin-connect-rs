@@ -119,14 +119,14 @@ async fn sleep_data_for_a_given_date() {
 
 #[tokio::test]
 async fn sleep_data_empty_answer_is_an_error() {
-    let (_, gc) = fake(empty()).await;
+    let (_server, gc) = fake(empty()).await;
     let err = gc.get_sleep_data(None).await.unwrap_err();
     assert_eq!(err.to_string(), golden("get_sleep_data_empty")["error"]);
 }
 
 #[tokio::test]
 async fn sleep_data_errors_are_wrapped() {
-    let (_, gc) = fake(boom()).await;
+    let (_server, gc) = fake(boom()).await;
     let err = gc.get_sleep_data(None).await.unwrap_err();
     assert_eq!(err.to_string(), golden("get_sleep_data_500")["error"]);
 }
@@ -154,14 +154,14 @@ async fn sleep_duration_for_a_given_date() {
 
 #[tokio::test]
 async fn sleep_duration_without_the_sleep_object_or_an_end_is_an_error() {
-    let (_, gc) = fake(json_ok(json!({"other": 1}))).await;
+    let (_server, gc) = fake(json_ok(json!({"other": 1}))).await;
     let err = gc.get_sleep_duration(None).await.unwrap_err();
     assert_eq!(
         err.to_string(),
         golden("get_sleep_duration_no_dto")["error"]
     );
 
-    let (_, gc) = fake(json_ok(
+    let (_server, gc) = fake(json_ok(
         json!({"dailySleepDTO": {"sleepStartTimestampGMT": 1765299000000_i64}}),
     ))
     .await;
@@ -175,7 +175,7 @@ async fn sleep_duration_without_the_sleep_object_or_an_end_is_an_error() {
 /// `null` is not `undefined`, so the original lets it through and counts it as 0.
 #[tokio::test]
 async fn sleep_duration_counts_a_null_start_as_zero() {
-    let (_, gc) = fake(json_ok(
+    let (_server, gc) = fake(json_ok(
         json!({"dailySleepDTO": {"sleepStartTimestampGMT": null, "sleepEndTimestampGMT": 5400000}}),
     ))
     .await;
@@ -187,11 +187,11 @@ async fn sleep_duration_counts_a_null_start_as_zero() {
 
 #[tokio::test]
 async fn sleep_duration_errors_are_wrapped_twice() {
-    let (_, gc) = fake(empty()).await;
+    let (_server, gc) = fake(empty()).await;
     let err = gc.get_sleep_duration(None).await.unwrap_err();
     assert_eq!(err.to_string(), golden("get_sleep_duration_empty")["error"]);
 
-    let (_, gc) = fake(boom()).await;
+    let (_server, gc) = fake(boom()).await;
     let err = gc.get_sleep_duration(None).await.unwrap_err();
     assert_eq!(err.to_string(), golden("get_sleep_duration_500")["error"]);
 }
@@ -200,7 +200,7 @@ async fn sleep_duration_errors_are_wrapped_twice() {
 #[tokio::test]
 async fn sleep_data_falsy_answers_are_empty() {
     for body in [json!(0), json!(null), json!("")] {
-        let (_, gc) = fake(json_ok(body)).await;
+        let (_server, gc) = fake(json_ok(body)).await;
         let err = gc.get_sleep_data(None).await.unwrap_err();
         assert_eq!(err.to_string(), golden("get_sleep_data_empty")["error"]);
     }
@@ -213,7 +213,7 @@ async fn sleep_duration_coerces_string_timestamps_like_javascript() {
         (" ", "get_sleep_duration_blank_start"),
         ("abc", "get_sleep_duration_text_start"),
     ] {
-        let (_, gc) = fake(json_ok(
+        let (_server, gc) = fake(json_ok(
             json!({"dailySleepDTO": {"sleepStartTimestampGMT": start, "sleepEndTimestampGMT": 5400000}}),
         ))
         .await;
