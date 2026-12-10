@@ -227,7 +227,7 @@ async fn spaced_lock_status_is_not_detected_like_the_original() {
 
 #[tokio::test]
 async fn no_cookie_is_sent_back() {
-    let (_, server) = run("login_ok").await;
+    let (_server, server) = run("login_ok").await;
     for r in server.received_requests().await.unwrap() {
         assert!(r.headers.get("cookie").is_none());
     }

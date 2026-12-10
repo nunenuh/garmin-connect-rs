@@ -123,7 +123,7 @@ async fn golf_errors_are_wrapped_with_their_own_names() {
         (empty(), "get_golf_summary_empty"),
         (boom(), "get_golf_summary_500"),
     ] {
-        let (_, gc) = fake(summary, detail_ok()).await;
+        let (_server, gc) = fake(summary, detail_ok()).await;
         let err = gc.get_golf_summary().await.unwrap_err();
         assert_eq!(err.to_string(), golden(scenario)["error"], "{scenario}");
     }
@@ -131,7 +131,7 @@ async fn golf_errors_are_wrapped_with_their_own_names() {
         (empty(), "get_golf_scorecard_empty"),
         (boom(), "get_golf_scorecard_500"),
     ] {
-        let (_, gc) = fake(summary_ok(), detail).await;
+        let (_server, gc) = fake(summary_ok(), detail).await;
         let err = gc.get_golf_scorecard(123456789012).await.unwrap_err();
         assert_eq!(err.to_string(), golden(scenario)["error"], "{scenario}");
     }

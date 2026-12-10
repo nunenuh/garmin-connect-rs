@@ -122,14 +122,14 @@ async fn steps_for_a_given_date_ask_for_that_day() {
 
 #[tokio::test]
 async fn steps_for_an_unknown_day_have_the_original_text() {
-    let (_, gc) = fake(ok("steps"), ok("heart")).await;
+    let (_server, gc) = fake(ok("steps"), ok("heart")).await;
     let err = gc.get_steps(at("2025-12-08T12:00:00Z")).await.unwrap_err();
     assert_eq!(err.to_string(), golden("get_steps_not_found")["error"]);
 }
 
 #[tokio::test]
 async fn steps_answered_with_a_non_list_fail_like_the_original_type_error() {
-    let (_, gc) = fake(
+    let (_server, gc) = fake(
         ResponseTemplate::new(200).set_body_json(json!({"not": "a list"})),
         ok("heart"),
     )
@@ -140,7 +140,7 @@ async fn steps_answered_with_a_non_list_fail_like_the_original_type_error() {
 
 #[tokio::test]
 async fn steps_errors_are_not_wrapped() {
-    let (_, gc) = fake(boom(), ok("heart")).await;
+    let (_server, gc) = fake(boom(), ok("heart")).await;
     let err = gc.get_steps(None).await.unwrap_err();
     assert_eq!(err.to_string(), golden("get_steps_500")["error"]);
 }
@@ -164,7 +164,7 @@ async fn heart_rate_for_a_given_date() {
 
 #[tokio::test]
 async fn heart_rate_errors_are_wrapped() {
-    let (_, gc) = fake(ok("steps"), boom()).await;
+    let (_server, gc) = fake(ok("steps"), boom()).await;
     let err = gc.get_heart_rate(None).await.unwrap_err();
     assert_eq!(err.to_string(), golden("get_heart_rate_500")["error"]);
 }

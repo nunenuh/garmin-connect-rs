@@ -188,7 +188,7 @@ async fn download_writes_what_the_original_writes() {
 /// The tcx answer carries a BOM on the wire; the written file must not keep it.
 #[tokio::test]
 async fn download_tcx_drops_the_leading_bom() {
-    let (_, gc) = fake_with_downloads().await;
+    let (_server, gc) = fake_with_downloads().await;
     let dir = tempfile::tempdir().unwrap();
     gc.download_original_activity_data(123, dir.path(), ExportFileType::Tcx)
         .await
@@ -206,7 +206,7 @@ async fn download_tcx_drops_the_leading_bom() {
 /// A missing directory is created first (one level), like the original's utils.
 #[tokio::test]
 async fn download_creates_a_missing_dir_one_level() {
-    let (_, gc) = fake_with_downloads().await;
+    let (_server, gc) = fake_with_downloads().await;
     let parent = tempfile::tempdir().unwrap();
     let dir = parent.path().join("fresh");
     assert!(!dir.exists());
@@ -243,7 +243,7 @@ async fn delete_activity_sends_the_captured_request() {
 /// rejected call sends nothing.
 #[tokio::test]
 async fn errors_match_the_original() {
-    let (_, gc) = fake_with_downloads().await;
+    let (_server, gc) = fake_with_downloads().await;
     let del = golden("delete_activity_missing");
     let dl = golden("download_activity_missing");
     let inv = golden("download_invalid_type");

@@ -133,7 +133,7 @@ async fn weight_data_errors_are_wrapped() {
         (empty(), "get_daily_weight_data_empty"),
         (boom(), "get_daily_weight_data_500"),
     ] {
-        let (_, gc) = fake(read, ok_update()).await;
+        let (_server, gc) = fake(read, ok_update()).await;
         let err = gc.get_daily_weight_data(None).await.unwrap_err();
         assert_eq!(err.to_string(), golden(scenario)["error"], "{scenario}");
     }
@@ -142,7 +142,7 @@ async fn weight_data_errors_are_wrapped() {
 /// Pounds equal the capture to the last bit (grams / 453.592).
 #[tokio::test]
 async fn weight_in_pounds_matches_the_capture_exactly() {
-    let (_, gc) = fake(ok_read(), ok_update()).await;
+    let (_server, gc) = fake(ok_read(), ok_update()).await;
     let pounds = gc.get_daily_weight_in_pounds(None).await.unwrap();
     assert_eq!(
         pounds.to_bits(),
@@ -155,7 +155,7 @@ async fn weight_in_pounds_matches_the_capture_exactly() {
 
 #[tokio::test]
 async fn weight_in_pounds_accepts_zero_but_not_a_missing_or_string_weight() {
-    let (_, gc) = fake(json_ok(json!({"totalAverage": {"weight": 0}})), ok_update()).await;
+    let (_server, gc) = fake(json_ok(json!({"totalAverage": {"weight": 0}})), ok_update()).await;
     assert_eq!(gc.get_daily_weight_in_pounds(None).await.unwrap(), 0.0);
 
     for (body, scenario) in [
@@ -168,7 +168,7 @@ async fn weight_in_pounds_accepts_zero_but_not_a_missing_or_string_weight() {
             "get_daily_weight_in_pounds_string",
         ),
     ] {
-        let (_, gc) = fake(json_ok(body), ok_update()).await;
+        let (_server, gc) = fake(json_ok(body), ok_update()).await;
         let err = gc.get_daily_weight_in_pounds(None).await.unwrap_err();
         assert_eq!(err.to_string(), golden(scenario)["error"], "{scenario}");
     }
@@ -176,7 +176,7 @@ async fn weight_in_pounds_accepts_zero_but_not_a_missing_or_string_weight() {
 
 #[tokio::test]
 async fn weight_in_pounds_read_errors_keep_the_read_wrapper() {
-    let (_, gc) = fake(boom(), ok_update()).await;
+    let (_server, gc) = fake(boom(), ok_update()).await;
     let err = gc.get_daily_weight_in_pounds(None).await.unwrap_err();
     assert_eq!(
         err.to_string(),
@@ -225,7 +225,7 @@ async fn update_weight_errors_are_wrapped_and_a_bad_zone_sends_nothing() {
     assert_eq!(err.to_string(), golden("update_weight_bad_zone")["error"]);
     assert!(server.received_requests().await.unwrap().is_empty());
 
-    let (_, gc) = fake(ok_read(), boom()).await;
+    let (_server, gc) = fake(ok_read(), boom()).await;
     let err = gc
         .update_weight(at("2025-12-10T04:05:06.789Z"), 150.0, "UTC")
         .await

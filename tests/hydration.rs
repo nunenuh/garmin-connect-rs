@@ -166,7 +166,7 @@ async fn hydration_read_rejects_zero_missing_and_empty() {
         (boom(), "get_daily_hydration_500"),
     ];
     for (read, scenario) in cases {
-        let (_, gc) = fake(read, profile_ok(), log_ok()).await;
+        let (_server, gc) = fake(read, profile_ok(), log_ok()).await;
         let err = gc.get_daily_hydration(None).await.unwrap_err();
         assert_eq!(err.to_string(), golden(scenario)["error"], "{scenario}");
     }
@@ -175,7 +175,7 @@ async fn hydration_read_rejects_zero_missing_and_empty() {
 /// JavaScript multiplies the string `"250"` as a number.
 #[tokio::test]
 async fn hydration_read_takes_a_numeric_string_like_javascript() {
-    let (_, gc) = fake(json_ok(json!({"valueInML": "250"})), profile_ok(), log_ok()).await;
+    let (_server, gc) = fake(json_ok(json!({"valueInML": "250"})), profile_ok(), log_ok()).await;
     let ounces = gc.get_daily_hydration(None).await.unwrap();
     assert_eq!(
         ounces.to_bits(),
@@ -256,7 +256,7 @@ async fn hydration_log_errors_are_wrapped_and_a_failed_profile_stops_the_log() {
 /// `true` is 1 and text is `NaN` to the multiplication (a capture's `null`).
 #[tokio::test]
 async fn hydration_read_coerces_booleans_and_text_like_javascript() {
-    let (_, gc) = fake(json_ok(json!({"valueInML": true})), profile_ok(), log_ok()).await;
+    let (_server, gc) = fake(json_ok(json!({"valueInML": true})), profile_ok(), log_ok()).await;
     let ounces = gc.get_daily_hydration(None).await.unwrap();
     assert_eq!(
         ounces.to_bits(),
@@ -266,7 +266,7 @@ async fn hydration_read_coerces_booleans_and_text_like_javascript() {
             .to_bits()
     );
 
-    let (_, gc) = fake(json_ok(json!({"valueInML": "abc"})), profile_ok(), log_ok()).await;
+    let (_server, gc) = fake(json_ok(json!({"valueInML": "abc"})), profile_ok(), log_ok()).await;
     assert!(gc.get_daily_hydration(None).await.unwrap().is_nan());
     assert!(golden("get_daily_hydration_text")["result"].is_null());
 }
@@ -274,7 +274,7 @@ async fn hydration_read_coerces_booleans_and_text_like_javascript() {
 /// An exponent string is read as a number (`"1e3"` is 1000).
 #[tokio::test]
 async fn hydration_read_takes_an_exponent_string() {
-    let (_, gc) = fake(json_ok(json!({"valueInML": "1e3"})), profile_ok(), log_ok()).await;
+    let (_server, gc) = fake(json_ok(json!({"valueInML": "1e3"})), profile_ok(), log_ok()).await;
     assert_eq!(
         gc.get_daily_hydration(None).await.unwrap().to_bits(),
         golden("get_daily_hydration_exp")["result"]
