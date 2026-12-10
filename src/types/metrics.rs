@@ -1391,6 +1391,32 @@ impl UnknownFields for ActivitySplitSummariesSplitSummaries {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+pub struct ActivityStatsEntry {
+    #[serde(rename = "date", default, skip_serializing_if = "Option::is_none")]
+    pub date: Option<String>,
+    #[serde(
+        rename = "countOfActivities",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub count_of_activities: Option<Number>,
+    #[serde(rename = "stats", default, skip_serializing_if = "Option::is_none")]
+    pub stats: Option<Value>,
+    /// Keys the shape does not know.
+    #[serde(flatten)]
+    pub extra: Map<String, Value>,
+}
+
+impl UnknownFields for ActivityStatsEntry {
+    fn unknown_fields(&self) -> usize {
+        self.extra.len()
+            + self.date.unknown_fields()
+            + self.count_of_activities.unknown_fields()
+            + self.stats.unknown_fields()
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
 pub struct ActivitySummary {
     #[serde(
         rename = "activityId",
@@ -2961,6 +2987,39 @@ impl UnknownFields for AdjacentActivitiesPrevious {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+pub struct BloodPressure {
+    #[serde(rename = "from", default, skip_serializing_if = "Option::is_none")]
+    pub from: Option<String>,
+    #[serde(rename = "until", default, skip_serializing_if = "Option::is_none")]
+    pub until: Option<String>,
+    #[serde(
+        rename = "measurementSummaries",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub measurement_summaries: Option<Vec<Value>>,
+    #[serde(
+        rename = "categoryStats",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub category_stats: Option<Value>,
+    /// Keys the shape does not know.
+    #[serde(flatten)]
+    pub extra: Map<String, Value>,
+}
+
+impl UnknownFields for BloodPressure {
+    fn unknown_fields(&self) -> usize {
+        self.extra.len()
+            + self.from.unknown_fields()
+            + self.until.unknown_fields()
+            + self.measurement_summaries.unknown_fields()
+            + self.category_stats.unknown_fields()
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
 pub struct BodyBatteryDay {
     #[serde(rename = "date", default, skip_serializing_if = "Option::is_none")]
     pub date: Option<String>,
@@ -3344,6 +3403,199 @@ impl UnknownFields for BodyBatteryEventStressValueDescriptorsDTOList {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+pub struct BodyComposition {
+    #[serde(
+        rename = "dailyWeightSummaries",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub daily_weight_summaries: Option<Vec<Value>>,
+    #[serde(
+        rename = "totalAverage",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub total_average: Option<BodyCompositionTotalAverage>,
+    #[serde(
+        rename = "previousDateWeight",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub previous_date_weight: Option<BodyCompositionPreviousDateWeight>,
+    #[serde(
+        rename = "nextDateWeight",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub next_date_weight: Option<Value>,
+    /// Keys the shape does not know.
+    #[serde(flatten)]
+    pub extra: Map<String, Value>,
+}
+
+impl UnknownFields for BodyComposition {
+    fn unknown_fields(&self) -> usize {
+        self.extra.len()
+            + self.daily_weight_summaries.unknown_fields()
+            + self.total_average.unknown_fields()
+            + self.previous_date_weight.unknown_fields()
+            + self.next_date_weight.unknown_fields()
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+pub struct BodyCompositionPreviousDateWeight {
+    #[serde(rename = "samplePk", default, skip_serializing_if = "Option::is_none")]
+    pub sample_pk: Option<Number>,
+    #[serde(rename = "date", default, skip_serializing_if = "Option::is_none")]
+    pub date: Option<Number>,
+    #[serde(
+        rename = "calendarDate",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub calendar_date: Option<String>,
+    #[serde(rename = "weight", default, skip_serializing_if = "Option::is_none")]
+    pub weight: Option<Number>,
+    #[serde(rename = "bmi", default, skip_serializing_if = "Option::is_none")]
+    pub bmi: Option<Value>,
+    #[serde(rename = "bodyFat", default, skip_serializing_if = "Option::is_none")]
+    pub body_fat: Option<Value>,
+    #[serde(rename = "bodyWater", default, skip_serializing_if = "Option::is_none")]
+    pub body_water: Option<Value>,
+    #[serde(rename = "boneMass", default, skip_serializing_if = "Option::is_none")]
+    pub bone_mass: Option<Value>,
+    #[serde(
+        rename = "muscleMass",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub muscle_mass: Option<Value>,
+    #[serde(
+        rename = "physiqueRating",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub physique_rating: Option<Value>,
+    #[serde(
+        rename = "visceralFat",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub visceral_fat: Option<Value>,
+    #[serde(
+        rename = "metabolicAge",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub metabolic_age: Option<Value>,
+    #[serde(
+        rename = "sourceType",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub source_type: Option<String>,
+    #[serde(
+        rename = "timestampGMT",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub timestamp_gmt: Option<Number>,
+    #[serde(
+        rename = "weightDelta",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub weight_delta: Option<Number>,
+    /// Keys the shape does not know.
+    #[serde(flatten)]
+    pub extra: Map<String, Value>,
+}
+
+impl UnknownFields for BodyCompositionPreviousDateWeight {
+    fn unknown_fields(&self) -> usize {
+        self.extra.len()
+            + self.sample_pk.unknown_fields()
+            + self.date.unknown_fields()
+            + self.calendar_date.unknown_fields()
+            + self.weight.unknown_fields()
+            + self.bmi.unknown_fields()
+            + self.body_fat.unknown_fields()
+            + self.body_water.unknown_fields()
+            + self.bone_mass.unknown_fields()
+            + self.muscle_mass.unknown_fields()
+            + self.physique_rating.unknown_fields()
+            + self.visceral_fat.unknown_fields()
+            + self.metabolic_age.unknown_fields()
+            + self.source_type.unknown_fields()
+            + self.timestamp_gmt.unknown_fields()
+            + self.weight_delta.unknown_fields()
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+pub struct BodyCompositionTotalAverage {
+    #[serde(rename = "from", default, skip_serializing_if = "Option::is_none")]
+    pub from: Option<Number>,
+    #[serde(rename = "until", default, skip_serializing_if = "Option::is_none")]
+    pub until: Option<Number>,
+    #[serde(rename = "weight", default, skip_serializing_if = "Option::is_none")]
+    pub weight: Option<Value>,
+    #[serde(rename = "bmi", default, skip_serializing_if = "Option::is_none")]
+    pub bmi: Option<Value>,
+    #[serde(rename = "bodyFat", default, skip_serializing_if = "Option::is_none")]
+    pub body_fat: Option<Value>,
+    #[serde(rename = "bodyWater", default, skip_serializing_if = "Option::is_none")]
+    pub body_water: Option<Value>,
+    #[serde(rename = "boneMass", default, skip_serializing_if = "Option::is_none")]
+    pub bone_mass: Option<Value>,
+    #[serde(
+        rename = "muscleMass",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub muscle_mass: Option<Value>,
+    #[serde(
+        rename = "physiqueRating",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub physique_rating: Option<Value>,
+    #[serde(
+        rename = "visceralFat",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub visceral_fat: Option<Value>,
+    #[serde(
+        rename = "metabolicAge",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub metabolic_age: Option<Value>,
+    /// Keys the shape does not know.
+    #[serde(flatten)]
+    pub extra: Map<String, Value>,
+}
+
+impl UnknownFields for BodyCompositionTotalAverage {
+    fn unknown_fields(&self) -> usize {
+        self.extra.len()
+            + self.from.unknown_fields()
+            + self.until.unknown_fields()
+            + self.weight.unknown_fields()
+            + self.bmi.unknown_fields()
+            + self.body_fat.unknown_fields()
+            + self.body_water.unknown_fields()
+            + self.bone_mass.unknown_fields()
+            + self.muscle_mass.unknown_fields()
+            + self.physique_rating.unknown_fields()
+            + self.visceral_fat.unknown_fields()
+            + self.metabolic_age.unknown_fields()
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
 pub struct CyclingFtp {
     #[serde(
         rename = "userProfilePK",
@@ -3393,6 +3645,185 @@ impl UnknownFields for CyclingFtp {
             + self.sport.unknown_fields()
             + self.functional_threshold_power.unknown_fields()
             + self.biometric_source_type.unknown_fields()
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+pub struct DailyStatEntry {
+    #[serde(
+        rename = "calendarDate",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub calendar_date: Option<String>,
+    #[serde(
+        rename = "totalSteps",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub total_steps: Option<Number>,
+    #[serde(
+        rename = "totalDistance",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub total_distance: Option<Number>,
+    #[serde(rename = "stepGoal", default, skip_serializing_if = "Option::is_none")]
+    pub step_goal: Option<Number>,
+    #[serde(rename = "values", default, skip_serializing_if = "Option::is_none")]
+    pub values: Option<DailyStatEntryValues>,
+    #[serde(
+        rename = "weeklyGoal",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub weekly_goal: Option<Number>,
+    #[serde(
+        rename = "moderateValue",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub moderate_value: Option<Number>,
+    #[serde(
+        rename = "vigorousValue",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub vigorous_value: Option<Number>,
+    #[serde(
+        rename = "avgWakingRespiration",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub avg_waking_respiration: Option<Number>,
+    #[serde(
+        rename = "avgSleepRespiration",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub avg_sleep_respiration: Option<Number>,
+    /// Keys the shape does not know.
+    #[serde(flatten)]
+    pub extra: Map<String, Value>,
+}
+
+impl UnknownFields for DailyStatEntry {
+    fn unknown_fields(&self) -> usize {
+        self.extra.len()
+            + self.calendar_date.unknown_fields()
+            + self.total_steps.unknown_fields()
+            + self.total_distance.unknown_fields()
+            + self.step_goal.unknown_fields()
+            + self.values.unknown_fields()
+            + self.weekly_goal.unknown_fields()
+            + self.moderate_value.unknown_fields()
+            + self.vigorous_value.unknown_fields()
+            + self.avg_waking_respiration.unknown_fields()
+            + self.avg_sleep_respiration.unknown_fields()
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+pub struct DailyStatEntryValues {
+    #[serde(
+        rename = "highStressDuration",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub high_stress_duration: Option<Number>,
+    #[serde(
+        rename = "lowStressDuration",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub low_stress_duration: Option<Number>,
+    #[serde(
+        rename = "overallStressLevel",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub overall_stress_level: Option<Number>,
+    #[serde(
+        rename = "restStressDuration",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub rest_stress_duration: Option<Number>,
+    #[serde(
+        rename = "mediumStressDuration",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub medium_stress_duration: Option<Number>,
+    #[serde(
+        rename = "restingCalories",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub resting_calories: Option<Number>,
+    #[serde(
+        rename = "totalCalories",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub total_calories: Option<Number>,
+    #[serde(
+        rename = "activeCalories",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub active_calories: Option<Number>,
+    #[serde(
+        rename = "wellnessUserFloorsAscendedGoal",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub wellness_user_floors_ascended_goal: Option<Number>,
+    #[serde(
+        rename = "wellnessFloorsAscended",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub wellness_floors_ascended: Option<Number>,
+    #[serde(
+        rename = "wellnessFloorsDescended",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub wellness_floors_descended: Option<Number>,
+    #[serde(
+        rename = "lowBodyBattery",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub low_body_battery: Option<Number>,
+    #[serde(
+        rename = "highBodyBattery",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub high_body_battery: Option<Number>,
+    /// Keys the shape does not know.
+    #[serde(flatten)]
+    pub extra: Map<String, Value>,
+}
+
+impl UnknownFields for DailyStatEntryValues {
+    fn unknown_fields(&self) -> usize {
+        self.extra.len()
+            + self.high_stress_duration.unknown_fields()
+            + self.low_stress_duration.unknown_fields()
+            + self.overall_stress_level.unknown_fields()
+            + self.rest_stress_duration.unknown_fields()
+            + self.medium_stress_duration.unknown_fields()
+            + self.resting_calories.unknown_fields()
+            + self.total_calories.unknown_fields()
+            + self.active_calories.unknown_fields()
+            + self.wellness_user_floors_ascended_goal.unknown_fields()
+            + self.wellness_floors_ascended.unknown_fields()
+            + self.wellness_floors_descended.unknown_fields()
+            + self.low_body_battery.unknown_fields()
+            + self.high_body_battery.unknown_fields()
     }
 }
 
@@ -4050,6 +4481,78 @@ impl UnknownFields for FitnessAgeComponentsVigorousMinutesAvg {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+pub struct FloorsData {
+    #[serde(
+        rename = "startTimestampGMT",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub start_timestamp_gmt: Option<String>,
+    #[serde(
+        rename = "endTimestampGMT",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub end_timestamp_gmt: Option<String>,
+    #[serde(
+        rename = "startTimestampLocal",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub start_timestamp_local: Option<String>,
+    #[serde(
+        rename = "endTimestampLocal",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub end_timestamp_local: Option<String>,
+    #[serde(
+        rename = "floorsValueDescriptorDTOList",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub floors_value_descriptor_dto_list: Option<Vec<FloorsDataFloorsValueDescriptorDTOList>>,
+    #[serde(
+        rename = "floorValuesArray",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub floor_values_array: Option<Vec<Vec<Value>>>,
+    /// Keys the shape does not know.
+    #[serde(flatten)]
+    pub extra: Map<String, Value>,
+}
+
+impl UnknownFields for FloorsData {
+    fn unknown_fields(&self) -> usize {
+        self.extra.len()
+            + self.start_timestamp_gmt.unknown_fields()
+            + self.end_timestamp_gmt.unknown_fields()
+            + self.start_timestamp_local.unknown_fields()
+            + self.end_timestamp_local.unknown_fields()
+            + self.floors_value_descriptor_dto_list.unknown_fields()
+            + self.floor_values_array.unknown_fields()
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+pub struct FloorsDataFloorsValueDescriptorDTOList {
+    #[serde(rename = "index", default, skip_serializing_if = "Option::is_none")]
+    pub index: Option<Number>,
+    #[serde(rename = "key", default, skip_serializing_if = "Option::is_none")]
+    pub key: Option<String>,
+    /// Keys the shape does not know.
+    #[serde(flatten)]
+    pub extra: Map<String, Value>,
+}
+
+impl UnknownFields for FloorsDataFloorsValueDescriptorDTOList {
+    fn unknown_fields(&self) -> usize {
+        self.extra.len() + self.index.unknown_fields() + self.key.unknown_fields()
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
 pub struct HealthStatus {
     #[serde(
         rename = "calendarDate",
@@ -4589,6 +5092,89 @@ impl UnknownFields for LactateThreshold {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+pub struct LatestWeight {
+    #[serde(rename = "date", default, skip_serializing_if = "Option::is_none")]
+    pub date: Option<Number>,
+    #[serde(rename = "version", default, skip_serializing_if = "Option::is_none")]
+    pub version: Option<Number>,
+    #[serde(rename = "weight", default, skip_serializing_if = "Option::is_none")]
+    pub weight: Option<Number>,
+    #[serde(rename = "bmi", default, skip_serializing_if = "Option::is_none")]
+    pub bmi: Option<Value>,
+    #[serde(rename = "bodyFat", default, skip_serializing_if = "Option::is_none")]
+    pub body_fat: Option<Value>,
+    #[serde(rename = "bodyWater", default, skip_serializing_if = "Option::is_none")]
+    pub body_water: Option<Value>,
+    #[serde(rename = "boneMass", default, skip_serializing_if = "Option::is_none")]
+    pub bone_mass: Option<Value>,
+    #[serde(
+        rename = "muscleMass",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub muscle_mass: Option<Value>,
+    #[serde(
+        rename = "physiqueRating",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub physique_rating: Option<Value>,
+    #[serde(
+        rename = "visceralFat",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub visceral_fat: Option<Value>,
+    #[serde(
+        rename = "metabolicAge",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub metabolic_age: Option<Value>,
+    #[serde(
+        rename = "caloricIntake",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub caloric_intake: Option<Value>,
+    #[serde(
+        rename = "sourceType",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub source_type: Option<String>,
+    #[serde(
+        rename = "timestampGMT",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub timestamp_gmt: Option<Number>,
+    /// Keys the shape does not know.
+    #[serde(flatten)]
+    pub extra: Map<String, Value>,
+}
+
+impl UnknownFields for LatestWeight {
+    fn unknown_fields(&self) -> usize {
+        self.extra.len()
+            + self.date.unknown_fields()
+            + self.version.unknown_fields()
+            + self.weight.unknown_fields()
+            + self.bmi.unknown_fields()
+            + self.body_fat.unknown_fields()
+            + self.body_water.unknown_fields()
+            + self.bone_mass.unknown_fields()
+            + self.muscle_mass.unknown_fields()
+            + self.physique_rating.unknown_fields()
+            + self.visceral_fat.unknown_fields()
+            + self.metabolic_age.unknown_fields()
+            + self.caloric_intake.unknown_fields()
+            + self.source_type.unknown_fields()
+            + self.timestamp_gmt.unknown_fields()
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
 pub struct MaxMetricsLatest {
     #[serde(rename = "userId", default, skip_serializing_if = "Option::is_none")]
     pub user_id: Option<Number>,
@@ -4796,6 +5382,45 @@ impl UnknownFields for MaxMetricsLatestHeatAltitudeAcclimation {
             + self.acclimation_percentage.unknown_fields()
             + self.previous_acclimation_percentage.unknown_fields()
             + self.altitude_acclimation_local_timestamp.unknown_fields()
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+pub struct MovementInterval {
+    #[serde(rename = "startGMT", default, skip_serializing_if = "Option::is_none")]
+    pub start_gmt: Option<String>,
+    #[serde(rename = "endGMT", default, skip_serializing_if = "Option::is_none")]
+    pub end_gmt: Option<String>,
+    #[serde(rename = "steps", default, skip_serializing_if = "Option::is_none")]
+    pub steps: Option<Number>,
+    #[serde(rename = "pushes", default, skip_serializing_if = "Option::is_none")]
+    pub pushes: Option<Number>,
+    #[serde(
+        rename = "primaryActivityLevel",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub primary_activity_level: Option<String>,
+    #[serde(
+        rename = "activityLevelConstant",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub activity_level_constant: Option<bool>,
+    /// Keys the shape does not know.
+    #[serde(flatten)]
+    pub extra: Map<String, Value>,
+}
+
+impl UnknownFields for MovementInterval {
+    fn unknown_fields(&self) -> usize {
+        self.extra.len()
+            + self.start_gmt.unknown_fields()
+            + self.end_gmt.unknown_fields()
+            + self.steps.unknown_fields()
+            + self.pushes.unknown_fields()
+            + self.primary_activity_level.unknown_fields()
+            + self.activity_level_constant.unknown_fields()
     }
 }
 
@@ -5283,6 +5908,424 @@ pub struct RespirationDataRespirationValueDescriptorsDTOList {
 impl UnknownFields for RespirationDataRespirationValueDescriptorsDTOList {
     fn unknown_fields(&self) -> usize {
         self.extra.len() + self.index.unknown_fields() + self.key.unknown_fields()
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+pub struct RhrDaily {
+    #[serde(
+        rename = "userProfileId",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub user_profile_id: Option<Number>,
+    #[serde(
+        rename = "statisticsStartDate",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub statistics_start_date: Option<String>,
+    #[serde(
+        rename = "statisticsEndDate",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub statistics_end_date: Option<String>,
+    #[serde(
+        rename = "allMetrics",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub all_metrics: Option<RhrDailyAllMetrics>,
+    #[serde(
+        rename = "groupedMetrics",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub grouped_metrics: Option<Value>,
+    /// Keys the shape does not know.
+    #[serde(flatten)]
+    pub extra: Map<String, Value>,
+}
+
+impl UnknownFields for RhrDaily {
+    fn unknown_fields(&self) -> usize {
+        self.extra.len()
+            + self.user_profile_id.unknown_fields()
+            + self.statistics_start_date.unknown_fields()
+            + self.statistics_end_date.unknown_fields()
+            + self.all_metrics.unknown_fields()
+            + self.grouped_metrics.unknown_fields()
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+pub struct RhrDailyAllMetrics {
+    #[serde(
+        rename = "metricsMap",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub metrics_map: Option<RhrDailyAllMetricsMetricsMap>,
+    /// Keys the shape does not know.
+    #[serde(flatten)]
+    pub extra: Map<String, Value>,
+}
+
+impl UnknownFields for RhrDailyAllMetrics {
+    fn unknown_fields(&self) -> usize {
+        self.extra.len() + self.metrics_map.unknown_fields()
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+pub struct RhrDailyAllMetricsMetricsMap {
+    #[serde(
+        rename = "WELLNESS_RESTING_HEART_RATE",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub wellness_resting_heart_rate:
+        Option<Vec<RhrDailyAllMetricsMetricsMapWELLNESSRESTINGHEARTRATE>>,
+    /// Keys the shape does not know.
+    #[serde(flatten)]
+    pub extra: Map<String, Value>,
+}
+
+impl UnknownFields for RhrDailyAllMetricsMetricsMap {
+    fn unknown_fields(&self) -> usize {
+        self.extra.len() + self.wellness_resting_heart_rate.unknown_fields()
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+pub struct RhrDailyAllMetricsMetricsMapWELLNESSRESTINGHEARTRATE {
+    #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
+    pub value: Option<Number>,
+    #[serde(
+        rename = "calendarDate",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub calendar_date: Option<String>,
+    /// Keys the shape does not know.
+    #[serde(flatten)]
+    pub extra: Map<String, Value>,
+}
+
+impl UnknownFields for RhrDailyAllMetricsMetricsMapWELLNESSRESTINGHEARTRATE {
+    fn unknown_fields(&self) -> usize {
+        self.extra.len() + self.value.unknown_fields() + self.calendar_date.unknown_fields()
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+pub struct SleepScore {
+    #[serde(
+        rename = "calendarDate",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub calendar_date: Option<String>,
+    #[serde(
+        rename = "sleepScore",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub sleep_score: Option<Number>,
+    #[serde(
+        rename = "sleepScoreQuality",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub sleep_score_quality: Option<String>,
+    /// Keys the shape does not know.
+    #[serde(flatten)]
+    pub extra: Map<String, Value>,
+}
+
+impl UnknownFields for SleepScore {
+    fn unknown_fields(&self) -> usize {
+        self.extra.len()
+            + self.calendar_date.unknown_fields()
+            + self.sleep_score.unknown_fields()
+            + self.sleep_score_quality.unknown_fields()
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+pub struct SleepStats {
+    #[serde(
+        rename = "overallStats",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub overall_stats: Option<SleepStatsOverallStats>,
+    #[serde(
+        rename = "individualStats",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub individual_stats: Option<Vec<SleepStatsIndividualStats>>,
+    /// Keys the shape does not know.
+    #[serde(flatten)]
+    pub extra: Map<String, Value>,
+}
+
+impl UnknownFields for SleepStats {
+    fn unknown_fields(&self) -> usize {
+        self.extra.len()
+            + self.overall_stats.unknown_fields()
+            + self.individual_stats.unknown_fields()
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+pub struct SleepStatsIndividualStats {
+    #[serde(
+        rename = "calendarDate",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub calendar_date: Option<String>,
+    #[serde(rename = "values", default, skip_serializing_if = "Option::is_none")]
+    pub values: Option<SleepStatsIndividualStatsValues>,
+    /// Keys the shape does not know.
+    #[serde(flatten)]
+    pub extra: Map<String, Value>,
+}
+
+impl UnknownFields for SleepStatsIndividualStats {
+    fn unknown_fields(&self) -> usize {
+        self.extra.len() + self.calendar_date.unknown_fields() + self.values.unknown_fields()
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+pub struct SleepStatsIndividualStatsValues {
+    #[serde(rename = "remTime", default, skip_serializing_if = "Option::is_none")]
+    pub rem_time: Option<Number>,
+    #[serde(
+        rename = "restingHeartRate",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub resting_heart_rate: Option<Number>,
+    #[serde(
+        rename = "totalSleepTimeInSeconds",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub total_sleep_time_in_seconds: Option<Number>,
+    #[serde(
+        rename = "respiration",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub respiration: Option<Number>,
+    #[serde(
+        rename = "localSleepEndTimeInMillis",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub local_sleep_end_time_in_millis: Option<Number>,
+    #[serde(rename = "deepTime", default, skip_serializing_if = "Option::is_none")]
+    pub deep_time: Option<Number>,
+    #[serde(rename = "awakeTime", default, skip_serializing_if = "Option::is_none")]
+    pub awake_time: Option<Number>,
+    #[serde(
+        rename = "sleepScoreQuality",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub sleep_score_quality: Option<String>,
+    #[serde(rename = "spO2", default, skip_serializing_if = "Option::is_none")]
+    pub sp_o2: Option<Number>,
+    #[serde(
+        rename = "localSleepStartTimeInMillis",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub local_sleep_start_time_in_millis: Option<Number>,
+    #[serde(rename = "sleepNeed", default, skip_serializing_if = "Option::is_none")]
+    pub sleep_need: Option<Number>,
+    #[serde(
+        rename = "bodyBatteryChange",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub body_battery_change: Option<Number>,
+    #[serde(
+        rename = "gmtSleepStartTimeInMillis",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub gmt_sleep_start_time_in_millis: Option<Number>,
+    #[serde(
+        rename = "gmtSleepEndTimeInMillis",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub gmt_sleep_end_time_in_millis: Option<Number>,
+    #[serde(rename = "hrvStatus", default, skip_serializing_if = "Option::is_none")]
+    pub hrv_status: Option<String>,
+    #[serde(rename = "skinTempF", default, skip_serializing_if = "Option::is_none")]
+    pub skin_temp_f: Option<Value>,
+    #[serde(
+        rename = "sleepScore",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub sleep_score: Option<Number>,
+    #[serde(rename = "skinTempC", default, skip_serializing_if = "Option::is_none")]
+    pub skin_temp_c: Option<Value>,
+    #[serde(rename = "lightTime", default, skip_serializing_if = "Option::is_none")]
+    pub light_time: Option<Number>,
+    #[serde(
+        rename = "avgOvernightHrv",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub avg_overnight_hrv: Option<Number>,
+    #[serde(
+        rename = "avgHeartRate",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub avg_heart_rate: Option<Number>,
+    #[serde(
+        rename = "hrv7dAverage",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub hrv7d_average: Option<Number>,
+    /// Keys the shape does not know.
+    #[serde(flatten)]
+    pub extra: Map<String, Value>,
+}
+
+impl UnknownFields for SleepStatsIndividualStatsValues {
+    fn unknown_fields(&self) -> usize {
+        self.extra.len()
+            + self.rem_time.unknown_fields()
+            + self.resting_heart_rate.unknown_fields()
+            + self.total_sleep_time_in_seconds.unknown_fields()
+            + self.respiration.unknown_fields()
+            + self.local_sleep_end_time_in_millis.unknown_fields()
+            + self.deep_time.unknown_fields()
+            + self.awake_time.unknown_fields()
+            + self.sleep_score_quality.unknown_fields()
+            + self.sp_o2.unknown_fields()
+            + self.local_sleep_start_time_in_millis.unknown_fields()
+            + self.sleep_need.unknown_fields()
+            + self.body_battery_change.unknown_fields()
+            + self.gmt_sleep_start_time_in_millis.unknown_fields()
+            + self.gmt_sleep_end_time_in_millis.unknown_fields()
+            + self.hrv_status.unknown_fields()
+            + self.skin_temp_f.unknown_fields()
+            + self.sleep_score.unknown_fields()
+            + self.skin_temp_c.unknown_fields()
+            + self.light_time.unknown_fields()
+            + self.avg_overnight_hrv.unknown_fields()
+            + self.avg_heart_rate.unknown_fields()
+            + self.hrv7d_average.unknown_fields()
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+pub struct SleepStatsOverallStats {
+    #[serde(
+        rename = "averageSpO2",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub average_sp_o2: Option<Number>,
+    #[serde(
+        rename = "meanAvgHeartRate",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub mean_avg_heart_rate: Option<Number>,
+    #[serde(
+        rename = "averageLocalSleepStartTime",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub average_local_sleep_start_time: Option<Number>,
+    #[serde(
+        rename = "averageRespiration",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub average_respiration: Option<Number>,
+    #[serde(
+        rename = "averageBodyBatteryChange",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub average_body_battery_change: Option<Number>,
+    #[serde(
+        rename = "averageSkinTempF",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub average_skin_temp_f: Option<Value>,
+    #[serde(
+        rename = "averageSleepScore",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub average_sleep_score: Option<Number>,
+    #[serde(
+        rename = "averageLocalSleepEndTime",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub average_local_sleep_end_time: Option<Number>,
+    #[serde(
+        rename = "averageSkinTempC",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub average_skin_temp_c: Option<Value>,
+    #[serde(
+        rename = "averageSleepSeconds",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub average_sleep_seconds: Option<Number>,
+    #[serde(
+        rename = "averageSleepNeed",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub average_sleep_need: Option<Number>,
+    #[serde(
+        rename = "averageRestingHeartRate",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub average_resting_heart_rate: Option<Number>,
+    /// Keys the shape does not know.
+    #[serde(flatten)]
+    pub extra: Map<String, Value>,
+}
+
+impl UnknownFields for SleepStatsOverallStats {
+    fn unknown_fields(&self) -> usize {
+        self.extra.len()
+            + self.average_sp_o2.unknown_fields()
+            + self.mean_avg_heart_rate.unknown_fields()
+            + self.average_local_sleep_start_time.unknown_fields()
+            + self.average_respiration.unknown_fields()
+            + self.average_body_battery_change.unknown_fields()
+            + self.average_skin_temp_f.unknown_fields()
+            + self.average_sleep_score.unknown_fields()
+            + self.average_local_sleep_end_time.unknown_fields()
+            + self.average_skin_temp_c.unknown_fields()
+            + self.average_sleep_seconds.unknown_fields()
+            + self.average_sleep_need.unknown_fields()
+            + self.average_resting_heart_rate.unknown_fields()
     }
 }
 
@@ -6706,5 +7749,1045 @@ impl UnknownFields for TrainingStatusMostRecentVO2MaxHeatAltitudeAcclimation {
             + self.acclimation_percentage.unknown_fields()
             + self.previous_acclimation_percentage.unknown_fields()
             + self.altitude_acclimation_local_timestamp.unknown_fields()
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+pub struct UserSummary {
+    #[serde(
+        rename = "userProfileId",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub user_profile_id: Option<Number>,
+    #[serde(
+        rename = "totalKilocalories",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub total_kilocalories: Option<Number>,
+    #[serde(
+        rename = "activeKilocalories",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub active_kilocalories: Option<Number>,
+    #[serde(
+        rename = "bmrKilocalories",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub bmr_kilocalories: Option<Number>,
+    #[serde(
+        rename = "wellnessKilocalories",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub wellness_kilocalories: Option<Number>,
+    #[serde(
+        rename = "burnedKilocalories",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub burned_kilocalories: Option<Value>,
+    #[serde(
+        rename = "consumedKilocalories",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub consumed_kilocalories: Option<Value>,
+    #[serde(
+        rename = "remainingKilocalories",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub remaining_kilocalories: Option<Value>,
+    #[serde(
+        rename = "totalSteps",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub total_steps: Option<Number>,
+    #[serde(
+        rename = "netCalorieGoal",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub net_calorie_goal: Option<Value>,
+    #[serde(
+        rename = "totalDistanceMeters",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub total_distance_meters: Option<Number>,
+    #[serde(
+        rename = "wellnessDistanceMeters",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub wellness_distance_meters: Option<Number>,
+    #[serde(
+        rename = "wellnessActiveKilocalories",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub wellness_active_kilocalories: Option<Number>,
+    #[serde(
+        rename = "netRemainingKilocalories",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub net_remaining_kilocalories: Option<Number>,
+    #[serde(
+        rename = "userDailySummaryId",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub user_daily_summary_id: Option<Number>,
+    #[serde(
+        rename = "calendarDate",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub calendar_date: Option<String>,
+    #[serde(rename = "rule", default, skip_serializing_if = "Option::is_none")]
+    pub rule: Option<UserSummaryRule>,
+    #[serde(rename = "uuid", default, skip_serializing_if = "Option::is_none")]
+    pub uuid: Option<String>,
+    #[serde(
+        rename = "dailyStepGoal",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub daily_step_goal: Option<Number>,
+    #[serde(
+        rename = "wellnessStartTimeGmt",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub wellness_start_time_gmt: Option<String>,
+    #[serde(
+        rename = "wellnessStartTimeLocal",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub wellness_start_time_local: Option<String>,
+    #[serde(
+        rename = "wellnessEndTimeGmt",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub wellness_end_time_gmt: Option<String>,
+    #[serde(
+        rename = "wellnessEndTimeLocal",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub wellness_end_time_local: Option<String>,
+    #[serde(
+        rename = "durationInMilliseconds",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub duration_in_milliseconds: Option<Number>,
+    #[serde(
+        rename = "wellnessDescription",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub wellness_description: Option<Value>,
+    #[serde(
+        rename = "highlyActiveSeconds",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub highly_active_seconds: Option<Number>,
+    #[serde(
+        rename = "activeSeconds",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub active_seconds: Option<Number>,
+    #[serde(
+        rename = "sedentarySeconds",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub sedentary_seconds: Option<Number>,
+    #[serde(
+        rename = "sleepingSeconds",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub sleeping_seconds: Option<Number>,
+    #[serde(
+        rename = "includesWellnessData",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub includes_wellness_data: Option<bool>,
+    #[serde(
+        rename = "includesActivityData",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub includes_activity_data: Option<bool>,
+    #[serde(
+        rename = "includesCalorieConsumedData",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub includes_calorie_consumed_data: Option<bool>,
+    #[serde(
+        rename = "privacyProtected",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub privacy_protected: Option<bool>,
+    #[serde(
+        rename = "moderateIntensityMinutes",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub moderate_intensity_minutes: Option<Number>,
+    #[serde(
+        rename = "vigorousIntensityMinutes",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub vigorous_intensity_minutes: Option<Number>,
+    #[serde(
+        rename = "floorsAscendedInMeters",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub floors_ascended_in_meters: Option<Number>,
+    #[serde(
+        rename = "floorsDescendedInMeters",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub floors_descended_in_meters: Option<Number>,
+    #[serde(
+        rename = "floorsAscended",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub floors_ascended: Option<Number>,
+    #[serde(
+        rename = "floorsDescended",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub floors_descended: Option<Number>,
+    #[serde(
+        rename = "intensityMinutesGoal",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub intensity_minutes_goal: Option<Number>,
+    #[serde(
+        rename = "userFloorsAscendedGoal",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub user_floors_ascended_goal: Option<Number>,
+    #[serde(
+        rename = "minHeartRate",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub min_heart_rate: Option<Number>,
+    #[serde(
+        rename = "maxHeartRate",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub max_heart_rate: Option<Number>,
+    #[serde(
+        rename = "restingHeartRate",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub resting_heart_rate: Option<Number>,
+    #[serde(
+        rename = "lastSevenDaysAvgRestingHeartRate",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub last_seven_days_avg_resting_heart_rate: Option<Number>,
+    #[serde(rename = "source", default, skip_serializing_if = "Option::is_none")]
+    pub source: Option<String>,
+    #[serde(
+        rename = "averageStressLevel",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub average_stress_level: Option<Number>,
+    #[serde(
+        rename = "maxStressLevel",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub max_stress_level: Option<Number>,
+    #[serde(
+        rename = "stressDuration",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub stress_duration: Option<Number>,
+    #[serde(
+        rename = "restStressDuration",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub rest_stress_duration: Option<Number>,
+    #[serde(
+        rename = "activityStressDuration",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub activity_stress_duration: Option<Number>,
+    #[serde(
+        rename = "uncategorizedStressDuration",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub uncategorized_stress_duration: Option<Number>,
+    #[serde(
+        rename = "totalStressDuration",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub total_stress_duration: Option<Number>,
+    #[serde(
+        rename = "lowStressDuration",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub low_stress_duration: Option<Number>,
+    #[serde(
+        rename = "mediumStressDuration",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub medium_stress_duration: Option<Number>,
+    #[serde(
+        rename = "highStressDuration",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub high_stress_duration: Option<Number>,
+    #[serde(
+        rename = "stressPercentage",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub stress_percentage: Option<Number>,
+    #[serde(
+        rename = "restStressPercentage",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub rest_stress_percentage: Option<Number>,
+    #[serde(
+        rename = "activityStressPercentage",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub activity_stress_percentage: Option<Number>,
+    #[serde(
+        rename = "uncategorizedStressPercentage",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub uncategorized_stress_percentage: Option<Number>,
+    #[serde(
+        rename = "lowStressPercentage",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub low_stress_percentage: Option<Number>,
+    #[serde(
+        rename = "mediumStressPercentage",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub medium_stress_percentage: Option<Number>,
+    #[serde(
+        rename = "highStressPercentage",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub high_stress_percentage: Option<Number>,
+    #[serde(
+        rename = "stressQualifier",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub stress_qualifier: Option<String>,
+    #[serde(
+        rename = "measurableAwakeDuration",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub measurable_awake_duration: Option<Number>,
+    #[serde(
+        rename = "measurableAsleepDuration",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub measurable_asleep_duration: Option<Number>,
+    #[serde(
+        rename = "lastSyncTimestampGMT",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub last_sync_timestamp_gmt: Option<String>,
+    #[serde(
+        rename = "minAvgHeartRate",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub min_avg_heart_rate: Option<Number>,
+    #[serde(
+        rename = "maxAvgHeartRate",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub max_avg_heart_rate: Option<Number>,
+    #[serde(
+        rename = "bodyBatteryChargedValue",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub body_battery_charged_value: Option<Number>,
+    #[serde(
+        rename = "bodyBatteryDrainedValue",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub body_battery_drained_value: Option<Number>,
+    #[serde(
+        rename = "bodyBatteryHighestValue",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub body_battery_highest_value: Option<Number>,
+    #[serde(
+        rename = "bodyBatteryLowestValue",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub body_battery_lowest_value: Option<Number>,
+    #[serde(
+        rename = "bodyBatteryMostRecentValue",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub body_battery_most_recent_value: Option<Number>,
+    #[serde(
+        rename = "bodyBatteryDuringSleep",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub body_battery_during_sleep: Option<Number>,
+    #[serde(
+        rename = "bodyBatteryAtWakeTime",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub body_battery_at_wake_time: Option<Number>,
+    #[serde(
+        rename = "bodyBatteryVersion",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub body_battery_version: Option<Number>,
+    #[serde(
+        rename = "abnormalHeartRateAlertsCount",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub abnormal_heart_rate_alerts_count: Option<Value>,
+    #[serde(
+        rename = "averageSpo2",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub average_spo2: Option<Number>,
+    #[serde(
+        rename = "lowestSpo2",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub lowest_spo2: Option<Number>,
+    #[serde(
+        rename = "latestSpo2",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub latest_spo2: Option<Number>,
+    #[serde(
+        rename = "latestSpo2ReadingTimeGmt",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub latest_spo2_reading_time_gmt: Option<String>,
+    #[serde(
+        rename = "latestSpo2ReadingTimeLocal",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub latest_spo2_reading_time_local: Option<String>,
+    #[serde(
+        rename = "averageMonitoringEnvironmentAltitude",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub average_monitoring_environment_altitude: Option<Number>,
+    #[serde(
+        rename = "restingCaloriesFromActivity",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub resting_calories_from_activity: Option<Number>,
+    #[serde(
+        rename = "bodyBatteryDynamicFeedbackEvent",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub body_battery_dynamic_feedback_event: Option<UserSummaryBodyBatteryDynamicFeedbackEvent>,
+    #[serde(
+        rename = "bodyBatteryActivityEventList",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub body_battery_activity_event_list: Option<Vec<UserSummaryBodyBatteryActivityEventList>>,
+    #[serde(
+        rename = "avgWakingRespirationValue",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub avg_waking_respiration_value: Option<Number>,
+    #[serde(
+        rename = "highestRespirationValue",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub highest_respiration_value: Option<Number>,
+    #[serde(
+        rename = "lowestRespirationValue",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub lowest_respiration_value: Option<Number>,
+    #[serde(
+        rename = "latestRespirationValue",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub latest_respiration_value: Option<Number>,
+    #[serde(
+        rename = "latestRespirationTimeGMT",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub latest_respiration_time_gmt: Option<String>,
+    #[serde(
+        rename = "respirationAlgorithmVersion",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub respiration_algorithm_version: Option<Number>,
+    /// Keys the shape does not know.
+    #[serde(flatten)]
+    pub extra: Map<String, Value>,
+}
+
+impl UnknownFields for UserSummary {
+    fn unknown_fields(&self) -> usize {
+        self.extra.len()
+            + self.user_profile_id.unknown_fields()
+            + self.total_kilocalories.unknown_fields()
+            + self.active_kilocalories.unknown_fields()
+            + self.bmr_kilocalories.unknown_fields()
+            + self.wellness_kilocalories.unknown_fields()
+            + self.burned_kilocalories.unknown_fields()
+            + self.consumed_kilocalories.unknown_fields()
+            + self.remaining_kilocalories.unknown_fields()
+            + self.total_steps.unknown_fields()
+            + self.net_calorie_goal.unknown_fields()
+            + self.total_distance_meters.unknown_fields()
+            + self.wellness_distance_meters.unknown_fields()
+            + self.wellness_active_kilocalories.unknown_fields()
+            + self.net_remaining_kilocalories.unknown_fields()
+            + self.user_daily_summary_id.unknown_fields()
+            + self.calendar_date.unknown_fields()
+            + self.rule.unknown_fields()
+            + self.uuid.unknown_fields()
+            + self.daily_step_goal.unknown_fields()
+            + self.wellness_start_time_gmt.unknown_fields()
+            + self.wellness_start_time_local.unknown_fields()
+            + self.wellness_end_time_gmt.unknown_fields()
+            + self.wellness_end_time_local.unknown_fields()
+            + self.duration_in_milliseconds.unknown_fields()
+            + self.wellness_description.unknown_fields()
+            + self.highly_active_seconds.unknown_fields()
+            + self.active_seconds.unknown_fields()
+            + self.sedentary_seconds.unknown_fields()
+            + self.sleeping_seconds.unknown_fields()
+            + self.includes_wellness_data.unknown_fields()
+            + self.includes_activity_data.unknown_fields()
+            + self.includes_calorie_consumed_data.unknown_fields()
+            + self.privacy_protected.unknown_fields()
+            + self.moderate_intensity_minutes.unknown_fields()
+            + self.vigorous_intensity_minutes.unknown_fields()
+            + self.floors_ascended_in_meters.unknown_fields()
+            + self.floors_descended_in_meters.unknown_fields()
+            + self.floors_ascended.unknown_fields()
+            + self.floors_descended.unknown_fields()
+            + self.intensity_minutes_goal.unknown_fields()
+            + self.user_floors_ascended_goal.unknown_fields()
+            + self.min_heart_rate.unknown_fields()
+            + self.max_heart_rate.unknown_fields()
+            + self.resting_heart_rate.unknown_fields()
+            + self.last_seven_days_avg_resting_heart_rate.unknown_fields()
+            + self.source.unknown_fields()
+            + self.average_stress_level.unknown_fields()
+            + self.max_stress_level.unknown_fields()
+            + self.stress_duration.unknown_fields()
+            + self.rest_stress_duration.unknown_fields()
+            + self.activity_stress_duration.unknown_fields()
+            + self.uncategorized_stress_duration.unknown_fields()
+            + self.total_stress_duration.unknown_fields()
+            + self.low_stress_duration.unknown_fields()
+            + self.medium_stress_duration.unknown_fields()
+            + self.high_stress_duration.unknown_fields()
+            + self.stress_percentage.unknown_fields()
+            + self.rest_stress_percentage.unknown_fields()
+            + self.activity_stress_percentage.unknown_fields()
+            + self.uncategorized_stress_percentage.unknown_fields()
+            + self.low_stress_percentage.unknown_fields()
+            + self.medium_stress_percentage.unknown_fields()
+            + self.high_stress_percentage.unknown_fields()
+            + self.stress_qualifier.unknown_fields()
+            + self.measurable_awake_duration.unknown_fields()
+            + self.measurable_asleep_duration.unknown_fields()
+            + self.last_sync_timestamp_gmt.unknown_fields()
+            + self.min_avg_heart_rate.unknown_fields()
+            + self.max_avg_heart_rate.unknown_fields()
+            + self.body_battery_charged_value.unknown_fields()
+            + self.body_battery_drained_value.unknown_fields()
+            + self.body_battery_highest_value.unknown_fields()
+            + self.body_battery_lowest_value.unknown_fields()
+            + self.body_battery_most_recent_value.unknown_fields()
+            + self.body_battery_during_sleep.unknown_fields()
+            + self.body_battery_at_wake_time.unknown_fields()
+            + self.body_battery_version.unknown_fields()
+            + self.abnormal_heart_rate_alerts_count.unknown_fields()
+            + self.average_spo2.unknown_fields()
+            + self.lowest_spo2.unknown_fields()
+            + self.latest_spo2.unknown_fields()
+            + self.latest_spo2_reading_time_gmt.unknown_fields()
+            + self.latest_spo2_reading_time_local.unknown_fields()
+            + self
+                .average_monitoring_environment_altitude
+                .unknown_fields()
+            + self.resting_calories_from_activity.unknown_fields()
+            + self.body_battery_dynamic_feedback_event.unknown_fields()
+            + self.body_battery_activity_event_list.unknown_fields()
+            + self.avg_waking_respiration_value.unknown_fields()
+            + self.highest_respiration_value.unknown_fields()
+            + self.lowest_respiration_value.unknown_fields()
+            + self.latest_respiration_value.unknown_fields()
+            + self.latest_respiration_time_gmt.unknown_fields()
+            + self.respiration_algorithm_version.unknown_fields()
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+pub struct UserSummaryBodyBatteryActivityEventList {
+    #[serde(rename = "eventType", default, skip_serializing_if = "Option::is_none")]
+    pub event_type: Option<String>,
+    #[serde(
+        rename = "eventStartTimeGmt",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub event_start_time_gmt: Option<String>,
+    #[serde(
+        rename = "timezoneOffset",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub timezone_offset: Option<Number>,
+    #[serde(
+        rename = "durationInMilliseconds",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub duration_in_milliseconds: Option<Number>,
+    #[serde(
+        rename = "bodyBatteryImpact",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub body_battery_impact: Option<Number>,
+    #[serde(
+        rename = "feedbackType",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub feedback_type: Option<String>,
+    #[serde(
+        rename = "shortFeedback",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub short_feedback: Option<String>,
+    #[serde(rename = "deviceId", default, skip_serializing_if = "Option::is_none")]
+    pub device_id: Option<Number>,
+    #[serde(
+        rename = "activityName",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub activity_name: Option<String>,
+    #[serde(
+        rename = "activityType",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub activity_type: Option<String>,
+    #[serde(
+        rename = "activityId",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub activity_id: Option<Number>,
+    #[serde(
+        rename = "eventUpdateTimeGmt",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub event_update_time_gmt: Option<String>,
+    /// Keys the shape does not know.
+    #[serde(flatten)]
+    pub extra: Map<String, Value>,
+}
+
+impl UnknownFields for UserSummaryBodyBatteryActivityEventList {
+    fn unknown_fields(&self) -> usize {
+        self.extra.len()
+            + self.event_type.unknown_fields()
+            + self.event_start_time_gmt.unknown_fields()
+            + self.timezone_offset.unknown_fields()
+            + self.duration_in_milliseconds.unknown_fields()
+            + self.body_battery_impact.unknown_fields()
+            + self.feedback_type.unknown_fields()
+            + self.short_feedback.unknown_fields()
+            + self.device_id.unknown_fields()
+            + self.activity_name.unknown_fields()
+            + self.activity_type.unknown_fields()
+            + self.activity_id.unknown_fields()
+            + self.event_update_time_gmt.unknown_fields()
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+pub struct UserSummaryBodyBatteryDynamicFeedbackEvent {
+    #[serde(
+        rename = "eventTimestampGmt",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub event_timestamp_gmt: Option<String>,
+    #[serde(
+        rename = "bodyBatteryLevel",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub body_battery_level: Option<String>,
+    #[serde(
+        rename = "feedbackShortType",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub feedback_short_type: Option<Value>,
+    #[serde(
+        rename = "feedbackLongType",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub feedback_long_type: Option<String>,
+    /// Keys the shape does not know.
+    #[serde(flatten)]
+    pub extra: Map<String, Value>,
+}
+
+impl UnknownFields for UserSummaryBodyBatteryDynamicFeedbackEvent {
+    fn unknown_fields(&self) -> usize {
+        self.extra.len()
+            + self.event_timestamp_gmt.unknown_fields()
+            + self.body_battery_level.unknown_fields()
+            + self.feedback_short_type.unknown_fields()
+            + self.feedback_long_type.unknown_fields()
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+pub struct UserSummaryRule {
+    #[serde(rename = "typeId", default, skip_serializing_if = "Option::is_none")]
+    pub type_id: Option<Number>,
+    #[serde(rename = "typeKey", default, skip_serializing_if = "Option::is_none")]
+    pub type_key: Option<String>,
+    /// Keys the shape does not know.
+    #[serde(flatten)]
+    pub extra: Map<String, Value>,
+}
+
+impl UnknownFields for UserSummaryRule {
+    fn unknown_fields(&self) -> usize {
+        self.extra.len() + self.type_id.unknown_fields() + self.type_key.unknown_fields()
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+pub struct WeeklyStatEntry {
+    #[serde(
+        rename = "calendarDate",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub calendar_date: Option<String>,
+    #[serde(rename = "values", default, skip_serializing_if = "Option::is_none")]
+    pub values: Option<WeeklyStatEntryValues>,
+    #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
+    pub value: Option<Number>,
+    #[serde(
+        rename = "weeklyGoal",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub weekly_goal: Option<Number>,
+    #[serde(
+        rename = "moderateValue",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub moderate_value: Option<Number>,
+    #[serde(
+        rename = "vigorousValue",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub vigorous_value: Option<Number>,
+    /// Keys the shape does not know.
+    #[serde(flatten)]
+    pub extra: Map<String, Value>,
+}
+
+impl UnknownFields for WeeklyStatEntry {
+    fn unknown_fields(&self) -> usize {
+        self.extra.len()
+            + self.calendar_date.unknown_fields()
+            + self.values.unknown_fields()
+            + self.value.unknown_fields()
+            + self.weekly_goal.unknown_fields()
+            + self.moderate_value.unknown_fields()
+            + self.vigorous_value.unknown_fields()
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+pub struct WeeklyStatEntryValues {
+    #[serde(
+        rename = "totalSteps",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub total_steps: Option<Number>,
+    #[serde(
+        rename = "averageSteps",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub average_steps: Option<Number>,
+    #[serde(
+        rename = "wellnessDataDaysCount",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub wellness_data_days_count: Option<Number>,
+    #[serde(
+        rename = "averageDistance",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub average_distance: Option<Number>,
+    #[serde(
+        rename = "totalDistance",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub total_distance: Option<Number>,
+    #[serde(
+        rename = "wellnessFloorsAscended",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub wellness_floors_ascended: Option<Number>,
+    #[serde(
+        rename = "wellnessFloorsDescended",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub wellness_floors_descended: Option<Number>,
+    #[serde(
+        rename = "restingCalories",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub resting_calories: Option<Number>,
+    #[serde(
+        rename = "totalCalories",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub total_calories: Option<Number>,
+    #[serde(
+        rename = "averageDailyTotalCalories",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub average_daily_total_calories: Option<Number>,
+    #[serde(
+        rename = "activeCalories",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub active_calories: Option<Number>,
+    #[serde(
+        rename = "TotalStepsGoal",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub total_steps_goal: Option<Number>,
+    /// Keys the shape does not know.
+    #[serde(flatten)]
+    pub extra: Map<String, Value>,
+}
+
+impl UnknownFields for WeeklyStatEntryValues {
+    fn unknown_fields(&self) -> usize {
+        self.extra.len()
+            + self.total_steps.unknown_fields()
+            + self.average_steps.unknown_fields()
+            + self.wellness_data_days_count.unknown_fields()
+            + self.average_distance.unknown_fields()
+            + self.total_distance.unknown_fields()
+            + self.wellness_floors_ascended.unknown_fields()
+            + self.wellness_floors_descended.unknown_fields()
+            + self.resting_calories.unknown_fields()
+            + self.total_calories.unknown_fields()
+            + self.average_daily_total_calories.unknown_fields()
+            + self.active_calories.unknown_fields()
+            + self.total_steps_goal.unknown_fields()
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+pub struct WeighIns {
+    #[serde(rename = "startDate", default, skip_serializing_if = "Option::is_none")]
+    pub start_date: Option<String>,
+    #[serde(rename = "endDate", default, skip_serializing_if = "Option::is_none")]
+    pub end_date: Option<String>,
+    #[serde(
+        rename = "dateWeightList",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub date_weight_list: Option<Vec<Value>>,
+    #[serde(
+        rename = "totalAverage",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub total_average: Option<WeighInsTotalAverage>,
+    /// Keys the shape does not know.
+    #[serde(flatten)]
+    pub extra: Map<String, Value>,
+}
+
+impl UnknownFields for WeighIns {
+    fn unknown_fields(&self) -> usize {
+        self.extra.len()
+            + self.start_date.unknown_fields()
+            + self.end_date.unknown_fields()
+            + self.date_weight_list.unknown_fields()
+            + self.total_average.unknown_fields()
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+pub struct WeighInsTotalAverage {
+    #[serde(rename = "from", default, skip_serializing_if = "Option::is_none")]
+    pub from: Option<Number>,
+    #[serde(rename = "until", default, skip_serializing_if = "Option::is_none")]
+    pub until: Option<Number>,
+    #[serde(rename = "weight", default, skip_serializing_if = "Option::is_none")]
+    pub weight: Option<Value>,
+    #[serde(rename = "bmi", default, skip_serializing_if = "Option::is_none")]
+    pub bmi: Option<Value>,
+    #[serde(rename = "bodyFat", default, skip_serializing_if = "Option::is_none")]
+    pub body_fat: Option<Value>,
+    #[serde(rename = "bodyWater", default, skip_serializing_if = "Option::is_none")]
+    pub body_water: Option<Value>,
+    #[serde(rename = "boneMass", default, skip_serializing_if = "Option::is_none")]
+    pub bone_mass: Option<Value>,
+    #[serde(
+        rename = "muscleMass",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub muscle_mass: Option<Value>,
+    #[serde(
+        rename = "physiqueRating",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub physique_rating: Option<Value>,
+    #[serde(
+        rename = "visceralFat",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub visceral_fat: Option<Value>,
+    #[serde(
+        rename = "metabolicAge",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub metabolic_age: Option<Value>,
+    /// Keys the shape does not know.
+    #[serde(flatten)]
+    pub extra: Map<String, Value>,
+}
+
+impl UnknownFields for WeighInsTotalAverage {
+    fn unknown_fields(&self) -> usize {
+        self.extra.len()
+            + self.from.unknown_fields()
+            + self.until.unknown_fields()
+            + self.weight.unknown_fields()
+            + self.bmi.unknown_fields()
+            + self.body_fat.unknown_fields()
+            + self.body_water.unknown_fields()
+            + self.bone_mass.unknown_fields()
+            + self.muscle_mass.unknown_fields()
+            + self.physique_rating.unknown_fields()
+            + self.visceral_fat.unknown_fields()
+            + self.metabolic_age.unknown_fields()
     }
 }

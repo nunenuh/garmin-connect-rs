@@ -1161,14 +1161,444 @@
       }
     ]
   },
+  "UserSummary": {
+    "list": false,
+    "body": {
+      "userProfileId": 1.5,
+      "totalKilocalories": 2,
+      "activeKilocalories": 3.5,
+      "bmrKilocalories": 4,
+      "wellnessKilocalories": 5.5,
+      "totalSteps": 6,
+      "totalDistanceMeters": 7.5,
+      "wellnessDistanceMeters": 1,
+      "wellnessActiveKilocalories": 2.5,
+      "netRemainingKilocalories": 3,
+      "userDailySummaryId": 4.5,
+      "calendarDate": "s",
+      "rule": {
+        "typeId": 5,
+        "typeKey": "s"
+      },
+      "uuid": "s",
+      "dailyStepGoal": 6.5,
+      "wellnessStartTimeGmt": "s",
+      "wellnessStartTimeLocal": "s",
+      "wellnessEndTimeGmt": "s",
+      "wellnessEndTimeLocal": "s",
+      "durationInMilliseconds": 7,
+      "highlyActiveSeconds": 1.5,
+      "activeSeconds": 2,
+      "sedentarySeconds": 3.5,
+      "sleepingSeconds": 4,
+      "includesWellnessData": true,
+      "includesActivityData": true,
+      "includesCalorieConsumedData": true,
+      "privacyProtected": true,
+      "moderateIntensityMinutes": 5.5,
+      "vigorousIntensityMinutes": 6,
+      "floorsAscendedInMeters": 7.5,
+      "floorsDescendedInMeters": 1,
+      "floorsAscended": 2.5,
+      "floorsDescended": 3,
+      "intensityMinutesGoal": 4.5,
+      "userFloorsAscendedGoal": 5,
+      "minHeartRate": 6.5,
+      "maxHeartRate": 7,
+      "restingHeartRate": 1.5,
+      "lastSevenDaysAvgRestingHeartRate": 2,
+      "source": "s",
+      "averageStressLevel": 3.5,
+      "maxStressLevel": 4,
+      "stressDuration": 5.5,
+      "restStressDuration": 6,
+      "activityStressDuration": 7.5,
+      "uncategorizedStressDuration": 1,
+      "totalStressDuration": 2.5,
+      "lowStressDuration": 3,
+      "mediumStressDuration": 4.5,
+      "highStressDuration": 5,
+      "stressPercentage": 6.5,
+      "restStressPercentage": 7,
+      "activityStressPercentage": 1.5,
+      "uncategorizedStressPercentage": 2,
+      "lowStressPercentage": 3.5,
+      "mediumStressPercentage": 4,
+      "highStressPercentage": 5.5,
+      "stressQualifier": "s",
+      "measurableAwakeDuration": 6,
+      "measurableAsleepDuration": 7.5,
+      "lastSyncTimestampGMT": "s",
+      "minAvgHeartRate": 1,
+      "maxAvgHeartRate": 2.5,
+      "bodyBatteryChargedValue": 3,
+      "bodyBatteryDrainedValue": 4.5,
+      "bodyBatteryHighestValue": 5,
+      "bodyBatteryLowestValue": 6.5,
+      "bodyBatteryMostRecentValue": 7,
+      "bodyBatteryDuringSleep": 1.5,
+      "bodyBatteryAtWakeTime": 2,
+      "bodyBatteryVersion": 3.5,
+      "averageSpo2": 4,
+      "lowestSpo2": 5.5,
+      "latestSpo2": 6,
+      "latestSpo2ReadingTimeGmt": "s",
+      "latestSpo2ReadingTimeLocal": "s",
+      "averageMonitoringEnvironmentAltitude": 7.5,
+      "restingCaloriesFromActivity": 1,
+      "bodyBatteryDynamicFeedbackEvent": {
+        "eventTimestampGmt": "s",
+        "bodyBatteryLevel": "s",
+        "feedbackLongType": "s"
+      },
+      "bodyBatteryActivityEventList": [
+        {
+          "eventType": "s",
+          "eventStartTimeGmt": "s",
+          "timezoneOffset": 2.5,
+          "durationInMilliseconds": 3,
+          "bodyBatteryImpact": 4.5,
+          "feedbackType": "s",
+          "shortFeedback": "s",
+          "deviceId": 5,
+          "activityName": "s",
+          "activityType": "s",
+          "activityId": 6.5,
+          "eventUpdateTimeGmt": "s"
+        }
+      ],
+      "avgWakingRespirationValue": 7,
+      "highestRespirationValue": 1.5,
+      "lowestRespirationValue": 2,
+      "latestRespirationValue": 3.5,
+      "latestRespirationTimeGMT": "s",
+      "respirationAlgorithmVersion": 4
+    }
+  },
+  "FloorsData": {
+    "list": false,
+    "body": {
+      "startTimestampGMT": "s",
+      "endTimestampGMT": "s",
+      "startTimestampLocal": "s",
+      "endTimestampLocal": "s",
+      "floorsValueDescriptorDTOList": [
+        {
+          "index": 5.5,
+          "key": "s"
+        }
+      ],
+      "floorValuesArray": [
+        [
+          "x"
+        ]
+      ]
+    }
+  },
+  "MovementInterval": {
+    "list": true,
+    "body": [
+      {
+        "startGMT": "s",
+        "endGMT": "s",
+        "steps": 6,
+        "pushes": 7.5,
+        "primaryActivityLevel": "s",
+        "activityLevelConstant": true
+      }
+    ]
+  },
+  "DailyStatEntry": {
+    "list": true,
+    "body": [
+      {
+        "calendarDate": "s",
+        "totalSteps": 1,
+        "totalDistance": 2.5,
+        "stepGoal": 3,
+        "values": {
+          "highStressDuration": 4.5,
+          "lowStressDuration": 5,
+          "overallStressLevel": 6.5,
+          "restStressDuration": 7,
+          "mediumStressDuration": 1.5,
+          "restingCalories": 2,
+          "totalCalories": 3.5,
+          "activeCalories": 4,
+          "wellnessUserFloorsAscendedGoal": 5.5,
+          "wellnessFloorsAscended": 6,
+          "wellnessFloorsDescended": 7.5,
+          "lowBodyBattery": 1,
+          "highBodyBattery": 2.5
+        },
+        "weeklyGoal": 3,
+        "moderateValue": 4.5,
+        "vigorousValue": 5,
+        "avgWakingRespiration": 6.5,
+        "avgSleepRespiration": 7
+      }
+    ]
+  },
+  "WeeklyStatEntry": {
+    "list": true,
+    "body": [
+      {
+        "calendarDate": "s",
+        "values": {
+          "totalSteps": 1.5,
+          "averageSteps": 2,
+          "wellnessDataDaysCount": 3.5,
+          "averageDistance": 4,
+          "totalDistance": 5.5,
+          "wellnessFloorsAscended": 6,
+          "wellnessFloorsDescended": 7.5,
+          "restingCalories": 1,
+          "totalCalories": 2.5,
+          "averageDailyTotalCalories": 3,
+          "activeCalories": 4.5,
+          "TotalStepsGoal": 5
+        },
+        "value": 6.5,
+        "weeklyGoal": 7,
+        "moderateValue": 1.5,
+        "vigorousValue": 2
+      }
+    ]
+  },
+  "SleepStats": {
+    "list": false,
+    "body": {
+      "overallStats": {
+        "averageSpO2": 3.5,
+        "meanAvgHeartRate": 4,
+        "averageLocalSleepStartTime": 5.5,
+        "averageRespiration": 6,
+        "averageBodyBatteryChange": 7.5,
+        "averageSleepScore": 1,
+        "averageLocalSleepEndTime": 2.5,
+        "averageSleepSeconds": 3,
+        "averageSleepNeed": 4.5,
+        "averageRestingHeartRate": 5
+      },
+      "individualStats": [
+        {
+          "calendarDate": "s",
+          "values": {
+            "remTime": 6.5,
+            "restingHeartRate": 7,
+            "totalSleepTimeInSeconds": 1.5,
+            "respiration": 2,
+            "localSleepEndTimeInMillis": 3.5,
+            "deepTime": 4,
+            "awakeTime": 5.5,
+            "sleepScoreQuality": "s",
+            "spO2": 6,
+            "localSleepStartTimeInMillis": 7.5,
+            "sleepNeed": 1,
+            "bodyBatteryChange": 2.5,
+            "gmtSleepStartTimeInMillis": 3,
+            "gmtSleepEndTimeInMillis": 4.5,
+            "hrvStatus": "s",
+            "sleepScore": 5,
+            "lightTime": 6.5,
+            "avgOvernightHrv": 7,
+            "avgHeartRate": 1.5,
+            "hrv7dAverage": 2
+          }
+        }
+      ]
+    }
+  },
+  "WeighIns": {
+    "list": false,
+    "body": {
+      "startDate": "s",
+      "endDate": "s",
+      "dateWeightList": [],
+      "totalAverage": {
+        "from": 3.5,
+        "until": 4
+      }
+    }
+  },
+  "BodyComposition": {
+    "list": false,
+    "body": {
+      "dailyWeightSummaries": [],
+      "totalAverage": {
+        "from": 5.5,
+        "until": 6
+      },
+      "previousDateWeight": {
+        "samplePk": 7.5,
+        "date": 1,
+        "calendarDate": "s",
+        "weight": 2.5,
+        "sourceType": "s",
+        "timestampGMT": 3,
+        "weightDelta": 4.5
+      }
+    }
+  },
+  "LatestWeight": {
+    "list": false,
+    "body": {
+      "date": 5,
+      "version": 6.5,
+      "weight": 7,
+      "sourceType": "s",
+      "timestampGMT": 1.5
+    }
+  },
+  "BloodPressure": {
+    "list": false,
+    "body": {
+      "from": "s",
+      "until": "s",
+      "measurementSummaries": []
+    }
+  },
+  "ActivityStatsEntry": {
+    "list": true,
+    "body": [
+      {
+        "date": "s",
+        "countOfActivities": 2,
+        "stats": {
+          "running": {
+            "duration": {
+              "count": 3.5,
+              "min": 4,
+              "max": 5.5,
+              "avg": 6,
+              "sum": 7.5
+            },
+            "distance": {
+              "count": 1,
+              "min": 2.5,
+              "max": 3,
+              "avg": 4.5,
+              "sum": 5
+            }
+          },
+          "swimming": {
+            "duration": {
+              "count": 6.5,
+              "min": 7,
+              "max": 1.5,
+              "avg": 2,
+              "sum": 3.5
+            },
+            "distance": {
+              "count": 4,
+              "min": 5.5,
+              "max": 6,
+              "avg": 7.5,
+              "sum": 1
+            }
+          },
+          "other": {
+            "duration": {
+              "count": 2.5,
+              "min": 3,
+              "max": 4.5,
+              "avg": 5,
+              "sum": 6.5
+            },
+            "distance": {
+              "count": 7,
+              "min": 1.5,
+              "max": 2,
+              "avg": 3.5,
+              "sum": 4
+            }
+          },
+          "walking": {
+            "duration": {
+              "count": 5.5,
+              "min": 6,
+              "max": 7.5,
+              "avg": 1,
+              "sum": 2.5
+            },
+            "distance": {
+              "count": 3,
+              "min": 4.5,
+              "max": 5,
+              "avg": 6.5,
+              "sum": 7
+            }
+          },
+          "fitness_equipment": {
+            "duration": {
+              "count": 1.5,
+              "min": 2,
+              "max": 3.5,
+              "avg": 4,
+              "sum": 5.5
+            },
+            "distance": {
+              "count": 6,
+              "min": 7.5,
+              "max": 1,
+              "avg": 2.5,
+              "sum": 3
+            }
+          },
+          "cycling": {
+            "duration": {
+              "count": 4.5,
+              "min": 5,
+              "max": 6.5,
+              "avg": 7,
+              "sum": 1.5
+            },
+            "distance": {
+              "count": 2,
+              "min": 3.5,
+              "max": 4,
+              "avg": 5.5,
+              "sum": 6
+            }
+          }
+        }
+      }
+    ]
+  },
+  "RhrDaily": {
+    "list": false,
+    "body": {
+      "userProfileId": 7.5,
+      "statisticsStartDate": "s",
+      "statisticsEndDate": "s",
+      "allMetrics": {
+        "metricsMap": {
+          "WELLNESS_RESTING_HEART_RATE": [
+            {
+              "value": 1,
+              "calendarDate": "s"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "SleepScore": {
+    "list": false,
+    "body": {
+      "calendarDate": "s",
+      "sleepScore": 2.5,
+      "sleepScoreQuality": "s"
+    }
+  },
   "AdjacentActivities": {
     "list": false,
     "body": {
       "previous": {
-        "activityId": 1.5
+        "activityId": 3
       },
       "next": {
-        "activityId": 2
+        "activityId": 4.5
       }
     }
   }

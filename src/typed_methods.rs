@@ -15,8 +15,12 @@ use crate::types::{
     PersonalRecord, PowerZone, RacePredictions, RespirationData, SleepData, Spo2Data, StressData,
     TrainingLoadBalance, TrainingReadiness, TrainingStatus, UpdateWeight, WaterIntake, WeightData,
 };
+use crate::types::{
+    ActivityStatsEntry, BloodPressure, BodyComposition, DailyStatEntry, FloorsData, LatestWeight,
+    MovementInterval, RhrDaily, SleepScore, SleepStats, UserSummary, WeeklyStatEntry, WeighIns,
+};
 use crate::workout::Workout;
-use crate::ActivityFilters;
+use crate::{ActivityFilters, DailyStat, StatsAggregation, WeeklyStat};
 use chrono::{DateTime, Utc};
 use serde::de::DeserializeOwned;
 use serde_json::Value;
@@ -397,5 +401,163 @@ impl GarminConnect {
     /// `get_activity_event_types(..)` as a list of [`ActivityEventType`]: the event types.
     pub async fn get_activity_event_types_typed(&self) -> Result<Vec<ActivityEventType>> {
         typed(self.get_activity_event_types().await?)
+    }
+
+    // The wellness reads (extensions), read as structs whose shapes were recorded from a real
+    // account (`tools/gen_shapes.mjs`). `get_naps` (an empty list when there are none) and
+    // `get_activity_stats_metrics` (a map) have no typed form.
+
+    /// `get_user_summary(..)` as [`UserSummary`]: the day's totals.
+    pub async fn get_user_summary_typed(&self, date: Option<DateTime<Utc>>) -> Result<UserSummary> {
+        typed(self.get_user_summary(date).await?)
+    }
+
+    /// `get_floors(..)` as [`FloorsData`]: floors climbed.
+    pub async fn get_floors_typed(&self, date: Option<DateTime<Utc>>) -> Result<FloorsData> {
+        typed(self.get_floors(date).await?)
+    }
+
+    /// `get_daily_movement(..)` as a list of [`MovementInterval`]: steps per interval.
+    pub async fn get_daily_movement_typed(
+        &self,
+        date: Option<DateTime<Utc>>,
+    ) -> Result<Vec<MovementInterval>> {
+        typed(self.get_daily_movement(date).await?)
+    }
+
+    /// `get_daily_stats(..)` as a list of [`DailyStatEntry`]: one entry per day for a series.
+    pub async fn get_daily_stats_typed(
+        &self,
+        stat: DailyStat,
+        start: DateTime<Utc>,
+        end: Option<DateTime<Utc>>,
+    ) -> Result<Vec<DailyStatEntry>> {
+        typed(self.get_daily_stats(stat, start, end).await?)
+    }
+
+    /// `get_weekly_stats(..)` as a list of [`WeeklyStatEntry`]: one entry per week.
+    pub async fn get_weekly_stats_typed(
+        &self,
+        stat: WeeklyStat,
+        end: Option<DateTime<Utc>>,
+        weeks: u32,
+    ) -> Result<Vec<WeeklyStatEntry>> {
+        typed(self.get_weekly_stats(stat, end, weeks).await?)
+    }
+
+    /// `get_weekly_intensity_minutes(..)` as a list of [`WeeklyStatEntry`]: intensity minutes per week.
+    pub async fn get_weekly_intensity_minutes_typed(
+        &self,
+        start: DateTime<Utc>,
+        end: Option<DateTime<Utc>>,
+    ) -> Result<Vec<WeeklyStatEntry>> {
+        typed(self.get_weekly_intensity_minutes(start, end).await?)
+    }
+
+    /// `get_monthly_steps(..)` as a list of [`WeeklyStatEntry`]: steps per month.
+    pub async fn get_monthly_steps_typed(
+        &self,
+        end: Option<DateTime<Utc>>,
+        months: u32,
+    ) -> Result<Vec<WeeklyStatEntry>> {
+        typed(self.get_monthly_steps(end, months).await?)
+    }
+
+    /// `get_sleep_stats(..)` as [`SleepStats`]: sleep per night with averages.
+    pub async fn get_sleep_stats_typed(
+        &self,
+        start: DateTime<Utc>,
+        end: Option<DateTime<Utc>>,
+    ) -> Result<SleepStats> {
+        typed(self.get_sleep_stats(start, end).await?)
+    }
+
+    /// `get_sleep_scores(..)` as a list of [`SleepScore`]: the score of each night.
+    pub async fn get_sleep_scores_typed(
+        &self,
+        start: DateTime<Utc>,
+        end: Option<DateTime<Utc>>,
+    ) -> Result<Vec<SleepScore>> {
+        typed(self.get_sleep_scores(start, end).await?)
+    }
+
+    /// `get_weigh_ins(..)` as [`WeighIns`]: weigh-ins over a range.
+    pub async fn get_weigh_ins_typed(
+        &self,
+        start: DateTime<Utc>,
+        end: Option<DateTime<Utc>>,
+    ) -> Result<WeighIns> {
+        typed(self.get_weigh_ins(start, end).await?)
+    }
+
+    /// `get_body_composition(..)` as [`BodyComposition`]: daily weight summaries with body composition.
+    pub async fn get_body_composition_typed(
+        &self,
+        start: DateTime<Utc>,
+        end: Option<DateTime<Utc>>,
+    ) -> Result<BodyComposition> {
+        typed(self.get_body_composition(start, end).await?)
+    }
+
+    /// `get_latest_weight(..)` as [`LatestWeight`]: the latest weight.
+    pub async fn get_latest_weight_typed(
+        &self,
+        date: Option<DateTime<Utc>>,
+    ) -> Result<LatestWeight> {
+        typed(self.get_latest_weight(date).await?)
+    }
+
+    /// `get_blood_pressure(..)` as [`BloodPressure`]: blood pressure measurements.
+    pub async fn get_blood_pressure_typed(
+        &self,
+        start: DateTime<Utc>,
+        end: Option<DateTime<Utc>>,
+    ) -> Result<BloodPressure> {
+        typed(self.get_blood_pressure(start, end).await?)
+    }
+
+    /// `get_activity_stats(..)` as a list of [`ActivityStatsEntry`]: activity totals and averages per period.
+    #[allow(clippy::too_many_arguments)]
+    pub async fn get_activity_stats_typed(
+        &self,
+        aggregation: StatsAggregation,
+        start: DateTime<Utc>,
+        end: Option<DateTime<Utc>>,
+        metrics: &[&str],
+        activity_type: Option<&str>,
+        group_by_activity_type: bool,
+    ) -> Result<Vec<ActivityStatsEntry>> {
+        typed(
+            self.get_activity_stats(
+                aggregation,
+                start,
+                end,
+                metrics,
+                activity_type,
+                group_by_activity_type,
+            )
+            .await?,
+        )
+    }
+
+    /// `get_lifetime_totals(..)` as a list of [`ActivityStatsEntry`]: the lifetime totals and averages.
+    pub async fn get_lifetime_totals_typed(
+        &self,
+        metrics: &[&str],
+        group_by_activity_type: bool,
+    ) -> Result<Vec<ActivityStatsEntry>> {
+        typed(
+            self.get_lifetime_totals(metrics, group_by_activity_type)
+                .await?,
+        )
+    }
+
+    /// `get_rhr_daily(..)` as [`RhrDaily`]: the resting heart rate per day.
+    pub async fn get_rhr_daily_typed(
+        &self,
+        start: DateTime<Utc>,
+        end: Option<DateTime<Utc>>,
+    ) -> Result<RhrDaily> {
+        typed(self.get_rhr_daily(start, end).await?)
     }
 }

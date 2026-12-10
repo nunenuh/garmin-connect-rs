@@ -225,6 +225,8 @@ const CANDIDATES: &[(&str, &str)] = &[
     ("wellness3", "/userstats-service/wellness/averages/{displayName}?fromDate={start}&untilDate={date}"),
     ("wellness3", "/usersummary-service/stats/averages/{displayName}?fromDate={start}&untilDate={date}"),
     ("wellness3", "/userstats-service/statistics/{displayName}?fromDate={start}&untilDate={date}"),
+    // the lifetime totals and averages (v0.7.0)
+    ("stats", "/fitnessstats-service/activity?aggregation=lifetime&startDate=1970-01-01&endDate={date}&metric=distance&metric=duration&groupByActivityType=true"),
     // wellness
     (
         "wellness",
