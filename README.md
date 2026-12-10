@@ -94,6 +94,18 @@ back and deletes it (both print only counts, ids and pass/fail).
 pass/fail) and `examples/typed.rs` loads each read as its typed struct (printing only `ok` or the
 path of a mismatch). Neither writes anything.
 
+## Extensions (beyond the JavaScript library)
+
+These have no counterpart in the original, so they are not part of the parity table above. Each
+path was confirmed against a real account (`docs/endpoints.md`, found with `examples/probe.rs`).
+They return a `serde_json::Value`; errors read `Error in <method>: <message>`.
+
+| Method | Reads |
+|---|---|
+| `get_hrv_data(date)` | heart-rate variability for the night |
+| `get_stress_data(date)` | the day's stress levels |
+| `get_body_battery(start, end)` / `get_body_battery_events(date)` | Body Battery reports and the events behind them |
+
 ## Typed responses
 
 Every method returns a `serde_json::Value`, so nothing is lost. The methods that have a

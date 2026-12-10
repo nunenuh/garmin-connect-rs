@@ -13,6 +13,7 @@ pub use client::{
 pub mod clock;
 pub mod dates;
 mod error;
+mod extensions;
 pub mod http;
 pub mod oauth1;
 pub mod sso;
