@@ -38,6 +38,29 @@ const ROOTS = {
   PowerZone: "biometric_service_powerZones_sports_all",
   CyclingFtp: "biometric_service_biometric_latestFunctionalThresholdPower_CYCLING",
   LactateThreshold: "biometric_service_biometric_latestLactateThreshold",
+  // activity detail (v0.6.0). Splits and laps share a shape, so they share `ActivityLaps`; so do
+  // the heart rate and power time in zones (`ActivityZoneTime`). The details, weather and laps
+  // come from an activity with GPS and the exercise sets from a strength activity, which have
+  // the richer shapes.
+  ActivitySummary: "activitylist_service_activities_search_activities",
+  ActivityDetails: "activity_service_activity_gps_details",
+  ActivityLaps: "activity_service_activity_gps_laps",
+  ActivityTypedSplits: "activity_service_activity_gps_typedsplits",
+  ActivitySplitSummaries: "activity_service_activity_gps_split_summaries",
+  ActivityWeather: "activity_service_activity_gps_weather",
+  ActivityZoneTime: "activity_service_activity_strength_hrTimeInZones",
+  ActivityExerciseSets: "activity_service_activity_strength_exerciseSets",
+  ActivityGear: "gear_service_gear_filterGear",
+  ActivityType: "activity_service_activity_activityTypes",
+  ActivityEventType: "activity_service_activity_eventTypes",
+  PersonalRecord: "personalrecord_service_personalrecord_prs_name",
+  // not probed as one answer: `get_adjacent_activities` puts two answers side by side
+  AdjacentActivities: {
+    object: {
+      previous: { object: { activityId: "number" } },
+      next: { object: { activityId: "number" } },
+    },
+  },
 };
 
 const KEYWORDS = new Set(["as", "break", "const", "continue", "crate", "else", "enum", "extern", "false", "fn", "for", "if", "impl", "in", "let", "loop", "match", "mod", "move", "mut", "pub", "ref", "return", "self", "Self", "static", "struct", "super", "trait", "true", "type", "unsafe", "use", "where", "while", "async", "await", "dyn", "abstract", "become", "box", "do", "final", "macro", "override", "priv", "typeof", "unsized", "virtual", "yield", "try"]);
@@ -104,7 +127,7 @@ function sample(shape) {
 }
 
 for (const [name, file] of Object.entries(ROOTS)) {
-  const shape = JSON.parse(readFileSync(join(shapes, `${file}.json`), "utf8"));
+  const shape = typeof file === "string" ? JSON.parse(readFileSync(join(shapes, `${file}.json`), "utf8")) : file;
   const item = shape.list ?? shape;
   if (!item.object) throw new Error(`${file}: root is not an object`);
   build(name, item.object);

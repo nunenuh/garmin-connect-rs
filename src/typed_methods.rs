@@ -6,13 +6,17 @@
 use crate::client::GarminConnect;
 use crate::error::{Error, Result};
 use crate::types::{
-    BodyBatteryDay, BodyBatteryEvent, CyclingFtp, DailyTrainingStatus, EnduranceScore, FitnessAge,
-    GolfScorecard, GolfSummary, HealthStatus, HeartRate, HeartRateZones, HillScore, HrvData,
-    IActivity, ISocialProfile, IUserSettings, IWorkout, IWorkoutDetail, LactateThreshold,
-    MaxMetricsLatest, PowerZone, RacePredictions, RespirationData, SleepData, Spo2Data, StressData,
+    ActivityDetails, ActivityDetailsGeoPolylineDTO, ActivityEventType, ActivityExerciseSets,
+    ActivityGear, ActivityLaps, ActivitySplitSummaries, ActivitySummary, ActivityType,
+    ActivityTypedSplits, ActivityWeather, ActivityZoneTime, AdjacentActivities, BodyBatteryDay,
+    BodyBatteryEvent, CyclingFtp, DailyTrainingStatus, EnduranceScore, FitnessAge, GolfScorecard,
+    GolfSummary, HealthStatus, HeartRate, HeartRateZones, HillScore, HrvData, IActivity,
+    ISocialProfile, IUserSettings, IWorkout, IWorkoutDetail, LactateThreshold, MaxMetricsLatest,
+    PersonalRecord, PowerZone, RacePredictions, RespirationData, SleepData, Spo2Data, StressData,
     TrainingLoadBalance, TrainingReadiness, TrainingStatus, UpdateWeight, WaterIntake, WeightData,
 };
 use crate::workout::Workout;
+use crate::ActivityFilters;
 use chrono::{DateTime, Utc};
 use serde::de::DeserializeOwned;
 use serde_json::Value;
@@ -272,5 +276,126 @@ impl GarminConnect {
     /// `get_lactate_threshold(..)` as a list of [`LactateThreshold`]: the lactate threshold.
     pub async fn get_lactate_threshold_typed(&self) -> Result<Vec<LactateThreshold>> {
         typed(self.get_lactate_threshold().await?)
+    }
+
+    // The activity reads (extensions), read as structs whose shapes were recorded from a real
+    // account (`tools/gen_shapes.mjs`).
+
+    /// `search_activities(..)` as a list of [`ActivitySummary`]: one page of the activity list.
+    pub async fn search_activities_typed(
+        &self,
+        start: i64,
+        limit: i64,
+        filters: &ActivityFilters,
+    ) -> Result<Vec<ActivitySummary>> {
+        typed(self.search_activities(start, limit, filters).await?)
+    }
+
+    /// `get_adjacent_activities(..)` as [`AdjacentActivities`]: the previous and next activity.
+    pub async fn get_adjacent_activities_typed(
+        &self,
+        activity_id: u64,
+    ) -> Result<AdjacentActivities> {
+        typed(self.get_adjacent_activities(activity_id).await?)
+    }
+
+    /// `get_activity_details(..)` as [`ActivityDetails`]: the metric series and polyline.
+    pub async fn get_activity_details_typed(
+        &self,
+        activity_id: u64,
+        max_chart_size: Option<i64>,
+        max_polyline_size: Option<i64>,
+    ) -> Result<ActivityDetails> {
+        typed(
+            self.get_activity_details(activity_id, max_chart_size, max_polyline_size)
+                .await?,
+        )
+    }
+
+    /// `get_activity_polyline(..)` as an optional [`ActivityDetailsGeoPolylineDTO`]: the GPS track (`None` without GPS).
+    pub async fn get_activity_polyline_typed(
+        &self,
+        activity_id: u64,
+        max_points: Option<i64>,
+    ) -> Result<Option<ActivityDetailsGeoPolylineDTO>> {
+        typed(self.get_activity_polyline(activity_id, max_points).await?)
+    }
+
+    /// `get_activity_splits(..)` as [`ActivityLaps`]: the splits (same shape as the laps).
+    pub async fn get_activity_splits_typed(&self, activity_id: u64) -> Result<ActivityLaps> {
+        typed(self.get_activity_splits(activity_id).await?)
+    }
+
+    /// `get_activity_typed_splits(..)` as [`ActivityTypedSplits`]: the splits by kind.
+    pub async fn get_activity_typed_splits_typed(
+        &self,
+        activity_id: u64,
+    ) -> Result<ActivityTypedSplits> {
+        typed(self.get_activity_typed_splits(activity_id).await?)
+    }
+
+    /// `get_activity_laps(..)` as [`ActivityLaps`]: the laps.
+    pub async fn get_activity_laps_typed(&self, activity_id: u64) -> Result<ActivityLaps> {
+        typed(self.get_activity_laps(activity_id).await?)
+    }
+
+    /// `get_activity_split_summaries(..)` as [`ActivitySplitSummaries`]: the split summaries.
+    pub async fn get_activity_split_summaries_typed(
+        &self,
+        activity_id: u64,
+    ) -> Result<ActivitySplitSummaries> {
+        typed(self.get_activity_split_summaries(activity_id).await?)
+    }
+
+    /// `get_activity_hr_in_zones(..)` as a list of [`ActivityZoneTime`]: time in each heart rate zone.
+    pub async fn get_activity_hr_in_zones_typed(
+        &self,
+        activity_id: u64,
+    ) -> Result<Vec<ActivityZoneTime>> {
+        typed(self.get_activity_hr_in_zones(activity_id).await?)
+    }
+
+    /// `get_activity_power_in_zones(..)` as a list of [`ActivityZoneTime`]: time in each power zone.
+    pub async fn get_activity_power_in_zones_typed(
+        &self,
+        activity_id: u64,
+    ) -> Result<Vec<ActivityZoneTime>> {
+        typed(self.get_activity_power_in_zones(activity_id).await?)
+    }
+
+    /// `get_activity_weather(..)` as [`ActivityWeather`]: the weather at the start.
+    pub async fn get_activity_weather_typed(&self, activity_id: u64) -> Result<ActivityWeather> {
+        typed(self.get_activity_weather(activity_id).await?)
+    }
+
+    /// `get_activity_gear(..)` as a list of [`ActivityGear`]: the gear used.
+    pub async fn get_activity_gear_typed(&self, activity_id: u64) -> Result<Vec<ActivityGear>> {
+        typed(self.get_activity_gear(activity_id).await?)
+    }
+
+    /// `get_activity_exercise_sets(..)` as [`ActivityExerciseSets`]: the sets of a strength activity.
+    pub async fn get_activity_exercise_sets_typed(
+        &self,
+        activity_id: u64,
+    ) -> Result<ActivityExerciseSets> {
+        typed(self.get_activity_exercise_sets(activity_id).await?)
+    }
+
+    /// `get_personal_records_for_activity(..)` as a list of [`PersonalRecord`]: the records set in the activity.
+    pub async fn get_personal_records_for_activity_typed(
+        &self,
+        activity_id: u64,
+    ) -> Result<Vec<PersonalRecord>> {
+        typed(self.get_personal_records_for_activity(activity_id).await?)
+    }
+
+    /// `get_activity_types(..)` as a list of [`ActivityType`]: the activity types.
+    pub async fn get_activity_types_typed(&self) -> Result<Vec<ActivityType>> {
+        typed(self.get_activity_types().await?)
+    }
+
+    /// `get_activity_event_types(..)` as a list of [`ActivityEventType`]: the event types.
+    pub async fn get_activity_event_types_typed(&self) -> Result<Vec<ActivityEventType>> {
+        typed(self.get_activity_event_types().await?)
     }
 }

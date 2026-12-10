@@ -103,8 +103,8 @@
         "personalRecord": "bool",
         "gcj02": "bool",
         "runPowerWindDataEnabled": "bool",
-        "elevationCorrected": "bool",
         "trimmed": "bool",
+        "elevationCorrected": "bool",
         "manualActivity": "bool",
         "autoCalcCalories": "bool",
         "favorite": "bool"

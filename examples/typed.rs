@@ -191,6 +191,102 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         none,
     );
 
+    // The activity reads (extensions): the newest activity with GPS, the newest strength one.
+    let recent = gc.get_activities(Some(0), Some(100), None, None).await?;
+    let pick = |keep: &dyn Fn(&serde_json::Value) -> bool| {
+        recent
+            .as_array()
+            .and_then(|l| l.iter().find(|a| keep(a)))
+            .and_then(|a| a["activityId"].as_u64())
+    };
+    let gps = pick(&|a| !a["startLatitude"].is_null());
+    let strength = pick(&|a| a["activityType"]["typeKey"] == "strength_training");
+    let filters = garmin_connect::ActivityFilters::default();
+    report(
+        "search_activities",
+        gc.search_activities_typed(0, 20, &filters).await,
+        none,
+    );
+    report(
+        "get_activity_types",
+        gc.get_activity_types_typed().await,
+        none,
+    );
+    report(
+        "get_activity_event_types",
+        gc.get_activity_event_types_typed().await,
+        none,
+    );
+    if let Some(id) = gps {
+        report(
+            "get_adjacent_activities",
+            gc.get_adjacent_activities_typed(id).await,
+            none,
+        );
+        report(
+            "get_activity_details",
+            gc.get_activity_details_typed(id, Some(50), Some(50)).await,
+            none,
+        );
+        report(
+            "get_activity_polyline",
+            gc.get_activity_polyline_typed(id, Some(50)).await,
+            none,
+        );
+        report(
+            "get_activity_splits",
+            gc.get_activity_splits_typed(id).await,
+            none,
+        );
+        report(
+            "get_activity_typed_splits",
+            gc.get_activity_typed_splits_typed(id).await,
+            none,
+        );
+        report(
+            "get_activity_laps",
+            gc.get_activity_laps_typed(id).await,
+            none,
+        );
+        report(
+            "get_activity_split_summaries",
+            gc.get_activity_split_summaries_typed(id).await,
+            none,
+        );
+        report(
+            "get_activity_hr_in_zones",
+            gc.get_activity_hr_in_zones_typed(id).await,
+            none,
+        );
+        report(
+            "get_activity_power_in_zones",
+            gc.get_activity_power_in_zones_typed(id).await,
+            none,
+        );
+        report(
+            "get_activity_weather",
+            gc.get_activity_weather_typed(id).await,
+            none,
+        );
+        report(
+            "get_activity_gear",
+            gc.get_activity_gear_typed(id).await,
+            none,
+        );
+        report(
+            "get_personal_records_for_activity",
+            gc.get_personal_records_for_activity_typed(id).await,
+            none,
+        );
+    }
+    if let Some(id) = strength {
+        report(
+            "get_activity_exercise_sets",
+            gc.get_activity_exercise_sets_typed(id).await,
+            none,
+        );
+    }
+
     gc.export_token_to_file(&tokens).await?;
     Ok(())
 }

@@ -1,0 +1,48 @@
+{
+  "object": {
+    "activityId": "number",
+    "activityUUID": {
+      "object": {
+        "uuid": "string"
+      }
+    },
+    "splitSummaries": {
+      "list": {
+        "object": {
+          "distance": "number",
+          "duration": "number",
+          "movingDuration": "number",
+          "elevationGain": "number",
+          "elevationLoss": "number",
+          "averageSpeed": "number",
+          "maxSpeed": "number",
+          "calories": "number",
+          "bmrCalories": "number",
+          "averageHR": "number",
+          "maxHR": "number",
+          "averageRunCadence": "number",
+          "maxRunCadence": "number",
+          "averagePower": "number",
+          "maxPower": "number",
+          "normalizedPower": "number",
+          "strideLength": "number",
+          "verticalOscillation": "number",
+          "totalExerciseReps": "number",
+          "avgVerticalSpeed": "number",
+          "avgGradeAdjustedSpeed": "number",
+          "splitType": "string",
+          "noOfSplits": "number",
+          "maxElevationGain": "number",
+          "averageElevationGain": "number",
+          "maxDistance": "number",
+          "maxDistanceWithPrecision": "number",
+          "avgStepFrequency": "number",
+          "averageMovingSpeed": "number",
+          "groundContactTime": "number",
+          "verticalRatio": "number",
+          "avgStepLength": "number"
+        }
+      }
+    }
+  }
+}

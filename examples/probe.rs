@@ -16,7 +16,8 @@
 //! typed structs.
 //!
 //! Paths use `{date}`, `{start}`, `{end}`, `{displayName}`, `{profileId}` and `{activityId}`
-//! (the latest activity); a path whose placeholder cannot be filled is skipped. Several
+//! (the latest activity; `{gpsActivityId}` and `{strengthActivityId}` are the newest with GPS and
+//! the newest strength activity); a path whose placeholder cannot be filled is skipped. Several
 //! candidates per feature are listed on purpose: python-garminconnect's paths are leads, and
 //! this prints which ones Garmin answers.
 
@@ -99,7 +100,7 @@ const CANDIDATES: &[(&str, &str)] = &[
     // activity detail
     (
         "activity",
-        "/activitylist-service/activities/search/activities?start=0&limit=3",
+        "/activitylist-service/activities/search/activities?start=0&limit=100",
     ),
     (
         "activity",
@@ -166,6 +167,14 @@ const CANDIDATES: &[(&str, &str)] = &[
     ("activityy", "/activity-service/activity/{activityId}/relatedAnalysis"),
     ("activityy", "/personalrecord-service/personalrecord/prs/{displayName}?activityId={activityId}"),
     ("activityy", "/activity-service/activity/{activityId}/records"),
+    // shapes of activities that have GPS or sets (v0.6.0)
+    ("activityd", "/activity-service/activity/{gpsActivityId}/details?maxChartSize=20&maxPolylineSize=20"),
+    ("activityd", "/activity-service/activity/{gpsActivityId}/weather"),
+    ("activityd", "/activity-service/activity/{gpsActivityId}/laps"),
+    ("activityd", "/activity-service/activity/{gpsActivityId}/typedsplits"),
+    ("activityd", "/activity-service/activity/{gpsActivityId}/split_summaries"),
+    ("activityd", "/activity-service/activity/{strengthActivityId}/exerciseSets"),
+    ("activityd", "/activity-service/activity/{strengthActivityId}/hrTimeInZones"),
     // wellness
     (
         "wellness",
@@ -277,6 +286,8 @@ fn slug(template: &str) -> String {
         .replace("{date}", "date")
         .replace("{displayName}", "name")
         .replace("{activityId}", "activity")
+        .replace("{gpsActivityId}", "gps")
+        .replace("{strengthActivityId}", "strength")
         .replace("{start}", "start")
         .replace(|c: char| !c.is_ascii_alphanumeric(), "_")
 }
@@ -338,6 +349,21 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         .map(|n| n.to_string())
         .unwrap_or_default();
 
+    // the newest activity with GPS, and the newest strength activity, for shapes the latest
+    // activity may not have
+    let recent = gc.get_activities(Some(0), Some(100), None, None).await?;
+    let pick = |keep: &dyn Fn(&Value) -> bool| {
+        recent
+            .as_array()
+            .and_then(|l| l.iter().find(|a| keep(a)))
+            .and_then(|a| a["activityId"].as_u64())
+            .map(|n| n.to_string())
+            .unwrap_or_default()
+    };
+    let gps_id = pick(&|a| !a["startLatitude"].is_null());
+    let strength_id = pick(&|a| a["activityType"]["typeKey"] == "strength_training");
+
+    let mut written = std::collections::HashSet::new();
     let base = "https://connectapi.garmin.com";
     for (group, template) in CANDIDATES {
         if filter.as_deref().is_some_and(|f| !group.contains(f)) {
@@ -349,10 +375,14 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
             .replace("{end}", &date)
             .replace("{displayName}", &display_name)
             .replace("{profileId}", &profile_id)
+            .replace("{gpsActivityId}", &gps_id)
+            .replace("{strengthActivityId}", &strength_id)
             .replace("{activityId}", &activity_id);
         let missing = (template.contains("{displayName}") && display_name.is_empty())
             || (template.contains("{profileId}") && profile_id.is_empty())
-            || (template.contains("{activityId}") && activity_id.is_empty());
+            || (template.contains("{activityId}") && activity_id.is_empty())
+            || (template.contains("{gpsActivityId}") && gps_id.is_empty())
+            || (template.contains("{strengthActivityId}") && strength_id.is_empty());
         if missing {
             println!("{group:9} SKIP  {template}");
             continue;
@@ -361,9 +391,13 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
             Ok(v) => {
                 println!("{group:9} 200   {template}  ->  {}", shape(&v));
                 if let Some(dir) = env("PROBE_SHAPES_DIR") {
-                    std::fs::create_dir_all(&dir)?;
-                    let file = format!("{dir}/{}.json", slug(template));
-                    std::fs::write(file, serde_json::to_string_pretty(&infer(&v))? + "\n")?;
+                    // paths that differ only in their query share a file: the first one wins,
+                    // so a later narrower call (`limit=2`) never replaces a wider one
+                    if written.insert(slug(template)) {
+                        std::fs::create_dir_all(&dir)?;
+                        let file = format!("{dir}/{}.json", slug(template));
+                        std::fs::write(file, serde_json::to_string_pretty(&infer(&v))? + "\n")?;
+                    }
                 }
             }
             Err(e) => {

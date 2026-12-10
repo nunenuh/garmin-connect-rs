@@ -1,0 +1,96 @@
+{
+  "object": {
+    "activityId": "number",
+    "measurementCount": "number",
+    "metricsCount": "number",
+    "totalMetricsCount": "number",
+    "metricDescriptors": {
+      "list": {
+        "object": {
+          "metricsIndex": "number",
+          "key": "string",
+          "unit": {
+            "object": {
+              "id": "number",
+              "key": "string",
+              "factor": "number"
+            }
+          }
+        }
+      }
+    },
+    "activityDetailMetrics": {
+      "list": {
+        "object": {
+          "metrics": {
+            "list": "number"
+          }
+        }
+      }
+    },
+    "geoPolylineDTO": {
+      "object": {
+        "startPoint": {
+          "object": {
+            "lat": "number",
+            "lon": "number",
+            "altitude": "null",
+            "time": "number",
+            "timerStart": "bool",
+            "timerStop": "bool",
+            "distanceFromPreviousPoint": "null",
+            "distanceInMeters": "null",
+            "speed": "number",
+            "cumulativeAscent": "null",
+            "cumulativeDescent": "null",
+            "extendedCoordinate": "bool",
+            "valid": "bool"
+          }
+        },
+        "endPoint": {
+          "object": {
+            "lat": "number",
+            "lon": "number",
+            "altitude": "null",
+            "time": "number",
+            "timerStart": "bool",
+            "timerStop": "bool",
+            "distanceFromPreviousPoint": "null",
+            "distanceInMeters": "null",
+            "speed": "number",
+            "cumulativeAscent": "null",
+            "cumulativeDescent": "null",
+            "extendedCoordinate": "bool",
+            "valid": "bool"
+          }
+        },
+        "minLat": "number",
+        "maxLat": "number",
+        "minLon": "number",
+        "maxLon": "number",
+        "polyline": {
+          "list": {
+            "object": {
+              "lat": "number",
+              "lon": "number",
+              "altitude": "null",
+              "time": "number",
+              "timerStart": "bool",
+              "timerStop": "bool",
+              "distanceFromPreviousPoint": "null",
+              "distanceInMeters": "null",
+              "speed": "number",
+              "cumulativeAscent": "null",
+              "cumulativeDescent": "null",
+              "extendedCoordinate": "bool",
+              "valid": "bool"
+            }
+          }
+        }
+      }
+    },
+    "heartRateDTOs": "null",
+    "pendingData": "null",
+    "detailsAvailable": "bool"
+  }
+}
