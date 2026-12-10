@@ -1,0 +1,40 @@
+{
+  "object": {
+    "dailyWeightSummaries": "emptylist",
+    "totalAverage": {
+      "object": {
+        "from": "number",
+        "until": "number",
+        "weight": "null",
+        "bmi": "null",
+        "bodyFat": "null",
+        "bodyWater": "null",
+        "boneMass": "null",
+        "muscleMass": "null",
+        "physiqueRating": "null",
+        "visceralFat": "null",
+        "metabolicAge": "null"
+      }
+    },
+    "previousDateWeight": {
+      "object": {
+        "samplePk": "number",
+        "date": "number",
+        "calendarDate": "string",
+        "weight": "number",
+        "bmi": "null",
+        "bodyFat": "null",
+        "bodyWater": "null",
+        "boneMass": "null",
+        "muscleMass": "null",
+        "physiqueRating": "null",
+        "visceralFat": "null",
+        "metabolicAge": "null",
+        "sourceType": "string",
+        "timestampGMT": "number",
+        "weightDelta": "number"
+      }
+    },
+    "nextDateWeight": "null"
+  }
+}

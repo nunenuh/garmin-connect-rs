@@ -1,0 +1,12 @@
+{
+  "object": {
+    "userId": "number",
+    "calendarDate": "string",
+    "valueInML": "null",
+    "goalInML": "number",
+    "dailyAverageinML": "null",
+    "lastEntryTimestampLocal": "null",
+    "sweatLossInML": "null",
+    "activityIntakeInML": "null"
+  }
+}

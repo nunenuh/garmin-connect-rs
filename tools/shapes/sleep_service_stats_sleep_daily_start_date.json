@@ -1,0 +1,53 @@
+{
+  "object": {
+    "overallStats": {
+      "object": {
+        "averageSpO2": "number",
+        "meanAvgHeartRate": "number",
+        "averageLocalSleepStartTime": "number",
+        "averageRespiration": "number",
+        "averageBodyBatteryChange": "number",
+        "averageSkinTempF": "null",
+        "averageSleepScore": "number",
+        "averageLocalSleepEndTime": "number",
+        "averageSkinTempC": "null",
+        "averageSleepSeconds": "number",
+        "averageSleepNeed": "number",
+        "averageRestingHeartRate": "number"
+      }
+    },
+    "individualStats": {
+      "list": {
+        "object": {
+          "calendarDate": "string",
+          "values": {
+            "object": {
+              "remTime": "number",
+              "restingHeartRate": "number",
+              "totalSleepTimeInSeconds": "number",
+              "respiration": "number",
+              "localSleepEndTimeInMillis": "number",
+              "deepTime": "number",
+              "awakeTime": "number",
+              "sleepScoreQuality": "string",
+              "spO2": "number",
+              "localSleepStartTimeInMillis": "number",
+              "sleepNeed": "number",
+              "bodyBatteryChange": "number",
+              "gmtSleepStartTimeInMillis": "number",
+              "gmtSleepEndTimeInMillis": "number",
+              "hrvStatus": "string",
+              "skinTempF": "null",
+              "sleepScore": "number",
+              "skinTempC": "null",
+              "lightTime": "number",
+              "avgOvernightHrv": "number",
+              "avgHeartRate": "number",
+              "hrv7dAverage": "number"
+            }
+          }
+        }
+      }
+    }
+  }
+}

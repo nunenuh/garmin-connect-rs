@@ -63,4 +63,30 @@ Paths are relative to `https://connectapi.garmin.com`.
 | `.../{id}/segments`, `/segmentEfforts`, `/records`, `/personalRecords`, `/workoutSteps`, `/relatedAnalysis` | 404 | not found |
 | `/segment-service/segment/activity/{id}` | 500 | not usable |
 
+## Wellness and stats paths (v0.7.0 probes, same account, reads only)
+
+| Path | Result | Notes |
+|---|---|---|
+| `/usersummary-service/usersummary/daily/{displayName}?calendarDate=` | 200 | object (the day's totals) |
+| `/wellness-service/wellness/floorsChartData/daily/{date}` | 200 | object (`floorValuesArray`, ..) |
+| `/wellness-service/wellness/dailySummaryChart/{displayName}?date=` | 200 | list of intervals (`startGMT`, `steps`, `primaryActivityLevel`): the day's movement |
+| `/wellness-service/wellness/dailyMovement/{date}` | **403** | refused |
+| `/wellness-service/wellness/daily/im/{date}` | 200 | object (intensity minutes through the day) |
+| `/wellness-service/wellness/dailyHeartRate/{displayName}?date=` | 200 | object (what `getHeartRate` reads) |
+| `/usersummary-service/stats/{steps,stress,hydration,im,calories,floors,bodybattery,respiration}/daily/{start}/{end}` | 200 | list per day (`values` or named fields) |
+| `/usersummary-service/stats/heartrate/daily/{start}/{end}` | **404** | no heart rate series; resting heart rate is `userstats-service/wellness/daily` with `metricId=60` |
+| `/usersummary-service/stats/{steps,stress,floors,calories,hydration}/weekly/{end}/{weeks}` | 200 | list per week (hydration answered an empty list) |
+| `/usersummary-service/stats/im/weekly/{start}/{end}` | 200 | list per week (`moderateValue`, `vigorousValue`, `weeklyGoal`) |
+| `/usersummary-service/stats/steps/monthly/{end}/{months}` | 200 | list per month. `{start}/{end}` and `stress/monthly` answered 404 |
+| `/usersummary-service/stats/heartrate/weekly/..` | **404** | not found |
+| `/sleep-service/stats/sleep/daily/{start}/{end}` | 200 | object (`individualStats`, `overallStats`) |
+| `/sleep-service/sleep/naps/{date}` | 200 | list (empty on a day without naps) |
+| `/sleep-service/stats/sleep/score/daily/..`, `/sleep/{start}/{end}` | **404** | no separate sleep scores path |
+| `/weight-service/weight/range/{start}/{end}?includeAll=true` | 200 | object (`dailyWeightSummaries`, ..) |
+| `/weight-service/weight/dayview/{date}` | 200 | object (`dateWeightList`, ..) |
+| `/bloodpressure-service/bloodpressure/range/{start}/{end}?includeAll=true` | 200 | object (`measurementSummaries`, `categoryStats`) |
+| `/userstats-service/wellness/daily/{displayName}?fromDate=&untilDate=&metricId=60` | 200 | object (`allMetrics`, `groupedMetrics`): resting heart rate |
+| `/userstats-service/statistics/{displayName}` | 200 | object (`userMetrics`, ..) |
+| `/usersummary-service/usersummary/{connectLifetimeTotals,lifetimeTotals,lifetime/..,lifetimeStats/..}`, `/usersummary-service/stats/{lifetime,averages}/..`, `/userstats-service/wellness/averages/..` | **404** | no lifetime totals or averages path found yet |
+
 The unconfirmed paths (lifetime totals, goals) are resolved in the step that adds them.

@@ -1,0 +1,24 @@
+{
+  "object": {
+    "userProfileId": "number",
+    "statisticsStartDate": "string",
+    "statisticsEndDate": "string",
+    "allMetrics": {
+      "object": {
+        "metricsMap": {
+          "object": {
+            "WELLNESS_RESTING_HEART_RATE": {
+              "list": {
+                "object": {
+                  "value": "number",
+                  "calendarDate": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "groupedMetrics": "null"
+  }
+}

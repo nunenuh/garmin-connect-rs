@@ -1,0 +1,27 @@
+{
+  "object": {
+    "userProfilePK": "number",
+    "calendarDate": "string",
+    "startTimestampGMT": "string",
+    "endTimestampGMT": "string",
+    "startTimestampLocal": "string",
+    "endTimestampLocal": "string",
+    "maxHeartRate": "number",
+    "minHeartRate": "number",
+    "restingHeartRate": "number",
+    "lastSevenDaysAvgRestingHeartRate": "number",
+    "heartRateValueDescriptors": {
+      "list": {
+        "object": {
+          "index": "number",
+          "key": "string"
+        }
+      }
+    },
+    "heartRateValues": {
+      "list": {
+        "list": "number"
+      }
+    }
+  }
+}

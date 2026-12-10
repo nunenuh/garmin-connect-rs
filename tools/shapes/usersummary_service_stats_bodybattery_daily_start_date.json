@@ -1,0 +1,13 @@
+{
+  "list": {
+    "object": {
+      "calendarDate": "string",
+      "values": {
+        "object": {
+          "lowBodyBattery": "number",
+          "highBodyBattery": "number"
+        }
+      }
+    }
+  }
+}

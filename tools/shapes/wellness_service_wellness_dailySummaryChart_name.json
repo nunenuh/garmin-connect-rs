@@ -1,0 +1,12 @@
+{
+  "list": {
+    "object": {
+      "startGMT": "string",
+      "endGMT": "string",
+      "steps": "number",
+      "pushes": "number",
+      "primaryActivityLevel": "string",
+      "activityLevelConstant": "bool"
+    }
+  }
+}
