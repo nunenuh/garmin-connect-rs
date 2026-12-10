@@ -249,6 +249,9 @@ fn the_client_and_its_futures_can_cross_threads() {
     is_send(&gc.get_weekly_stats(garmin_connect::WeeklyStat::Steps, None, 4));
     is_send(&gc.get_weekly_intensity_minutes(d, None));
     is_send(&gc.get_monthly_steps(None, 3));
+    is_send(&gc.get_sleep_stats(d, None));
+    is_send(&gc.get_sleep_scores(d, None));
+    is_send(&gc.get_naps(None));
     is_send(&gc.search_activities_typed(0, 1, &garmin_connect::ActivityFilters::default()));
     is_send(&gc.get_adjacent_activities_typed(1));
     is_send(&gc.get_activity_details_typed(1, None, None));
