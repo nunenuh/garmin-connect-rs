@@ -17,6 +17,8 @@ pub mod http;
 pub mod oauth1;
 pub mod sso;
 pub mod token;
+mod typed_methods;
+pub mod types;
 mod urls;
 mod workout;
 

@@ -58,6 +58,16 @@ pub enum Error {
     /// `getGolfScorecard` when the answer is empty.
     #[error("Invalid or empty golf scorecard data response.")]
     EmptyGolfScorecard,
+    /// A `*_typed` method got a response that does not fit the declared type.
+    #[error("The response is not a {ty}: {path}: {message}")]
+    Typed {
+        /// The declared type's name.
+        ty: &'static str,
+        /// Where in the response the mismatch is, such as `heartRateValues[0][0].heartrate`.
+        path: String,
+        /// What serde reports.
+        message: String,
+    },
     /// `getWorkoutDetail` with an empty workout id.
     #[error("Missing workoutId")]
     MissingWorkoutId,
