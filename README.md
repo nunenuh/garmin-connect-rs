@@ -9,9 +9,9 @@ A Rust client for Garmin Connect, ported from the JavaScript library
 
 ## Status
 
-`v0.3.0` (git tag, not on crates.io) ports the core, the activity methods and the workout
-methods. It is **not yet a full port**: health, weight, hydration, golf and typed responses
-come in `v0.4.0` (see the milestones). It covers:
+`v0.4.0` (git tag, not on crates.io) is a **full port**: every member of the JavaScript
+library's `GarminConnect` class has a Rust counterpart (33 of 33; a test reads the list from the
+pinned library and fails if one is missing). It covers:
 
 - SSO login with username + password (no MFA, same as the original)
 - OAuth1 → OAuth2 token exchange and refresh
@@ -20,13 +20,23 @@ come in `v0.4.0` (see the milestones). It covers:
 - `get_user_profile`, `get_user_settings` and authenticated `get` / `post` / `put` / `delete`
 - activities: list, get, count, delete, download the original file (ZIP, TCX, GPX, KML), upload (FIT, GPX, TCX)
 - workouts: list, detail, add (running template or any detail), delete
+- daily data: steps, sleep (and its duration), heart rate, weight (and in pounds), hydration, golf
+- logging: `update_weight`, `update_hydration_log_ounces`
 - request options: query parameters, raw bytes and multipart uploads
+- typed responses: `*_typed` methods that return structs generated from the original's
+  TypeScript declarations (see "Typed responses")
+
+How far each part is checked: every request is compared with golden captures of the real
+JavaScript library (garmin-connect 1.6.2) against a fake server, and the reads were also run
+against a real account. **The writes** (`update_weight`, `update_hydration_log_ounces`,
+`upload_activity`, `delete_activity`) have been checked against the captures only, not against a
+real account.
 
 ## Usage
 
 ```toml
 [dependencies]
-garmin-connect = { git = "https://github.com/nunenuh/garmin-connect-rs", tag = "v0.3.0" }
+garmin-connect = { git = "https://github.com/nunenuh/garmin-connect-rs", tag = "v0.4.0" }
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 ```
 
@@ -78,6 +88,9 @@ refresh deadline (default 90 s), other hosts, or a fixed clock for tests.
 `GARMIN_PASSWORD` and `GARMIN_TOKEN_DIR`; `examples/activities.rs` is a read-only check of the
 activity methods and `examples/workouts.rs` a round trip that adds a test workout, reads it
 back and deletes it (both print only counts, ids and pass/fail).
+`examples/daily.rs` reads steps, sleep, heart rate, weight, hydration and golf (printing only
+pass/fail) and `examples/typed.rs` loads each read as its typed struct (printing only `ok` or the
+path of a mismatch). Neither writes anything.
 
 ## Typed responses
 

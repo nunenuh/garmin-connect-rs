@@ -1,5 +1,25 @@
 # Changelog
 
+## v0.4.0: full port
+
+- Daily data: `get_steps`, `get_sleep_data`, `get_sleep_duration`, `get_heart_rate`,
+  `get_daily_weight_data`, `get_daily_weight_in_pounds`, `get_daily_hydration` (ounces),
+  `get_golf_summary`, `get_golf_scorecard`; and the two writes `update_weight` and
+  `update_hydration_log_ounces`.
+- Date helpers (`garmin_connect::dates`) ported with their JavaScript time-zone behaviour,
+  checked against Node over three process zones and DST edges.
+- Typed responses: 52 structs generated from the original's TypeScript declarations
+  (`garmin_connect::types`) and 15 `*_typed` methods; `Error::Typed` names the type and the path
+  of a mismatch. Found against a real account that two declarations are wrong
+  (`countActivities` answers a list; heart-rate samples are `[timestamp, bpm]` pairs).
+- All 33 members of the original's `GarminConnect` class have a Rust counterpart (a test checks
+  it against the pinned library's prototype).
+- One more intended difference: `update_weight` requires the time zone.
+- Checked against golden captures of garmin-connect 1.6.2. Real-account runs were reads only
+  (`examples/daily.rs`, `examples/typed.rs`); `update_weight`, `update_hydration_log_ounces`,
+  `upload_activity` and `delete_activity` are verified by captures only.
+- Test fix: the fake server is kept alive for the whole test (a race made CI flaky).
+
 ## v0.3.0: workouts
 
 - Workouts: `get_workouts`, `get_workout_detail`, `delete_workout`, `add_workout`
