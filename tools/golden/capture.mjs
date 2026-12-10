@@ -107,6 +107,8 @@ function respond(host, p, method, headers, res) {
     if (mode === "get_401_refresh_fails") return send(500, { error: "exchange down" }, "application/json");
     return send(200, tokensJson(mode.startsWith("get_401") ? "AT2" : "AT1"), "application/json");
   }
+  if (host === "connectapi.garmin.com" && p === "/test/resource" && mode === "get_401_after_refresh")
+    return send(401, { error: "still expired" }, "application/json");
   if (host === "connectapi.garmin.com" && p === "/test/resource") {
     if (headers.authorization === "Bearer AT_EXPIRED") return send(401, { error: "expired" }, "application/json");
     return send(200, { ok: true, method }, "application/json");
@@ -239,6 +241,14 @@ await scenario("get_401_then_refresh", async () => {
   const gc = loggedIn("AT_EXPIRED");
   const r = await gc.get(`${API}/test/resource`);
   return { response: r, tokens_after: gc.exportToken(), exchange_calls: exchangeCalls };
+});
+await scenario("get_401_after_refresh", async () => {
+  const gc = loggedIn("AT_EXPIRED");
+  try {
+    return await gc.get(`${API}/test/resource`);
+  } finally {
+    lastTokens = { oauth1: gc.client.oauth1Token ?? "undefined", oauth2: gc.client.oauth2Token ?? "undefined" };
+  }
 });
 // The original's bug: a failed refresh leaves the module-global `isRefreshing`
 // set, so the next 401 waits forever. Recorded so the Rust port's intended
