@@ -104,9 +104,14 @@ pub enum Error {
     /// Garmin asks to update the phone number before signing in.
     #[error("login failed (Update Phone number), please update your phone number, currently I don't know where to update it")]
     UpdatePhoneNumber,
-    /// No ticket in the sign-in answer: wrong credentials, or MFA (not supported).
+    /// No ticket in the sign-in answer: wrong credentials (or an MFA page the check below
+    /// did not recognise).
     #[error("login failed (Ticket not found or MFA), please check username and password")]
     TicketNotFound,
+    /// The sign-in answered with an MFA page: Garmin wants a code it has sent by email or SMS.
+    /// (Extension: the original ends this case in `TicketNotFound`.)
+    #[error("login needs a multi-factor code (MFA); Garmin has sent one, use the two-step login")]
+    MfaRequired,
     /// Garmin answered with a non-2xx status: `ERROR: (<status>), <statusText>, <body>`.
     #[error("{0}")]
     Http(String),

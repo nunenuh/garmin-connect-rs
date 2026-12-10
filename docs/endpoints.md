@@ -92,3 +92,15 @@ Paths are relative to `https://connectapi.garmin.com`.
 | `/fitnessstats-service/activity/availableMetrics` | 200 | object: activity type to the list of metrics (24 for running) |
 
 The goals path (400) is resolved in the step that adds it.
+
+## Sign-in with MFA (v0.8.0, fake server only)
+
+Source: garth 0.4.46 (`garth/sso.py`, the embed flow, which is this crate's flow); no MFA account
+has run it. Garmin shows an MFA page after the sign-in POST (its `<title>` contains `MFA`) and
+sends the code by email or SMS on its own, so there is no request to ask for one (the issue's
+`/sso/verifyMFA/mfaCode` lead is not in garth and is not used). The check is a POST to
+`/sso/verifyMFA/loginEnterMfaCode` with the sign-in's query string, a form of `mfa-code`,
+`embed=true`, `_csrf` (from the MFA page) and `fromPage=setupEnterMfaCode`, the cookies of the
+earlier answers and the sign-in URL as `Referer`; success is a page with a ticket. The client
+keeps no cookie store, so `sso::sign_in` collects each `Set-Cookie` of the first three answers
+by hand and the challenge holds them.

@@ -39,11 +39,28 @@ async fn body_text(response: reqwest::Response) -> Result<String> {
 
 /// Send, and turn a non-2xx answer into the original's error. Returns the body text.
 pub(crate) async fn send_text(request: reqwest::RequestBuilder) -> Result<String> {
+    send_text_with_cookies(request).await.map(|(text, _)| text)
+}
+
+/// `send_text`, also returning the `name=value` pair of each `Set-Cookie` the answer carried
+/// (attributes dropped). The client keeps no cookie store; the MFA step reads these.
+pub(crate) async fn send_text_with_cookies(
+    request: reqwest::RequestBuilder,
+) -> Result<(String, Vec<(String, String)>)> {
     let response = request.send().await.map_err(Error::transport)?;
     let status = response.status();
+    let cookies = response
+        .headers()
+        .get_all(reqwest::header::SET_COOKIE)
+        .iter()
+        .filter_map(|v| v.to_str().ok())
+        .filter_map(|v| v.split(';').next())
+        .filter_map(|pair| pair.split_once('='))
+        .map(|(k, v)| (k.trim().to_owned(), v.trim().to_owned()))
+        .collect();
     let text = body_text(response).await?;
     if status.is_success() {
-        Ok(text)
+        Ok((text, cookies))
     } else {
         Err(http_error(status, &text))
     }
