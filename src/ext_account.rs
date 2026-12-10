@@ -512,4 +512,24 @@ impl GarminConnect {
         )
         .await
     }
+
+    /// `getFoodLogs(date)`: the foods logged on a day (no date means today), with serving sizes
+    /// and the day's `mealDetails`.
+    pub async fn get_food_logs(&self, date: Option<DateTime<Utc>>) -> Result<Value> {
+        self.read_day("getFoodLogs", "/nutrition-service/food/logs", date)
+            .await
+    }
+
+    /// `getNutritionSettings(date)`: the nutrition settings in force on a day (no date means
+    /// today). An empty string when there are none.
+    pub async fn get_nutrition_settings(&self, date: Option<DateTime<Utc>>) -> Result<Value> {
+        self.read_day("getNutritionSettings", "/nutrition-service/settings", date)
+            .await
+    }
+
+    /// `getMeals(date)`: the meals of a day (no date means today).
+    pub async fn get_meals(&self, date: Option<DateTime<Utc>>) -> Result<Value> {
+        self.read_day("getMeals", "/nutrition-service/meals", date)
+            .await
+    }
 }
