@@ -1,0 +1,1274 @@
+{
+  "IUserSettings": {
+    "id": 2,
+    "userData": {
+      "gender": {
+        "k": 1
+      },
+      "weight": {
+        "k": 2
+      },
+      "height": {
+        "k": 3
+      },
+      "timeFormat": "s4",
+      "birthDate": {
+        "k": 5
+      },
+      "measurementSystem": "s6",
+      "activityLevel": {
+        "k": 7
+      },
+      "handedness": "s8",
+      "powerFormat": {
+        "formatId": 4.5,
+        "formatKey": "s10",
+        "minFraction": 6.5,
+        "maxFraction": 7,
+        "groupingUsed": false,
+        "displayFormat": {
+          "k": 14
+        }
+      },
+      "heartRateFormat": {
+        "formatId": 3.5,
+        "formatKey": "s16",
+        "minFraction": 5.5,
+        "maxFraction": 6,
+        "groupingUsed": false,
+        "displayFormat": {
+          "k": 20
+        }
+      },
+      "firstDayOfWeek": {
+        "dayId": 2.5,
+        "dayName": "s22",
+        "sortOrder": 4.5,
+        "isPossibleFirstDay": true
+      },
+      "vo2MaxRunning": {
+        "k": 25
+      },
+      "vo2MaxCycling": {
+        "k": 26
+      },
+      "lactateThresholdSpeed": {
+        "k": 27
+      },
+      "lactateThresholdHeartRate": {
+        "k": 28
+      },
+      "diveNumber": {
+        "k": 29
+      },
+      "intensityMinutesCalcMethod": "s30",
+      "moderateIntensityMinutesHrZone": 5.5,
+      "vigorousIntensityMinutesHrZone": 6,
+      "hydrationMeasurementUnit": "s33",
+      "hydrationContainers": [
+        {
+          "k": 34
+        }
+      ],
+      "hydrationAutoGoalEnabled": false,
+      "firstbeatMaxStressScore": {
+        "k": 36
+      },
+      "firstbeatCyclingLtTimestamp": {
+        "k": 37
+      },
+      "firstbeatRunningLtTimestamp": {
+        "k": 38
+      },
+      "thresholdHeartRateAutoDetected": {
+        "k": 39
+      },
+      "ftpAutoDetected": {
+        "k": 40
+      },
+      "trainingStatusPausedDate": {
+        "k": 41
+      },
+      "weatherLocation": {
+        "useFixedLocation": {
+          "k": 42
+        },
+        "latitude": {
+          "k": 43
+        },
+        "longitude": {
+          "k": 44
+        },
+        "locationName": {
+          "k": 45
+        },
+        "isoCountryCode": {
+          "k": 46
+        },
+        "postalCode": {
+          "k": 47
+        }
+      },
+      "golfDistanceUnit": "s48",
+      "golfElevationUnit": {
+        "k": 49
+      },
+      "golfSpeedUnit": {
+        "k": 50
+      },
+      "externalBottomTime": {
+        "k": 51
+      }
+    },
+    "userSleep": {
+      "sleepTime": 5,
+      "defaultSleepTime": false,
+      "wakeTime": 7,
+      "defaultWakeTime": false
+    },
+    "connectDate": {
+      "k": 56
+    },
+    "sourceType": {
+      "k": 57
+    },
+    "userSleepWindows": [
+      {
+        "sleepWindowFrequency": "s58",
+        "startSleepTimeSecondsFromMidnight": 5.5,
+        "endSleepTimeSecondsFromMidnight": 6
+      }
+    ]
+  },
+  "ISocialProfile": {
+    "id": 7.5,
+    "profileId": 1,
+    "garminGUID": "s63",
+    "displayName": "s64",
+    "fullName": "s65",
+    "userName": "s66",
+    "profileImageUuid": {
+      "k": 67
+    },
+    "profileImageUrlLarge": "s68",
+    "profileImageUrlMedium": "s69",
+    "profileImageUrlSmall": "s70",
+    "location": "s71",
+    "facebookUrl": {
+      "k": 72
+    },
+    "twitterUrl": {
+      "k": 73
+    },
+    "personalWebsite": {
+      "k": 74
+    },
+    "motivation": {
+      "k": 75
+    },
+    "bio": {
+      "k": 76
+    },
+    "primaryActivity": {
+      "k": 77
+    },
+    "favoriteActivityTypes": [
+      {
+        "k": 78
+      }
+    ],
+    "runningTrainingSpeed": 4.5,
+    "cyclingTrainingSpeed": 5,
+    "favoriteCyclingActivityTypes": [
+      {
+        "k": 81
+      }
+    ],
+    "cyclingClassification": {
+      "k": 82
+    },
+    "cyclingMaxAvgPower": 1.5,
+    "swimmingTrainingSpeed": 2,
+    "profileVisibility": "s85",
+    "activityStartVisibility": "s86",
+    "activityMapVisibility": "s87",
+    "courseVisibility": "s88",
+    "activityHeartRateVisibility": "s89",
+    "activityPowerVisibility": "s90",
+    "badgeVisibility": "s91",
+    "showAge": true,
+    "showWeight": false,
+    "showHeight": true,
+    "showWeightClass": false,
+    "showAgeRange": true,
+    "showGender": false,
+    "showActivityClass": true,
+    "showVO2Max": false,
+    "showPersonalRecords": true,
+    "showLast12Months": false,
+    "showLifetimeTotals": true,
+    "showUpcomingEvents": false,
+    "showRecentFavorites": true,
+    "showRecentDevice": false,
+    "showRecentGear": true,
+    "showBadges": false,
+    "otherActivity": {
+      "k": 108
+    },
+    "otherPrimaryActivity": {
+      "k": 109
+    },
+    "otherMotivation": {
+      "k": 110
+    },
+    "userRoles": [
+      "s111"
+    ],
+    "nameApproved": true,
+    "userProfileFullName": "s113",
+    "makeGolfScorecardsPrivate": true,
+    "allowGolfLiveScoring": false,
+    "allowGolfScoringByConnections": true,
+    "userLevel": 7.5,
+    "userPoint": 1,
+    "levelUpdateDate": "s119",
+    "levelIsViewed": true,
+    "levelPointThreshold": 4.5,
+    "userPointOffset": 5,
+    "userPro": false
+  },
+  "IWorkout": {
+    "workoutId": 7,
+    "ownerId": 1.5,
+    "workoutName": "s126",
+    "description": "s127",
+    "updateDate": {
+      "k": 128
+    },
+    "createdDate": {
+      "k": 129
+    },
+    "sportType": {
+      "sportTypeId": 6,
+      "sportTypeKey": "s131",
+      "displayOrder": 1
+    },
+    "trainingPlanId": {
+      "k": 133
+    },
+    "author": {
+      "userProfilePk": {
+        "k": 134
+      },
+      "displayName": {
+        "k": 135
+      },
+      "fullName": {
+        "k": 136
+      },
+      "profileImgNameLarge": {
+        "k": 137
+      },
+      "profileImgNameMedium": {
+        "k": 138
+      },
+      "profileImgNameSmall": {
+        "k": 139
+      },
+      "userPro": true,
+      "vivokidUser": false
+    },
+    "estimatedDurationInSecs": 4,
+    "estimatedDistanceInMeters": {
+      "k": 143
+    },
+    "estimateType": {
+      "k": 144
+    },
+    "estimatedDistanceUnit": {
+      "unitId": {
+        "k": 145
+      },
+      "unitKey": {
+        "k": 146
+      },
+      "factor": {
+        "k": 147
+      }
+    },
+    "poolLength": 3,
+    "poolLengthUnit": {
+      "unitId": {
+        "k": 149
+      },
+      "unitKey": {
+        "k": 150
+      },
+      "factor": {
+        "k": 151
+      }
+    },
+    "workoutProvider": "s152",
+    "workoutSourceId": "s153",
+    "consumer": {
+      "k": 154
+    },
+    "atpPlanId": {
+      "k": 155
+    },
+    "workoutNameI18nKey": {
+      "k": 156
+    },
+    "descriptionI18nKey": {
+      "k": 157
+    },
+    "shared": true,
+    "estimated": false
+  },
+  "IWorkoutDetail": {
+    "workoutId": 1,
+    "ownerId": 2.5,
+    "workoutName": "s162",
+    "description": "s163",
+    "updateDate": {
+      "k": 164
+    },
+    "createdDate": {
+      "k": 165
+    },
+    "sportType": {
+      "sportTypeId": 7,
+      "sportTypeKey": "s167",
+      "displayOrder": 2
+    },
+    "trainingPlanId": {
+      "k": 169
+    },
+    "author": {
+      "userProfilePk": {
+        "k": 170
+      },
+      "displayName": {
+        "k": 171
+      },
+      "fullName": {
+        "k": 172
+      },
+      "profileImgNameLarge": {
+        "k": 173
+      },
+      "profileImgNameMedium": {
+        "k": 174
+      },
+      "profileImgNameSmall": {
+        "k": 175
+      },
+      "userPro": true,
+      "vivokidUser": false
+    },
+    "estimatedDurationInSecs": 5,
+    "estimatedDistanceInMeters": {
+      "k": 179
+    },
+    "estimateType": {
+      "k": 180
+    },
+    "estimatedDistanceUnit": {
+      "unitId": {
+        "k": 181
+      },
+      "unitKey": {
+        "k": 182
+      },
+      "factor": {
+        "k": 183
+      }
+    },
+    "poolLength": 4,
+    "poolLengthUnit": {
+      "unitId": {
+        "k": 185
+      },
+      "unitKey": {
+        "k": 186
+      },
+      "factor": {
+        "k": 187
+      }
+    },
+    "workoutProvider": "s188",
+    "workoutSourceId": "s189",
+    "consumer": {
+      "k": 190
+    },
+    "atpPlanId": {
+      "k": 191
+    },
+    "workoutNameI18nKey": {
+      "k": 192
+    },
+    "descriptionI18nKey": {
+      "k": 193
+    },
+    "shared": true,
+    "estimated": false,
+    "workoutSegments": [
+      {
+        "segmentOrder": 2,
+        "sportType": {
+          "sportTypeId": 3.5,
+          "sportTypeKey": "s198",
+          "displayOrder": 5.5
+        },
+        "workoutSteps": [
+          {
+            "type": "s200",
+            "stepId": 7.5,
+            "stepOrder": 1,
+            "stepType": {
+              "stepTypeId": 2.5,
+              "stepTypeKey": "s204",
+              "displayOrder": 4.5
+            },
+            "childStepId": {
+              "k": 206
+            },
+            "description": {
+              "k": 207
+            },
+            "endCondition": {
+              "conditionTypeId": 7,
+              "conditionTypeKey": "s209",
+              "displayOrder": 2,
+              "displayable": false
+            },
+            "endConditionValue": 4,
+            "preferredEndConditionUnit": {
+              "unitId": {
+                "k": 213
+              },
+              "unitKey": {
+                "k": 214
+              },
+              "factor": {
+                "k": 215
+              }
+            },
+            "endConditionCompare": {
+              "k": 216
+            },
+            "targetType": {
+              "workoutTargetTypeId": 2.5,
+              "workoutTargetTypeKey": "s218",
+              "displayOrder": 4.5
+            },
+            "targetValueOne": {
+              "k": 220
+            },
+            "targetValueTwo": {
+              "k": 221
+            },
+            "targetValueUnit": {
+              "k": 222
+            },
+            "zoneNumber": {
+              "k": 223
+            },
+            "secondaryTargetType": {
+              "k": 224
+            },
+            "secondaryTargetValueOne": {
+              "k": 225
+            },
+            "secondaryTargetValueTwo": {
+              "k": 226
+            },
+            "secondaryTargetValueUnit": {
+              "k": 227
+            },
+            "secondaryZoneNumber": {
+              "k": 228
+            },
+            "endConditionZone": {
+              "k": 229
+            },
+            "strokeType": {
+              "strokeTypeId": 1,
+              "strokeTypeKey": {
+                "k": 231
+              },
+              "displayOrder": 3
+            },
+            "equipmentType": {
+              "equipmentTypeId": 4.5,
+              "equipmentTypeKey": {
+                "k": 234
+              },
+              "displayOrder": 6.5
+            },
+            "category": {
+              "k": 236
+            },
+            "exerciseName": {
+              "k": 237
+            },
+            "workoutProvider": {
+              "k": 238
+            },
+            "providerExerciseSourceId": {
+              "k": 239
+            },
+            "weightValue": {
+              "k": 240
+            },
+            "weightUnit": {
+              "k": 241
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "IActivity": {
+    "activityId": 6,
+    "activityName": "s243",
+    "description": {
+      "k": 244
+    },
+    "startTimeLocal": "s245",
+    "startTimeGMT": "s246",
+    "activityType": {
+      "typeId": 4.5,
+      "typeKey": "s248",
+      "parentTypeId": 6.5,
+      "isHidden": true,
+      "sortOrder": {
+        "k": 251
+      },
+      "trimmable": true,
+      "restricted": false
+    },
+    "eventType": {
+      "typeId": 4,
+      "typeKey": "s255",
+      "sortOrder": 6
+    },
+    "comments": {
+      "k": 257
+    },
+    "parentId": {
+      "k": 258
+    },
+    "distance": 2.5,
+    "duration": 3,
+    "elapsedDuration": 4.5,
+    "movingDuration": 5,
+    "elevationGain": 6.5,
+    "elevationLoss": 7,
+    "averageSpeed": 1.5,
+    "maxSpeed": 2,
+    "startLatitude": 3.5,
+    "startLongitude": 4,
+    "hasPolyline": false,
+    "ownerId": 6,
+    "ownerDisplayName": "s271",
+    "ownerFullName": "s272",
+    "ownerProfileImageUrlSmall": "s273",
+    "ownerProfileImageUrlMedium": "s274",
+    "ownerProfileImageUrlLarge": "s275",
+    "calories": 5,
+    "averageHR": 6.5,
+    "maxHR": 7,
+    "averageRunningCadenceInStepsPerMinute": 1.5,
+    "maxRunningCadenceInStepsPerMinute": 2,
+    "averageBikingCadenceInRevPerMinute": {
+      "k": 281
+    },
+    "maxBikingCadenceInRevPerMinute": {
+      "k": 282
+    },
+    "averageSwimCadenceInStrokesPerMinute": {
+      "k": 283
+    },
+    "maxSwimCadenceInStrokesPerMinute": {
+      "k": 284
+    },
+    "averageSwolf": {
+      "k": 285
+    },
+    "activeLengths": {
+      "k": 286
+    },
+    "steps": 2.5,
+    "conversationUuid": {
+      "k": 288
+    },
+    "conversationPk": {
+      "k": 289
+    },
+    "numberOfActivityLikes": {
+      "k": 290
+    },
+    "numberOfActivityComments": {
+      "k": 291
+    },
+    "likedByUser": {
+      "k": 292
+    },
+    "commentedByUser": {
+      "k": 293
+    },
+    "activityLikeDisplayNames": {
+      "k": 294
+    },
+    "activityLikeFullNames": {
+      "k": 295
+    },
+    "activityLikeProfileImageUrls": {
+      "k": 296
+    },
+    "requestorRelationship": {
+      "k": 297
+    },
+    "userRoles": [
+      "s298"
+    ],
+    "privacy": {
+      "typeId": 7.5,
+      "typeKey": "s300"
+    },
+    "userPro": false,
+    "courseId": {
+      "k": 302
+    },
+    "poolLength": {
+      "k": 303
+    },
+    "unitOfPoolLength": {
+      "k": 304
+    },
+    "hasVideo": false,
+    "videoUrl": {
+      "k": 306
+    },
+    "timeZoneId": 1.5,
+    "beginTimestamp": 2,
+    "sportTypeId": 3.5,
+    "avgPower": {
+      "k": 310
+    },
+    "maxPower": {
+      "k": 311
+    },
+    "aerobicTrainingEffect": {
+      "k": 312
+    },
+    "anaerobicTrainingEffect": {
+      "k": 313
+    },
+    "strokes": {
+      "k": 314
+    },
+    "normPower": {
+      "k": 315
+    },
+    "leftBalance": {
+      "k": 316
+    },
+    "rightBalance": {
+      "k": 317
+    },
+    "avgLeftBalance": {
+      "k": 318
+    },
+    "max20MinPower": {
+      "k": 319
+    },
+    "avgVerticalOscillation": {
+      "k": 320
+    },
+    "avgGroundContactTime": {
+      "k": 321
+    },
+    "avgStrideLength": 2,
+    "avgFractionalCadence": {
+      "k": 323
+    },
+    "maxFractionalCadence": {
+      "k": 324
+    },
+    "trainingStressScore": {
+      "k": 325
+    },
+    "intensityFactor": {
+      "k": 326
+    },
+    "vO2MaxValue": 7.5,
+    "avgVerticalRatio": {
+      "k": 328
+    },
+    "avgGroundContactBalance": {
+      "k": 329
+    },
+    "lactateThresholdBpm": {
+      "k": 330
+    },
+    "lactateThresholdSpeed": {
+      "k": 331
+    },
+    "maxFtp": {
+      "k": 332
+    },
+    "avgStrokeDistance": {
+      "k": 333
+    },
+    "avgStrokeCadence": {
+      "k": 334
+    },
+    "maxStrokeCadence": {
+      "k": 335
+    },
+    "workoutId": {
+      "k": 336
+    },
+    "avgStrokes": {
+      "k": 337
+    },
+    "minStrokes": {
+      "k": 338
+    },
+    "deviceId": 5.5,
+    "minTemperature": {
+      "k": 340
+    },
+    "maxTemperature": {
+      "k": 341
+    },
+    "minElevation": 1,
+    "maxElevation": 2.5,
+    "avgDoubleCadence": {
+      "k": 344
+    },
+    "maxDoubleCadence": 4.5,
+    "summarizedExerciseSets": {
+      "k": 346
+    },
+    "maxDepth": {
+      "k": 347
+    },
+    "avgDepth": {
+      "k": 348
+    },
+    "surfaceInterval": {
+      "k": 349
+    },
+    "startN2": {
+      "k": 350
+    },
+    "endN2": {
+      "k": 351
+    },
+    "startCns": {
+      "k": 352
+    },
+    "endCns": {
+      "k": 353
+    },
+    "summarizedDiveInfo": {
+      "weight": {
+        "k": 354
+      },
+      "weightUnit": {
+        "k": 355
+      },
+      "visibility": {
+        "k": 356
+      },
+      "visibilityUnit": {
+        "k": 357
+      },
+      "surfaceCondition": {
+        "k": 358
+      },
+      "current": {
+        "k": 359
+      },
+      "waterType": {
+        "k": 360
+      },
+      "waterDensity": {
+        "k": 361
+      },
+      "summarizedDiveGases": [
+        {
+          "k": 362
+        }
+      ],
+      "totalSurfaceTime": {
+        "k": 363
+      }
+    },
+    "activityLikeAuthors": {
+      "k": 364
+    },
+    "avgVerticalSpeed": {
+      "k": 365
+    },
+    "maxVerticalSpeed": 4,
+    "floorsClimbed": {
+      "k": 367
+    },
+    "floorsDescended": {
+      "k": 368
+    },
+    "manufacturer": "s369",
+    "diveNumber": {
+      "k": 370
+    },
+    "locationName": "s371",
+    "bottomTime": {
+      "k": 372
+    },
+    "lapCount": 4.5,
+    "endLatitude": 5,
+    "endLongitude": 6.5,
+    "minAirSpeed": {
+      "k": 376
+    },
+    "maxAirSpeed": {
+      "k": 377
+    },
+    "avgAirSpeed": {
+      "k": 378
+    },
+    "avgWindYawAngle": {
+      "k": 379
+    },
+    "minCda": {
+      "k": 380
+    },
+    "maxCda": {
+      "k": 381
+    },
+    "avgCda": {
+      "k": 382
+    },
+    "avgWattsPerCda": {
+      "k": 383
+    },
+    "flow": {
+      "k": 384
+    },
+    "grit": {
+      "k": 385
+    },
+    "jumpCount": {
+      "k": 386
+    },
+    "caloriesEstimated": {
+      "k": 387
+    },
+    "caloriesConsumed": {
+      "k": 388
+    },
+    "waterEstimated": {
+      "k": 389
+    },
+    "waterConsumed": {
+      "k": 390
+    },
+    "maxAvgPower_1": {
+      "k": 391
+    },
+    "maxAvgPower_2": {
+      "k": 392
+    },
+    "maxAvgPower_5": {
+      "k": 393
+    },
+    "maxAvgPower_10": {
+      "k": 394
+    },
+    "maxAvgPower_20": {
+      "k": 395
+    },
+    "maxAvgPower_30": {
+      "k": 396
+    },
+    "maxAvgPower_60": {
+      "k": 397
+    },
+    "maxAvgPower_120": {
+      "k": 398
+    },
+    "maxAvgPower_300": {
+      "k": 399
+    },
+    "maxAvgPower_600": {
+      "k": 400
+    },
+    "maxAvgPower_1200": {
+      "k": 401
+    },
+    "maxAvgPower_1800": {
+      "k": 402
+    },
+    "maxAvgPower_3600": {
+      "k": 403
+    },
+    "maxAvgPower_7200": {
+      "k": 404
+    },
+    "maxAvgPower_18000": {
+      "k": 405
+    },
+    "excludeFromPowerCurveReports": {
+      "k": 406
+    },
+    "totalSets": {
+      "k": 407
+    },
+    "activeSets": {
+      "k": 408
+    },
+    "totalReps": {
+      "k": 409
+    },
+    "minRespirationRate": {
+      "k": 410
+    },
+    "maxRespirationRate": {
+      "k": 411
+    },
+    "avgRespirationRate": {
+      "k": 412
+    },
+    "trainingEffectLabel": {
+      "k": 413
+    },
+    "activityTrainingLoad": {
+      "k": 414
+    },
+    "avgFlow": {
+      "k": 415
+    },
+    "avgGrit": {
+      "k": 416
+    },
+    "minActivityLapDuration": 6.5,
+    "avgStress": {
+      "k": 418
+    },
+    "startStress": {
+      "k": 419
+    },
+    "endStress": {
+      "k": 420
+    },
+    "differenceStress": {
+      "k": 421
+    },
+    "maxStress": {
+      "k": 422
+    },
+    "aerobicTrainingEffectMessage": {
+      "k": 423
+    },
+    "anaerobicTrainingEffectMessage": {
+      "k": 424
+    },
+    "splitSummaries": [
+      {
+        "k": 425
+      }
+    ],
+    "hasSplits": true,
+    "maxBottomTime": {
+      "k": 427
+    },
+    "hasSeedFirstbeatProfile": {
+      "k": 428
+    },
+    "calendarEventId": {
+      "k": 429
+    },
+    "calendarEventUuid": {
+      "k": 430
+    },
+    "avgGradeAdjustedSpeed": {
+      "k": 431
+    },
+    "avgWheelchairCadence": {
+      "k": 432
+    },
+    "maxWheelchairCadence": {
+      "k": 433
+    },
+    "purposeful": true,
+    "manualActivity": false,
+    "autoCalcCalories": true,
+    "elevationCorrected": false,
+    "atpActivity": true,
+    "favorite": false,
+    "decoDive": {
+      "k": 440
+    },
+    "pr": false,
+    "parent": true
+  },
+  "SleepData": {
+    "dailySleepDTO": {
+      "id": 4.5,
+      "userProfilePK": 5,
+      "calendarDate": "s445",
+      "sleepTimeSeconds": 7,
+      "napTimeSeconds": 1.5,
+      "sleepWindowConfirmed": true,
+      "sleepWindowConfirmationType": "s449",
+      "sleepStartTimestampGMT": 4,
+      "sleepEndTimestampGMT": 5.5,
+      "sleepStartTimestampLocal": 6,
+      "sleepEndTimestampLocal": 7.5,
+      "autoSleepStartTimestampGMT": 1,
+      "autoSleepEndTimestampGMT": 2.5,
+      "sleepQualityTypePK": 3,
+      "sleepResultTypePK": 4.5,
+      "unmeasurableSleepSeconds": 5,
+      "deepSleepSeconds": 6.5,
+      "lightSleepSeconds": 7,
+      "remSleepSeconds": 1.5,
+      "awakeSleepSeconds": 2,
+      "deviceRemCapable": false,
+      "retro": true,
+      "sleepFromDevice": false,
+      "averageRespirationValue": 6,
+      "lowestRespirationValue": 7.5,
+      "highestRespirationValue": 1,
+      "awakeCount": 2.5,
+      "avgSleepStress": 3,
+      "ageGroup": "s471",
+      "sleepScoreFeedback": "s472",
+      "sleepScoreInsight": "s473",
+      "sleepScores": {
+        "totalDuration": {
+          "qualifierKey": "s474",
+          "optimalStart": 1.5,
+          "optimalEnd": 2
+        },
+        "stress": {
+          "qualifierKey": "s477",
+          "optimalStart": 4,
+          "optimalEnd": 5.5
+        },
+        "awakeCount": {
+          "qualifierKey": "s480",
+          "optimalStart": 7.5,
+          "optimalEnd": 1
+        },
+        "overall": {
+          "value": 2.5,
+          "qualifierKey": "s484"
+        },
+        "remPercentage": {
+          "value": 4.5,
+          "qualifierKey": "s486",
+          "optimalStart": 6.5,
+          "optimalEnd": 7,
+          "idealStartInSeconds": 1.5,
+          "idealEndInSeconds": 2
+        },
+        "restlessness": {
+          "qualifierKey": "s491",
+          "optimalStart": 4,
+          "optimalEnd": 5.5
+        },
+        "lightPercentage": {
+          "value": 6,
+          "qualifierKey": "s495",
+          "optimalStart": 1,
+          "optimalEnd": 2.5,
+          "idealStartInSeconds": 3,
+          "idealEndInSeconds": 4.5
+        },
+        "deepPercentage": {
+          "value": 5,
+          "qualifierKey": "s501",
+          "optimalStart": 7,
+          "optimalEnd": 1.5,
+          "idealStartInSeconds": 2,
+          "idealEndInSeconds": 3.5
+        }
+      },
+      "sleepVersion": 4
+    },
+    "sleepMovement": [
+      {
+        "startGMT": "s507",
+        "endGMT": "s508",
+        "activityLevel": 7.5
+      }
+    ],
+    "remSleepData": true,
+    "sleepLevels": [
+      {
+        "startGMT": "s511",
+        "endGMT": "s512",
+        "activityLevel": 4.5
+      }
+    ],
+    "restlessMomentsCount": 5,
+    "wellnessEpochRespirationDataDTOList": [
+      {
+        "startTimeGMT": 6.5,
+        "respirationValue": 7
+      }
+    ],
+    "sleepHeartRate": [
+      {
+        "value": 1.5,
+        "startGMT": 2
+      }
+    ],
+    "sleepBodyBattery": [
+      {
+        "value": 3.5,
+        "startGMT": 4
+      }
+    ],
+    "avgOvernightHrv": 5.5,
+    "hrvStatus": "s522",
+    "bodyBatteryChange": 7.5,
+    "restingHeartRate": 1
+  },
+  "WeightData": {
+    "startDate": "s525",
+    "endDate": "s526",
+    "dateWeightList": [
+      {
+        "samplePk": 4.5,
+        "date": 5,
+        "calendarDate": "s529",
+        "weight": 7,
+        "bmi": 1.5,
+        "bodyFat": 2,
+        "bodyWater": 3.5,
+        "boneMass": 4,
+        "muscleMass": 5.5,
+        "physiqueRating": 6,
+        "visceralFat": 7.5,
+        "metabolicAge": 1,
+        "sourceType": "s539",
+        "timestampGMT": 3,
+        "weightDelta": 4.5
+      }
+    ],
+    "totalAverage": {
+      "from": 5,
+      "until": 6.5,
+      "weight": 7,
+      "bmi": 1.5,
+      "bodyFat": 2,
+      "bodyWater": 3.5,
+      "boneMass": 4,
+      "muscleMass": 5.5,
+      "physiqueRating": 6,
+      "visceralFat": 7.5,
+      "metabolicAge": 1
+    }
+  },
+  "UpdateWeight": {
+    "dateTimestamp": "s553",
+    "gmtTimestamp": "s554",
+    "unitKey": "s555",
+    "value": 5
+  },
+  "WaterIntake": {
+    "userId": 6.5,
+    "calendarDate": "s558",
+    "valueInML": 1.5,
+    "goalInML": 2,
+    "dailyAverageinML": 3.5,
+    "lastEntryTimestampLocal": "s562",
+    "sweatLossInML": 5.5,
+    "activityIntakeInML": 6
+  },
+  "GolfSummary": {
+    "pageNumber": 7.5,
+    "rowsPerPage": 1,
+    "totalRows": 2.5,
+    "scorecardSummaries": [
+      {
+        "id": 3,
+        "customerId": "s569",
+        "playerProfileId": 5,
+        "scoreType": "s571",
+        "courseName": "s572",
+        "startTime": "s573",
+        "endTime": "s574",
+        "roundInProgress": false,
+        "strokes": 4,
+        "handicappedStrokes": 5.5,
+        "scoreWithHandicap": 6,
+        "scoreWithoutHandicap": 7.5,
+        "holesCompleted": 1,
+        "roundType": "s581"
+      }
+    ]
+  },
+  "GolfScorecard": {
+    "id": 3,
+    "customerId": "s583",
+    "playerProfileId": 5,
+    "roundPlayerName": "s585",
+    "connectDisplayName": "s586",
+    "courseGlobalId": 1.5,
+    "courseSnapshotId": 2,
+    "frontNineGlobalCourseId": 3.5,
+    "scoreType": "s590",
+    "useHandicapScoring": false,
+    "useStrokeCounting": true,
+    "distanceWalked": 7.5,
+    "stepsTaken": 1,
+    "startTime": "s595",
+    "formattedStartTime": "s596",
+    "endTime": "s597",
+    "formattedEndTime": "s598",
+    "unitId": "s599",
+    "roundType": "s600",
+    "inProgress": false,
+    "excludeFromStats": true,
+    "holesCompleted": 3.5,
+    "publicRound": true,
+    "score": 5.5,
+    "playerHandicap": 6,
+    "courseHandicapStr": "s607",
+    "teeBox": "s608",
+    "handicapType": "s609",
+    "teeBoxRating": 3,
+    "teeBoxSlope": 4.5,
+    "lastModifiedDt": "s612",
+    "sensorOnPutter": false,
+    "handicappedStrokes": 7
+  },
+  "HeartRate": {
+    "userProfilePK": 1.5,
+    "calendarDate": "s616",
+    "startTimestampGMT": "s617",
+    "endTimestampGMT": "s618",
+    "startTimestampLocal": "s619",
+    "endTimestampLocal": "s620",
+    "maxHeartRate": 7.5,
+    "minHeartRate": 1,
+    "restingHeartRate": 2.5,
+    "lastSevenDaysAvgRestingHeartRate": 3,
+    "heartRateValueDescriptors": [
+      {
+        "key": "s625",
+        "index": 5
+      }
+    ],
+    "heartRateValues": {
+      "k": 627
+    }
+  }
+}

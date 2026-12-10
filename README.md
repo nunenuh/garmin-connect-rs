@@ -79,6 +79,22 @@ refresh deadline (default 90 s), other hosts, or a fixed clock for tests.
 activity methods and `examples/workouts.rs` a round trip that adds a test workout, reads it
 back and deletes it (both print only counts, ids and pass/fail).
 
+## Typed responses
+
+Every method returns a `serde_json::Value`, so nothing is lost. The methods that have a
+declared return type in the original's TypeScript also come in a `*_typed` form
+(`get_heart_rate_typed`, `get_sleep_data_typed`, `get_activities_typed`, ...) that returns the
+struct (`HeartRate`, `SleepData`, `IActivity`, ...) in `garmin_connect::types`. The structs are
+generated from the original's declarations (`node tools/gen_types.mjs`), with the original's
+names. Every field is optional, unknown keys are kept in `extra`, and a response that does not
+fit is an `Error::Typed` that names the type and the path of the mismatch.
+
+Two lossy points, on purpose: a `null` reads as an absent field and is left out when the struct
+is written back, and a field the declaration types as `unknown` is a `Value`. Two places where
+a real account contradicts the declaration are read as plain values: `HeartRate.heartRateValues`
+(Garmin sends `[timestamp, bpm]` pairs, the declaration says objects), and `countActivities`
+has no typed form (Garmin sends a list, the declaration says an object).
+
 ## Differences from the JavaScript library (on purpose)
 
 - No process-wide "refresh in progress" flag: a failed token refresh returns an
