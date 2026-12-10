@@ -464,4 +464,52 @@ impl GarminConnect {
         self.read(METHOD, &format!("/course-service/course/{course_id}"), &[])
             .await
     }
+
+    /// `getMenstrualDay(date)`: the day's menstrual cycle log (no date means today). An empty
+    /// string when nothing is logged.
+    pub async fn get_menstrual_day(&self, date: Option<DateTime<Utc>>) -> Result<Value> {
+        self.read_day(
+            "getMenstrualDay",
+            "/periodichealth-service/menstrualcycle/dayview",
+            date,
+        )
+        .await
+    }
+
+    /// `getMenstrualSummary(date)`: the cycle summary around a day (no date means today). An
+    /// empty string when there is none.
+    pub async fn get_menstrual_summary(&self, date: Option<DateTime<Utc>>) -> Result<Value> {
+        self.read_day(
+            "getMenstrualSummary",
+            "/periodichealth-service/menstrualcycle/summary",
+            date,
+        )
+        .await
+    }
+
+    /// `getMenstrualCalendar(start, end)`: the cycles in a span (no end means today):
+    /// `cycleSummaries` and the days with notes, ovulation or symptoms logged.
+    pub async fn get_menstrual_calendar(
+        &self,
+        start: DateTime<Utc>,
+        end: Option<DateTime<Utc>>,
+    ) -> Result<Value> {
+        let (from, to) = (self.date_string(Some(start)), self.date_string(end));
+        self.read(
+            "getMenstrualCalendar",
+            &format!("/periodichealth-service/menstrualcycle/calendar/{from}/{to}"),
+            &[],
+        )
+        .await
+    }
+
+    /// `getPregnancySnapshot()`: the pregnancy summary. An empty string when there is none.
+    pub async fn get_pregnancy_snapshot(&self) -> Result<Value> {
+        self.read(
+            "getPregnancySnapshot",
+            "/periodichealth-service/menstrualcycle/pregnancysnapshot",
+            &[],
+        )
+        .await
+    }
 }

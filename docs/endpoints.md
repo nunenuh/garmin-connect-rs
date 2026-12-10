@@ -171,3 +171,13 @@ missing `status`. `/goal-service/goal/effective`, `.../goals/effective`, `.../ef
 | `/workout-service/schedule/<id>`, `/trainingplan-service/trainingplan/phased/<id>`, `/trainingplan-service/trainingplan/active`, `/web-gateway/course/favorites`, `/course-service/course/<id>/gpx` | 404 or 400 |
 
 Scheduled workouts appear as calendar items, so there is no separate read.
+
+## Menstrual and pregnancy data (v0.9.0, confirmed against a real account)
+
+| Path | Result |
+|---|---|
+| `/periodichealth-service/menstrualcycle/dayview/<date>` | 200 (empty body on the probe account) |
+| `/periodichealth-service/menstrualcycle/summary/<date>` | 200 (empty body on the probe account) |
+| `/periodichealth-service/menstrualcycle/calendar/<start>/<end>` | 200, `cycleSummaries`, `loggedNoteDays`, `loggedOvulationDays`, `loggedSymptomDays` |
+| `/periodichealth-service/menstrualcycle/pregnancysnapshot` | 200 (empty body on the probe account) |
+| `/periodichealth-service/menstrualcycle/cyclesummary/<start>/<end>` | 404 |
