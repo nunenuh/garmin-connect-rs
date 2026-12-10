@@ -215,6 +215,8 @@ rejected before any request.
 | `update_activity(id, &fields)` / `set_activity_name(id, title)` / `set_activity_description(id, text)` / `set_activity_type(id, type_id, type_key, parent_type_id)` / `set_activity_favorite(id, bool)` | change an activity's fields (the id goes into the body as a string, as python-garminconnect sends it) |
 | `create_manual_activity_from_json(&payload)` / `create_manual_activity(start, time_zone, type_key, distance_km, duration_min, name)` | create a private activity by hand |
 | `upload_activity_image(id, path)` / `delete_activity_image(id, image_id)` | add a `.jpg`, `.jpeg` or `.png` photo to an activity (the answer has its `imageId`), and remove one |
+| `create_gear(&NewGear)` / `update_gear(uuid, &GearEdit)` / `set_gear_status(uuid, GearStatus)` / `delete_gear(uuid)` | create gear, change fields of it (reads it, changes the fields, sends the whole object back, as Garmin wants, and returns it read again), retire or re-activate it, delete it. Take the dashed uuid from `get_gear_list_v2(start, limit)` (and read one with `get_gear_details_v2(uuid)`); both reads were confirmed against a real account |
+| `set_gear_default(activity_type, uuid, bool)` / `add_gear_to_activity(uuid, id)` / `remove_gear_from_activity(uuid, id)` | default gear per activity type (the older call: it takes the undashed uuid of `get_gear_list` and does not find gear made through v2), and link or unlink gear and an activity |
 
 ## Roadmap
 
