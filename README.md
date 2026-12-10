@@ -11,11 +11,12 @@ A Rust client for Garmin Connect, ported from the JavaScript library
 
 ## Status
 
-`v0.7.x` (on crates.io) is a **full port**: every member of the JavaScript
+`v0.8.x` (on crates.io) is a **full port**: every member of the JavaScript
 library's `GarminConnect` class has a Rust counterpart (33 of 33; a test reads the list from the
 pinned library and fails if one is missing). It covers:
 
-- SSO login with username + password (no MFA, same as the original)
+- SSO login with username + password (as the original; an account with multi-factor login can
+  use the two-step `start_login` / `resume_login`, **experimental**, see "Extensions")
 - OAuth1 → OAuth2 token exchange and refresh
 - token export/import, including the same `oauth1_token.json` / `oauth2_token.json`
   files the JavaScript library writes, so existing sessions keep working
@@ -37,13 +38,17 @@ against a real account. **The writes** (`update_weight`, `update_hydration_log_o
 `upload_activity`, `delete_activity`) have been checked against the captures only, not against a
 real account. The extension reads have no original to capture: each has a fake-server test for its
 request and answer, its path was confirmed with a read-only probe of a real account, and its
-typed form was loaded from a real account (nothing was written).
+typed form was loaded from a real account (nothing was written). **The multi-factor login has
+only run against a fake server**: its requests follow garth 0.4.46's sign-in, and no account with
+MFA has tried it, so treat it as experimental. The `garmin.cn` domain is checked by how every
+request is built (each URL is the `garmin.com` one with the host swapped), not by an answer from
+China's servers. The 429/427 backoff is tested against a fake server too.
 
 ## Usage
 
 ```toml
 [dependencies]
-garmin-connect = "0.7"
+garmin-connect = "0.8"
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 ```
 
@@ -103,7 +108,7 @@ path of a mismatch). Neither writes anything.
 
 These have no counterpart in the original, so they are not part of the parity table above. Each
 path was confirmed against a real account (`docs/endpoints.md`, found with `examples/probe.rs`).
-They return a `serde_json::Value` (each also has a `*_typed` form, see "Typed responses"); errors
+They return a `serde_json::Value` (most also have a `*_typed` form, see "Typed responses"); errors
 read `Error in <method>: <message>`. Each is checked by
 a test against a fake server, and its path was read once from a real account (reads only; no
 extension in this release writes).
@@ -136,6 +141,7 @@ extension in this release writes).
 | `get_weigh_ins(start, end)` / `get_body_composition(start, end)` / `get_latest_weight(date)` / `get_blood_pressure(start, end)` | weigh-ins over a range, the daily summaries with body fat, water, bone and muscle mass, the latest weight, and blood pressure measurements |
 | `get_lifetime_totals(metrics, group_by_type)` / `get_activity_stats(aggregation, start, end, metrics, type, group_by_type)` / `get_activity_stats_metrics()` | totals and averages of your activities: `{count, sum, avg, min, max}` per metric, per day, week, month, year or for all time (`StatsAggregation`), optionally per activity type; and which metrics exist |
 | `get_rhr_daily(start, end)` | the resting heart rate of each day (reads the profile once for its display name) |
+| `start_login()` / `resume_login(&mut challenge, code)` | **experimental** two-step login for an account with MFA: `start_login` answers `LoginOutcome::MfaRequired(MfaChallenge)` (Garmin sends the code by email or SMS), `resume_login` checks the code (a wrong one is `Error::MfaCodeRejected` and the challenge can be used again) and finishes the login; the challenge is `serde`-savable, so the code can be entered in another process; `login()` on an MFA account is `Error::MfaRequired` |
 
 ## Typed responses
 
@@ -179,8 +185,9 @@ Planned, in order (the issues and milestones are on GitHub; this is a plan, not 
 - **Done, v0.7.0**: daily summaries and statistics (steps, stress and sleep series, weekly and
   monthly stats, weight ranges, body composition, blood pressure, lifetime totals, resting heart
   rate).
-- **v0.8.0**: multi-factor (MFA) login and a backoff for Garmin's rate limits. MFA is written
-  against a fake server only, so it will be marked experimental.
+- **Done, v0.8.0**: multi-factor (MFA) login (experimental: fake server only), the OAuth1
+  `mfa_token` carried into the exchange, a backoff for Garmin's rate limits, and a check of the
+  `garmin.cn` URLs.
 - **v0.9.0**: gear, devices, personal records, badges and challenges, goals, the calendar, training
   plans and courses, menstrual data and nutrition.
 - **v0.10.0**: writes (each one needs a real-account check before it is called done).
@@ -211,6 +218,11 @@ Garmin blocks it, the answer is an HTTP error, not something a retry fixes.
 - `Accept-Encoding` leaves out the obsolete `compress`.
 - An upload that gets a 401 is sent again with the same file after the refresh. The
   JavaScript library re-sends an already-read file stream and never gets an answer.
+- An MFA page is told apart (`Error::MfaRequired`, or a challenge from `start_login`); the
+  original ends it in "Ticket not found or MFA". The `mfa_token` Garmin sends is passed on to the
+  token exchange (garth does the same); a token without one exchanges as in the original.
+- A 429 or 427 is retried and then `Error::RateLimited` (see "Rate limits and blocking"); the
+  original reports the plain HTTP error.
 - `update_weight` requires the time zone; the JavaScript library, given none, uses the
   process's zone.
 
