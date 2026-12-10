@@ -27,6 +27,7 @@ mod workout;
 
 pub use error::{Error, Result};
 pub use ext_activities::ActivityFilters;
+pub use ext_wellness::DailyStat;
 pub use http::FilePart;
 pub use urls::Urls;
 pub use workout::{Running, Workout};
