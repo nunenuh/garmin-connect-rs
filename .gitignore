@@ -4,3 +4,4 @@
 oauth1_token.json
 oauth2_token.json
 .env
+/tools/golden/node_modules

@@ -1,0 +1,16 @@
+{
+  "name": "garmin-connect-golden",
+  "private": true,
+  "type": "module",
+  "description": "Records the exact requests garmin-connect 1.6.2 sends, against a local fake server. Never contacts Garmin.",
+  "dependencies": {
+    "garmin-connect": "1.6.2"
+  },
+  "overrides": {
+    "axios": "1.18.1",
+    "form-data": "4.0.6",
+    "oauth-1.0a": "2.2.6",
+    "qs": "6.15.3",
+    "luxon": "3.7.2"
+  }
+}

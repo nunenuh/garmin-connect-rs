@@ -1,0 +1,54 @@
+{
+  "scenario": "get_profile",
+  "versions": {
+    "garmin-connect": "1.6.2",
+    "axios": "1.18.1",
+    "form-data": "4.0.6",
+    "oauth-1.0a": "2.2.6",
+    "qs": "6.15.3",
+    "luxon": "3.7.2"
+  },
+  "frozen_now_ms": 1765324800000,
+  "tz": "UTC",
+  "result": {
+    "displayName": "test-display",
+    "profileId": 42
+  },
+  "requests": [
+    {
+      "method": "GET",
+      "url": "https://connectapi.garmin.com/userprofile-service/socialProfile",
+      "host": "connectapi.garmin.com",
+      "path": "/userprofile-service/socialProfile",
+      "query": [],
+      "headers": [
+        [
+          "Accept",
+          "application/json, text/plain, */*"
+        ],
+        [
+          "Authorization",
+          "Bearer AT1"
+        ],
+        [
+          "User-Agent",
+          "axios/1.18.1"
+        ],
+        [
+          "Accept-Encoding",
+          "gzip, compress, deflate, br"
+        ],
+        [
+          "Host",
+          "connectapi.garmin.com"
+        ],
+        [
+          "Connection",
+          "keep-alive"
+        ]
+      ],
+      "body_utf8": "",
+      "body_base64": ""
+    }
+  ]
+}
