@@ -275,6 +275,19 @@ impl HttpClient {
         Ok(bytes.to_vec())
     }
 
+    /// `get(url)` for the text downloads (TCX, GPX, KML): the body as text, not
+    /// parsed as JSON, with a leading BOM dropped like the original's `get`.
+    pub async fn get_text(&self, url: &str) -> Result<String> {
+        let response = self.request(Method::GET, url, Body::Empty, false).await?;
+        let status = response.status();
+        let text = body_text(response).await?;
+        if status.is_success() {
+            Ok(text)
+        } else {
+            Err(http_error(status, &text))
+        }
+    }
+
     /// `post(url, form)` with a `form-data` multipart body holding one file. The body has
     /// form-data's layout and boundary shape, so only the random boundary token differs.
     /// Unlike the original, a retry after a refresh sends the file again.

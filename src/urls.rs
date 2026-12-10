@@ -112,6 +112,26 @@ impl Urls {
         format!("{}/fitnessstats-service/activity", self.api)
     }
 
+    /// `DOWNLOAD_ZIP` (append the id).
+    pub fn download_zip(&self) -> String {
+        format!("{}/download-service/files/activity/", self.api)
+    }
+
+    /// `DOWNLOAD_GPX` (append the id).
+    pub fn download_gpx(&self) -> String {
+        format!("{}/download-service/export/gpx/activity/", self.api)
+    }
+
+    /// `DOWNLOAD_TCX` (append the id).
+    pub fn download_tcx(&self) -> String {
+        format!("{}/download-service/export/tcx/activity/", self.api)
+    }
+
+    /// `DOWNLOAD_KML` (append the id).
+    pub fn download_kml(&self) -> String {
+        format!("{}/download-service/export/kml/activity/", self.api)
+    }
+
     /// `OAUTH_CONSUMER_URL`.
     pub fn oauth_consumer_url(&self) -> String {
         self.oauth_consumer.clone()
