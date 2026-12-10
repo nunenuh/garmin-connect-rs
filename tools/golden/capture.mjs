@@ -280,18 +280,23 @@ await scenario("get_401_refresh_fails", async () => {
     { name: "get_no_query_no_token", request: { url: `${API}/a/b`, method: "GET" }, token: null },
     { name: "get_query_with_token", request: { url: `${API}/a/b?z=1&a=2&a=1`, method: "GET" }, token },
     { name: "special_characters", request: { url: `${API}/a/b?q=a+b%20c~d*e'f!g(h)`, method: "GET" }, token },
+    { name: "repeated_key_empty_first_value", request: { url: `${API}/a/b?k=&k=2&m=1&m=&m=3`, method: "GET" }, token },
+    { name: "second_question_mark", request: { url: `${API}/a/b?x=1?y=2&z=3`, method: "GET" }, token },
     { name: "post_with_form_data", request: { url: `${API}/a/b`, method: "POST", data: { status: "Hello Ladies + Gentlemen, a signed OAuth request!", include_entities: true } }, token },
   ];
   const vectors = cases.map((c, i) => {
     const nonce = `nonce${i}ABCDEFGHIJKLMNOPQRSTUVWXYZabcd`.slice(0, 32);
     const ts = 1765324800 + i;
     const o = client(nonce, ts);
+    // authorize() writes the URL's query params into request.data (mergeObject mutates
+    // its first argument), so keep the input as it was before signing.
+    const input = structuredClone(c.request);
     const authorized = c.token ? o.authorize(c.request, c.token) : o.authorize(c.request);
     return {
       name: c.name,
       consumer: { key: "CK", secret: "CS" },
       token: c.token,
-      request: c.request,
+      request: input,
       nonce,
       timestamp: ts,
       authorize: authorized,

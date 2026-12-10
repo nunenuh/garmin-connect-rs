@@ -7,9 +7,10 @@
 mod client;
 mod error;
 mod http;
-mod oauth1;
+pub mod oauth1;
 mod sso;
 mod token;
 mod urls;
 
+pub use error::{Error, Result};
 pub use urls::Urls;
