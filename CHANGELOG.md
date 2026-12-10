@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.4.1: on crates.io
+
+- First crates.io release. Same code as v0.4.0; the package leaves out the capture tools and
+  golden files, and `Cargo.toml` links the docs.
+
 ## v0.4.0: full port
 
 - Daily data: `get_steps`, `get_sleep_data`, `get_sleep_duration`, `get_heart_rate`,

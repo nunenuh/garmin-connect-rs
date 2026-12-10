@@ -1,5 +1,7 @@
 # garmin-connect-rs
 
+[![crates.io](https://img.shields.io/crates/v/garmin-connect.svg)](https://crates.io/crates/garmin-connect) [![docs.rs](https://img.shields.io/docsrs/garmin-connect)](https://docs.rs/garmin-connect)
+
 > **Unofficial.** Not affiliated with, endorsed by, or supported by Garmin Ltd.
 > "Garmin" and "Garmin Connect" are trademarks of Garmin Ltd. This crate talks to
 > undocumented endpoints that Garmin can change at any time.
@@ -9,7 +11,7 @@ A Rust client for Garmin Connect, ported from the JavaScript library
 
 ## Status
 
-`v0.4.0` (git tag, not on crates.io) is a **full port**: every member of the JavaScript
+`v0.4.x` (on crates.io) is a **full port**: every member of the JavaScript
 library's `GarminConnect` class has a Rust counterpart (33 of 33; a test reads the list from the
 pinned library and fails if one is missing). It covers:
 
@@ -36,7 +38,7 @@ real account.
 
 ```toml
 [dependencies]
-garmin-connect = { git = "https://github.com/nunenuh/garmin-connect-rs", tag = "v0.4.0" }
+garmin-connect = "0.4"
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 ```
 
