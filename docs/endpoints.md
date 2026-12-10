@@ -248,3 +248,17 @@ the undashed uuid of the legacy list it is 404). `GET /gear-service/gear/v2/user
 
 python-garminconnect says only `SHOES` with `DISTANCE` tracking was confirmed against a real account
 for `create_gear`; other gear and usage types are sent upper-cased as given.
+
+### Weigh-ins and blood pressure
+
+| Method | Verb and path | Body |
+|---|---|---|
+| `add_weigh_in` | POST `/weight-service/user-weight` | `date` (local day), `dateTimestamp` (local), `gmtTimestamp`, `unitKey` (`kg` or `lbs`), `sourceType` `MANUAL`, `value` |
+| `delete_weigh_in` | DELETE `/weight-service/weight/<day>/byversion/<samplePk>` | none |
+| `set_blood_pressure` | POST `/bloodpressure-service/bloodpressure` | `measurementTimestampLocal`, `measurementTimestampGMT`, `systolic`, `diastolic`, `sourceType` `MANUAL`, `notes`, `pulse` when given |
+| `update_blood_pressure` | PUT `/bloodpressure-service/bloodpressure` | the reading with the new `notes` (python-garminconnect: only the note is stored) |
+| `delete_blood_pressure` | DELETE `/bloodpressure-service/bloodpressure/<day>/<version>` | none |
+
+Timestamps are `YYYY-MM-DDTHH:MM:SS.mmm` wall clocks. Not added: body composition (python-garminconnect
+uploads a FIT file with a weight-scale record; this crate has no FIT writer), a weigh-in with
+explicit timestamps, and deleting every weigh-in of a day.

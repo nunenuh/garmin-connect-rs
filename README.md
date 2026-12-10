@@ -217,6 +217,8 @@ rejected before any request.
 | `upload_activity_image(id, path)` / `delete_activity_image(id, image_id)` | add a `.jpg`, `.jpeg` or `.png` photo to an activity (the answer has its `imageId`), and remove one |
 | `create_gear(&NewGear)` / `update_gear(uuid, &GearEdit)` / `set_gear_status(uuid, GearStatus)` / `delete_gear(uuid)` | create gear, change fields of it (reads it, changes the fields, sends the whole object back, as Garmin wants, and returns it read again), retire or re-activate it, delete it. Take the dashed uuid from `get_gear_list_v2(start, limit)` (and read one with `get_gear_details_v2(uuid)`); both reads were confirmed against a real account |
 | `set_gear_default(activity_type, uuid, bool)` / `add_gear_to_activity(uuid, id)` / `remove_gear_from_activity(uuid, id)` | default gear per activity type (the older call: it takes the undashed uuid of `get_gear_list` and does not find gear made through v2), and link or unlink gear and an activity |
+| `add_weigh_in(weight, WeightUnit, when, time_zone)` / `delete_weigh_in(sample_pk, date)` | add a weigh-in in kilograms or pounds (`when` is an instant, `None` is now; `time_zone` an IANA name, because the body has the local wall clock, the GMT one and the local day), and delete one. Body composition is a FIT file upload in python-garminconnect and is not added |
+| `set_blood_pressure(systolic, diastolic, pulse, when, time_zone, notes)` / `update_blood_pressure(&measurement, notes)` / `delete_blood_pressure(version, date)` | add a reading (70 to 260, 40 to 150, pulse 20 to 250), change a reading's note (Garmin keeps only the note), delete a reading by its `version` |
 
 ## Roadmap
 
