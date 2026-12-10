@@ -425,4 +425,48 @@ impl GarminConnect {
             source,
         })
     }
+
+    /// `uploadActivity(file, format)`: upload a `fit`, `gpx` or `tcx` file. `None`
+    /// is the original's default `fit`. The format check is the original's, quirks
+    /// included: an explicit `""` detects the file extension — with its dot — and
+    /// so always fails, and the error text shows the format as given. The URL keeps
+    /// the given format's case (`upload/.GPX`). The part's `Content-Type` comes from
+    /// the file name: `gpx` (any case) is `application/gpx+xml`, everything else
+    /// `application/octet-stream`, like the original's mime lookup answers.
+    pub async fn upload_activity(&self, file: &Path, format: Option<&str>) -> Result<Value> {
+        let detected = match format {
+            None => "fit".to_owned(),
+            Some("") => file
+                .extension()
+                .map_or_else(String::new, |e| format!(".{}", e.to_string_lossy()))
+                .to_lowercase(),
+            Some(f) => f.to_lowercase(),
+        };
+        if !matches!(detected.as_str(), "tcx" | "gpx" | "fit") {
+            return Err(Error::InvalidUploadFormat(
+                format.unwrap_or_default().to_owned(),
+            ));
+        }
+        let bytes = std::fs::read(file).map_err(|source| Error::Io {
+            path: file.display().to_string(),
+            source,
+        })?;
+        let filename = file.file_name().map_or_else(
+            || file.display().to_string(),
+            |n| n.to_string_lossy().into_owned(),
+        );
+        let content_type = if filename.to_lowercase().ends_with(".gpx") {
+            "application/gpx+xml"
+        } else {
+            "application/octet-stream"
+        };
+        let part = FilePart {
+            field: "userfile",
+            filename: &filename,
+            content_type,
+            bytes: &bytes,
+        };
+        let url = format!("{}.{}", self.urls.upload(), format.unwrap_or("fit"));
+        self.client.post_multipart(&url, &part).await
+    }
 }

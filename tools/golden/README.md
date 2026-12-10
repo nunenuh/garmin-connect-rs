@@ -51,3 +51,9 @@ Re-run: `npm ci && node capture.mjs` from this folder (Node 22).
 20. A missing `dir` is created first, one level only (`download_missing_dir`: `dir_created`).
 21. An unknown type throws `downloadOriginalActivityData - Invalid type: <type>` — after the directory is already created (`download_invalid_type`). The Rust port moves this check into `ExportFileType::from_str` (before the call), so that quirk cannot happen there.
 22. `deleteActivity` POSTs `activity-service/activity/<id>` with `X-Http-Method-Override: DELETE`, `Content-Type: application/x-www-form-urlencoded` and `Content-Length: 0` (`delete_activity`). Falsy ids throw `Missing activityId` before any request (`delete_activity_missing`, `download_activity_missing`).
+
+### uploadActivity (full-port step 04, 2026-12-10)
+23. The upload goes to `upload-service/upload/.<format>` with the format **as given**: `GPX` gives `upload/.GPX` — the lowercased `detectedFormat` is only for the check (`upload_upper_gpx`).
+24. The part's `Content-Type` comes from the bundled mime table by file name: `application/gpx+xml` for `.gpx`, but `application/octet-stream` for `.tcx` — the table does not know `tcx` (`upload_tcx`). The port maps `gpx` file names → `application/gpx+xml` and everything else → `application/octet-stream`; a name with some other mime-known extension (say `.xml`) is the one place the port would differ from the original.
+25. The format check fails before any request: `format=""` is falsy, so the detected format is the file extension **with its dot** and never matches (`upload_empty_format`: `uploadActivity - Invalid format: `); any other unknown format fails with the text as given (`upload_invalid_format`: `... : zip`).
+26. A missing file fails with Node's `ENOENT` text and no request (`upload_missing_file`). The port reads the file before the request instead of streaming it — which is also why its re-sent upload after a 401 works (fact 13).
