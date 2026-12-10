@@ -334,3 +334,16 @@ Not added: `log_custom_meal`, `copy_food_logs`, `move_food_logs`, `recognize_foo
 `update_nutrition_settings`, favourites, nutrition images, recipes (they need reads that cannot be confirmed here). Also left out:
 python-garminconnect's refusal of a second edit for five minutes after one that got no answer, and its check that a create's answer
 holds the new id.
+
+### Devices
+
+python-garminconnect marks the settings write as "not verified against a live device"; the two primary-device calls it marks as
+verified live. Neither was run here. The reads they pair with (`get_device_settings`, `get_primary_training_device`) were
+confirmed against a real account.
+
+| Method | Verb and path | Body |
+|---|---|---|
+| `update_device_settings` | PUT `/device-service/deviceservice/device-info/settings/<id>` | a partial settings object |
+| `set_primary_training_device` | PUT `/userprofile-service/userprofile/user-settings/primary-training-device` | `{"deviceId"}` |
+| `set_primary_activity_tracker` | PUT `/device-service/deviceservice/device-info/<id>/primary-activity-tracker` | none (Garmin answers 204) |
+| `send_scheduled_workouts_to_devices` | PUT `/workout-service/schedule/sendtodevices` | none |
