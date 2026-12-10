@@ -440,6 +440,10 @@ fn the_client_and_its_futures_can_cross_threads() {
     is_send(&gc.delete_nap(note_day, note_day));
     is_send(&gc.set_sleep_window(note_day, note_day, "UTC"));
     is_send(&gc.create_sleep_window(note_day, note_day, "UTC"));
+    is_send(&gc.set_daily_goal("HYDRATION", 1.0, None));
+    is_send(&gc.set_steps_goal(Some(1), None));
+    is_send(&gc.update_heart_rate_zones(&[]));
+    is_send(&gc.update_power_zones(&[]));
     is_send(&gc.start_login());
     is_send(&gc.resume_login(&mut challenge, "123456"));
     is_send(&gc.upload_activity(Path::new("u.fit"), Some("fit")));

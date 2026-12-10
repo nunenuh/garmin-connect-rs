@@ -22,6 +22,7 @@ mod ext_write_activity;
 mod ext_write_body;
 pub use ext_write_body::WeightUnit;
 mod ext_write_gear;
+mod ext_write_goal;
 mod ext_write_sleep;
 pub use ext_write_gear::{GearEdit, GearStatus, NewGear};
 mod extensions;

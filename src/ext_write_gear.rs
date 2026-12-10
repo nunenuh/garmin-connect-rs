@@ -33,7 +33,7 @@ fn checked_uuid(method: &'static str, what: &'static str, value: &str) -> Result
 }
 
 /// A sport or gear key: letters and underscores, upper-cased.
-fn sport_key(method: &'static str, what: &'static str, value: &str) -> Result<String> {
+pub(crate) fn sport_key(method: &'static str, what: &'static str, value: &str) -> Result<String> {
     let key = value.trim().to_uppercase();
     if key.is_empty() || !key.chars().all(|c| c.is_ascii_uppercase() || c == '_') {
         return Err(invalid(
