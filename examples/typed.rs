@@ -377,6 +377,107 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         none,
     );
 
+    // account objects (v0.9.0)
+    let gear = gc.get_gear_list_typed().await;
+    let gear_uuid = gear
+        .as_ref()
+        .ok()
+        .and_then(|l| l.first())
+        .and_then(|g| g.uuid.clone());
+    report("get_gear_list", gear, none);
+    if let Some(uuid) = gear_uuid {
+        report("get_gear_stats", gc.get_gear_stats_typed(&uuid).await, none);
+        report(
+            "get_gear_activities",
+            gc.get_gear_activities_typed(&uuid, 0, 5).await,
+            none,
+        );
+    }
+    report(
+        "get_gear_defaults",
+        gc.get_gear_defaults_typed().await,
+        none,
+    );
+    let devices = gc.get_devices_typed().await;
+    let device_id = devices
+        .as_ref()
+        .ok()
+        .and_then(|l| l.first())
+        .and_then(|d| d.device_id.as_ref())
+        .and_then(|n| n.as_u64());
+    report("get_devices", devices, none);
+    if let Some(id) = device_id {
+        report("get_device", gc.get_device_typed(id).await, none);
+        report(
+            "get_device_settings",
+            gc.get_device_settings_typed(id).await,
+            none,
+        );
+        report(
+            "get_device_sync_status",
+            gc.get_device_sync_status_typed(id).await,
+            none,
+        );
+    }
+    report(
+        "get_last_used_device",
+        gc.get_last_used_device_typed().await,
+        none,
+    );
+    report(
+        "get_personal_records",
+        gc.get_personal_records_typed().await,
+        none,
+    );
+    report(
+        "get_earned_badges",
+        gc.get_earned_badges_typed().await,
+        none,
+    );
+    report(
+        "get_available_badges",
+        gc.get_available_badges_typed(true).await,
+        none,
+    );
+    report(
+        "get_available_badge_challenges",
+        gc.get_available_badge_challenges_typed(1, 30).await,
+        none,
+    );
+    report(
+        "get_available_virtual_challenges",
+        gc.get_available_virtual_challenges_typed(1, 30).await,
+        none,
+    );
+    report(
+        "get_calendar_year",
+        gc.get_calendar_year_typed(2026).await,
+        none,
+    );
+    report(
+        "get_calendar_month",
+        gc.get_calendar_month_typed(2026, 11).await,
+        none,
+    );
+    report(
+        "get_calendar_week",
+        gc.get_calendar_week_typed(2026, 11, 5, true).await,
+        none,
+    );
+    report(
+        "get_training_plans",
+        gc.get_training_plans_typed(1, 10).await,
+        none,
+    );
+    report("get_courses", gc.get_courses_typed().await, none);
+    report(
+        "get_menstrual_calendar",
+        gc.get_menstrual_calendar_typed(from, day).await,
+        none,
+    );
+    report("get_food_logs", gc.get_food_logs_typed(day).await, none);
+    report("get_meals", gc.get_meals_typed(day).await, none);
+
     gc.export_token_to_file(&tokens).await?;
     Ok(())
 }

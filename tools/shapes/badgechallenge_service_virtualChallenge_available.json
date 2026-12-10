@@ -1,0 +1,41 @@
+{
+  "list": {
+    "object": {
+      "uuid": "string",
+      "badgeChallengeName": "string",
+      "challengeCategoryId": "number",
+      "badgeChallengeStatusId": "number",
+      "startDate": "null",
+      "endDate": "null",
+      "createDate": "string",
+      "updateDate": "string",
+      "badgeId": "number",
+      "badgeKey": "string",
+      "badgeUuid": "string",
+      "badgePoints": "number",
+      "badgeUnitId": "number",
+      "badgeProgressValue": "null",
+      "badgeEarnedDate": "null",
+      "badgeTargetValue": "number",
+      "badgeTypeIds": {
+        "list": "number"
+      },
+      "userJoined": "bool",
+      "challengeCategoryImageId": "number",
+      "badgePromotionCodeTypePk": "null",
+      "badgePromotionCode": "null",
+      "codeExpirationDate": "null",
+      "redemptionType": "null",
+      "partnerName": "null",
+      "partnerRewardUrl": "null",
+      "limitedCapacity": "bool",
+      "joinDateLocal": "null",
+      "challengeGroupPk": "number",
+      "joinable": "bool",
+      "approximateValue": "number",
+      "urlEmbeddedSupported": "bool",
+      "premium": "bool",
+      "autoChallengeLink": "null"
+    }
+  }
+}

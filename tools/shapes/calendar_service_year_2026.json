@@ -1,0 +1,25 @@
+{
+  "object": {
+    "startDayOfJanuary": "number",
+    "leapYear": "bool",
+    "yearItems": {
+      "list": {
+        "object": {
+          "date": "string",
+          "display": "number"
+        }
+      }
+    },
+    "yearSummaries": {
+      "list": {
+        "object": {
+          "activityTypeId": "number",
+          "numberOfActivities": "number",
+          "totalDistance": "number",
+          "totalDuration": "number",
+          "totalCalories": "number"
+        }
+      }
+    }
+  }
+}

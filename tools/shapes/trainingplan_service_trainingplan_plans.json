@@ -1,0 +1,21 @@
+{
+  "object": {
+    "trainingPlanList": "emptylist",
+    "searchFilter": {
+      "object": {
+        "ownerId": "number",
+        "ownerDisplayName": "null",
+        "trainingLevels": "null",
+        "trainingStatusList": "emptylist",
+        "trainingTypes": "null",
+        "trainingSubTypes": "null",
+        "trainingVersions": "null",
+        "allowedPrivacyList": "null",
+        "locale": "null",
+        "start": "number",
+        "limit": "number",
+        "planKey": "bool"
+      }
+    }
+  }
+}

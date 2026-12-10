@@ -1,0 +1,45 @@
+{
+  "list": {
+    "object": {
+      "badgeId": "number",
+      "badgeKey": "string",
+      "badgeName": "string",
+      "badgeUuid": "string",
+      "badgeCategoryId": "number",
+      "badgeDifficultyId": "number",
+      "badgePoints": "number",
+      "badgeTypeIds": {
+        "list": "number"
+      },
+      "badgeSeriesId": "number",
+      "badgeStartDate": "string",
+      "badgeEndDate": "string",
+      "userProfileId": "number",
+      "fullName": "string",
+      "displayName": "string",
+      "badgeEarnedDate": "null",
+      "badgeEarnedNumber": "number",
+      "premium": "bool",
+      "reprocessable": "bool",
+      "badgeLimitCount": "number",
+      "badgeIsViewed": "bool",
+      "badgeProgressValue": "number",
+      "badgeTargetValue": "number",
+      "badgeUnitId": "number",
+      "badgeAssocTypeId": "number",
+      "badgeAssocType": "string",
+      "badgeAssocDataId": "null",
+      "badgeAssocDataName": "null",
+      "earnedByMe": "bool",
+      "currentPlayerType": "null",
+      "userJoined": "null",
+      "badgeChallengeStatusId": "null",
+      "badgePromotionCodeTypeList": {
+        "list": "null"
+      },
+      "promotionCodeStatus": "null",
+      "createDate": "string",
+      "relatedBadges": "null"
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "object": {
+    "deviceId": "number",
+    "userId": "number",
+    "applicationVersionId": "number",
+    "applicationId": "number",
+    "lastUploadTimestamp": "number",
+    "lastDownloadTimestamp": "number",
+    "deviceStatus": "null"
+  }
+}
