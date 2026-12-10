@@ -185,6 +185,15 @@ fn the_client_and_its_futures_can_cross_threads() {
     is_send(&gc.post("u", None));
     is_send(&gc.put("u", None));
     is_send(&gc.delete("u"));
+    is_send(&gc.get_with_query("u", &[("a", Some("1"))]));
+    is_send(&gc.get_bytes("u"));
+    let part = garmin_connect::http::FilePart {
+        field: "userfile",
+        filename: "a.fit",
+        content_type: "application/octet-stream",
+        bytes: b"x",
+    };
+    is_send(&gc.post_multipart("u", &part));
     is_send(&gc.load_token_by_file(dir));
     is_send(&gc.export_token_to_file(dir));
     is_send(&gc.export_token());
@@ -202,4 +211,53 @@ fn default_domain_and_timeouts() {
 fn debug_output_never_shows_the_password() {
     let c = Credentials::new("u@example.com", "s3cret");
     assert!(!format!("{c:?}").contains("s3cret"));
+}
+
+#[tokio::test]
+async fn the_request_options_are_on_the_facade() {
+    let server = fake_garmin().await;
+    Mock::given(path("/q"))
+        .respond_with(ResponseTemplate::new(200).set_body_json(json!({"ok": 1})))
+        .mount(&server)
+        .await;
+    Mock::given(path("/bin"))
+        .respond_with(ResponseTemplate::new(200).set_body_raw(vec![0u8, 255], "application/zip"))
+        .mount(&server)
+        .await;
+    Mock::given(method("POST"))
+        .and(path("/up"))
+        .respond_with(ResponseTemplate::new(200).set_body_json(json!({"up": 1})))
+        .mount(&server)
+        .await;
+    let gc = gc(&server);
+    gc.login().await.unwrap();
+    let base = server.uri();
+    let q = gc
+        .get_with_query(&format!("{base}/q"), &[("a", Some("b c")), ("n", None)])
+        .await
+        .unwrap();
+    assert_eq!(q, json!({"ok": 1}));
+    assert_eq!(
+        gc.get_bytes(&format!("{base}/bin")).await.unwrap(),
+        vec![0u8, 255]
+    );
+    let part = garmin_connect::http::FilePart {
+        field: "userfile",
+        filename: "a.fit",
+        content_type: "application/octet-stream",
+        bytes: b"x",
+    };
+    assert_eq!(
+        gc.post_multipart(&format!("{base}/up"), &part)
+            .await
+            .unwrap(),
+        json!({"up": 1})
+    );
+    let reqs = server.received_requests().await.unwrap();
+    let q = reqs.iter().find(|r| r.url.path() == "/q").unwrap();
+    assert_eq!(q.url.query(), Some("a=b+c"));
+    assert!(reqs
+        .iter()
+        .filter(|r| ["/q", "/bin", "/up"].contains(&r.url.path()))
+        .all(|r| r.headers.get("authorization").unwrap() == "Bearer AT1"));
 }

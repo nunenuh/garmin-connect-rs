@@ -18,4 +18,5 @@ pub mod token;
 mod urls;
 
 pub use error::{Error, Result};
+pub use http::FilePart;
 pub use urls::Urls;
