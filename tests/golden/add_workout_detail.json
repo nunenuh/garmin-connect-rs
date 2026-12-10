@@ -1,0 +1,62 @@
+{
+  "scenario": "add_workout_detail",
+  "versions": {
+    "garmin-connect": "1.6.2",
+    "axios": "1.18.1",
+    "form-data": "4.0.6",
+    "oauth-1.0a": "2.2.6",
+    "qs": "6.15.3",
+    "luxon": "3.7.2"
+  },
+  "frozen_now_ms": 1765324800000,
+  "tz": "UTC",
+  "result": {
+    "workoutId": 9003,
+    "workoutName": "created"
+  },
+  "requests": [
+    {
+      "method": "POST",
+      "url": "https://connectapi.garmin.com/workout-service/workout",
+      "host": "connectapi.garmin.com",
+      "path": "/workout-service/workout",
+      "query": [],
+      "headers": [
+        [
+          "Accept",
+          "application/json, text/plain, */*"
+        ],
+        [
+          "Content-Type",
+          "application/json"
+        ],
+        [
+          "Authorization",
+          "Bearer AT1"
+        ],
+        [
+          "User-Agent",
+          "axios/1.18.1"
+        ],
+        [
+          "Content-Length",
+          "228"
+        ],
+        [
+          "Accept-Encoding",
+          "gzip, compress, deflate, br"
+        ],
+        [
+          "Host",
+          "connectapi.garmin.com"
+        ],
+        [
+          "Connection",
+          "keep-alive"
+        ]
+      ],
+      "body_utf8": "{\"workoutName\":\"Hills\",\"sportType\":{\"sportTypeId\":1,\"sportTypeKey\":\"running\"},\"workoutSegments\":[{\"workoutSteps\":[{\"endConditionValue\":3,\"targetValueOne\":1.5,\"workoutId\":8}]}],\"description\":\"Added by garmin-connect for Node.js\"}",
+      "body_base64": "eyJ3b3Jrb3V0TmFtZSI6IkhpbGxzIiwic3BvcnRUeXBlIjp7InNwb3J0VHlwZUlkIjoxLCJzcG9ydFR5cGVLZXkiOiJydW5uaW5nIn0sIndvcmtvdXRTZWdtZW50cyI6W3sid29ya291dFN0ZXBzIjpbeyJlbmRDb25kaXRpb25WYWx1ZSI6MywidGFyZ2V0VmFsdWVPbmUiOjEuNSwid29ya291dElkIjo4fV19XSwiZGVzY3JpcHRpb24iOiJBZGRlZCBieSBnYXJtaW4tY29ubmVjdCBmb3IgTm9kZS5qcyJ9"
+    }
+  ]
+}

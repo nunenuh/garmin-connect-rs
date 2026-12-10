@@ -1,0 +1,62 @@
+{
+  "scenario": "add_running_workout_negative_tie",
+  "versions": {
+    "garmin-connect": "1.6.2",
+    "axios": "1.18.1",
+    "form-data": "4.0.6",
+    "oauth-1.0a": "2.2.6",
+    "qs": "6.15.3",
+    "luxon": "3.7.2"
+  },
+  "frozen_now_ms": 1765324800000,
+  "tz": "UTC",
+  "result": {
+    "workoutId": 9003,
+    "workoutName": "created"
+  },
+  "requests": [
+    {
+      "method": "POST",
+      "url": "https://connectapi.garmin.com/workout-service/workout",
+      "host": "connectapi.garmin.com",
+      "path": "/workout-service/workout",
+      "query": [],
+      "headers": [
+        [
+          "Accept",
+          "application/json, text/plain, */*"
+        ],
+        [
+          "Content-Type",
+          "application/json"
+        ],
+        [
+          "Authorization",
+          "Bearer AT1"
+        ],
+        [
+          "User-Agent",
+          "axios/1.18.1"
+        ],
+        [
+          "Content-Length",
+          "683"
+        ],
+        [
+          "Accept-Encoding",
+          "gzip, compress, deflate, br"
+        ],
+        [
+          "Host",
+          "connectapi.garmin.com"
+        ],
+        [
+          "Connection",
+          "keep-alive"
+        ]
+      ],
+      "body_utf8": "{\"description\":\"x\",\"sportType\":{\"sportTypeId\":1,\"sportTypeKey\":\"running\"},\"workoutName\":\"Back\",\"workoutSegments\":[{\"segmentOrder\":1,\"sportType\":{\"sportTypeId\":1,\"sportTypeKey\":\"running\"},\"workoutSteps\":[{\"type\":\"ExecutableStepDTO\",\"stepId\":null,\"stepOrder\":1,\"childStepId\":null,\"description\":null,\"stepType\":{\"stepTypeId\":3,\"stepTypeKey\":\"interval\"},\"endCondition\":{\"conditionTypeKey\":\"distance\",\"conditionTypeId\":3},\"preferredEndConditionUnit\":{\"unitKey\":\"kilometer\"},\"endConditionValue\":-2,\"endConditionCompare\":null,\"endConditionZone\":null,\"targetType\":{\"workoutTargetTypeId\":1,\"workoutTargetTypeKey\":\"no.target\"},\"targetValueOne\":null,\"targetValueTwo\":null,\"zoneNumber\":null}]}]}",
+      "body_base64": "eyJkZXNjcmlwdGlvbiI6IngiLCJzcG9ydFR5cGUiOnsic3BvcnRUeXBlSWQiOjEsInNwb3J0VHlwZUtleSI6InJ1bm5pbmcifSwid29ya291dE5hbWUiOiJCYWNrIiwid29ya291dFNlZ21lbnRzIjpbeyJzZWdtZW50T3JkZXIiOjEsInNwb3J0VHlwZSI6eyJzcG9ydFR5cGVJZCI6MSwic3BvcnRUeXBlS2V5IjoicnVubmluZyJ9LCJ3b3Jrb3V0U3RlcHMiOlt7InR5cGUiOiJFeGVjdXRhYmxlU3RlcERUTyIsInN0ZXBJZCI6bnVsbCwic3RlcE9yZGVyIjoxLCJjaGlsZFN0ZXBJZCI6bnVsbCwiZGVzY3JpcHRpb24iOm51bGwsInN0ZXBUeXBlIjp7InN0ZXBUeXBlSWQiOjMsInN0ZXBUeXBlS2V5IjoiaW50ZXJ2YWwifSwiZW5kQ29uZGl0aW9uIjp7ImNvbmRpdGlvblR5cGVLZXkiOiJkaXN0YW5jZSIsImNvbmRpdGlvblR5cGVJZCI6M30sInByZWZlcnJlZEVuZENvbmRpdGlvblVuaXQiOnsidW5pdEtleSI6ImtpbG9tZXRlciJ9LCJlbmRDb25kaXRpb25WYWx1ZSI6LTIsImVuZENvbmRpdGlvbkNvbXBhcmUiOm51bGwsImVuZENvbmRpdGlvblpvbmUiOm51bGwsInRhcmdldFR5cGUiOnsid29ya291dFRhcmdldFR5cGVJZCI6MSwid29ya291dFRhcmdldFR5cGVLZXkiOiJuby50YXJnZXQifSwidGFyZ2V0VmFsdWVPbmUiOm51bGwsInRhcmdldFZhbHVlVHdvIjpudWxsLCJ6b25lTnVtYmVyIjpudWxsfV19XX0="
+    }
+  ]
+}

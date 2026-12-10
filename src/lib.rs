@@ -17,7 +17,9 @@ pub mod oauth1;
 pub mod sso;
 pub mod token;
 mod urls;
+mod workout;
 
 pub use error::{Error, Result};
 pub use http::FilePart;
 pub use urls::Urls;
+pub use workout::{Running, Workout};

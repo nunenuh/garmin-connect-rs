@@ -1,0 +1,62 @@
+{
+  "scenario": "add_running_workout_zero_distance",
+  "versions": {
+    "garmin-connect": "1.6.2",
+    "axios": "1.18.1",
+    "form-data": "4.0.6",
+    "oauth-1.0a": "2.2.6",
+    "qs": "6.15.3",
+    "luxon": "3.7.2"
+  },
+  "frozen_now_ms": 1765324800000,
+  "tz": "UTC",
+  "result": {
+    "workoutId": 9003,
+    "workoutName": "created"
+  },
+  "requests": [
+    {
+      "method": "POST",
+      "url": "https://connectapi.garmin.com/workout-service/workout",
+      "host": "connectapi.garmin.com",
+      "path": "/workout-service/workout",
+      "query": [],
+      "headers": [
+        [
+          "Accept",
+          "application/json, text/plain, */*"
+        ],
+        [
+          "Content-Type",
+          "application/json"
+        ],
+        [
+          "Authorization",
+          "Bearer AT1"
+        ],
+        [
+          "User-Agent",
+          "axios/1.18.1"
+        ],
+        [
+          "Content-Length",
+          "746"
+        ],
+        [
+          "Accept-Encoding",
+          "gzip, compress, deflate, br"
+        ],
+        [
+          "Host",
+          "connectapi.garmin.com"
+        ],
+        [
+          "Connection",
+          "keep-alive"
+        ]
+      ],
+      "body_utf8": "{\"data\":{\"description\":\"none\",\"sportType\":{\"sportTypeId\":1,\"sportTypeKey\":\"running\"},\"workoutName\":\"Zero\",\"workoutSegments\":[{\"segmentOrder\":1,\"sportType\":{\"sportTypeId\":1,\"sportTypeKey\":\"running\"},\"workoutSteps\":[{\"type\":\"ExecutableStepDTO\",\"stepId\":null,\"stepOrder\":1,\"childStepId\":null,\"description\":null,\"stepType\":{\"stepTypeId\":3,\"stepTypeKey\":\"interval\"},\"endCondition\":{\"conditionTypeKey\":\"distance\",\"conditionTypeId\":3},\"preferredEndConditionUnit\":{\"unitKey\":\"kilometer\"},\"endConditionValue\":0,\"endConditionCompare\":null,\"endConditionZone\":null,\"targetType\":{\"workoutTargetTypeId\":1,\"workoutTargetTypeKey\":\"no.target\"},\"targetValueOne\":null,\"targetValueTwo\":null,\"zoneNumber\":null}]}]},\"description\":\"Added by garmin-connect for Node.js\"}",
+      "body_base64": "eyJkYXRhIjp7ImRlc2NyaXB0aW9uIjoibm9uZSIsInNwb3J0VHlwZSI6eyJzcG9ydFR5cGVJZCI6MSwic3BvcnRUeXBlS2V5IjoicnVubmluZyJ9LCJ3b3Jrb3V0TmFtZSI6Ilplcm8iLCJ3b3Jrb3V0U2VnbWVudHMiOlt7InNlZ21lbnRPcmRlciI6MSwic3BvcnRUeXBlIjp7InNwb3J0VHlwZUlkIjoxLCJzcG9ydFR5cGVLZXkiOiJydW5uaW5nIn0sIndvcmtvdXRTdGVwcyI6W3sidHlwZSI6IkV4ZWN1dGFibGVTdGVwRFRPIiwic3RlcElkIjpudWxsLCJzdGVwT3JkZXIiOjEsImNoaWxkU3RlcElkIjpudWxsLCJkZXNjcmlwdGlvbiI6bnVsbCwic3RlcFR5cGUiOnsic3RlcFR5cGVJZCI6Mywic3RlcFR5cGVLZXkiOiJpbnRlcnZhbCJ9LCJlbmRDb25kaXRpb24iOnsiY29uZGl0aW9uVHlwZUtleSI6ImRpc3RhbmNlIiwiY29uZGl0aW9uVHlwZUlkIjozfSwicHJlZmVycmVkRW5kQ29uZGl0aW9uVW5pdCI6eyJ1bml0S2V5Ijoia2lsb21ldGVyIn0sImVuZENvbmRpdGlvblZhbHVlIjowLCJlbmRDb25kaXRpb25Db21wYXJlIjpudWxsLCJlbmRDb25kaXRpb25ab25lIjpudWxsLCJ0YXJnZXRUeXBlIjp7IndvcmtvdXRUYXJnZXRUeXBlSWQiOjEsIndvcmtvdXRUYXJnZXRUeXBlS2V5Ijoibm8udGFyZ2V0In0sInRhcmdldFZhbHVlT25lIjpudWxsLCJ0YXJnZXRWYWx1ZVR3byI6bnVsbCwiem9uZU51bWJlciI6bnVsbH1dfV19LCJkZXNjcmlwdGlvbiI6IkFkZGVkIGJ5IGdhcm1pbi1jb25uZWN0IGZvciBOb2RlLmpzIn0="
+    }
+  ]
+}
