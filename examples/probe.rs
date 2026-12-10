@@ -270,6 +270,60 @@ const CANDIDATES: &[(&str, &str)] = &[
     ("account", "/badge-service/badge/earned"),
     ("account", "/goal-service/goal/goals"),
     ("account", "/calendar-service/year/2026"),
+    // v0.9.0 leads (python-garminconnect, garth): gear
+    ("gear", "/gear-service/gear/filterGear?userProfilePk={profileId}"),
+    ("gear", "/gear-service/gear/stats/{gearUuid}"),
+    ("gear", "/gear-service/gear/user/{profileId}/activityTypes"),
+    ("gear", "/gear-service/gear/activities/{gearUuid}/gear?start=0&limit=5"),
+    ("gear", "/gear-service/gear/activities/{gearUuid}?start=0&limit=5"),
+    ("gear", "/activitylist-service/activities/{gearUuid}/gear?start=0&limit=5"),
+    ("gear", "/gear-service/gear/user/{profileId}/gear/default"),
+    ("gear", "/gear-service/gear/{gearUuid}"),
+    // devices
+    ("devices", "/device-service/deviceregistration/devices"),
+    ("devices", "/device-service/deviceservice/device-info/settings/{deviceId}"),
+    ("devices", "/device-service/deviceservice/mylastused"),
+    ("devices", "/web-gateway/device-info/primary-training-device"),
+    ("devices", "/device-service/devicelist/solar/{deviceId}?singleDayView=true&startDate={date}&endDate={date}"),
+    ("devices", "/device-service/sensors/{deviceId}"),
+    ("devices", "/device-service/deviceservice/user-device/{deviceId}"),
+    // personal records and badges
+    ("records", "/personalrecord-service/personalrecord/prs/{displayName}"),
+    ("records", "/personalrecord-service/personalrecord/prs/{displayName}?type=1"),
+    ("badges", "/badge-service/badge/earned"),
+    ("badges", "/badge-service/badge/available?showExclusiveBadge=true"),
+    ("badges", "/badgechallenge-service/badgeChallenge/available?start=1&limit=30"),
+    ("badges", "/badgechallenge-service/badgeChallenge/non-completed?start=1&limit=30"),
+    ("badges", "/badgechallenge-service/badgeChallenge/completed?start=1&limit=30"),
+    ("badges", "/adhocchallenge-service/adHocChallenge/historical"),
+    ("badges", "/adhocchallenge-service/adHocChallenge/available"),
+    ("badges", "/badgechallenge-service/virtualChallenge/inProgress?start=1&limit=30"),
+    ("badges", "/badgechallenge-service/virtualChallenge/available?start=1&limit=30"),
+    // goals
+    ("goals", "/goal-service/goal/goals?status=active"),
+    ("goals", "/goal-service/goal/goals?status=future"),
+    ("goals", "/goal-service/goal/goals?status=past"),
+    ("goals", "/goal-service/goal/goals?status=active&start=1&limit=30&sortOrder=asc"),
+    // calendar, schedule, plans, courses
+    ("calendar", "/calendar-service/year/2026"),
+    ("calendar", "/calendar-service/year/2026/month/10"),
+    ("calendar", "/calendar-service/year/2026/month/11/day/5/start/1"),
+    ("calendar", "/workout-service/schedule/{start}"),
+    ("calendar", "/trainingplan-service/trainingplan/plans"),
+    ("calendar", "/trainingplan-service/trainingplan/plans?limit=10"),
+    ("calendar", "/trainingplan-service/trainingplan/phased/1"),
+    ("calendar", "/course-service/course"),
+    ("calendar", "/course-service/course/owner/{displayName}"),
+    ("calendar", "/web-gateway/course/owner/"),
+    ("calendar", "/web-gateway/course/favorites"),
+    // menstrual, pregnancy
+    ("menstrual", "/periodichealth-service/menstrualcycle/dayview/{date}"),
+    ("menstrual", "/periodichealth-service/menstrualcycle/calendar/{start}/{date}"),
+    ("menstrual", "/periodichealth-service/menstrualcycle/pregnancysnapshot"),
+    // nutrition
+    ("nutrition", "/nutrition-service/food/logs/{date}"),
+    ("nutrition", "/nutrition-service/settings/{date}"),
+    ("nutrition", "/nutrition-service/meals/{date}"),
 ];
 
 /// The shape of a value: kinds and key names, never values.
@@ -340,6 +394,8 @@ fn slug(template: &str) -> String {
         .replace("{activityId}", "activity")
         .replace("{gpsActivityId}", "gps")
         .replace("{strengthActivityId}", "strength")
+        .replace("{gearUuid}", "gear")
+        .replace("{deviceId}", "device")
         .replace("{start}", "start")
         .replace(|c: char| !c.is_ascii_alphanumeric(), "_")
 }
@@ -415,6 +471,31 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let gps_id = pick(&|a| !a["startLatitude"].is_null());
     let strength_id = pick(&|a| a["activityType"]["typeKey"] == "strength_training");
 
+    // ids for the account-object paths: the first gear and the first device, when there is one
+    let first = |v: Result<Value, garmin_connect::Error>, keys: &[&str]| {
+        v.ok()
+            .and_then(|l| l.as_array().and_then(|a| a.first().cloned()))
+            .and_then(|o| keys.iter().find_map(|k| o.get(*k).cloned()))
+            .map(|x| {
+                x.as_str()
+                    .map(str::to_owned)
+                    .unwrap_or_else(|| x.to_string())
+            })
+            .unwrap_or_default()
+    };
+    let gear_uuid = first(
+        gc.get(&format!(
+            "https://connectapi.garmin.com/gear-service/gear/filterGear?userProfilePk={profile_id}"
+        ))
+        .await,
+        &["uuid", "gearUUID"],
+    );
+    let device_id = first(
+        gc.get("https://connectapi.garmin.com/device-service/deviceregistration/devices")
+            .await,
+        &["deviceId"],
+    );
+
     let mut written = std::collections::HashSet::new();
     let base = "https://connectapi.garmin.com";
     for (group, template) in CANDIDATES {
@@ -429,12 +510,16 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
             .replace("{profileId}", &profile_id)
             .replace("{gpsActivityId}", &gps_id)
             .replace("{strengthActivityId}", &strength_id)
+            .replace("{gearUuid}", &gear_uuid)
+            .replace("{deviceId}", &device_id)
             .replace("{activityId}", &activity_id);
         let missing = (template.contains("{displayName}") && display_name.is_empty())
             || (template.contains("{profileId}") && profile_id.is_empty())
             || (template.contains("{activityId}") && activity_id.is_empty())
             || (template.contains("{gpsActivityId}") && gps_id.is_empty())
-            || (template.contains("{strengthActivityId}") && strength_id.is_empty());
+            || (template.contains("{strengthActivityId}") && strength_id.is_empty())
+            || (template.contains("{gearUuid}") && gear_uuid.is_empty())
+            || (template.contains("{deviceId}") && device_id.is_empty());
         if missing {
             println!("{group:9} SKIP  {template}");
             continue;
