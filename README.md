@@ -219,6 +219,9 @@ rejected before any request.
 | `set_gear_default(activity_type, uuid, bool)` / `add_gear_to_activity(uuid, id)` / `remove_gear_from_activity(uuid, id)` | default gear per activity type (the older call: it takes the undashed uuid of `get_gear_list` and does not find gear made through v2), and link or unlink gear and an activity |
 | `add_weigh_in(weight, WeightUnit, when, time_zone)` / `delete_weigh_in(sample_pk, date)` | add a weigh-in in kilograms or pounds (`when` is an instant, `None` is now; `time_zone` an IANA name, because the body has the local wall clock, the GMT one and the local day), and delete one. Body composition is a FIT file upload in python-garminconnect and is not added |
 | `set_blood_pressure(systolic, diastolic, pulse, when, time_zone, notes)` / `update_blood_pressure(&measurement, notes)` / `delete_blood_pressure(version, date)` | add a reading (70 to 260, 40 to 150, pulse 20 to 250), change a reading's note (Garmin keeps only the note), delete a reading by its `version` |
+| `set_sleep_note(date, note)` / `delete_sleep_note(date)` | the note on a day's sleep |
+| `add_nap(start, end, time_zone)` / `set_nap_window(date, current_start, start, end, time_zone)` / `delete_nap(date, nap_start)` | naps (5 minutes to 3 hours, whole seconds; Garmin takes only a nap that ends today in the profile's zone and refuses overlaps) |
+| `set_sleep_window(start, end, time_zone)` / `create_sleep_window(start, end, time_zone)` | change when a night started and ended (it reads the night, replaces its four timestamps and sends the whole record back), or add a night to a day that has none (it reads the day first and refuses to replace a night). The day is the end's day in `time_zone`, which must be the profile's. A night cannot be deleted |
 
 ## Roadmap
 
