@@ -1,0 +1,24 @@
+{
+  "list": {
+    "object": {
+      "gearPk": "number",
+      "uuid": "string",
+      "userProfilePk": "number",
+      "gearMakeName": "string",
+      "gearModelName": "string",
+      "gearTypeName": "string",
+      "gearStatusName": "string",
+      "displayName": "string",
+      "customMakeModel": "string",
+      "imageNameLarge": "null",
+      "imageNameMedium": "null",
+      "imageNameSmall": "null",
+      "dateBegin": "string",
+      "dateEnd": "null",
+      "maximumMeters": "number",
+      "notified": "bool",
+      "createDate": "string",
+      "updateDate": "string"
+    }
+  }
+}

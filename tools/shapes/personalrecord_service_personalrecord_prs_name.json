@@ -1,0 +1,23 @@
+{
+  "list": {
+    "object": {
+      "id": "number",
+      "typeId": "number",
+      "status": "string",
+      "activityId": "number",
+      "activityName": "string",
+      "activityType": "string",
+      "activityStartDateTimeInGMT": "number",
+      "actStartDateTimeInGMTFormatted": "string",
+      "activityStartDateTimeLocal": "number",
+      "activityStartDateTimeLocalFormatted": "string",
+      "value": "number",
+      "prStartTimeGmt": "number",
+      "prStartTimeGmtFormatted": "string",
+      "prStartTimeLocal": "number",
+      "prStartTimeLocalFormatted": "string",
+      "prTypeLabelKey": "null",
+      "poolLengthUnit": "null"
+    }
+  }
+}

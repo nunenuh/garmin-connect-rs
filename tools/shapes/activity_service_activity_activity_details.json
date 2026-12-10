@@ -1,0 +1,36 @@
+{
+  "object": {
+    "activityId": "number",
+    "measurementCount": "number",
+    "metricsCount": "number",
+    "totalMetricsCount": "number",
+    "metricDescriptors": {
+      "list": {
+        "object": {
+          "metricsIndex": "number",
+          "key": "string",
+          "unit": {
+            "object": {
+              "id": "number",
+              "key": "string",
+              "factor": "number"
+            }
+          }
+        }
+      }
+    },
+    "activityDetailMetrics": {
+      "list": {
+        "object": {
+          "metrics": {
+            "list": "number"
+          }
+        }
+      }
+    },
+    "geoPolylineDTO": "null",
+    "heartRateDTOs": "null",
+    "pendingData": "null",
+    "detailsAvailable": "bool"
+  }
+}
