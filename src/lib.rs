@@ -6,6 +6,9 @@
 
 pub mod auth;
 mod client;
+pub use client::{
+    Builder, Credentials, GarminConnect, DEFAULT_REFRESH_DEADLINE, DEFAULT_REQUEST_TIMEOUT,
+};
 pub mod clock;
 mod error;
 pub mod http;

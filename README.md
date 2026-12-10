@@ -9,8 +9,7 @@ A Rust client for Garmin Connect, ported from the JavaScript library
 
 ## Status
 
-Work in progress — nothing is released yet. Progress is tracked in this repo's
-issues; the first release (`v0.1.0`) covers:
+`v0.1.0` is the first release (git tag only; not on crates.io). It covers:
 
 - SSO login with username + password (no MFA, same as the original)
 - OAuth1 → OAuth2 token exchange and refresh
@@ -18,11 +17,58 @@ issues; the first release (`v0.1.0`) covers:
   files the JavaScript library writes, so existing sessions keep working
 - `get_user_profile` and authenticated `get` / `post` / `put` / `delete`
 
+## Usage
+
+```toml
+[dependencies]
+garmin-connect = { git = "https://github.com/nunenuh/garmin-connect-rs", tag = "v0.1.0" }
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+```
+
+```rust,no_run
+use garmin_connect::{Credentials, GarminConnect};
+
+#[tokio::main]
+async fn main() -> garmin_connect::Result<()> {
+    let gc = GarminConnect::new(Credentials::new("me@example.com", "secret"), "garmin.com")?;
+
+    // Reuse saved tokens (also the files the JavaScript library writes), else log in.
+    if gc.load_token_by_file("tokens".as_ref()).await.is_err() {
+        gc.login().await?;
+    }
+    let profile = gc.get_user_profile().await?;
+    println!("{}", profile["displayName"]);
+
+    // Save again: a request may have refreshed the OAuth2 token.
+    gc.export_token_to_file("tokens".as_ref()).await?;
+    Ok(())
+}
+```
+
+| JavaScript | Rust |
+|---|---|
+| `new GarminConnect({username, password}, domain)` | `GarminConnect::new(Credentials::new(u, p), domain)` |
+| `login()` / `login(u, p)` | `login()` / `login_with(u, p)` |
+| `exportTokenToFile(dir)` / `loadTokenByFile(dir)` | `export_token_to_file(dir)` / `load_token_by_file(dir)` |
+| `exportToken()` / `loadToken(o1, o2)` | `export_token()` / `load_token(o1, o2)` |
+| `getUserProfile()` | `get_user_profile()` |
+| `get` / `post` / `put` / `delete` | same names; bodies are `serde_json::Value` |
+
+`GarminConnect::builder(credentials)` sets the request timeout (default 45 s), the
+refresh deadline (default 90 s), other hosts, or a fixed clock for tests.
+`examples/login.rs` is a runnable version that reads `GARMIN_EMAIL`,
+`GARMIN_PASSWORD` and `GARMIN_TOKEN_DIR`.
+
 ## Differences from the JavaScript library (on purpose)
 
 - No process-wide "refresh in progress" flag: a failed token refresh returns an
   error instead of leaving later requests waiting forever.
-- Every request has a timeout.
+- A failed refresh keeps the old token; only one refresh runs per client, and
+  requests waiting on it get its new token or its error.
+- Every request has a timeout, and each refresh has a deadline.
+- Token files are written with mode `0600`.
+- A 401 when no token is loaded is an error (`not logged in`), not `undefined`.
+- `Accept-Encoding` leaves out the obsolete `compress`.
 
 ## How it is built
 

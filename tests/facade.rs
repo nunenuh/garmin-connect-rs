@@ -1,0 +1,178 @@
+//! The public facade, ported from `dist/garmin/GarminConnect.js` (garmin-connect 1.6.2),
+//! exercised the way vert's `backend/src/infra/garmin/garmin.ts` uses the original.
+
+mod common;
+
+use chrono::FixedOffset;
+use garmin_connect::clock::Clock;
+use garmin_connect::{Credentials, GarminConnect};
+use serde_json::{json, Value};
+use std::path::Path;
+use std::sync::Arc;
+use wiremock::matchers::{header, method, path};
+use wiremock::{Mock, MockServer, ResponseTemplate};
+
+struct FixedClock;
+impl Clock for FixedClock {
+    fn nonce(&self) -> String {
+        "nonceABCDEFGHIJKLMNOPQRSTUVWXYZ0".into()
+    }
+    fn timestamp(&self) -> u64 {
+        1765324800
+    }
+    fn now_ms(&self) -> i64 {
+        1765324800000
+    }
+    fn offset_at(&self, _ms: i64) -> FixedOffset {
+        FixedOffset::east_opt(0).unwrap()
+    }
+}
+
+fn golden(name: &str) -> Value {
+    let p = format!("{}/tests/golden/{name}.json", env!("CARGO_MANIFEST_DIR"));
+    serde_json::from_str(&std::fs::read_to_string(p).unwrap()).unwrap()
+}
+
+async fn fake_garmin() -> MockServer {
+    let s = common::fake_garmin().await;
+    let html = |b: &str| ResponseTemplate::new(200).set_body_raw(b.to_owned(), "text/html");
+    Mock::given(path("/oauth_consumer.json"))
+        .respond_with(
+            ResponseTemplate::new(200)
+                .set_body_json(json!({"consumer_key": "CK", "consumer_secret": "CS"})),
+        )
+        .mount(&s)
+        .await;
+    Mock::given(path("/sso/embed"))
+        .respond_with(html("<html>embed</html>"))
+        .mount(&s)
+        .await;
+    Mock::given(method("GET"))
+        .and(path("/sso/signin"))
+        .respond_with(html(
+            r#"<input type="hidden" name="_csrf" value="CSRF123" />"#,
+        ))
+        .mount(&s)
+        .await;
+    Mock::given(method("POST"))
+        .and(path("/sso/signin"))
+        .respond_with(html(r#"embed?ticket=ST-TICKET-1""#))
+        .mount(&s)
+        .await;
+    Mock::given(path("/oauth-service/oauth/preauthorized"))
+        .respond_with(
+            ResponseTemplate::new(200)
+                .set_body_raw("oauth_token=OT1&oauth_token_secret=OS1", "text/plain"),
+        )
+        .mount(&s)
+        .await;
+    Mock::given(path("/oauth-service/oauth/exchange/user/2.0"))
+        .respond_with(ResponseTemplate::new(200).set_body_json(json!({
+            "scope": "x", "jti": "j", "access_token": "AT1", "token_type": "Bearer",
+            "refresh_token": "RT1", "expires_in": 3600, "refresh_token_expires_in": 7200
+        })))
+        .mount(&s)
+        .await;
+    Mock::given(path("/userprofile-service/socialProfile"))
+        .and(header("authorization", "Bearer AT1"))
+        .respond_with(
+            ResponseTemplate::new(200)
+                .set_body_json(json!({"displayName": "test-display", "profileId": 42})),
+        )
+        .mount(&s)
+        .await;
+    s
+}
+
+fn gc(server: &MockServer) -> GarminConnect {
+    GarminConnect::builder(Credentials::new(
+        "test-user@example.com",
+        "test-pass word&+",
+    ))
+    .base_urls(
+        &server.uri(),
+        &server.uri(),
+        "https://connect.garmin.com/modern",
+    )
+    .oauth_consumer_url(&format!("{}/oauth_consumer.json", server.uri()))
+    .clock(Arc::new(FixedClock))
+    .build()
+    .unwrap()
+}
+
+#[tokio::test]
+async fn login_gives_the_same_tokens_as_the_original() {
+    let server = fake_garmin().await;
+    let gc = gc(&server);
+    gc.login().await.unwrap();
+    let (o1, o2) = gc.export_token().await.unwrap();
+    let g = golden("login_ok");
+    assert_eq!(serde_json::to_value(&o1).unwrap(), g["result"]["oauth1"]);
+    assert_eq!(
+        serde_json::to_string(&o2).unwrap(),
+        serde_json::to_string(&g["result"]["oauth2"]).unwrap()
+    );
+}
+
+#[tokio::test]
+async fn vert_flow_load_files_then_profile_then_write_back() {
+    let server = fake_garmin().await;
+    let gc = gc(&server);
+    let dir = tempfile::tempdir().unwrap();
+    let golden_dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/golden/export_token_files");
+    for f in ["oauth1_token.json", "oauth2_token.json"] {
+        std::fs::copy(golden_dir.join(f), dir.path().join(f)).unwrap();
+    }
+    gc.load_token_by_file(dir.path()).await.unwrap();
+    let profile = gc.get_user_profile().await.unwrap();
+    assert_eq!(profile, golden("get_profile")["result"]);
+    let reqs = server.received_requests().await.unwrap();
+    let g = golden("get_profile");
+    assert_eq!(reqs.len(), 1);
+    assert_eq!(reqs[0].url.path(), g["requests"][0]["path"]);
+    gc.export_token_to_file(dir.path()).await.unwrap();
+    for f in ["oauth1_token.json", "oauth2_token.json"] {
+        assert_eq!(
+            std::fs::read_to_string(dir.path().join(f)).unwrap(),
+            std::fs::read_to_string(golden_dir.join(f)).unwrap(),
+            "{f}"
+        );
+    }
+}
+
+#[tokio::test]
+async fn export_token_without_login_has_the_original_error() {
+    let server = fake_garmin().await;
+    let err = gc(&server).export_token().await.unwrap_err();
+    assert_eq!(err.to_string(), "exportToken: Token not found");
+}
+
+#[tokio::test]
+async fn login_with_replaces_the_stored_credentials_like_the_original() {
+    let server = fake_garmin().await;
+    let mut gc = gc(&server);
+    gc.login_with("other@example.com", "pw").await.unwrap();
+    let post = server
+        .received_requests()
+        .await
+        .unwrap()
+        .into_iter()
+        .find(|r| r.method.as_str() == "POST" && r.url.path() == "/sso/signin")
+        .unwrap();
+    assert!(String::from_utf8_lossy(&post.body).contains("other@example.com"));
+    assert_eq!(gc.credentials().username, "other@example.com");
+}
+
+#[test]
+fn default_domain_and_timeouts() {
+    let gc = GarminConnect::new(Credentials::new("u", "p"), "garmin.com").unwrap();
+    assert_eq!(gc.urls().signin_url(), "https://sso.garmin.com/sso/signin");
+    assert_eq!(gc.request_timeout(), std::time::Duration::from_secs(45));
+    assert_eq!(gc.refresh_deadline(), std::time::Duration::from_secs(90));
+}
+
+#[test]
+fn debug_output_never_shows_the_password() {
+    let c = Credentials::new("u@example.com", "s3cret");
+    assert!(!format!("{c:?}").contains("s3cret"));
+}
