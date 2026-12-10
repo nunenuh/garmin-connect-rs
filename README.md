@@ -11,7 +11,7 @@ A Rust client for Garmin Connect, ported from the JavaScript library
 
 ## Status
 
-`v0.4.x` (on crates.io) is a **full port**: every member of the JavaScript
+`v0.5.x` is a **full port** (v0.4.1 is on crates.io): every member of the JavaScript
 library's `GarminConnect` class has a Rust counterpart (33 of 33; a test reads the list from the
 pinned library and fails if one is missing). It covers:
 
@@ -27,6 +27,8 @@ pinned library and fails if one is missing). It covers:
 - request options: query parameters, raw bytes and multipart uploads
 - typed responses: `*_typed` methods that return structs generated from the original's
   TypeScript declarations (see "Typed responses")
+- extensions beyond the original: health and training metrics reads, 22 of them, with typed forms
+  for 20 (see "Extensions")
 
 How far each part is checked: every request is compared with golden captures of the real
 JavaScript library (garmin-connect 1.6.2) against a fake server, and the reads were also run
@@ -98,7 +100,9 @@ path of a mismatch). Neither writes anything.
 
 These have no counterpart in the original, so they are not part of the parity table above. Each
 path was confirmed against a real account (`docs/endpoints.md`, found with `examples/probe.rs`).
-They return a `serde_json::Value`; errors read `Error in <method>: <message>`.
+They return a `serde_json::Value`; errors read `Error in <method>: <message>`. Each is checked by
+a test against a fake server, and its path was read once from a real account (reads only; no
+extension in this release writes).
 
 | Method | Reads |
 |---|---|
