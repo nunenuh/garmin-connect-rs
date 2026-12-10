@@ -4,7 +4,9 @@
 //! (<https://github.com/Pythe1337N/garmin-connect>, MIT). Not affiliated with Garmin.
 //! Work in progress.
 
+pub mod auth;
 mod client;
+pub mod clock;
 mod error;
 pub mod http;
 pub mod oauth1;

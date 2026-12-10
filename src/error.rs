@@ -42,6 +42,13 @@ pub enum Error {
     /// Garmin answered with a non-2xx status: `ERROR: (<status>), <statusText>, <body>`.
     #[error("{0}")]
     Http(String),
+    /// A non-2xx answer to a request made outside the library's axios instance (the
+    /// OAuth consumer fetch): axios's own message.
+    #[error("Request failed with status code {0}")]
+    RequestFailed(u16),
+    /// `getOauth1Token` or `exchange` before the consumer was fetched.
+    #[error("No OAUTH_CONSUMER")]
+    NoOauthConsumer,
     /// The request could not be sent or the answer not read (network, timeout, TLS).
     #[error("transport: {0}")]
     Transport(reqwest::Error),
