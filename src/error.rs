@@ -133,6 +133,18 @@ pub enum Error {
     /// with `undefined`; this port reports it.)
     #[error("Garmin answered 401 and the client holds no OAuth2 token: log in first")]
     NotLoggedIn,
+    /// Garmin answered 429 (or 427) and the retries ran out, or `Retry-After` asks for longer
+    /// than a call waits. (Extension: the original reports the plain HTTP error.)
+    #[error(
+        "Garmin is rate limiting this client (HTTP {status}){}; slow down and try later",
+        retry_after_secs.map_or_else(String::new, |s| format!(", retry after {s} s"))
+    )]
+    RateLimited {
+        /// 429 or 427.
+        status: u16,
+        /// The `Retry-After` in seconds, when Garmin sent one.
+        retry_after_secs: Option<u64>,
+    },
     /// The token refresh did not finish within the refresh deadline.
     #[error("Garmin token refresh timed out after {0}ms")]
     RefreshTimeout(u128),

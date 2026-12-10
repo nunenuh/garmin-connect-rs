@@ -181,7 +181,18 @@ pub struct HttpClient {
     http: reqwest::Client,
     state: tokio::sync::Mutex<State>,
     refresh_deadline: Duration,
+    rate_limit_retries: u32,
+    rate_limit_backoff: Duration,
 }
+
+/// The default number of retries after a 429 or 427 on an API request.
+pub const DEFAULT_RATE_LIMIT_RETRIES: u32 = 3;
+/// The default first wait after a 429 or 427 (it doubles each retry, up to 30 s).
+pub const DEFAULT_RATE_LIMIT_BACKOFF: Duration = Duration::from_secs(1);
+/// The longest wait between two tries, and so the longest `Retry-After` a call waits for.
+const MAX_RATE_LIMIT_WAIT: Duration = Duration::from_secs(60);
+/// The longest wait of the doubling backoff itself.
+const MAX_RATE_LIMIT_BACKOFF: Duration = Duration::from_secs(30);
 
 struct State {
     auth: Auth,
@@ -236,7 +247,18 @@ impl HttpClient {
                 last_refresh_error: None,
             }),
             refresh_deadline,
+            rate_limit_retries: DEFAULT_RATE_LIMIT_RETRIES,
+            rate_limit_backoff: DEFAULT_RATE_LIMIT_BACKOFF,
         }
+    }
+
+    /// Retry a 429 or 427 up to `retries` times, waiting `backoff`, then twice that, and so on
+    /// (or what `Retry-After` says). Only API requests are retried, never the sign-in, the
+    /// code check or the token refresh.
+    pub fn with_rate_limit(mut self, retries: u32, backoff: Duration) -> Self {
+        self.rate_limit_retries = retries;
+        self.rate_limit_backoff = backoff;
+        self
     }
 
     /// `login(username, password)`.
@@ -376,7 +398,7 @@ impl HttpClient {
             (access_token(&s.auth), s.epoch)
         };
         let response = self
-            .send(&method, url, &body, delete, sent.as_deref())
+            .send_limited(&method, url, &body, delete, sent.as_deref())
             .await?;
         if response.status() != StatusCode::UNAUTHORIZED {
             return Ok(response);
@@ -385,7 +407,50 @@ impl HttpClient {
             return Err(Error::NotLoggedIn);
         };
         let fresh = self.token_after_401(&sent, epoch).await?;
-        self.send(&method, url, &body, delete, Some(&fresh)).await
+        self.send_limited(&method, url, &body, delete, Some(&fresh))
+            .await
+    }
+
+    /// `send`, and on a 429 or 427 wait and send again, up to the configured retries. A
+    /// `Retry-After` in seconds is the wait (longer than a minute is not waited for); else
+    /// the backoff doubles from its start up to 30 s. When the retries run out it is
+    /// [`Error::RateLimited`].
+    async fn send_limited(
+        &self,
+        method: &Method,
+        url: &str,
+        body: &Body<'_>,
+        delete: bool,
+        token: Option<&str>,
+    ) -> Result<reqwest::Response> {
+        let mut attempt: u32 = 0;
+        loop {
+            let response = self.send(method, url, body, delete, token).await?;
+            let status = response.status().as_u16();
+            if status != 429 && status != 427 {
+                return Ok(response);
+            }
+            let retry_after_secs = response
+                .headers()
+                .get(reqwest::header::RETRY_AFTER)
+                .and_then(|v| v.to_str().ok())
+                .and_then(|v| v.trim().parse::<u64>().ok());
+            let wait = match retry_after_secs {
+                Some(secs) => Duration::from_secs(secs),
+                None => self
+                    .rate_limit_backoff
+                    .saturating_mul(2u32.saturating_pow(attempt))
+                    .min(MAX_RATE_LIMIT_BACKOFF),
+            };
+            if attempt >= self.rate_limit_retries || wait > MAX_RATE_LIMIT_WAIT {
+                return Err(Error::RateLimited {
+                    status,
+                    retry_after_secs,
+                });
+            }
+            attempt += 1;
+            tokio::time::sleep(wait).await;
+        }
     }
 
     /// The token to retry with after a 401 on `sent`, refreshing only if nobody else has.
