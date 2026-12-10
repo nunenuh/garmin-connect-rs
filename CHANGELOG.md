@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.6.1: README
+
+- The README's usage snippet said `garmin-connect = "0.4"`, which does not resolve to this
+  version; it says `"0.6"`. It now also says how the extension reads were checked, that they have
+  typed forms, and what the roadmap is. No code change.
+
 ## v0.6.0: activity detail (reads)
 
 - 16 new reads, none in the JavaScript library (see the README table): `search_activities`
