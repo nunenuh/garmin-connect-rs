@@ -287,6 +287,96 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         );
     }
 
+    // The wellness reads (extensions).
+    let from = chrono::Utc::now() - chrono::Duration::days(14);
+    report(
+        "get_user_summary",
+        gc.get_user_summary_typed(day).await,
+        none,
+    );
+    report("get_floors", gc.get_floors_typed(day).await, none);
+    report(
+        "get_daily_movement",
+        gc.get_daily_movement_typed(day).await,
+        none,
+    );
+    report(
+        "get_daily_stats",
+        gc.get_daily_stats_typed(garmin_connect::DailyStat::Steps, from, day)
+            .await,
+        none,
+    );
+    report(
+        "get_weekly_stats",
+        gc.get_weekly_stats_typed(garmin_connect::WeeklyStat::Steps, day, 4)
+            .await,
+        none,
+    );
+    report(
+        "get_weekly_intensity_minutes",
+        gc.get_weekly_intensity_minutes_typed(from, day).await,
+        none,
+    );
+    report(
+        "get_monthly_steps",
+        gc.get_monthly_steps_typed(day, 3).await,
+        none,
+    );
+    report(
+        "get_sleep_stats",
+        gc.get_sleep_stats_typed(from, day).await,
+        none,
+    );
+    report(
+        "get_sleep_scores",
+        gc.get_sleep_scores_typed(from, day).await,
+        none,
+    );
+    report(
+        "get_weigh_ins",
+        gc.get_weigh_ins_typed(from, day).await,
+        none,
+    );
+    report(
+        "get_body_composition",
+        gc.get_body_composition_typed(from, day).await,
+        none,
+    );
+    report(
+        "get_latest_weight",
+        gc.get_latest_weight_typed(day).await,
+        none,
+    );
+    report(
+        "get_blood_pressure",
+        gc.get_blood_pressure_typed(from, day).await,
+        none,
+    );
+    report(
+        "get_lifetime_totals",
+        gc.get_lifetime_totals_typed(&["distance", "duration"], true)
+            .await,
+        none,
+    );
+    report(
+        "get_activity_stats",
+        gc.get_activity_stats_typed(
+            garmin_connect::StatsAggregation::Weekly,
+            from,
+            day,
+            &["distance"],
+            None,
+            false,
+        )
+        .await,
+        none,
+    );
+    report(
+        "get_rhr_daily",
+        gc.get_rhr_daily_typed(from, day).await,
+        none,
+    );
+
     gc.export_token_to_file(&tokens).await?;
     Ok(())
 }

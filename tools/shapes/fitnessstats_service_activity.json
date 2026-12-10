@@ -1,0 +1,144 @@
+{
+  "list": {
+    "object": {
+      "date": "string",
+      "countOfActivities": "number",
+      "stats": {
+        "object": {
+          "running": {
+            "object": {
+              "duration": {
+                "object": {
+                  "count": "number",
+                  "min": "number",
+                  "max": "number",
+                  "avg": "number",
+                  "sum": "number"
+                }
+              },
+              "distance": {
+                "object": {
+                  "count": "number",
+                  "min": "number",
+                  "max": "number",
+                  "avg": "number",
+                  "sum": "number"
+                }
+              }
+            }
+          },
+          "swimming": {
+            "object": {
+              "duration": {
+                "object": {
+                  "count": "number",
+                  "min": "number",
+                  "max": "number",
+                  "avg": "number",
+                  "sum": "number"
+                }
+              },
+              "distance": {
+                "object": {
+                  "count": "number",
+                  "min": "number",
+                  "max": "number",
+                  "avg": "number",
+                  "sum": "number"
+                }
+              }
+            }
+          },
+          "other": {
+            "object": {
+              "duration": {
+                "object": {
+                  "count": "number",
+                  "min": "number",
+                  "max": "number",
+                  "avg": "number",
+                  "sum": "number"
+                }
+              },
+              "distance": {
+                "object": {
+                  "count": "number",
+                  "min": "number",
+                  "max": "number",
+                  "avg": "number",
+                  "sum": "number"
+                }
+              }
+            }
+          },
+          "walking": {
+            "object": {
+              "duration": {
+                "object": {
+                  "count": "number",
+                  "min": "number",
+                  "max": "number",
+                  "avg": "number",
+                  "sum": "number"
+                }
+              },
+              "distance": {
+                "object": {
+                  "count": "number",
+                  "min": "number",
+                  "max": "number",
+                  "avg": "number",
+                  "sum": "number"
+                }
+              }
+            }
+          },
+          "fitness_equipment": {
+            "object": {
+              "duration": {
+                "object": {
+                  "count": "number",
+                  "min": "number",
+                  "max": "number",
+                  "avg": "number",
+                  "sum": "number"
+                }
+              },
+              "distance": {
+                "object": {
+                  "count": "number",
+                  "min": "number",
+                  "max": "number",
+                  "avg": "number",
+                  "sum": "number"
+                }
+              }
+            }
+          },
+          "cycling": {
+            "object": {
+              "duration": {
+                "object": {
+                  "count": "number",
+                  "min": "number",
+                  "max": "number",
+                  "avg": "number",
+                  "sum": "number"
+                }
+              },
+              "distance": {
+                "object": {
+                  "count": "number",
+                  "min": "number",
+                  "max": "number",
+                  "avg": "number",
+                  "sum": "number"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

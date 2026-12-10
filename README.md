@@ -165,6 +165,11 @@ The activity reads have typed forms too (`search_activities_typed`, `get_activit
 `get_activity_laps_typed`, ...), from shapes recorded the same way; the splits and the laps share
 `ActivityLaps`, and the heart rate and power time in zones share `ActivityZoneTime`.
 `get_activity_polyline_typed` is `None` for an activity without GPS.
+The wellness reads have typed forms as well (`get_user_summary_typed`, `get_daily_stats_typed`,
+`get_sleep_stats_typed`, `get_weigh_ins_typed`, `get_lifetime_totals_typed`, ...); the weekly and
+monthly series share `WeeklyStatEntry`, and the activity totals (`ActivityStatsEntry`) keep their
+per-activity-type `stats` map as a `Value`, because its keys are the account's activity types.
+`get_naps` and `get_activity_stats_metrics` have no typed form.
 
 ## Roadmap
 

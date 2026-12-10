@@ -14,7 +14,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const shapes = join(root, "tools/shapes");
+const shapes_dir = join(root, "tools/shapes");
 
 // root type name -> shape file (a list root is the type of one item)
 const ROOTS = {
@@ -54,6 +54,42 @@ const ROOTS = {
   ActivityType: "activity_service_activity_activityTypes",
   ActivityEventType: "activity_service_activity_eventTypes",
   PersonalRecord: "personalrecord_service_personalrecord_prs_name",
+  // wellness summaries and ranges (v0.7.0). The daily and weekly series share one entry type
+  // each: the shapes of the series are merged, so a field is present only in the series that has
+  // it.
+  UserSummary: "usersummary_service_usersummary_daily_name",
+  FloorsData: "wellness_service_wellness_floorsChartData_daily_date",
+  MovementInterval: "wellness_service_wellness_dailySummaryChart_name",
+  DailyStatEntry: [
+    "usersummary_service_stats_steps_daily_start_date",
+    "usersummary_service_stats_stress_daily_start_date",
+    "usersummary_service_stats_hydration_daily_start_date",
+    "usersummary_service_stats_im_daily_start_date",
+    "usersummary_service_stats_calories_daily_start_date",
+    "usersummary_service_stats_floors_daily_start_date",
+    "usersummary_service_stats_bodybattery_daily_start_date",
+    "usersummary_service_stats_respiration_daily_start_date",
+  ],
+  WeeklyStatEntry: [
+    "usersummary_service_stats_steps_weekly_date_4",
+    "usersummary_service_stats_stress_weekly_date_4",
+    "usersummary_service_stats_floors_weekly_date_4",
+    "usersummary_service_stats_calories_weekly_date_4",
+    "usersummary_service_stats_hydration_weekly_date_4",
+    "usersummary_service_stats_im_weekly_start_date",
+    "usersummary_service_stats_steps_monthly_date_3",
+  ],
+  SleepStats: "sleep_service_stats_sleep_daily_start_date",
+  WeighIns: "weight_service_weight_dateRange",
+  BodyComposition: "weight_service_weight_range_start_date",
+  LatestWeight: "weight_service_weight_latest",
+  BloodPressure: "bloodpressure_service_bloodpressure_range_start_date",
+  ActivityStatsEntry: "fitnessstats_service_activity",
+  RhrDaily: "userstats_service_wellness_daily_name",
+  // not probed as one answer: `get_sleep_scores` picks three fields out of the sleep stats
+  SleepScore: {
+    object: { calendarDate: "string", sleepScore: "number", sleepScoreQuality: "string" },
+  },
   // not probed as one answer: `get_adjacent_activities` puts two answers side by side
   AdjacentActivities: {
     object: {
@@ -76,7 +112,38 @@ function snake(name) {
 }
 const pascal = (s) => s.replace(/(^|[^A-Za-z0-9])([A-Za-z0-9])/g, (_, __, c) => c.toUpperCase());
 
+/** Merge two shapes of the same position: `null` gives way, objects take the union of keys. */
+function merge(a, b) {
+  if (JSON.stringify(a) === JSON.stringify(b)) return a;
+  if (a === "null") return b;
+  if (b === "null") return a;
+  if (a === "emptylist" && b.list) return b;
+  if (b === "emptylist" && a.list) return a;
+  if (typeof a === "object" && typeof b === "object") {
+    if (a.object && b.object) {
+      const out = { ...a.object };
+      for (const [k, v] of Object.entries(b.object)) out[k] = k in out ? merge(out[k], v) : v;
+      return { object: out };
+    }
+    if (a.list && b.list) return { list: merge(a.list, b.list) };
+    if (a.map && b.map) return { map: merge(a.map, b.map) };
+  }
+  return "mixed";
+}
+
+/** A root's shape: one file, several files merged (series that share a type), or inline. */
+function load(file) {
+  if (typeof file !== "string" && !Array.isArray(file)) return file;
+  const shapes = [].concat(file)
+    .map((f) => JSON.parse(readFileSync(join(shapes_dir, `${f}.json`), "utf8")))
+    .filter((sh) => sh !== "emptylist");
+  return shapes.reduce(merge);
+}
+
 const structs = []; // { name, fields: [{ key, ident, ty, shape }] }
+
+/** Objects keyed by an open set (here the activity type): a `Value`, not a struct per key seen. */
+const OPEN_KEYED = new Set(["ActivityStatsEntryStats"]);
 
 /** The Rust type of a shape; nested objects are hoisted into `structs`. */
 function typeOf(shape, name) {
@@ -84,6 +151,7 @@ function typeOf(shape, name) {
     return { number: "Number", string: "String", bool: "bool" }[shape] ?? (shape === "emptylist" ? "Vec<Value>" : "Value");
   }
   if (shape.object) {
+    if (OPEN_KEYED.has(name)) return "Value";
     build(name, shape.object);
     return name;
   }
@@ -127,7 +195,7 @@ function sample(shape) {
 }
 
 for (const [name, file] of Object.entries(ROOTS)) {
-  const shape = typeof file === "string" ? JSON.parse(readFileSync(join(shapes, `${file}.json`), "utf8")) : file;
+  const shape = load(file);
   const item = shape.list ?? shape;
   if (!item.object) throw new Error(`${file}: root is not an object`);
   build(name, item.object);
