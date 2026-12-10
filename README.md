@@ -186,6 +186,19 @@ Planned, in order (the issues and milestones are on GitHub; this is a plan, not 
 - **v0.10.0**: writes (each one needs a real-account check before it is called done).
 - **v1.0.0**: an API review, a guide, and a semver and MSRV policy.
 
+## Rate limits and blocking
+
+An API request that Garmin answers with 429 (or 427) is retried up to three times (change it with
+`Builder::rate_limit_retries`, `0` turns it off), waiting 1 s, 2 s, 4 s, ... up to 30 s
+(`Builder::rate_limit_backoff`), or what a `Retry-After` header says; a `Retry-After` of more
+than a minute is not waited for. When the retries run out the call fails with
+`Error::RateLimited { status, retry_after_secs }`. The sign-in, the MFA code check and the token
+refresh are never retried: repeating a login is what gets an account locked.
+
+Out of scope: Garmin sits behind Cloudflare and can refuse a client by its TLS fingerprint. This
+crate uses `reqwest` with rustls, which looks like no browser, and does nothing to hide that; if
+Garmin blocks it, the answer is an HTTP error, not something a retry fixes.
+
 ## Differences from the JavaScript library (on purpose)
 
 - No process-wide "refresh in progress" flag: a failed token refresh returns an

@@ -135,6 +135,8 @@ pub struct Builder {
     clock: Arc<dyn Clock>,
     request_timeout: Duration,
     refresh_deadline: Duration,
+    rate_limit_retries: u32,
+    rate_limit_backoff: Duration,
 }
 
 impl Builder {
@@ -171,6 +173,21 @@ impl Builder {
         self
     }
 
+    /// How many times an API request is retried after Garmin answers 429 or 427 (default 3;
+    /// 0 turns it off). The sign-in, the MFA code check and the token refresh are never
+    /// retried. When the retries run out the call fails with [`Error::RateLimited`].
+    pub fn rate_limit_retries(mut self, retries: u32) -> Self {
+        self.rate_limit_retries = retries;
+        self
+    }
+
+    /// The first wait before a retry (default 1 s); it doubles each time, up to 30 s. A
+    /// `Retry-After` header, when Garmin sends one, is used instead.
+    pub fn rate_limit_backoff(mut self, backoff: Duration) -> Self {
+        self.rate_limit_backoff = backoff;
+        self
+    }
+
     /// The source of nonces, timestamps and the current time (tests pin it).
     pub fn clock(mut self, clock: Arc<dyn Clock>) -> Self {
         self.clock = clock;
@@ -185,7 +202,8 @@ impl Builder {
             self.urls.clone(),
             self.clock.clone(),
             self.refresh_deadline,
-        );
+        )
+        .with_rate_limit(self.rate_limit_retries, self.rate_limit_backoff);
         Ok(GarminConnect {
             credentials: self.credentials,
             urls: self.urls,
@@ -212,6 +230,8 @@ impl GarminConnect {
             clock: Arc::new(SystemClock),
             request_timeout: DEFAULT_REQUEST_TIMEOUT,
             refresh_deadline: DEFAULT_REFRESH_DEADLINE,
+            rate_limit_retries: http::DEFAULT_RATE_LIMIT_RETRIES,
+            rate_limit_backoff: http::DEFAULT_RATE_LIMIT_BACKOFF,
         }
     }
 
