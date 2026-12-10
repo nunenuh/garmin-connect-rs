@@ -3,7 +3,7 @@
 
 mod common;
 
-use chrono::{DateTime, FixedOffset, Utc};
+use chrono::FixedOffset;
 use garmin_connect::clock::Clock;
 use garmin_connect::token::{OAuth1Token, OAuth2Token};
 use garmin_connect::{Credentials, GarminConnect};
@@ -32,10 +32,6 @@ impl Clock for Frozen {
 fn golden(name: &str) -> Value {
     let p = format!("{}/tests/golden/{name}.json", env!("CARGO_MANIFEST_DIR"));
     serde_json::from_str(&std::fs::read_to_string(p).unwrap()).unwrap()
-}
-
-fn at(iso: &str) -> Option<DateTime<Utc>> {
-    Some(iso.parse().unwrap())
 }
 
 /// A client with tokens, and one answer for the summary and one for the detail.
