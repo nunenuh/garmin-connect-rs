@@ -21,6 +21,23 @@ fn checked_segment(method: &'static str, what: &'static str, value: &str) -> Res
     Err(Error::InMethod { method, message })
 }
 
+/// A number that goes into a path must be in range: a month of 13 would otherwise reach Garmin.
+fn checked_range(
+    method: &'static str,
+    what: &'static str,
+    value: i64,
+    min: i64,
+    max: i64,
+) -> Result<()> {
+    if (min..=max).contains(&value) {
+        return Ok(());
+    }
+    Err(Error::InMethod {
+        method,
+        message: format!("Invalid {what}"),
+    })
+}
+
 /// Which goals [`GarminConnect::get_goals`] lists.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum GoalStatus {
@@ -365,5 +382,86 @@ impl GarminConnect {
                     .find(|entry| entry["calendarDate"].as_str() == Some(day.as_str()))
             })
             .map_or(Value::Null, |entry| entry["stepGoal"].clone()))
+    }
+
+    /// `getCalendarYear(year)`: the year's calendar summary (`yearItems`, `yearSummaries`).
+    pub async fn get_calendar_year(&self, year: i32) -> Result<Value> {
+        const METHOD: &str = "getCalendarYear";
+        checked_range(METHOD, "year", i64::from(year), 1, 9999)?;
+        self.read(METHOD, &format!("/calendar-service/year/{year}"), &[])
+            .await
+    }
+
+    /// `getCalendarMonth(year, month)`: a month's calendar items (activities, scheduled
+    /// workouts, weigh-ins, naps; see each item's `itemType`). `month` is 1 to 12; Garmin
+    /// counts from 0 and this converts.
+    pub async fn get_calendar_month(&self, year: i32, month: u32) -> Result<Value> {
+        const METHOD: &str = "getCalendarMonth";
+        checked_range(METHOD, "year", i64::from(year), 1, 9999)?;
+        checked_range(METHOD, "month", i64::from(month), 1, 12)?;
+        self.read(
+            METHOD,
+            &format!("/calendar-service/year/{year}/month/{}", month - 1),
+            &[],
+        )
+        .await
+    }
+
+    /// `getCalendarWeek(year, month, day, monday_start)`: the calendar items of the week that
+    /// holds that day, the week starting on Monday or on Sunday. `month` is 1 to 12.
+    pub async fn get_calendar_week(
+        &self,
+        year: i32,
+        month: u32,
+        day: u32,
+        monday_start: bool,
+    ) -> Result<Value> {
+        const METHOD: &str = "getCalendarWeek";
+        checked_range(METHOD, "year", i64::from(year), 1, 9999)?;
+        checked_range(METHOD, "month", i64::from(month), 1, 12)?;
+        checked_range(METHOD, "day", i64::from(day), 1, 31)?;
+        self.read(
+            METHOD,
+            &format!(
+                "/calendar-service/year/{year}/month/{}/day/{day}/start/{}",
+                month - 1,
+                u8::from(monday_start)
+            ),
+            &[],
+        )
+        .await
+    }
+
+    /// `getTrainingPlans(start, limit)`: your training plans (`trainingPlanList`) and the
+    /// filter the list was made with. Garmin counts from `start = 1`.
+    pub async fn get_training_plans(&self, start: i64, limit: i64) -> Result<Value> {
+        let (start, limit) = (start.to_string(), limit.to_string());
+        self.read(
+            "getTrainingPlans",
+            "/trainingplan-service/trainingplan/plans",
+            &[
+                ("start", Some(start.as_str())),
+                ("limit", Some(limit.as_str())),
+            ],
+        )
+        .await
+    }
+
+    /// `getCourses()`: your courses (`courseId`, name, distance, elevation, activity type).
+    pub async fn get_courses(&self) -> Result<Value> {
+        self.read("getCourses", "/course-service/course", &[]).await
+    }
+
+    /// `getCourse(id)`: one course, with its description and route points.
+    pub async fn get_course(&self, course_id: u64) -> Result<Value> {
+        const METHOD: &str = "getCourse";
+        if course_id == 0 {
+            return Err(Error::InMethod {
+                method: METHOD,
+                message: "Missing courseId".to_owned(),
+            });
+        }
+        self.read(METHOD, &format!("/course-service/course/{course_id}"), &[])
+            .await
     }
 }

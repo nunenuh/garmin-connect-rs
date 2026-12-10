@@ -362,6 +362,12 @@ fn the_client_and_its_futures_can_cross_threads() {
     is_send(&gc.get_ad_hoc_challenge_history());
     is_send(&gc.get_goals(garmin_connect::GoalStatus::Active, 1, 5));
     is_send(&gc.get_steps_goal(None));
+    is_send(&gc.get_calendar_year(2026));
+    is_send(&gc.get_calendar_month(2026, 1));
+    is_send(&gc.get_calendar_week(2026, 1, 1, true));
+    is_send(&gc.get_training_plans(1, 5));
+    is_send(&gc.get_courses());
+    is_send(&gc.get_course(1));
     is_send(&gc.start_login());
     is_send(&gc.resume_login(&mut challenge, "123456"));
     is_send(&gc.upload_activity(Path::new("u.fit"), Some("fit")));
