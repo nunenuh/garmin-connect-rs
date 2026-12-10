@@ -151,6 +151,10 @@ real account's answers hold, recorded by a read-only probe (key names and kinds,
 `Option`, and unknown keys are kept in `extra`. Before a day has data Garmin answers with an
 empty body, which is an `Error::Typed`; the `Value` method returns the empty answer instead.
 `get_max_metrics` (a span) and `get_critical_swim_speed` (a bare number) have no typed form.
+The activity reads have typed forms too (`search_activities_typed`, `get_activity_details_typed`,
+`get_activity_laps_typed`, ...), from shapes recorded the same way; the splits and the laps share
+`ActivityLaps`, and the heart rate and power time in zones share `ActivityZoneTime`.
+`get_activity_polyline_typed` is `None` for an activity without GPS.
 
 ## Differences from the JavaScript library (on purpose)
 

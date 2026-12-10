@@ -637,5 +637,539 @@
         "heartRateCycling": 6
       }
     ]
+  },
+  "ActivitySummary": {
+    "list": true,
+    "body": [
+      {
+        "activityId": 7.5,
+        "activityName": "s",
+        "startTimeLocal": "s",
+        "startTimeGMT": "s",
+        "activityType": {
+          "typeId": 1,
+          "typeKey": "s",
+          "parentTypeId": 2.5,
+          "isHidden": true,
+          "usesConnectedGps": true,
+          "restricted": true,
+          "trimmable": true
+        },
+        "eventType": {
+          "typeId": 3,
+          "typeKey": "s",
+          "sortOrder": 4.5
+        },
+        "isFavorite": true,
+        "isPR": true,
+        "isAutoCalcCalories": true,
+        "isParent": true,
+        "distance": 5,
+        "duration": 6.5,
+        "elapsedDuration": 7,
+        "movingDuration": 1.5,
+        "averageSpeed": 2,
+        "maxSpeed": 3.5,
+        "hasPolyline": true,
+        "hasImages": true,
+        "ownerId": 4,
+        "ownerDisplayName": "s",
+        "ownerFullName": "s",
+        "ownerProfileImageUrlSmall": "s",
+        "ownerProfileImageUrlMedium": "s",
+        "ownerProfileImageUrlLarge": "s",
+        "calories": 5.5,
+        "bmrCalories": 6,
+        "averageHR": 7.5,
+        "maxHR": 1,
+        "averageRunningCadenceInStepsPerMinute": 2.5,
+        "maxRunningCadenceInStepsPerMinute": 3,
+        "steps": 4.5,
+        "userRoles": [
+          "s"
+        ],
+        "privacy": {
+          "typeId": 5,
+          "typeKey": "s"
+        },
+        "userPro": true,
+        "hasVideo": true,
+        "isPurposeful": true,
+        "timeZoneId": 6.5,
+        "beginTimestamp": 7,
+        "sportTypeId": 1.5,
+        "avgPower": 2,
+        "maxPower": 3.5,
+        "aerobicTrainingEffect": 4,
+        "anaerobicTrainingEffect": 5.5,
+        "normPower": 6,
+        "avgVerticalOscillation": 7.5,
+        "avgGroundContactTime": 1,
+        "avgStrideLength": 2.5,
+        "avgVerticalRatio": 3,
+        "deviceId": 4.5,
+        "maxDoubleCadence": 5,
+        "isElevationCorrected": true,
+        "isDecoDive": true,
+        "summarizedDiveInfo": {
+          "summarizedDiveGases": []
+        },
+        "manufacturer": "s",
+        "lapCount": 6.5,
+        "isAtpActivity": true,
+        "waterEstimated": 7,
+        "trainingEffectLabel": "s",
+        "activityTrainingLoad": 1.5,
+        "minActivityLapDuration": 2,
+        "aerobicTrainingEffectMessage": "s",
+        "anaerobicTrainingEffectMessage": "s",
+        "splitSummaries": [
+          {
+            "noOfSplits": 3.5,
+            "duration": 4,
+            "splitType": "s",
+            "maxDistance": 5.5,
+            "maxDistanceWithPrecision": 6,
+            "distance": 7.5,
+            "averageSpeed": 1,
+            "maxSpeed": 2.5,
+            "avgStepFrequency": 3,
+            "avgStepLength": 4.5,
+            "verticalRatio": 5,
+            "verticalOscillation": 6.5,
+            "avgGroundContactTime": 7,
+            "totalAscent": 1.5,
+            "maxElevationGain": 2,
+            "averageElevationGain": 3.5,
+            "elevationLoss": 4
+          }
+        ],
+        "hasSplits": true,
+        "hasIntensityIntervals": true,
+        "isManualActivity": true,
+        "moderateIntensityMinutes": 5.5,
+        "vigorousIntensityMinutes": 6,
+        "differenceBodyBattery": 7.5,
+        "hasHeatMap": true,
+        "hrTimeInZone_1": 1,
+        "hrTimeInZone_2": 2.5,
+        "hrTimeInZone_3": 3,
+        "hrTimeInZone_4": 4.5,
+        "hrTimeInZone_5": 5,
+        "powerTimeInZone_1": 6.5,
+        "powerTimeInZone_2": 7,
+        "powerTimeInZone_3": 1.5,
+        "powerTimeInZone_4": 2,
+        "powerTimeInZone_5": 3.5,
+        "endTimeGMT": "s",
+        "qualifyingDive": true,
+        "activityUUID": "s",
+        "purposeful": true,
+        "pr": true,
+        "autoCalcCalories": true,
+        "favorite": true,
+        "decoDive": true,
+        "elevationCorrected": true,
+        "atpActivity": true,
+        "manualActivity": true,
+        "parent": true,
+        "description": "s",
+        "summarizedExerciseSets": [
+          {
+            "category": "s",
+            "reps": 4,
+            "volume": 5.5,
+            "duration": 6,
+            "sets": 7.5,
+            "maxWeight": 1,
+            "distance": 2.5,
+            "subCategory": "s"
+          }
+        ],
+        "totalSets": 3,
+        "activeSets": 4.5,
+        "totalReps": 5,
+        "elevationGain": 6.5,
+        "elevationLoss": 7,
+        "startLatitude": 1.5,
+        "startLongitude": 2,
+        "courseId": 3.5,
+        "vO2MaxValue": 4,
+        "minElevation": 5.5,
+        "maxElevation": 6,
+        "avgElevation": 7.5,
+        "maxVerticalSpeed": 1,
+        "locationName": "s",
+        "endLatitude": 2.5,
+        "endLongitude": 3,
+        "avgGradeAdjustedSpeed": 4.5,
+        "fastestSplit_1000": 5,
+        "fastestSplit_1609": 6.5,
+        "fastestSplit_5000": 7,
+        "fastestSplit_10000": 1.5,
+        "minRespirationRate": 2,
+        "maxRespirationRate": 3.5,
+        "avgRespirationRate": 4,
+        "fastestSplit_21098": 5.5
+      }
+    ]
+  },
+  "ActivityDetails": {
+    "list": false,
+    "body": {
+      "activityId": 6,
+      "measurementCount": 7.5,
+      "metricsCount": 1,
+      "totalMetricsCount": 2.5,
+      "metricDescriptors": [
+        {
+          "metricsIndex": 3,
+          "key": "s",
+          "unit": {
+            "id": 4.5,
+            "key": "s",
+            "factor": 5
+          }
+        }
+      ],
+      "activityDetailMetrics": [
+        {
+          "metrics": [
+            6.5
+          ]
+        }
+      ],
+      "geoPolylineDTO": {
+        "startPoint": {
+          "lat": 7,
+          "lon": 1.5,
+          "time": 2,
+          "timerStart": true,
+          "timerStop": true,
+          "speed": 3.5,
+          "extendedCoordinate": true,
+          "valid": true
+        },
+        "endPoint": {
+          "lat": 4,
+          "lon": 5.5,
+          "time": 6,
+          "timerStart": true,
+          "timerStop": true,
+          "speed": 7.5,
+          "extendedCoordinate": true,
+          "valid": true
+        },
+        "minLat": 1,
+        "maxLat": 2.5,
+        "minLon": 3,
+        "maxLon": 4.5,
+        "polyline": [
+          {
+            "lat": 5,
+            "lon": 6.5,
+            "time": 7,
+            "timerStart": true,
+            "timerStop": true,
+            "speed": 1.5,
+            "extendedCoordinate": true,
+            "valid": true
+          }
+        ]
+      },
+      "detailsAvailable": true
+    }
+  },
+  "ActivityLaps": {
+    "list": false,
+    "body": {
+      "activityId": 2,
+      "lapDTOs": [
+        {
+          "startTimeGMT": "s",
+          "startLatitude": 3.5,
+          "startLongitude": 4,
+          "distance": 5.5,
+          "duration": 6,
+          "movingDuration": 7.5,
+          "elapsedDuration": 1,
+          "elevationGain": 2.5,
+          "elevationLoss": 3,
+          "maxElevation": 4.5,
+          "minElevation": 5,
+          "averageSpeed": 6.5,
+          "averageMovingSpeed": 7,
+          "maxSpeed": 1.5,
+          "calories": 2,
+          "bmrCalories": 3.5,
+          "averageHR": 4,
+          "maxHR": 5.5,
+          "averageRunCadence": 6,
+          "maxRunCadence": 7.5,
+          "averagePower": 1,
+          "maxPower": 2.5,
+          "minPower": 3,
+          "normalizedPower": 4.5,
+          "totalWork": 5,
+          "groundContactTime": 6.5,
+          "strideLength": 7,
+          "verticalOscillation": 1.5,
+          "verticalRatio": 2,
+          "endLatitude": 3.5,
+          "endLongitude": 4,
+          "maxVerticalSpeed": 5.5,
+          "avgGradeAdjustedSpeed": 6,
+          "lapIndex": 7.5,
+          "lengthDTOs": [],
+          "connectIQMeasurement": [],
+          "intensityType": "s",
+          "messageIndex": 1
+        }
+      ],
+      "eventDTOs": [
+        {
+          "startTimeGMT": "s",
+          "startTimeGMTDoubleValue": 2.5,
+          "sectionTypeDTO": {
+            "id": 3,
+            "key": "s",
+            "sectionTypeKey": "s"
+          }
+        }
+      ]
+    }
+  },
+  "ActivityTypedSplits": {
+    "list": false,
+    "body": {
+      "activityId": 4.5,
+      "activityUUID": {
+        "uuid": "s"
+      },
+      "splits": [
+        {
+          "startTimeLocal": "s",
+          "startTimeGMT": "s",
+          "startLatitude": 5,
+          "startLongitude": 6.5,
+          "distance": 7,
+          "duration": 1.5,
+          "movingDuration": 2,
+          "elapsedDuration": 3.5,
+          "elevationGain": 4,
+          "elevationLoss": 5.5,
+          "averageSpeed": 6,
+          "averageMovingSpeed": 7.5,
+          "maxSpeed": 1,
+          "calories": 2.5,
+          "bmrCalories": 3,
+          "averageHR": 4.5,
+          "maxHR": 5,
+          "averageRunCadence": 6.5,
+          "maxRunCadence": 7,
+          "averagePower": 1.5,
+          "maxPower": 2,
+          "normalizedPower": 3.5,
+          "groundContactTime": 4,
+          "strideLength": 5.5,
+          "verticalOscillation": 6,
+          "verticalRatio": 7.5,
+          "totalExerciseReps": 1,
+          "endLatitude": 2.5,
+          "endLongitude": 3,
+          "avgVerticalSpeed": 4.5,
+          "avgGradeAdjustedSpeed": 5,
+          "avgElapsedDurationVerticalSpeed": 6.5,
+          "type": "s",
+          "messageIndex": 7,
+          "endTimeGMT": "s",
+          "startElevation": 1.5,
+          "maxGrade": 2,
+          "averageGrade": 3.5,
+          "minCadence": 4,
+          "climbProDifficulty": "s",
+          "avgStepLength": 5.5,
+          "parentIndex": 6
+        }
+      ]
+    }
+  },
+  "ActivitySplitSummaries": {
+    "list": false,
+    "body": {
+      "activityId": 7.5,
+      "activityUUID": {
+        "uuid": "s"
+      },
+      "splitSummaries": [
+        {
+          "distance": 1,
+          "duration": 2.5,
+          "movingDuration": 3,
+          "elevationGain": 4.5,
+          "elevationLoss": 5,
+          "averageSpeed": 6.5,
+          "maxSpeed": 7,
+          "calories": 1.5,
+          "bmrCalories": 2,
+          "averageHR": 3.5,
+          "maxHR": 4,
+          "averageRunCadence": 5.5,
+          "maxRunCadence": 6,
+          "averagePower": 7.5,
+          "maxPower": 1,
+          "normalizedPower": 2.5,
+          "strideLength": 3,
+          "verticalOscillation": 4.5,
+          "totalExerciseReps": 5,
+          "avgVerticalSpeed": 6.5,
+          "avgGradeAdjustedSpeed": 7,
+          "splitType": "s",
+          "noOfSplits": 1.5,
+          "maxElevationGain": 2,
+          "averageElevationGain": 3.5,
+          "maxDistance": 4,
+          "maxDistanceWithPrecision": 5.5,
+          "avgStepFrequency": 6,
+          "averageMovingSpeed": 7.5,
+          "groundContactTime": 1,
+          "verticalRatio": 2.5,
+          "avgStepLength": 3
+        }
+      ]
+    }
+  },
+  "ActivityWeather": {
+    "list": false,
+    "body": {
+      "issueDate": "s",
+      "temp": 4.5,
+      "apparentTemp": 5,
+      "dewPoint": 6.5,
+      "relativeHumidity": 7,
+      "windDirection": 1.5,
+      "windDirectionCompassPoint": "s",
+      "windSpeed": 2,
+      "latitude": 3.5,
+      "longitude": 4,
+      "weatherStationDTO": {
+        "id": "s",
+        "name": "s"
+      },
+      "weatherTypeDTO": {
+        "desc": "s"
+      }
+    }
+  },
+  "ActivityZoneTime": {
+    "list": true,
+    "body": [
+      {
+        "zoneNumber": 5.5,
+        "secsInZone": 6,
+        "zoneLowBoundary": 7.5
+      }
+    ]
+  },
+  "ActivityExerciseSets": {
+    "list": false,
+    "body": {
+      "activityId": 1,
+      "exerciseSets": [
+        {
+          "exercises": [
+            {
+              "category": "s",
+              "name": "s",
+              "probability": 2.5
+            }
+          ],
+          "duration": 3,
+          "repetitionCount": 4.5,
+          "weight": 5,
+          "setType": "s",
+          "startTime": "s",
+          "messageIndex": 6.5
+        }
+      ]
+    }
+  },
+  "ActivityGear": {
+    "list": true,
+    "body": [
+      {
+        "gearPk": 7,
+        "uuid": "s",
+        "userProfilePk": 1.5,
+        "gearMakeName": "s",
+        "gearModelName": "s",
+        "gearTypeName": "s",
+        "gearStatusName": "s",
+        "displayName": "s",
+        "customMakeModel": "s",
+        "dateBegin": "s",
+        "maximumMeters": 2,
+        "notified": true,
+        "createDate": "s",
+        "updateDate": "s"
+      }
+    ]
+  },
+  "ActivityType": {
+    "list": true,
+    "body": [
+      {
+        "typeId": 3.5,
+        "typeKey": "s",
+        "parentTypeId": 4,
+        "isHidden": true,
+        "usesConnectedGps": true,
+        "restricted": true,
+        "trimmable": true
+      }
+    ]
+  },
+  "ActivityEventType": {
+    "list": true,
+    "body": [
+      {
+        "typeId": 5.5,
+        "typeKey": "s",
+        "sortOrder": 6
+      }
+    ]
+  },
+  "PersonalRecord": {
+    "list": true,
+    "body": [
+      {
+        "id": 7.5,
+        "typeId": 1,
+        "status": "s",
+        "activityId": 2.5,
+        "activityName": "s",
+        "activityType": "s",
+        "activityStartDateTimeInGMT": 3,
+        "actStartDateTimeInGMTFormatted": "s",
+        "activityStartDateTimeLocal": 4.5,
+        "activityStartDateTimeLocalFormatted": "s",
+        "value": 5,
+        "prStartTimeGmt": 6.5,
+        "prStartTimeGmtFormatted": "s",
+        "prStartTimeLocal": 7,
+        "prStartTimeLocalFormatted": "s"
+      }
+    ]
+  },
+  "AdjacentActivities": {
+    "list": false,
+    "body": {
+      "previous": {
+        "activityId": 1.5
+      },
+      "next": {
+        "activityId": 2
+      }
+    }
   }
 }

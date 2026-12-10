@@ -1,0 +1,58 @@
+{
+  "object": {
+    "activityId": "number",
+    "activityUUID": {
+      "object": {
+        "uuid": "string"
+      }
+    },
+    "splits": {
+      "list": {
+        "object": {
+          "startTimeLocal": "string",
+          "startTimeGMT": "string",
+          "startLatitude": "number",
+          "startLongitude": "number",
+          "distance": "number",
+          "duration": "number",
+          "movingDuration": "number",
+          "elapsedDuration": "number",
+          "elevationGain": "number",
+          "elevationLoss": "number",
+          "averageSpeed": "number",
+          "averageMovingSpeed": "number",
+          "maxSpeed": "number",
+          "calories": "number",
+          "bmrCalories": "number",
+          "averageHR": "number",
+          "maxHR": "number",
+          "averageRunCadence": "number",
+          "maxRunCadence": "number",
+          "averagePower": "number",
+          "maxPower": "number",
+          "normalizedPower": "number",
+          "groundContactTime": "number",
+          "strideLength": "number",
+          "verticalOscillation": "number",
+          "verticalRatio": "number",
+          "totalExerciseReps": "number",
+          "endLatitude": "number",
+          "endLongitude": "number",
+          "avgVerticalSpeed": "number",
+          "avgGradeAdjustedSpeed": "number",
+          "avgElapsedDurationVerticalSpeed": "number",
+          "type": "string",
+          "messageIndex": "number",
+          "endTimeGMT": "string",
+          "startElevation": "number",
+          "maxGrade": "number",
+          "averageGrade": "number",
+          "minCadence": "number",
+          "climbProDifficulty": "string",
+          "avgStepLength": "number",
+          "parentIndex": "number"
+        }
+      }
+    }
+  }
+}

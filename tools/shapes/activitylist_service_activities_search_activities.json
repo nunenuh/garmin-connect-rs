@@ -105,7 +105,11 @@
             "avgStepLength": "number",
             "verticalRatio": "number",
             "verticalOscillation": "number",
-            "avgGroundContactTime": "number"
+            "avgGroundContactTime": "number",
+            "totalAscent": "number",
+            "maxElevationGain": "number",
+            "averageElevationGain": "number",
+            "elevationLoss": "number"
           }
         }
       },
@@ -129,15 +133,55 @@
       "endTimeGMT": "string",
       "qualifyingDive": "bool",
       "activityUUID": "string",
-      "pr": "bool",
       "purposeful": "bool",
-      "favorite": "bool",
-      "parent": "bool",
-      "decoDive": "bool",
-      "manualActivity": "bool",
+      "pr": "bool",
       "autoCalcCalories": "bool",
+      "favorite": "bool",
+      "decoDive": "bool",
       "elevationCorrected": "bool",
-      "atpActivity": "bool"
+      "atpActivity": "bool",
+      "manualActivity": "bool",
+      "parent": "bool",
+      "description": "string",
+      "summarizedExerciseSets": {
+        "list": {
+          "object": {
+            "category": "string",
+            "reps": "number",
+            "volume": "number",
+            "duration": "number",
+            "sets": "number",
+            "maxWeight": "number",
+            "distance": "number",
+            "subCategory": "string"
+          }
+        }
+      },
+      "totalSets": "number",
+      "activeSets": "number",
+      "totalReps": "number",
+      "elevationGain": "number",
+      "elevationLoss": "number",
+      "startLatitude": "number",
+      "startLongitude": "number",
+      "courseId": "number",
+      "vO2MaxValue": "number",
+      "minElevation": "number",
+      "maxElevation": "number",
+      "avgElevation": "number",
+      "maxVerticalSpeed": "number",
+      "locationName": "string",
+      "endLatitude": "number",
+      "endLongitude": "number",
+      "avgGradeAdjustedSpeed": "number",
+      "fastestSplit_1000": "number",
+      "fastestSplit_1609": "number",
+      "fastestSplit_5000": "number",
+      "fastestSplit_10000": "number",
+      "minRespirationRate": "number",
+      "maxRespirationRate": "number",
+      "avgRespirationRate": "number",
+      "fastestSplit_21098": "number"
     }
   }
 }

@@ -1,0 +1,48 @@
+{
+  "object": {
+    "activityId": "number",
+    "exerciseSets": {
+      "list": {
+        "object": {
+          "exercises": {
+            "list": {
+              "object": {
+                "category": "string",
+                "name": "string",
+                "probability": "number"
+              }
+            }
+          },
+          "duration": "number",
+          "repetitionCount": "number",
+          "weight": "number",
+          "setType": "string",
+          "startTime": "string",
+          "wktStepIndex": "null",
+          "messageIndex": "number",
+          "minimalViableThreshold": "null",
+          "avgConcentricMeanVelocity": "null",
+          "maxConcentricMeanVelocity": "null",
+          "avgEccentricMeanVelocity": "null",
+          "maxEccentricMeanVelocity": "null",
+          "avgConcentricPeakVelocity": "null",
+          "maxConcentricPeakVelocity": "null",
+          "avgEccentricPeakVelocity": "null",
+          "maxEccentricPeakVelocity": "null",
+          "avgMeanPropulsiveVelocity": "null",
+          "maxMeanPropulsiveVelocity": "null",
+          "avgConcentricMeanPower": "null",
+          "maxConcentricMeanPower": "null",
+          "avgConcentricPeakPower": "null",
+          "maxConcentricPeakPower": "null",
+          "avgConcentricDuration": "null",
+          "maxConcentricDuration": "null",
+          "avgEccentricDuration": "null",
+          "maxEccentricDuration": "null",
+          "avgConcentricRom": "null",
+          "maxConcentricRom": "null"
+        }
+      }
+    }
+  }
+}

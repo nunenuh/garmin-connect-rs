@@ -1,0 +1,29 @@
+{
+  "object": {
+    "issueDate": "string",
+    "temp": "number",
+    "apparentTemp": "number",
+    "dewPoint": "number",
+    "relativeHumidity": "number",
+    "windDirection": "number",
+    "windDirectionCompassPoint": "string",
+    "windSpeed": "number",
+    "windGust": "null",
+    "latitude": "number",
+    "longitude": "number",
+    "weatherStationDTO": {
+      "object": {
+        "id": "string",
+        "name": "string",
+        "timezone": "null"
+      }
+    },
+    "weatherTypeDTO": {
+      "object": {
+        "weatherTypePk": "null",
+        "desc": "string",
+        "image": "null"
+      }
+    }
+  }
+}
