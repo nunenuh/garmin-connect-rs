@@ -141,3 +141,16 @@ fn weight_urls_match_the_original() {
         "https://connectapi.garmin.com/weight-service/user-weight"
     );
 }
+
+#[test]
+fn hydration_urls_match_the_original() {
+    let u = Urls::default();
+    assert_eq!(
+        u.daily_hydration(),
+        "https://connectapi.garmin.com/usersummary-service/usersummary/hydration/allData"
+    );
+    assert_eq!(
+        u.hydration_log(),
+        "https://connectapi.garmin.com/usersummary-service/usersummary/hydration/log"
+    );
+}

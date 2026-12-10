@@ -122,6 +122,19 @@ impl Urls {
         format!("{}/weight-service/user-weight", self.api)
     }
 
+    /// `DAILY_HYDRATION`: the day's data, to which `/<date>` is appended.
+    pub fn daily_hydration(&self) -> String {
+        format!(
+            "{}/usersummary-service/usersummary/hydration/allData",
+            self.api
+        )
+    }
+
+    /// `HYDRATION_LOG`.
+    pub fn hydration_log(&self) -> String {
+        format!("{}/usersummary-service/usersummary/hydration/log", self.api)
+    }
+
     /// `DAILY_HEART_RATE`.
     pub fn daily_heart_rate(&self) -> String {
         format!("{}/wellness-service/wellness/dailyHeartRate", self.api)

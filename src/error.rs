@@ -49,6 +49,9 @@ pub enum Error {
     /// `getDailyWeightInPounds` when the answer has no numeric `totalAverage.weight`.
     #[error("Can't find valid daily weight for this date.")]
     NoDailyWeight,
+    /// `getDailyHydration` when the answer is empty or `valueInML` is falsy (0 included).
+    #[error("Invalid or empty hydration data response.")]
+    EmptyHydrationData,
     /// `getWorkoutDetail` with an empty workout id.
     #[error("Missing workoutId")]
     MissingWorkoutId,

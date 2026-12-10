@@ -152,6 +152,8 @@ function respond(host, p, method, headers, res) {
     if (mode.endsWith("_no_dto")) return send(200, { other: 1 }, "application/json");
     if (mode.endsWith("_missing_end")) return send(200, { dailySleepDTO: { sleepStartTimestampGMT: 1765299000000 } }, "application/json");
     if (mode.endsWith("_null_start")) return send(200, { dailySleepDTO: { sleepStartTimestampGMT: null, sleepEndTimestampGMT: 5400000 } }, "application/json");
+    if (mode.endsWith("_blank_start")) return send(200, { dailySleepDTO: { sleepStartTimestampGMT: " ", sleepEndTimestampGMT: 5400000 } }, "application/json");
+    if (mode.endsWith("_text_start")) return send(200, { dailySleepDTO: { sleepStartTimestampGMT: "abc", sleepEndTimestampGMT: 5400000 } }, "application/json");
     return send(200, { dailySleepDTO: { calendarDate: "2025-12-10", sleepStartTimestampGMT: 1765299000000, sleepEndTimestampGMT: 1765326300000, sleepTimeSeconds: 27300 } }, "application/json");
   }
   // Fixtures for weight (full-port step 11).
@@ -166,6 +168,22 @@ function respond(host, p, method, headers, res) {
   if (host === "connectapi.garmin.com" && p === "/weight-service/user-weight" && method === "POST") {
     if (mode.endsWith("_500")) return send(500, { error: "boom" }, "application/json");
     return send(200, { status: "ok" }, "application/json");
+  }
+  // Fixtures for hydration (full-port step 12).
+  if (host === "connectapi.garmin.com" && p.startsWith("/usersummary-service/usersummary/hydration/allData/")) {
+    if (mode.endsWith("_500")) return send(500, { error: "boom" }, "application/json");
+    if (mode.endsWith("_empty")) return send(200, "", "application/json");
+    if (mode.endsWith("_zero")) return send(200, { valueInML: 0, goalInML: 2800 }, "application/json");
+    if (mode.endsWith("_no_value")) return send(200, { goalInML: 2800 }, "application/json");
+    if (mode.endsWith("_string")) return send(200, { valueInML: "250" }, "application/json");
+    if (mode.endsWith("_true")) return send(200, { valueInML: true }, "application/json");
+    if (mode.endsWith("_exp")) return send(200, { valueInML: "1e3" }, "application/json");
+    if (mode.endsWith("_text")) return send(200, { valueInML: "abc" }, "application/json");
+    return send(200, { calendarDate: "2025-12-10", valueInML: 2500, goalInML: 2800 }, "application/json");
+  }
+  if (host === "connectapi.garmin.com" && p === "/usersummary-service/usersummary/hydration/log" && method === "PUT") {
+    if (mode.endsWith("_put_500")) return send(500, { error: "boom" }, "application/json");
+    return send(200, { status: "logged" }, "application/json");
   }
   // Fixtures for the workout reads and delete (full-port step 06).
   if (host === "connectapi.garmin.com" && p === "/workout-service/workouts")
@@ -199,8 +217,12 @@ function respond(host, p, method, headers, res) {
   }
   if (host === "connectapi.garmin.com" && p === "/fitnessstats-service/activity")
     return send(200, { activityTypeMetrics: [{ typeId: 1, typeName: "running", duration: { total: 367200 } }] }, "application/json");
-  if (host === "connectapi.garmin.com" && p === "/userprofile-service/socialProfile")
+  if (host === "connectapi.garmin.com" && p === "/userprofile-service/socialProfile") {
+    if (mode.endsWith("_profile_500")) return send(500, { error: "boom" }, "application/json");
+    if (mode.endsWith("_no_profile_id")) return send(200, { displayName: "test-display" }, "application/json");
+    if (mode.endsWith("_null_profile_id")) return send(200, { displayName: "test-display", profileId: null }, "application/json");
     return send(200, { displayName: "test-display", profileId: 42 }, "application/json");
+  }
   return send(404, { error: "no fixture", host, p }, "application/json");
 }
 
@@ -529,6 +551,9 @@ await scenario("get_sleep_duration_no_dto", () => loggedIn().getSleepDuration())
 await scenario("get_sleep_duration_missing_end", () => loggedIn().getSleepDuration());
 // A null timestamp is not undefined, so it passes the check and counts as 0.
 await scenario("get_sleep_duration_null_start", () => loggedIn().getSleepDuration());
+// Strings are numbers to the subtraction: blank is 0, text is NaN (which prints as null).
+await scenario("get_sleep_duration_blank_start", () => loggedIn().getSleepDuration());
+await scenario("get_sleep_duration_text_start", () => loggedIn().getSleepDuration());
 await scenario("get_sleep_duration_empty", () => loggedIn().getSleepDuration());
 await scenario("get_sleep_duration_500", () => loggedIn().getSleepDuration());
 
@@ -549,6 +574,29 @@ await scenario("update_weight_nan", () => loggedIn().updateWeight(new Date("2025
 // An unknown zone throws before any request is made.
 await scenario("update_weight_bad_zone", () => loggedIn().updateWeight(new Date("2025-12-10T04:05:06.789Z"), 150, "Mars/Base"));
 await scenario("update_weight_500", () => loggedIn().updateWeight(new Date("2025-12-10T04:05:06.789Z"), 150, "UTC"));
+
+// ---- hydration (full-port step 12) -----------------------------------------------------
+await scenario("get_daily_hydration", () => loggedIn().getDailyHydration());
+await scenario("get_daily_hydration_given_date", () => loggedIn().getDailyHydration(new Date("2025-12-09T23:30:00Z")));
+// A zero (or missing) valueInML is falsy, so it is an error, not 0 oz.
+await scenario("get_daily_hydration_zero", () => loggedIn().getDailyHydration());
+await scenario("get_daily_hydration_no_value", () => loggedIn().getDailyHydration());
+await scenario("get_daily_hydration_string", () => loggedIn().getDailyHydration());
+await scenario("get_daily_hydration_true", () => loggedIn().getDailyHydration());
+await scenario("get_daily_hydration_exp", () => loggedIn().getDailyHydration());
+await scenario("get_daily_hydration_text", () => loggedIn().getDailyHydration());
+await scenario("get_daily_hydration_empty", () => loggedIn().getDailyHydration());
+await scenario("get_daily_hydration_500", () => loggedIn().getDailyHydration());
+await scenario("update_hydration_16oz", () => loggedIn().updateHydrationLogOunces(new Date("2025-12-10T04:05:06.789Z"), 16));
+await scenario("update_hydration_fraction", () => loggedIn().updateHydrationLogOunces(new Date("2025-12-09T23:30:00.123Z"), 12.5));
+await scenario("update_hydration_default_date", () => loggedIn().updateHydrationLogOunces(undefined, 8));
+await scenario("update_hydration_zero", () => loggedIn().updateHydrationLogOunces(new Date("2025-12-10T04:05:06.789Z"), 0));
+await scenario("update_hydration_nan", () => loggedIn().updateHydrationLogOunces(new Date("2025-12-10T04:05:06.789Z"), undefined));
+// A profile without profileId drops the key (JSON.stringify skips undefined); null stays.
+await scenario("update_hydration_no_profile_id", () => loggedIn().updateHydrationLogOunces(new Date("2025-12-10T04:05:06.789Z"), 16));
+await scenario("update_hydration_null_profile_id", () => loggedIn().updateHydrationLogOunces(new Date("2025-12-10T04:05:06.789Z"), 16));
+await scenario("update_hydration_profile_500", () => loggedIn().updateHydrationLogOunces(new Date("2025-12-10T04:05:06.789Z"), 16));
+await scenario("update_hydration_put_500", () => loggedIn().updateHydrationLogOunces(new Date("2025-12-10T04:05:06.789Z"), 16));
 
 // The original's bug: a failed refresh leaves the module-global `isRefreshing`
 // set, so the next 401 waits forever. Recorded so the Rust port's intended
