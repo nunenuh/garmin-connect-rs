@@ -188,26 +188,38 @@ impl Auth {
             oauth1.oauth_token_secret().unwrap_or_default(),
         );
         let base = format!("{}/exchange/user/2.0", self.urls.oauth_url());
+        // The `mfa_token` Garmin sent with the OAuth1 token goes in the body, and in the
+        // signature, when there is one (garth's `exchange`); without it nothing changes.
+        let mfa = oauth1
+            .as_map()
+            .get("mfa_token")
+            .and_then(Value::as_str)
+            .filter(|t| !t.is_empty());
+        let data: Vec<(String, String)> = mfa
+            .map(|t| vec![("mfa_token".to_owned(), t.to_owned())])
+            .unwrap_or_default();
         let params = oauth1::sign(
             "POST",
             &base,
-            &[],
+            &data,
             &consumer,
             Some(&token),
             &self.clock.nonce(),
             self.clock.timestamp(),
         )?;
-        let body = send_text(
-            self.http
-                .post(format!("{base}?{}", params.to_query()))
-                .header(reqwest::header::USER_AGENT, USER_AGENT_CONNECTMOBILE)
-                .header(
-                    reqwest::header::CONTENT_TYPE,
-                    "application/x-www-form-urlencoded",
-                )
-                .header(reqwest::header::CONTENT_LENGTH, "0"),
-        )
-        .await?;
+        let request = self
+            .http
+            .post(format!("{base}?{}", params.to_oauth_query()))
+            .header(reqwest::header::USER_AGENT, USER_AGENT_CONNECTMOBILE)
+            .header(
+                reqwest::header::CONTENT_TYPE,
+                "application/x-www-form-urlencoded",
+            );
+        let request = match mfa {
+            Some(t) => request.body(format!("mfa_token={}", oauth1::encode(t))),
+            None => request.header(reqwest::header::CONTENT_LENGTH, "0"),
+        };
+        let body = send_text(request).await?;
         let response: Map<String, Value> = serde_json::from_str(&body).map_err(Error::Json)?;
         let now = self.clock.now_ms();
         OAuth2Token::from_exchange(response, now, &self.clock.offset_at(now))

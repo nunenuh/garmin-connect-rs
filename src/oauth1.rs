@@ -89,6 +89,19 @@ impl OAuthParams {
         format!("OAuth {}", fields.join(", "))
     }
 
+    /// `to_query` of the `oauth_*` parameters only: the signed request fields that travel in
+    /// the body (see [`sign`]'s `data`) stay out of the query.
+    pub fn to_oauth_query(&self) -> String {
+        Self(
+            self.0
+                .iter()
+                .filter(|(k, _)| k.starts_with("oauth_"))
+                .cloned()
+                .collect(),
+        )
+        .to_query()
+    }
+
     /// `qs.stringify(params)`: insertion order, arrays as `key[0]=…&key[1]=…`.
     pub fn to_query(&self) -> String {
         let mut parts = Vec::new();
