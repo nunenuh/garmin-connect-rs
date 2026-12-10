@@ -244,6 +244,34 @@ impl HttpClient {
         self.state.lock().await.auth.login(username, password).await
     }
 
+    /// `login`, first step of the two-step form (extension).
+    pub async fn start_login(
+        &self,
+        username: &str,
+        password: &str,
+    ) -> Result<crate::auth::LoginOutcome> {
+        self.state
+            .lock()
+            .await
+            .auth
+            .start_login(username, password)
+            .await
+    }
+
+    /// `login`, second step: check the MFA code (extension).
+    pub async fn resume_login(
+        &self,
+        challenge: &mut crate::sso::MfaChallenge,
+        code: &str,
+    ) -> Result<()> {
+        self.state
+            .lock()
+            .await
+            .auth
+            .resume_login(challenge, code)
+            .await
+    }
+
     /// A copy of the tokens held.
     pub async fn tokens(&self) -> Tokens {
         self.state.lock().await.auth.tokens().clone()

@@ -215,6 +215,8 @@ fn the_client_and_its_futures_can_cross_threads() {
     is_send(&gc.get_daily_training_status(None));
     is_send(&gc.get_training_load_balance(None));
     let d = chrono::Utc::now();
+    let mut challenge: garmin_connect::MfaChallenge =
+        serde_json::from_value(json!({"csrf": "c", "cookies": [], "referer": "r"})).unwrap();
     is_send(&gc.get_max_metrics(d, None));
     is_send(&gc.get_max_metrics_latest(None));
     is_send(&gc.get_race_predictions());
@@ -337,6 +339,8 @@ fn the_client_and_its_futures_can_cross_threads() {
         bytes: b"x",
     };
     is_send(&gc.post_multipart("u", &part));
+    is_send(&gc.start_login());
+    is_send(&gc.resume_login(&mut challenge, "123456"));
     is_send(&gc.upload_activity(Path::new("u.fit"), Some("fit")));
     is_send(&gc.upload_activity(Path::new("u.fit"), None));
     is_send(&gc.load_token_by_file(dir));

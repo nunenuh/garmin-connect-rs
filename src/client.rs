@@ -1,9 +1,11 @@
 //! Public facade. Ports `dist/garmin/GarminConnect.js` (garmin-connect 1.6.2).
 
+use crate::auth::LoginOutcome;
 use crate::clock::{Clock, SystemClock};
 use crate::dates;
 use crate::error::{Error, Result};
 use crate::http::{self, FilePart, HttpClient};
+use crate::sso::MfaChallenge;
 use crate::token::{OAuth1Token, OAuth2Token};
 use crate::urls::Urls;
 use crate::workout::{self, Running, Workout};
@@ -238,6 +240,23 @@ impl GarminConnect {
         self.client
             .login(&self.credentials.username, &self.credentials.password)
             .await
+    }
+
+    /// The first step of a two-step login (extension): sign in with the stored credentials.
+    /// An account with MFA answers [`LoginOutcome::MfaRequired`] with a challenge (Garmin has
+    /// sent a code by email or SMS); no token is set until [`GarminConnect::resume_login`]
+    /// accepts the code. Fake-server tested only: no MFA account has run it.
+    pub async fn start_login(&self) -> Result<LoginOutcome> {
+        self.client
+            .start_login(&self.credentials.username, &self.credentials.password)
+            .await
+    }
+
+    /// The second step (extension): check `code` and finish the login. A wrong code is
+    /// [`Error::MfaCodeRejected`] and `challenge` can be used again, also after saving it
+    /// (`serde`) and loading it in a new process.
+    pub async fn resume_login(&self, challenge: &mut MfaChallenge, code: &str) -> Result<()> {
+        self.client.resume_login(challenge, code).await
     }
 
     /// `login(username, password)`: like the original, replaces the stored credentials

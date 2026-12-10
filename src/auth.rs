@@ -5,6 +5,7 @@ use crate::clock::Clock;
 use crate::error::{Error, Result};
 use crate::http::send_text;
 use crate::oauth1::{self, KeySecret};
+use crate::sso::MfaChallenge;
 use crate::token::{OAuth1Token, OAuth2Token, Tokens};
 use crate::urls::Urls;
 use serde_json::{Map, Value};
@@ -12,6 +13,16 @@ use std::sync::Arc;
 
 /// The User-Agent of the Connect mobile app, sent on the OAuth requests (`HttpClient.js:65`).
 const USER_AGENT_CONNECTMOBILE: &str = "com.garmin.android.apps.connectmobile";
+
+/// What the first step of a two-step login came to.
+#[derive(Debug)]
+#[non_exhaustive]
+pub enum LoginOutcome {
+    /// Signed in; the tokens are set.
+    LoggedIn,
+    /// Garmin sent a code by email or SMS: pass it to `resume_login` with this challenge.
+    MfaRequired(MfaChallenge),
+}
 
 /// Holds the consumer key and the tokens, like the original `HttpClient` instance.
 pub struct Auth {
@@ -48,7 +59,37 @@ impl Auth {
     pub async fn login(&mut self, username: &str, password: &str) -> Result<()> {
         self.fetch_oauth_consumer().await?;
         let ticket = crate::sso::login_ticket(&self.http, &self.urls, username, password).await?;
-        let oauth1 = self.get_oauth1_token(&ticket).await?;
+        self.finish_login(&ticket).await
+    }
+
+    /// `login`, in two steps for an account with MFA (extension): the same requests up to the
+    /// sign-in answer; an MFA page is [`LoginOutcome::MfaRequired`] with the challenge, and
+    /// no token is changed. Finish it with [`Auth::resume_login`].
+    pub async fn start_login(&mut self, username: &str, password: &str) -> Result<LoginOutcome> {
+        self.fetch_oauth_consumer().await?;
+        match crate::sso::sign_in(&self.http, &self.urls, username, password).await? {
+            crate::sso::SignIn::Ticket(ticket) => {
+                self.finish_login(&ticket).await?;
+                Ok(LoginOutcome::LoggedIn)
+            }
+            crate::sso::SignIn::MfaRequired(challenge) => Ok(LoginOutcome::MfaRequired(challenge)),
+        }
+    }
+
+    /// Check the MFA code and finish the login (extension). The consumer is fetched when this
+    /// client has not (the challenge may come from another process). A wrong code is
+    /// [`Error::MfaCodeRejected`] and the challenge can be used again.
+    pub async fn resume_login(&mut self, challenge: &mut MfaChallenge, code: &str) -> Result<()> {
+        if self.consumer.is_none() {
+            self.fetch_oauth_consumer().await?;
+        }
+        let ticket = crate::sso::verify_mfa(&self.http, &self.urls, challenge, code).await?;
+        self.finish_login(&ticket).await
+    }
+
+    /// From the service ticket on: OAuth1 token, then the OAuth2 exchange.
+    async fn finish_login(&mut self, ticket: &str) -> Result<()> {
+        let oauth1 = self.get_oauth1_token(ticket).await?;
         self.exchange(&oauth1).await
     }
 

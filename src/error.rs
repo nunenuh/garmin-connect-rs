@@ -112,6 +112,10 @@ pub enum Error {
     /// (Extension: the original ends this case in `TicketNotFound`.)
     #[error("login needs a multi-factor code (MFA); Garmin has sent one, use the two-step login")]
     MfaRequired,
+    /// The multi-factor code was not accepted. The challenge is updated and can be tried again
+    /// with a new code.
+    #[error("the multi-factor code was not accepted; try again with a new code")]
+    MfaCodeRejected,
     /// Garmin answered with a non-2xx status: `ERROR: (<status>), <statusText>, <body>`.
     #[error("{0}")]
     Http(String),

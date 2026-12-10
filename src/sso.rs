@@ -10,6 +10,7 @@ use crate::http::send_text_with_cookies;
 use crate::oauth1::encode;
 use crate::urls::Urls;
 use regex::Regex;
+use serde::{Deserialize, Serialize};
 use std::sync::LazyLock;
 
 /// `CSRF_RE` (`HttpClient.js:61`). JavaScript's `.` excludes all four line terminators.
@@ -42,6 +43,22 @@ fn query(pairs: &[(&str, &str)]) -> String {
         .join("&")
 }
 
+/// The query string of the sign-in POST, which the MFA check repeats.
+fn signin_query(urls: &Urls) -> String {
+    let embed = urls.garmin_sso_embed();
+    query(&[
+        ("id", "gauth-widget"),
+        ("embedWidget", "true"),
+        ("clientId", "GarminConnect"),
+        ("locale", "en"),
+        ("gauthHost", &embed),
+        ("service", &embed),
+        ("source", &embed),
+        ("redirectAfterAccountLoginUrl", &embed),
+        ("redirectAfterAccountCreationUrl", &embed),
+    ])
+}
+
 /// Sign in with username and password and return Garmin's service ticket. An MFA page is
 /// [`Error::MfaRequired`]; use [`sign_in`] to get the challenge.
 pub async fn login_ticket(
@@ -68,8 +85,10 @@ pub enum SignIn {
 
 /// What the code's check needs from the sign-in so far: the MFA page's CSRF token, the
 /// cookies the answers set (the client keeps no cookie store) and where the sign-in was
-/// posted (the check's `Referer`). `Debug` shows the cookie names, never a value.
-#[derive(Clone, PartialEq, Eq)]
+/// posted (the check's `Referer`). `Debug` shows the cookie names, never a value. It can be
+/// saved (`serde`) to finish the login later, even in another process; the saved form holds
+/// the cookie values and the token, so treat it like a session, and it never holds the password.
+#[derive(Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct MfaChallenge {
     csrf: String,
     cookies: Vec<(String, String)>,
@@ -163,20 +182,7 @@ pub async fn sign_in(
         .to_owned();
 
     // Step 3: post the credentials.
-    let step3 = format!(
-        "{signin}?{}",
-        query(&[
-            ("id", "gauth-widget"),
-            ("embedWidget", "true"),
-            ("clientId", "GarminConnect"),
-            ("locale", "en"),
-            ("gauthHost", &embed),
-            ("service", &embed),
-            ("source", &embed),
-            ("redirectAfterAccountLoginUrl", &embed),
-            ("redirectAfterAccountCreationUrl", &embed),
-        ])
-    );
+    let step3 = format!("{signin}?{}", signin_query(urls));
     let form = reqwest::multipart::Form::new()
         .text("username", username.to_owned())
         .text("password", password.to_owned())
@@ -224,4 +230,66 @@ pub async fn sign_in(
         .and_then(|c| c.get(1))
         .map(|m| SignIn::Ticket(m.as_str().to_owned()))
         .ok_or(Error::TicketNotFound)
+}
+
+/// Check an MFA code: garth's `handle_mfa`. On the right code, Garmin's service ticket. On a
+/// wrong one the answer is the MFA page again: the challenge takes its new CSRF token and
+/// cookies (so it can be used again) and the error is [`Error::MfaCodeRejected`]. Any other
+/// failure leaves the challenge as it was.
+pub async fn verify_mfa(
+    client: &reqwest::Client,
+    urls: &Urls,
+    challenge: &mut MfaChallenge,
+    code: &str,
+) -> Result<String> {
+    let url = format!(
+        "{}/verifyMFA/loginEnterMfaCode?{}",
+        urls.garmin_sso(),
+        signin_query(urls)
+    );
+    let cookie = challenge
+        .cookies
+        .iter()
+        .map(|(k, v)| format!("{k}={v}"))
+        .collect::<Vec<_>>()
+        .join("; ");
+    let mut request = client
+        .post(url)
+        .form(&[
+            ("mfa-code", code),
+            ("embed", "true"),
+            ("_csrf", &challenge.csrf),
+            ("fromPage", "setupEnterMfaCode"),
+        ])
+        .header("Dnt", "1")
+        .header("Origin", urls.garmin_sso_origin())
+        .header("Referer", &challenge.referer)
+        .header(reqwest::header::USER_AGENT, USER_AGENT_BROWSER);
+    if !cookie.is_empty() {
+        request = request.header(reqwest::header::COOKIE, cookie);
+    }
+    let (result, set) = send_text_with_cookies(request).await?;
+
+    if ACCOUNT_LOCKED_RE.is_match(&result) {
+        return Err(Error::AccountLocked);
+    }
+    let title = PAGE_TITLE_RE
+        .captures(&result)
+        .and_then(|c| c.get(1))
+        .map(|m| m.as_str());
+    if title.is_some_and(|t| t.contains("Update Phone Number")) {
+        return Err(Error::UpdatePhoneNumber);
+    }
+    if let Some(ticket) = TICKET_RE.captures(&result).and_then(|c| c.get(1)) {
+        return Ok(ticket.as_str().to_owned());
+    }
+    if title.is_some_and(|t| t.contains("MFA")) {
+        // the code was not accepted: the page is the MFA page again, with a fresh token
+        merge_cookies(&mut challenge.cookies, set);
+        if let Some(csrf) = CSRF_RE.captures(&result).and_then(|c| c.get(1)) {
+            challenge.csrf = csrf.as_str().to_owned();
+        }
+        return Err(Error::MfaCodeRejected);
+    }
+    Err(Error::TicketNotFound)
 }

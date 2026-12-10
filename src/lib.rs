@@ -5,6 +5,7 @@
 //! Work in progress.
 
 pub mod auth;
+pub use auth::LoginOutcome;
 mod client;
 pub use client::{
     Builder, Credentials, ExportFileType, GarminConnect, DEFAULT_REFRESH_DEADLINE,
@@ -29,5 +30,6 @@ pub use error::{Error, Result};
 pub use ext_activities::ActivityFilters;
 pub use ext_wellness::{DailyStat, StatsAggregation, WeeklyStat};
 pub use http::FilePart;
+pub use sso::MfaChallenge;
 pub use urls::Urls;
 pub use workout::{Running, Workout};
