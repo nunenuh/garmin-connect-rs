@@ -1,5 +1,15 @@
 # Changelog
 
+## v0.3.0: workouts
+
+- Workouts: `get_workouts`, `get_workout_detail`, `delete_workout`, `add_workout`
+  (`Workout::Running` or `Workout::Detail`) and `add_running_workout`.
+- Ported as the original does them: the Running template key order, `Math.round` ties,
+  the default description `Added by garmin-connect for Node.js`, and an invalid Running
+  posted under a `data` key (copied for parity).
+- Checked against golden captures of garmin-connect 1.6.2 and by a round trip on a real
+  account (`examples/workouts.rs`: add a test workout, read it back, delete it, confirm).
+
 ## v0.2.0: activities
 
 - Activities: `get_activities`, `get_activity`, `count_activities`, `delete_activity`,
