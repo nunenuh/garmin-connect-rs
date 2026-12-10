@@ -210,6 +210,10 @@ fn the_client_and_its_futures_can_cross_threads() {
     is_send(&gc.get_respiration_data(None));
     is_send(&gc.get_spo2_data(None));
     is_send(&gc.get_health_status(None));
+    is_send(&gc.get_training_readiness(None));
+    is_send(&gc.get_training_status(None));
+    is_send(&gc.get_daily_training_status(None));
+    is_send(&gc.get_training_load_balance(None));
     is_send(&gc.add_running_workout("n", 1.0, "d"));
     is_send(&gc.add_workout(&garmin_connect::Workout::Detail(Default::default())));
     is_send(&gc.get_with_query("u", &[("a", Some("1"))]));

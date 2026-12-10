@@ -107,6 +107,7 @@ They return a `serde_json::Value`; errors read `Error in <method>: <message>`.
 | `get_body_battery(start, end)` / `get_body_battery_events(date)` | Body Battery reports and the events behind them |
 | `get_respiration_data(date)` / `get_spo2_data(date)` | breathing rate and blood oxygen for the day |
 | `get_health_status(date)` | the Health Status summary |
+| `get_training_readiness(date)` / `get_training_status(date)` / `get_daily_training_status(date)` / `get_training_load_balance(date)` | Training Readiness, Training Status (aggregated and per device) and the four-week load balance |
 
 ## Typed responses
 
