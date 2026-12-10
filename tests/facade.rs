@@ -483,6 +483,10 @@ fn the_client_and_its_futures_can_cross_threads() {
     is_send(&gc.create_custom_meal("m", &[], loc));
     is_send(&gc.update_custom_meal(&serde_json::json!({})));
     is_send(&gc.delete_custom_meal(1));
+    is_send(&gc.update_device_settings(1, &serde_json::json!({})));
+    is_send(&gc.set_primary_training_device(1));
+    is_send(&gc.set_primary_activity_tracker(1));
+    is_send(&gc.send_scheduled_workouts_to_devices());
     is_send(&gc.start_login());
     is_send(&gc.resume_login(&mut challenge, "123456"));
     is_send(&gc.upload_activity(Path::new("u.fit"), Some("fit")));
