@@ -351,6 +351,7 @@ fn the_client_and_its_futures_can_cross_threads() {
     is_send(&gc.get_last_used_device());
     is_send(&gc.get_primary_training_device());
     is_send(&gc.get_device_solar(1, d, None));
+    is_send(&gc.get_personal_records());
     is_send(&gc.start_login());
     is_send(&gc.resume_login(&mut challenge, "123456"));
     is_send(&gc.upload_activity(Path::new("u.fit"), Some("fit")));

@@ -181,4 +181,20 @@ impl GarminConnect {
         self.read(METHOD, &format!("/web-gateway/solar/{id}/{from}/{to}"), &[])
             .await
     }
+
+    /// `getPersonalRecords()`: the account's personal records (fastest 1 km, longest run and
+    /// so on), each with the activity that set it (reads the profile once for its display name).
+    pub async fn get_personal_records(&self) -> Result<Value> {
+        const METHOD: &str = "getPersonalRecords";
+        let name = self.display_name().await.map_err(|e| Error::InMethod {
+            method: METHOD,
+            message: e.to_string(),
+        })?;
+        self.read(
+            METHOD,
+            &format!("/personalrecord-service/personalrecord/prs/{name}"),
+            &[],
+        )
+        .await
+    }
 }

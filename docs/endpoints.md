@@ -128,3 +128,8 @@ by hand and the challenge holds them.
 | `/web-gateway/device-info/primary-training-device` | 200, `PrimaryTrainingDevice`, `WearableDevices`, `RegisteredDevices`, ... |
 | `/web-gateway/solar/<deviceId>/<start>/<end>` | 200, `DailySleeps`, `deviceSolarInput`, `listOfAllActivities` |
 | `/device-service/devicelist/solar/<deviceId>?...`, `/device-service/sensors/<deviceId>`, `/device-service/sensors/devices/<deviceId>`, `/device-service/devicelist/sensors` | 404 (no sensors read) |
+
+## Personal records (v0.9.0, confirmed against a real account)
+
+`/personalrecord-service/personalrecord/prs/<displayName>` answers 200 with the list of records.
+`?type=1` is accepted and answers the same list; no path for record types was found.
