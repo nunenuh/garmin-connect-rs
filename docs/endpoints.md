@@ -157,3 +157,17 @@ The empty lists could not show their entry shape, so those reads have no typed f
 missing `status`. `/goal-service/goal/effective`, `.../goals/effective`, `.../effectivegoals` and
 `/wellness-service/wellness/dailyStepGoal` answer 404; the step goal is the `stepGoal` of
 `/usersummary-service/stats/steps/daily/<day>/<day>`.
+
+## Calendar, plans and courses (v0.9.0, confirmed against a real account)
+
+| Path | Result |
+|---|---|
+| `/calendar-service/year/<year>` | 200, `yearItems`, `yearSummaries` |
+| `/calendar-service/year/<year>/month/<m>` | 200, `calendarItems`; **`m` counts from 0** (0 is January, 11 is December with 31 days) |
+| `/calendar-service/year/<year>/month/<m>/day/<d>/start/<s>` | 200, the week holding that day (`startDate`, `endDate`, `calendarItems`); `s=1` starts on Monday, `s=0` on Sunday |
+| `/trainingplan-service/trainingplan/plans?start=1&limit=N` | 200, `trainingPlanList` (empty on the probe account) and `searchFilter` |
+| `/course-service/course` | 200, list of courses (the same as `/course-service/course/owner/<displayName>`) |
+| `/course-service/course/<courseId>` | 200, one course |
+| `/workout-service/schedule/<id>`, `/trainingplan-service/trainingplan/phased/<id>`, `/trainingplan-service/trainingplan/active`, `/web-gateway/course/favorites`, `/course-service/course/<id>/gpx` | 404 or 400 |
+
+Scheduled workouts appear as calendar items, so there is no separate read.
