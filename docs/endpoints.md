@@ -115,3 +115,16 @@ by hand and the challenge holds them.
 | `/gear-service/gear/user/<profileId>/activityTypes` | 200, list of `{activityTypePk, defaultGear, uuid}` |
 | `/activitylist-service/activities/<uuid>/gear?start=&limit=` | 200, list of activities (the activity summary shape) |
 | `/gear-service/gear/activities/<uuid>/gear`, `/gear-service/gear/activities/<uuid>`, `/gear-service/gear/user/<profileId>/gear/default` | 404 |
+
+## Devices (v0.9.0, confirmed against a real account)
+
+| Path | Result |
+|---|---|
+| `/device-service/deviceregistration/devices` | 200, list of registered devices (`deviceId`, capabilities) |
+| `/device-service/deviceregistration/devices/<deviceId>` | 200, one device |
+| `/device-service/deviceservice/device-info/settings/<deviceId>` | 200, settings |
+| `/device-service/deviceservice/user-device/<deviceId>` | 200, `lastUploadTimestamp`, `lastDownloadTimestamp`, status |
+| `/device-service/deviceservice/mylastused` | 200, the device that last uploaded |
+| `/web-gateway/device-info/primary-training-device` | 200, `PrimaryTrainingDevice`, `WearableDevices`, `RegisteredDevices`, ... |
+| `/web-gateway/solar/<deviceId>/<start>/<end>` | 200, `DailySleeps`, `deviceSolarInput`, `listOfAllActivities` |
+| `/device-service/devicelist/solar/<deviceId>?...`, `/device-service/sensors/<deviceId>`, `/device-service/sensors/devices/<deviceId>`, `/device-service/devicelist/sensors` | 404 (no sensors read) |

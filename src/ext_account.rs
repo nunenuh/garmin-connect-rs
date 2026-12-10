@@ -5,6 +5,7 @@
 
 use crate::client::GarminConnect;
 use crate::error::{Error, Result};
+use chrono::{DateTime, Utc};
 use serde_json::Value;
 
 /// A name or id that goes into a path must be one path segment of letters, digits and `-`
@@ -18,6 +19,17 @@ fn checked_segment(method: &'static str, what: &'static str, value: &str) -> Res
         return Ok(());
     };
     Err(Error::InMethod { method, message })
+}
+
+/// A device id of 0 is the one a missing id parses to; refuse it before a request.
+fn checked_device(method: &'static str, device_id: u64) -> Result<u64> {
+    if device_id == 0 {
+        return Err(Error::InMethod {
+            method,
+            message: "Missing deviceId".to_owned(),
+        });
+    }
+    Ok(device_id)
 }
 
 impl GarminConnect {
@@ -85,5 +97,88 @@ impl GarminConnect {
             ],
         )
         .await
+    }
+
+    /// `getDevices()`: the devices registered to the account, with their capabilities. Each
+    /// entry's `deviceId` is what the other device reads take.
+    pub async fn get_devices(&self) -> Result<Value> {
+        self.read(
+            "getDevices",
+            "/device-service/deviceregistration/devices",
+            &[],
+        )
+        .await
+    }
+
+    /// `getDevice(id)`: one registered device.
+    pub async fn get_device(&self, device_id: u64) -> Result<Value> {
+        const METHOD: &str = "getDevice";
+        let id = checked_device(METHOD, device_id)?;
+        self.read(
+            METHOD,
+            &format!("/device-service/deviceregistration/devices/{id}"),
+            &[],
+        )
+        .await
+    }
+
+    /// `getDeviceSettings(id)`: a device's settings (alarms, units, activity tracking and more).
+    pub async fn get_device_settings(&self, device_id: u64) -> Result<Value> {
+        const METHOD: &str = "getDeviceSettings";
+        let id = checked_device(METHOD, device_id)?;
+        self.read(
+            METHOD,
+            &format!("/device-service/deviceservice/device-info/settings/{id}"),
+            &[],
+        )
+        .await
+    }
+
+    /// `getDeviceSyncStatus(id)`: when a device last uploaded and downloaded.
+    pub async fn get_device_sync_status(&self, device_id: u64) -> Result<Value> {
+        const METHOD: &str = "getDeviceSyncStatus";
+        let id = checked_device(METHOD, device_id)?;
+        self.read(
+            METHOD,
+            &format!("/device-service/deviceservice/user-device/{id}"),
+            &[],
+        )
+        .await
+    }
+
+    /// `getLastUsedDevice()`: the device that last uploaded.
+    pub async fn get_last_used_device(&self) -> Result<Value> {
+        self.read(
+            "getLastUsedDevice",
+            "/device-service/deviceservice/mylastused",
+            &[],
+        )
+        .await
+    }
+
+    /// `getPrimaryTrainingDevice()`: the primary training device, and the wearable, registered
+    /// and training-status-only devices.
+    pub async fn get_primary_training_device(&self) -> Result<Value> {
+        self.read(
+            "getPrimaryTrainingDevice",
+            "/web-gateway/device-info/primary-training-device",
+            &[],
+        )
+        .await
+    }
+
+    /// `getDeviceSolar(id, start, end)`: a solar device's days from `start` to `end` (no end
+    /// means today): `DailySleeps`, `deviceSolarInput`, `listOfAllActivities`.
+    pub async fn get_device_solar(
+        &self,
+        device_id: u64,
+        start: DateTime<Utc>,
+        end: Option<DateTime<Utc>>,
+    ) -> Result<Value> {
+        const METHOD: &str = "getDeviceSolar";
+        let id = checked_device(METHOD, device_id)?;
+        let (from, to) = (self.date_string(Some(start)), self.date_string(end));
+        self.read(METHOD, &format!("/web-gateway/solar/{id}/{from}/{to}"), &[])
+            .await
     }
 }

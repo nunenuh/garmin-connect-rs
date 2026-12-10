@@ -287,6 +287,10 @@ const CANDIDATES: &[(&str, &str)] = &[
     ("devices", "/device-service/devicelist/solar/{deviceId}?singleDayView=true&startDate={date}&endDate={date}"),
     ("devices", "/device-service/sensors/{deviceId}"),
     ("devices", "/device-service/deviceservice/user-device/{deviceId}"),
+    ("devices", "/web-gateway/solar/{deviceId}/{start}/{date}"),
+    ("devices", "/device-service/sensors/devices/{deviceId}"),
+    ("devices", "/device-service/deviceregistration/devices/{deviceId}"),
+    ("devices", "/device-service/devicelist/sensors"),
     // personal records and badges
     ("records", "/personalrecord-service/personalrecord/prs/{displayName}"),
     ("records", "/personalrecord-service/personalrecord/prs/{displayName}?type=1"),

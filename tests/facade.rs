@@ -344,6 +344,13 @@ fn the_client_and_its_futures_can_cross_threads() {
     is_send(&gc.get_gear_details("u"));
     is_send(&gc.get_gear_stats("u"));
     is_send(&gc.get_gear_activities("u", 0, 5));
+    is_send(&gc.get_devices());
+    is_send(&gc.get_device(1));
+    is_send(&gc.get_device_settings(1));
+    is_send(&gc.get_device_sync_status(1));
+    is_send(&gc.get_last_used_device());
+    is_send(&gc.get_primary_training_device());
+    is_send(&gc.get_device_solar(1, d, None));
     is_send(&gc.start_login());
     is_send(&gc.resume_login(&mut challenge, "123456"));
     is_send(&gc.upload_activity(Path::new("u.fit"), Some("fit")));
