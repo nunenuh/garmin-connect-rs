@@ -1,5 +1,29 @@
 # Changelog
 
+## v0.8.0: MFA and robustness
+
+- **Multi-factor login (experimental, fake server only).** `sso::sign_in` tells an MFA page apart
+  (the word MFA in the page title, as in garth 0.4.46's embed flow) and returns an `MfaChallenge`.
+  `GarminConnect::start_login()` answers `LoginOutcome::LoggedIn` or `LoginOutcome::MfaRequired`;
+  `resume_login(&mut challenge, code)` posts the code to `/sso/verifyMFA/loginEnterMfaCode` and
+  finishes the login. A wrong code is `Error::MfaCodeRejected` and the challenge takes the new
+  CSRF token and cookies, so it can be tried again. The challenge is `serde`-savable (it holds
+  cookie values and a token, never the password; `Debug` hides them), so the code can be
+  entered in another process. `login()` and `login_with()` keep their signatures; on an MFA
+  account `login()` is `Error::MfaRequired` instead of "Ticket not found or MFA". No request
+  asks for a code: Garmin sends it on its own. No account with MFA has run this.
+- The OAuth1 `mfa_token` Garmin returns is now sent with the OAuth2 exchange (login and refresh)
+  as a signed form field, when there is one. A token without one exchanges as before; the
+  golden captures are unchanged.
+- **Rate limits.** API requests answered with 429 or 427 are retried (3 times by default,
+  `Builder::rate_limit_retries`; 1 s doubling up to 30 s, `Builder::rate_limit_backoff`, or
+  `Retry-After`), then `Error::RateLimited { status, retry_after_secs }`. The sign-in, the code
+  check and the token refresh are never retried. Cloudflare and TLS-fingerprint blocking is out
+  of scope (README).
+- `garmin.cn`: tests pin that every URL is the `garmin.com` one with the host swapped and that no
+  other source names a Garmin host. No code change; nothing was run against China's servers.
+- No change to the 33 ported methods.
+
 ## v0.7.0: wellness summaries and ranges (reads)
 
 - 18 new reads, none in the JavaScript library (see the README table): the day's summary, floors
