@@ -23,6 +23,9 @@ pub enum Error {
     /// `downloadOriginalActivityData` with a type the original does not know.
     #[error("downloadOriginalActivityData - Invalid type: {0}")]
     InvalidDownloadType(String),
+    /// `uploadActivity` with a format the original does not know.
+    #[error("uploadActivity - Invalid format: {0}")]
+    InvalidUploadFormat(String),
     /// Luxon's `fromSeconds` got a non-number (a string `expires_in`).
     #[error("fromSeconds requires a numerical input")]
     FromSecondsNotNumeric,

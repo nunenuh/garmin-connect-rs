@@ -198,6 +198,8 @@ fn the_client_and_its_futures_can_cross_threads() {
         bytes: b"x",
     };
     is_send(&gc.post_multipart("u", &part));
+    is_send(&gc.upload_activity(Path::new("u.fit"), Some("fit")));
+    is_send(&gc.upload_activity(Path::new("u.fit"), None));
     is_send(&gc.load_token_by_file(dir));
     is_send(&gc.export_token_to_file(dir));
     is_send(&gc.export_token());

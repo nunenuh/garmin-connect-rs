@@ -132,6 +132,11 @@ impl Urls {
         format!("{}/download-service/export/kml/activity/", self.api)
     }
 
+    /// `UPLOAD` (the caller appends `.<format>`).
+    pub fn upload(&self) -> String {
+        format!("{}/upload-service/upload/", self.api)
+    }
+
     /// `OAUTH_CONSUMER_URL`.
     pub fn oauth_consumer_url(&self) -> String {
         self.oauth_consumer.clone()

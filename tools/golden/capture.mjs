@@ -391,6 +391,25 @@ await scenario("download_invalid_type", async () => {
 await scenario("delete_activity", () => loggedIn().deleteActivity({ activityId: 123 }));
 await scenario("delete_activity_missing", () => loggedIn().deleteActivity({ activityId: 0 }));
 
+// ---- uploadActivity (full-port step 04) ----------------------------------------
+// gpx and tcx fixtures: their part Content-Type is form-data's mime.lookup of the
+// file name (fact 12 covered .fit only).
+const gpxFixture = path.join(OUT, "fixtures", "upload_tiny.gpx");
+fs.writeFileSync(gpxFixture, "<gpx><trk><name>Tiny</name></trk></gpx>");
+const tcxFixture = path.join(OUT, "fixtures", "upload_tiny.tcx");
+fs.writeFileSync(tcxFixture, "<TrainingCenterDatabase><Activities/></TrainingCenterDatabase>");
+// The URL uses the given format, not the lowercased one: `.GPX` stays upper case.
+await scenario("upload_upper_gpx", () => loggedIn().uploadActivity(gpxFixture, "GPX"));
+await scenario("upload_tcx", () => loggedIn().uploadActivity(tcxFixture, "tcx"));
+// `''` is falsy, so the detected format is the file extension — with its dot — and
+// the check always fails. `zip` is just not an upload type. Neither sends anything.
+await scenario("upload_empty_format", () => loggedIn().uploadActivity(UPLOAD, ""));
+await scenario("upload_invalid_format", () => loggedIn().uploadActivity(UPLOAD, "zip"));
+// A missing file: the read stream fails while the request is being sent.
+await scenario("upload_missing_file", () =>
+  withTimeout(loggedIn().uploadActivity(path.join(OUT, "fixtures", "nope.fit"), "fit"), 1500),
+);
+
 // The original's bug: a failed refresh leaves the module-global `isRefreshing`
 // set, so the next 401 waits forever. Recorded so the Rust port's intended
 // difference is documented by evidence. Must run LAST: it poisons the module.
