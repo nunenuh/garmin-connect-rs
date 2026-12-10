@@ -82,12 +82,14 @@ async fn race_predictions_use_the_display_name_and_read_the_profile_once() {
 
 #[tokio::test]
 async fn a_profile_without_a_display_name_is_an_error() {
-    let (_server, gc) = served(json!({"profileId": 1})).await;
-    let err = gc.get_race_predictions().await.unwrap_err().to_string();
-    assert_eq!(
-        err,
-        "Error in getRacePredictions: The profile has no displayName"
-    );
+    for profile in [json!({"profileId": 1}), json!({"displayName": ""})] {
+        let (_server, gc) = served(profile).await;
+        let err = gc.get_race_predictions().await.unwrap_err().to_string();
+        assert_eq!(
+            err,
+            "Error in getRacePredictions: The profile has no displayName"
+        );
+    }
 }
 
 #[tokio::test]
