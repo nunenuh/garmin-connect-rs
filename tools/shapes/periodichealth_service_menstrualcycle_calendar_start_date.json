@@ -1,0 +1,8 @@
+{
+  "object": {
+    "cycleSummaries": "emptylist",
+    "loggedSymptomDays": "emptylist",
+    "loggedOvulationDays": "emptylist",
+    "loggedNoteDays": "emptylist"
+  }
+}

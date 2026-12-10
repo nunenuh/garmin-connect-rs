@@ -761,7 +761,7 @@ pub struct ActivityGear {
     #[serde(rename = "dateBegin", default, skip_serializing_if = "Option::is_none")]
     pub date_begin: Option<String>,
     #[serde(rename = "dateEnd", default, skip_serializing_if = "Option::is_none")]
-    pub date_end: Option<Value>,
+    pub date_end: Option<String>,
     #[serde(
         rename = "maximumMeters",
         default,
@@ -2016,6 +2016,8 @@ pub struct ActivitySummary {
         skip_serializing_if = "Option::is_none"
     )]
     pub fastest_split_21098: Option<Number>,
+    #[serde(rename = "workoutId", default, skip_serializing_if = "Option::is_none")]
+    pub workout_id: Option<Number>,
     /// Keys the shape does not know.
     #[serde(flatten)]
     pub extra: Map<String, Value>,
@@ -2147,6 +2149,7 @@ impl UnknownFields for ActivitySummary {
             + self.max_respiration_rate.unknown_fields()
             + self.avg_respiration_rate.unknown_fields()
             + self.fastest_split_21098.unknown_fields()
+            + self.workout_id.unknown_fields()
     }
 }
 
@@ -2323,6 +2326,26 @@ pub struct ActivitySummarySplitSummaries {
         skip_serializing_if = "Option::is_none"
     )]
     pub elevation_loss: Option<Number>,
+    #[serde(
+        rename = "numClimbSends",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub num_climb_sends: Option<Number>,
+    #[serde(
+        rename = "numClimbsAttempted",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub num_climbs_attempted: Option<Number>,
+    #[serde(
+        rename = "numClimbsCompleted",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub num_climbs_completed: Option<Number>,
+    #[serde(rename = "numFalls", default, skip_serializing_if = "Option::is_none")]
+    pub num_falls: Option<Number>,
     /// Keys the shape does not know.
     #[serde(flatten)]
     pub extra: Map<String, Value>,
@@ -2348,6 +2371,10 @@ impl UnknownFields for ActivitySummarySplitSummaries {
             + self.max_elevation_gain.unknown_fields()
             + self.average_elevation_gain.unknown_fields()
             + self.elevation_loss.unknown_fields()
+            + self.num_climb_sends.unknown_fields()
+            + self.num_climbs_attempted.unknown_fields()
+            + self.num_climbs_completed.unknown_fields()
+            + self.num_falls.unknown_fields()
     }
 }
 
@@ -2987,6 +3014,452 @@ impl UnknownFields for AdjacentActivitiesPrevious {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+pub struct Badge {
+    #[serde(rename = "badgeId", default, skip_serializing_if = "Option::is_none")]
+    pub badge_id: Option<Number>,
+    #[serde(rename = "badgeKey", default, skip_serializing_if = "Option::is_none")]
+    pub badge_key: Option<String>,
+    #[serde(rename = "badgeName", default, skip_serializing_if = "Option::is_none")]
+    pub badge_name: Option<String>,
+    #[serde(rename = "badgeUuid", default, skip_serializing_if = "Option::is_none")]
+    pub badge_uuid: Option<String>,
+    #[serde(
+        rename = "badgeCategoryId",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub badge_category_id: Option<Number>,
+    #[serde(
+        rename = "badgeDifficultyId",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub badge_difficulty_id: Option<Number>,
+    #[serde(
+        rename = "badgePoints",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub badge_points: Option<Number>,
+    #[serde(
+        rename = "badgeTypeIds",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub badge_type_ids: Option<Vec<Option<Number>>>,
+    #[serde(
+        rename = "badgeSeriesId",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub badge_series_id: Option<Number>,
+    #[serde(
+        rename = "badgeStartDate",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub badge_start_date: Option<String>,
+    #[serde(
+        rename = "badgeEndDate",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub badge_end_date: Option<String>,
+    #[serde(
+        rename = "userProfileId",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub user_profile_id: Option<Number>,
+    #[serde(rename = "fullName", default, skip_serializing_if = "Option::is_none")]
+    pub full_name: Option<String>,
+    #[serde(
+        rename = "displayName",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub display_name: Option<String>,
+    #[serde(
+        rename = "badgeEarnedDate",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub badge_earned_date: Option<String>,
+    #[serde(
+        rename = "badgeEarnedNumber",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub badge_earned_number: Option<Number>,
+    #[serde(rename = "premium", default, skip_serializing_if = "Option::is_none")]
+    pub premium: Option<bool>,
+    #[serde(
+        rename = "reprocessable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub reprocessable: Option<bool>,
+    #[serde(
+        rename = "badgeLimitCount",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub badge_limit_count: Option<Number>,
+    #[serde(
+        rename = "badgeIsViewed",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub badge_is_viewed: Option<bool>,
+    #[serde(
+        rename = "badgeProgressValue",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub badge_progress_value: Option<Number>,
+    #[serde(
+        rename = "badgeTargetValue",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub badge_target_value: Option<Number>,
+    #[serde(
+        rename = "badgeUnitId",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub badge_unit_id: Option<Number>,
+    #[serde(
+        rename = "badgeAssocTypeId",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub badge_assoc_type_id: Option<Number>,
+    #[serde(
+        rename = "badgeAssocType",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub badge_assoc_type: Option<String>,
+    #[serde(
+        rename = "badgeAssocDataId",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub badge_assoc_data_id: Option<String>,
+    #[serde(
+        rename = "badgeAssocDataName",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub badge_assoc_data_name: Option<Value>,
+    #[serde(
+        rename = "earnedByMe",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub earned_by_me: Option<bool>,
+    #[serde(
+        rename = "currentPlayerType",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub current_player_type: Option<Value>,
+    #[serde(
+        rename = "userJoined",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub user_joined: Option<Value>,
+    #[serde(
+        rename = "badgeChallengeStatusId",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub badge_challenge_status_id: Option<Value>,
+    #[serde(
+        rename = "badgePromotionCodeTypeList",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub badge_promotion_code_type_list: Option<Vec<Value>>,
+    #[serde(
+        rename = "promotionCodeStatus",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub promotion_code_status: Option<Value>,
+    #[serde(
+        rename = "createDate",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub create_date: Option<String>,
+    #[serde(
+        rename = "relatedBadges",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub related_badges: Option<Value>,
+    /// Keys the shape does not know.
+    #[serde(flatten)]
+    pub extra: Map<String, Value>,
+}
+
+impl UnknownFields for Badge {
+    fn unknown_fields(&self) -> usize {
+        self.extra.len()
+            + self.badge_id.unknown_fields()
+            + self.badge_key.unknown_fields()
+            + self.badge_name.unknown_fields()
+            + self.badge_uuid.unknown_fields()
+            + self.badge_category_id.unknown_fields()
+            + self.badge_difficulty_id.unknown_fields()
+            + self.badge_points.unknown_fields()
+            + self.badge_type_ids.unknown_fields()
+            + self.badge_series_id.unknown_fields()
+            + self.badge_start_date.unknown_fields()
+            + self.badge_end_date.unknown_fields()
+            + self.user_profile_id.unknown_fields()
+            + self.full_name.unknown_fields()
+            + self.display_name.unknown_fields()
+            + self.badge_earned_date.unknown_fields()
+            + self.badge_earned_number.unknown_fields()
+            + self.premium.unknown_fields()
+            + self.reprocessable.unknown_fields()
+            + self.badge_limit_count.unknown_fields()
+            + self.badge_is_viewed.unknown_fields()
+            + self.badge_progress_value.unknown_fields()
+            + self.badge_target_value.unknown_fields()
+            + self.badge_unit_id.unknown_fields()
+            + self.badge_assoc_type_id.unknown_fields()
+            + self.badge_assoc_type.unknown_fields()
+            + self.badge_assoc_data_id.unknown_fields()
+            + self.badge_assoc_data_name.unknown_fields()
+            + self.earned_by_me.unknown_fields()
+            + self.current_player_type.unknown_fields()
+            + self.user_joined.unknown_fields()
+            + self.badge_challenge_status_id.unknown_fields()
+            + self.badge_promotion_code_type_list.unknown_fields()
+            + self.promotion_code_status.unknown_fields()
+            + self.create_date.unknown_fields()
+            + self.related_badges.unknown_fields()
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+pub struct BadgeChallenge {
+    #[serde(rename = "uuid", default, skip_serializing_if = "Option::is_none")]
+    pub uuid: Option<String>,
+    #[serde(
+        rename = "badgeChallengeName",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub badge_challenge_name: Option<String>,
+    #[serde(
+        rename = "challengeCategoryId",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub challenge_category_id: Option<Number>,
+    #[serde(
+        rename = "badgeChallengeStatusId",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub badge_challenge_status_id: Option<Number>,
+    #[serde(rename = "startDate", default, skip_serializing_if = "Option::is_none")]
+    pub start_date: Option<String>,
+    #[serde(rename = "endDate", default, skip_serializing_if = "Option::is_none")]
+    pub end_date: Option<String>,
+    #[serde(
+        rename = "createDate",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub create_date: Option<String>,
+    #[serde(
+        rename = "updateDate",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub update_date: Option<String>,
+    #[serde(rename = "badgeId", default, skip_serializing_if = "Option::is_none")]
+    pub badge_id: Option<Number>,
+    #[serde(rename = "badgeKey", default, skip_serializing_if = "Option::is_none")]
+    pub badge_key: Option<String>,
+    #[serde(rename = "badgeUuid", default, skip_serializing_if = "Option::is_none")]
+    pub badge_uuid: Option<String>,
+    #[serde(
+        rename = "badgePoints",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub badge_points: Option<Number>,
+    #[serde(
+        rename = "badgeUnitId",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub badge_unit_id: Option<Number>,
+    #[serde(
+        rename = "badgeProgressValue",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub badge_progress_value: Option<Value>,
+    #[serde(
+        rename = "badgeEarnedDate",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub badge_earned_date: Option<Value>,
+    #[serde(
+        rename = "badgeTargetValue",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub badge_target_value: Option<Number>,
+    #[serde(
+        rename = "badgeTypeIds",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub badge_type_ids: Option<Vec<Option<Number>>>,
+    #[serde(
+        rename = "userJoined",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub user_joined: Option<bool>,
+    #[serde(
+        rename = "challengeCategoryImageId",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub challenge_category_image_id: Option<Number>,
+    #[serde(
+        rename = "badgePromotionCodeTypePk",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub badge_promotion_code_type_pk: Option<Value>,
+    #[serde(
+        rename = "badgePromotionCode",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub badge_promotion_code: Option<Value>,
+    #[serde(
+        rename = "codeExpirationDate",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub code_expiration_date: Option<Value>,
+    #[serde(
+        rename = "redemptionType",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub redemption_type: Option<Value>,
+    #[serde(
+        rename = "partnerName",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub partner_name: Option<Value>,
+    #[serde(
+        rename = "partnerRewardUrl",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub partner_reward_url: Option<Value>,
+    #[serde(
+        rename = "limitedCapacity",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub limited_capacity: Option<bool>,
+    #[serde(
+        rename = "joinDateLocal",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub join_date_local: Option<Value>,
+    #[serde(
+        rename = "challengeGroupPk",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub challenge_group_pk: Option<Number>,
+    #[serde(rename = "joinable", default, skip_serializing_if = "Option::is_none")]
+    pub joinable: Option<bool>,
+    #[serde(
+        rename = "approximateValue",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub approximate_value: Option<Number>,
+    #[serde(
+        rename = "urlEmbeddedSupported",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub url_embedded_supported: Option<bool>,
+    #[serde(rename = "premium", default, skip_serializing_if = "Option::is_none")]
+    pub premium: Option<bool>,
+    #[serde(
+        rename = "autoChallengeLink",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub auto_challenge_link: Option<bool>,
+    /// Keys the shape does not know.
+    #[serde(flatten)]
+    pub extra: Map<String, Value>,
+}
+
+impl UnknownFields for BadgeChallenge {
+    fn unknown_fields(&self) -> usize {
+        self.extra.len()
+            + self.uuid.unknown_fields()
+            + self.badge_challenge_name.unknown_fields()
+            + self.challenge_category_id.unknown_fields()
+            + self.badge_challenge_status_id.unknown_fields()
+            + self.start_date.unknown_fields()
+            + self.end_date.unknown_fields()
+            + self.create_date.unknown_fields()
+            + self.update_date.unknown_fields()
+            + self.badge_id.unknown_fields()
+            + self.badge_key.unknown_fields()
+            + self.badge_uuid.unknown_fields()
+            + self.badge_points.unknown_fields()
+            + self.badge_unit_id.unknown_fields()
+            + self.badge_progress_value.unknown_fields()
+            + self.badge_earned_date.unknown_fields()
+            + self.badge_target_value.unknown_fields()
+            + self.badge_type_ids.unknown_fields()
+            + self.user_joined.unknown_fields()
+            + self.challenge_category_image_id.unknown_fields()
+            + self.badge_promotion_code_type_pk.unknown_fields()
+            + self.badge_promotion_code.unknown_fields()
+            + self.code_expiration_date.unknown_fields()
+            + self.redemption_type.unknown_fields()
+            + self.partner_name.unknown_fields()
+            + self.partner_reward_url.unknown_fields()
+            + self.limited_capacity.unknown_fields()
+            + self.join_date_local.unknown_fields()
+            + self.challenge_group_pk.unknown_fields()
+            + self.joinable.unknown_fields()
+            + self.approximate_value.unknown_fields()
+            + self.url_embedded_supported.unknown_fields()
+            + self.premium.unknown_fields()
+            + self.auto_challenge_link.unknown_fields()
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
 pub struct BloodPressure {
     #[serde(rename = "from", default, skip_serializing_if = "Option::is_none")]
     pub from: Option<String>,
@@ -3596,6 +4069,1352 @@ impl UnknownFields for BodyCompositionTotalAverage {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+pub struct CalendarMonth {
+    #[serde(
+        rename = "startDayOfMonth",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub start_day_of_month: Option<Number>,
+    #[serde(
+        rename = "numOfDaysInMonth",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub num_of_days_in_month: Option<Number>,
+    #[serde(
+        rename = "numOfDaysInPrevMonth",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub num_of_days_in_prev_month: Option<Number>,
+    #[serde(rename = "month", default, skip_serializing_if = "Option::is_none")]
+    pub month: Option<Number>,
+    #[serde(rename = "year", default, skip_serializing_if = "Option::is_none")]
+    pub year: Option<Number>,
+    #[serde(
+        rename = "calendarItems",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub calendar_items: Option<Vec<CalendarMonthCalendarItems>>,
+    /// Keys the shape does not know.
+    #[serde(flatten)]
+    pub extra: Map<String, Value>,
+}
+
+impl UnknownFields for CalendarMonth {
+    fn unknown_fields(&self) -> usize {
+        self.extra.len()
+            + self.start_day_of_month.unknown_fields()
+            + self.num_of_days_in_month.unknown_fields()
+            + self.num_of_days_in_prev_month.unknown_fields()
+            + self.month.unknown_fields()
+            + self.year.unknown_fields()
+            + self.calendar_items.unknown_fields()
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+pub struct CalendarMonthCalendarItems {
+    #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
+    pub id: Option<Number>,
+    #[serde(rename = "groupId", default, skip_serializing_if = "Option::is_none")]
+    pub group_id: Option<Value>,
+    #[serde(
+        rename = "trainingPlanId",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub training_plan_id: Option<Value>,
+    #[serde(rename = "itemType", default, skip_serializing_if = "Option::is_none")]
+    pub item_type: Option<String>,
+    #[serde(
+        rename = "activityTypeId",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub activity_type_id: Option<Number>,
+    #[serde(
+        rename = "wellnessActivityUuid",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub wellness_activity_uuid: Option<Value>,
+    #[serde(rename = "title", default, skip_serializing_if = "Option::is_none")]
+    pub title: Option<String>,
+    #[serde(rename = "date", default, skip_serializing_if = "Option::is_none")]
+    pub date: Option<String>,
+    #[serde(rename = "duration", default, skip_serializing_if = "Option::is_none")]
+    pub duration: Option<Number>,
+    #[serde(rename = "distance", default, skip_serializing_if = "Option::is_none")]
+    pub distance: Option<Number>,
+    #[serde(rename = "calories", default, skip_serializing_if = "Option::is_none")]
+    pub calories: Option<Number>,
+    #[serde(
+        rename = "floorsClimbed",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub floors_climbed: Option<Value>,
+    #[serde(
+        rename = "avgRespirationRate",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub avg_respiration_rate: Option<Number>,
+    #[serde(
+        rename = "unitOfPoolLength",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub unit_of_pool_length: Option<Value>,
+    #[serde(rename = "weight", default, skip_serializing_if = "Option::is_none")]
+    pub weight: Option<Number>,
+    #[serde(
+        rename = "difference",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub difference: Option<Value>,
+    #[serde(rename = "courseId", default, skip_serializing_if = "Option::is_none")]
+    pub course_id: Option<Value>,
+    #[serde(
+        rename = "courseName",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub course_name: Option<Value>,
+    #[serde(
+        rename = "sportTypeKey",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub sport_type_key: Option<Value>,
+    #[serde(rename = "url", default, skip_serializing_if = "Option::is_none")]
+    pub url: Option<Value>,
+    #[serde(rename = "isStart", default, skip_serializing_if = "Option::is_none")]
+    pub is_start: Option<Value>,
+    #[serde(rename = "isRace", default, skip_serializing_if = "Option::is_none")]
+    pub is_race: Option<Value>,
+    #[serde(
+        rename = "recurrenceId",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub recurrence_id: Option<Value>,
+    #[serde(rename = "isParent", default, skip_serializing_if = "Option::is_none")]
+    pub is_parent: Option<bool>,
+    #[serde(rename = "parentId", default, skip_serializing_if = "Option::is_none")]
+    pub parent_id: Option<Value>,
+    #[serde(
+        rename = "userBadgeId",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub user_badge_id: Option<Value>,
+    #[serde(
+        rename = "badgeCategoryTypeId",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub badge_category_type_id: Option<Value>,
+    #[serde(
+        rename = "badgeCategoryTypeDesc",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub badge_category_type_desc: Option<Value>,
+    #[serde(
+        rename = "badgeAwardedDate",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub badge_awarded_date: Option<Value>,
+    #[serde(
+        rename = "badgeViewed",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub badge_viewed: Option<Value>,
+    #[serde(rename = "hideBadge", default, skip_serializing_if = "Option::is_none")]
+    pub hide_badge: Option<Value>,
+    #[serde(
+        rename = "startTimestampLocal",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub start_timestamp_local: Option<String>,
+    #[serde(
+        rename = "eventTimeLocal",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub event_time_local: Option<Value>,
+    #[serde(
+        rename = "diveNumber",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub dive_number: Option<Value>,
+    #[serde(rename = "maxDepth", default, skip_serializing_if = "Option::is_none")]
+    pub max_depth: Option<Value>,
+    #[serde(rename = "avgDepth", default, skip_serializing_if = "Option::is_none")]
+    pub avg_depth: Option<Value>,
+    #[serde(
+        rename = "surfaceInterval",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub surface_interval: Option<Value>,
+    #[serde(
+        rename = "elapsedDuration",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub elapsed_duration: Option<Number>,
+    #[serde(rename = "lapCount", default, skip_serializing_if = "Option::is_none")]
+    pub lap_count: Option<Number>,
+    #[serde(
+        rename = "bottomTime",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub bottom_time: Option<Value>,
+    #[serde(rename = "atpPlanId", default, skip_serializing_if = "Option::is_none")]
+    pub atp_plan_id: Option<Value>,
+    #[serde(rename = "workoutId", default, skip_serializing_if = "Option::is_none")]
+    pub workout_id: Option<Value>,
+    #[serde(
+        rename = "protectedWorkoutSchedule",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub protected_workout_schedule: Option<bool>,
+    #[serde(
+        rename = "activeSets",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub active_sets: Option<Number>,
+    #[serde(rename = "strokes", default, skip_serializing_if = "Option::is_none")]
+    pub strokes: Option<Value>,
+    #[serde(
+        rename = "noOfSplits",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub no_of_splits: Option<Number>,
+    #[serde(
+        rename = "maxGradeValue",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub max_grade_value: Option<Value>,
+    #[serde(
+        rename = "totalAscent",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub total_ascent: Option<Number>,
+    #[serde(
+        rename = "differenceStress",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub difference_stress: Option<Value>,
+    #[serde(
+        rename = "climbDuration",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub climb_duration: Option<Number>,
+    #[serde(rename = "maxSpeed", default, skip_serializing_if = "Option::is_none")]
+    pub max_speed: Option<Number>,
+    #[serde(rename = "averageHR", default, skip_serializing_if = "Option::is_none")]
+    pub average_hr: Option<Number>,
+    #[serde(
+        rename = "activeSplitSummaryDuration",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub active_split_summary_duration: Option<Number>,
+    #[serde(
+        rename = "activeSplitSummaryDistance",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub active_split_summary_distance: Option<Number>,
+    #[serde(
+        rename = "maxSplitDistance",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub max_split_distance: Option<Number>,
+    #[serde(
+        rename = "maxDistanceWithPrecision",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub max_distance_with_precision: Option<Number>,
+    #[serde(
+        rename = "maxSplitSpeed",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub max_split_speed: Option<Number>,
+    #[serde(rename = "location", default, skip_serializing_if = "Option::is_none")]
+    pub location: Option<Value>,
+    #[serde(
+        rename = "shareableEventUuid",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub shareable_event_uuid: Option<Value>,
+    #[serde(
+        rename = "splitSummaryMode",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub split_summary_mode: Option<Value>,
+    #[serde(
+        rename = "completionTarget",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub completion_target: Option<Value>,
+    #[serde(
+        rename = "workoutUuid",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub workout_uuid: Option<Value>,
+    #[serde(
+        rename = "napStartTimeLocal",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub nap_start_time_local: Option<String>,
+    #[serde(
+        rename = "beginPackWeight",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub begin_pack_weight: Option<Value>,
+    #[serde(rename = "hasSplits", default, skip_serializing_if = "Option::is_none")]
+    pub has_splits: Option<bool>,
+    #[serde(
+        rename = "maxPackWeight",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub max_pack_weight: Option<Value>,
+    #[serde(
+        rename = "phasedTrainingPlan",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub phased_training_plan: Option<Value>,
+    #[serde(
+        rename = "autoCalcCalories",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub auto_calc_calories: Option<bool>,
+    #[serde(rename = "decoDive", default, skip_serializing_if = "Option::is_none")]
+    pub deco_dive: Option<bool>,
+    #[serde(
+        rename = "shareableEvent",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub shareable_event: Option<bool>,
+    #[serde(
+        rename = "primaryEvent",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub primary_event: Option<Value>,
+    #[serde(
+        rename = "subscribed",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub subscribed: Option<Value>,
+    /// Keys the shape does not know.
+    #[serde(flatten)]
+    pub extra: Map<String, Value>,
+}
+
+impl UnknownFields for CalendarMonthCalendarItems {
+    fn unknown_fields(&self) -> usize {
+        self.extra.len()
+            + self.id.unknown_fields()
+            + self.group_id.unknown_fields()
+            + self.training_plan_id.unknown_fields()
+            + self.item_type.unknown_fields()
+            + self.activity_type_id.unknown_fields()
+            + self.wellness_activity_uuid.unknown_fields()
+            + self.title.unknown_fields()
+            + self.date.unknown_fields()
+            + self.duration.unknown_fields()
+            + self.distance.unknown_fields()
+            + self.calories.unknown_fields()
+            + self.floors_climbed.unknown_fields()
+            + self.avg_respiration_rate.unknown_fields()
+            + self.unit_of_pool_length.unknown_fields()
+            + self.weight.unknown_fields()
+            + self.difference.unknown_fields()
+            + self.course_id.unknown_fields()
+            + self.course_name.unknown_fields()
+            + self.sport_type_key.unknown_fields()
+            + self.url.unknown_fields()
+            + self.is_start.unknown_fields()
+            + self.is_race.unknown_fields()
+            + self.recurrence_id.unknown_fields()
+            + self.is_parent.unknown_fields()
+            + self.parent_id.unknown_fields()
+            + self.user_badge_id.unknown_fields()
+            + self.badge_category_type_id.unknown_fields()
+            + self.badge_category_type_desc.unknown_fields()
+            + self.badge_awarded_date.unknown_fields()
+            + self.badge_viewed.unknown_fields()
+            + self.hide_badge.unknown_fields()
+            + self.start_timestamp_local.unknown_fields()
+            + self.event_time_local.unknown_fields()
+            + self.dive_number.unknown_fields()
+            + self.max_depth.unknown_fields()
+            + self.avg_depth.unknown_fields()
+            + self.surface_interval.unknown_fields()
+            + self.elapsed_duration.unknown_fields()
+            + self.lap_count.unknown_fields()
+            + self.bottom_time.unknown_fields()
+            + self.atp_plan_id.unknown_fields()
+            + self.workout_id.unknown_fields()
+            + self.protected_workout_schedule.unknown_fields()
+            + self.active_sets.unknown_fields()
+            + self.strokes.unknown_fields()
+            + self.no_of_splits.unknown_fields()
+            + self.max_grade_value.unknown_fields()
+            + self.total_ascent.unknown_fields()
+            + self.difference_stress.unknown_fields()
+            + self.climb_duration.unknown_fields()
+            + self.max_speed.unknown_fields()
+            + self.average_hr.unknown_fields()
+            + self.active_split_summary_duration.unknown_fields()
+            + self.active_split_summary_distance.unknown_fields()
+            + self.max_split_distance.unknown_fields()
+            + self.max_distance_with_precision.unknown_fields()
+            + self.max_split_speed.unknown_fields()
+            + self.location.unknown_fields()
+            + self.shareable_event_uuid.unknown_fields()
+            + self.split_summary_mode.unknown_fields()
+            + self.completion_target.unknown_fields()
+            + self.workout_uuid.unknown_fields()
+            + self.nap_start_time_local.unknown_fields()
+            + self.begin_pack_weight.unknown_fields()
+            + self.has_splits.unknown_fields()
+            + self.max_pack_weight.unknown_fields()
+            + self.phased_training_plan.unknown_fields()
+            + self.auto_calc_calories.unknown_fields()
+            + self.deco_dive.unknown_fields()
+            + self.shareable_event.unknown_fields()
+            + self.primary_event.unknown_fields()
+            + self.subscribed.unknown_fields()
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+pub struct CalendarWeek {
+    #[serde(rename = "startDate", default, skip_serializing_if = "Option::is_none")]
+    pub start_date: Option<String>,
+    #[serde(rename = "endDate", default, skip_serializing_if = "Option::is_none")]
+    pub end_date: Option<String>,
+    #[serde(
+        rename = "numOfDaysInMonth",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub num_of_days_in_month: Option<Number>,
+    #[serde(
+        rename = "calendarItems",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub calendar_items: Option<Vec<CalendarWeekCalendarItems>>,
+    /// Keys the shape does not know.
+    #[serde(flatten)]
+    pub extra: Map<String, Value>,
+}
+
+impl UnknownFields for CalendarWeek {
+    fn unknown_fields(&self) -> usize {
+        self.extra.len()
+            + self.start_date.unknown_fields()
+            + self.end_date.unknown_fields()
+            + self.num_of_days_in_month.unknown_fields()
+            + self.calendar_items.unknown_fields()
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+pub struct CalendarWeekCalendarItems {
+    #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
+    pub id: Option<Number>,
+    #[serde(rename = "groupId", default, skip_serializing_if = "Option::is_none")]
+    pub group_id: Option<Value>,
+    #[serde(
+        rename = "trainingPlanId",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub training_plan_id: Option<Value>,
+    #[serde(rename = "itemType", default, skip_serializing_if = "Option::is_none")]
+    pub item_type: Option<String>,
+    #[serde(
+        rename = "activityTypeId",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub activity_type_id: Option<Number>,
+    #[serde(
+        rename = "wellnessActivityUuid",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub wellness_activity_uuid: Option<Value>,
+    #[serde(rename = "title", default, skip_serializing_if = "Option::is_none")]
+    pub title: Option<String>,
+    #[serde(rename = "date", default, skip_serializing_if = "Option::is_none")]
+    pub date: Option<String>,
+    #[serde(rename = "duration", default, skip_serializing_if = "Option::is_none")]
+    pub duration: Option<Number>,
+    #[serde(rename = "distance", default, skip_serializing_if = "Option::is_none")]
+    pub distance: Option<Number>,
+    #[serde(rename = "calories", default, skip_serializing_if = "Option::is_none")]
+    pub calories: Option<Number>,
+    #[serde(
+        rename = "floorsClimbed",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub floors_climbed: Option<Value>,
+    #[serde(
+        rename = "avgRespirationRate",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub avg_respiration_rate: Option<Number>,
+    #[serde(
+        rename = "unitOfPoolLength",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub unit_of_pool_length: Option<Value>,
+    #[serde(rename = "weight", default, skip_serializing_if = "Option::is_none")]
+    pub weight: Option<Value>,
+    #[serde(
+        rename = "difference",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub difference: Option<Value>,
+    #[serde(rename = "courseId", default, skip_serializing_if = "Option::is_none")]
+    pub course_id: Option<Value>,
+    #[serde(
+        rename = "courseName",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub course_name: Option<Value>,
+    #[serde(
+        rename = "sportTypeKey",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub sport_type_key: Option<Value>,
+    #[serde(rename = "url", default, skip_serializing_if = "Option::is_none")]
+    pub url: Option<Value>,
+    #[serde(rename = "isStart", default, skip_serializing_if = "Option::is_none")]
+    pub is_start: Option<Value>,
+    #[serde(rename = "isRace", default, skip_serializing_if = "Option::is_none")]
+    pub is_race: Option<Value>,
+    #[serde(
+        rename = "recurrenceId",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub recurrence_id: Option<Value>,
+    #[serde(rename = "isParent", default, skip_serializing_if = "Option::is_none")]
+    pub is_parent: Option<bool>,
+    #[serde(rename = "parentId", default, skip_serializing_if = "Option::is_none")]
+    pub parent_id: Option<Value>,
+    #[serde(
+        rename = "userBadgeId",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub user_badge_id: Option<Value>,
+    #[serde(
+        rename = "badgeCategoryTypeId",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub badge_category_type_id: Option<Value>,
+    #[serde(
+        rename = "badgeCategoryTypeDesc",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub badge_category_type_desc: Option<Value>,
+    #[serde(
+        rename = "badgeAwardedDate",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub badge_awarded_date: Option<Value>,
+    #[serde(
+        rename = "badgeViewed",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub badge_viewed: Option<Value>,
+    #[serde(rename = "hideBadge", default, skip_serializing_if = "Option::is_none")]
+    pub hide_badge: Option<Value>,
+    #[serde(
+        rename = "startTimestampLocal",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub start_timestamp_local: Option<String>,
+    #[serde(
+        rename = "eventTimeLocal",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub event_time_local: Option<Value>,
+    #[serde(
+        rename = "diveNumber",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub dive_number: Option<Value>,
+    #[serde(rename = "maxDepth", default, skip_serializing_if = "Option::is_none")]
+    pub max_depth: Option<Value>,
+    #[serde(rename = "avgDepth", default, skip_serializing_if = "Option::is_none")]
+    pub avg_depth: Option<Value>,
+    #[serde(
+        rename = "surfaceInterval",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub surface_interval: Option<Value>,
+    #[serde(
+        rename = "elapsedDuration",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub elapsed_duration: Option<Number>,
+    #[serde(rename = "lapCount", default, skip_serializing_if = "Option::is_none")]
+    pub lap_count: Option<Number>,
+    #[serde(
+        rename = "bottomTime",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub bottom_time: Option<Value>,
+    #[serde(rename = "atpPlanId", default, skip_serializing_if = "Option::is_none")]
+    pub atp_plan_id: Option<Value>,
+    #[serde(rename = "workoutId", default, skip_serializing_if = "Option::is_none")]
+    pub workout_id: Option<Value>,
+    #[serde(
+        rename = "protectedWorkoutSchedule",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub protected_workout_schedule: Option<bool>,
+    #[serde(
+        rename = "activeSets",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub active_sets: Option<Number>,
+    #[serde(rename = "strokes", default, skip_serializing_if = "Option::is_none")]
+    pub strokes: Option<Value>,
+    #[serde(
+        rename = "noOfSplits",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub no_of_splits: Option<Number>,
+    #[serde(
+        rename = "maxGradeValue",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub max_grade_value: Option<Value>,
+    #[serde(
+        rename = "totalAscent",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub total_ascent: Option<Number>,
+    #[serde(
+        rename = "differenceStress",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub difference_stress: Option<Value>,
+    #[serde(
+        rename = "climbDuration",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub climb_duration: Option<Number>,
+    #[serde(rename = "maxSpeed", default, skip_serializing_if = "Option::is_none")]
+    pub max_speed: Option<Number>,
+    #[serde(rename = "averageHR", default, skip_serializing_if = "Option::is_none")]
+    pub average_hr: Option<Number>,
+    #[serde(
+        rename = "activeSplitSummaryDuration",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub active_split_summary_duration: Option<Number>,
+    #[serde(
+        rename = "activeSplitSummaryDistance",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub active_split_summary_distance: Option<Number>,
+    #[serde(
+        rename = "maxSplitDistance",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub max_split_distance: Option<Number>,
+    #[serde(
+        rename = "maxDistanceWithPrecision",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub max_distance_with_precision: Option<Number>,
+    #[serde(
+        rename = "maxSplitSpeed",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub max_split_speed: Option<Number>,
+    #[serde(rename = "location", default, skip_serializing_if = "Option::is_none")]
+    pub location: Option<Value>,
+    #[serde(
+        rename = "shareableEventUuid",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub shareable_event_uuid: Option<Value>,
+    #[serde(
+        rename = "splitSummaryMode",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub split_summary_mode: Option<Value>,
+    #[serde(
+        rename = "completionTarget",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub completion_target: Option<Value>,
+    #[serde(
+        rename = "workoutUuid",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub workout_uuid: Option<Value>,
+    #[serde(
+        rename = "napStartTimeLocal",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub nap_start_time_local: Option<String>,
+    #[serde(
+        rename = "beginPackWeight",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub begin_pack_weight: Option<Value>,
+    #[serde(rename = "hasSplits", default, skip_serializing_if = "Option::is_none")]
+    pub has_splits: Option<bool>,
+    #[serde(
+        rename = "maxPackWeight",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub max_pack_weight: Option<Value>,
+    #[serde(
+        rename = "phasedTrainingPlan",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub phased_training_plan: Option<Value>,
+    #[serde(
+        rename = "shareableEvent",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub shareable_event: Option<bool>,
+    #[serde(
+        rename = "primaryEvent",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub primary_event: Option<Value>,
+    #[serde(
+        rename = "subscribed",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub subscribed: Option<Value>,
+    #[serde(
+        rename = "autoCalcCalories",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub auto_calc_calories: Option<bool>,
+    #[serde(rename = "decoDive", default, skip_serializing_if = "Option::is_none")]
+    pub deco_dive: Option<bool>,
+    /// Keys the shape does not know.
+    #[serde(flatten)]
+    pub extra: Map<String, Value>,
+}
+
+impl UnknownFields for CalendarWeekCalendarItems {
+    fn unknown_fields(&self) -> usize {
+        self.extra.len()
+            + self.id.unknown_fields()
+            + self.group_id.unknown_fields()
+            + self.training_plan_id.unknown_fields()
+            + self.item_type.unknown_fields()
+            + self.activity_type_id.unknown_fields()
+            + self.wellness_activity_uuid.unknown_fields()
+            + self.title.unknown_fields()
+            + self.date.unknown_fields()
+            + self.duration.unknown_fields()
+            + self.distance.unknown_fields()
+            + self.calories.unknown_fields()
+            + self.floors_climbed.unknown_fields()
+            + self.avg_respiration_rate.unknown_fields()
+            + self.unit_of_pool_length.unknown_fields()
+            + self.weight.unknown_fields()
+            + self.difference.unknown_fields()
+            + self.course_id.unknown_fields()
+            + self.course_name.unknown_fields()
+            + self.sport_type_key.unknown_fields()
+            + self.url.unknown_fields()
+            + self.is_start.unknown_fields()
+            + self.is_race.unknown_fields()
+            + self.recurrence_id.unknown_fields()
+            + self.is_parent.unknown_fields()
+            + self.parent_id.unknown_fields()
+            + self.user_badge_id.unknown_fields()
+            + self.badge_category_type_id.unknown_fields()
+            + self.badge_category_type_desc.unknown_fields()
+            + self.badge_awarded_date.unknown_fields()
+            + self.badge_viewed.unknown_fields()
+            + self.hide_badge.unknown_fields()
+            + self.start_timestamp_local.unknown_fields()
+            + self.event_time_local.unknown_fields()
+            + self.dive_number.unknown_fields()
+            + self.max_depth.unknown_fields()
+            + self.avg_depth.unknown_fields()
+            + self.surface_interval.unknown_fields()
+            + self.elapsed_duration.unknown_fields()
+            + self.lap_count.unknown_fields()
+            + self.bottom_time.unknown_fields()
+            + self.atp_plan_id.unknown_fields()
+            + self.workout_id.unknown_fields()
+            + self.protected_workout_schedule.unknown_fields()
+            + self.active_sets.unknown_fields()
+            + self.strokes.unknown_fields()
+            + self.no_of_splits.unknown_fields()
+            + self.max_grade_value.unknown_fields()
+            + self.total_ascent.unknown_fields()
+            + self.difference_stress.unknown_fields()
+            + self.climb_duration.unknown_fields()
+            + self.max_speed.unknown_fields()
+            + self.average_hr.unknown_fields()
+            + self.active_split_summary_duration.unknown_fields()
+            + self.active_split_summary_distance.unknown_fields()
+            + self.max_split_distance.unknown_fields()
+            + self.max_distance_with_precision.unknown_fields()
+            + self.max_split_speed.unknown_fields()
+            + self.location.unknown_fields()
+            + self.shareable_event_uuid.unknown_fields()
+            + self.split_summary_mode.unknown_fields()
+            + self.completion_target.unknown_fields()
+            + self.workout_uuid.unknown_fields()
+            + self.nap_start_time_local.unknown_fields()
+            + self.begin_pack_weight.unknown_fields()
+            + self.has_splits.unknown_fields()
+            + self.max_pack_weight.unknown_fields()
+            + self.phased_training_plan.unknown_fields()
+            + self.shareable_event.unknown_fields()
+            + self.primary_event.unknown_fields()
+            + self.subscribed.unknown_fields()
+            + self.auto_calc_calories.unknown_fields()
+            + self.deco_dive.unknown_fields()
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+pub struct CalendarYear {
+    #[serde(
+        rename = "startDayOfJanuary",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub start_day_of_january: Option<Number>,
+    #[serde(rename = "leapYear", default, skip_serializing_if = "Option::is_none")]
+    pub leap_year: Option<bool>,
+    #[serde(rename = "yearItems", default, skip_serializing_if = "Option::is_none")]
+    pub year_items: Option<Vec<CalendarYearYearItems>>,
+    #[serde(
+        rename = "yearSummaries",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub year_summaries: Option<Vec<CalendarYearYearSummaries>>,
+    /// Keys the shape does not know.
+    #[serde(flatten)]
+    pub extra: Map<String, Value>,
+}
+
+impl UnknownFields for CalendarYear {
+    fn unknown_fields(&self) -> usize {
+        self.extra.len()
+            + self.start_day_of_january.unknown_fields()
+            + self.leap_year.unknown_fields()
+            + self.year_items.unknown_fields()
+            + self.year_summaries.unknown_fields()
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+pub struct CalendarYearYearItems {
+    #[serde(rename = "date", default, skip_serializing_if = "Option::is_none")]
+    pub date: Option<String>,
+    #[serde(rename = "display", default, skip_serializing_if = "Option::is_none")]
+    pub display: Option<Number>,
+    /// Keys the shape does not know.
+    #[serde(flatten)]
+    pub extra: Map<String, Value>,
+}
+
+impl UnknownFields for CalendarYearYearItems {
+    fn unknown_fields(&self) -> usize {
+        self.extra.len() + self.date.unknown_fields() + self.display.unknown_fields()
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+pub struct CalendarYearYearSummaries {
+    #[serde(
+        rename = "activityTypeId",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub activity_type_id: Option<Number>,
+    #[serde(
+        rename = "numberOfActivities",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub number_of_activities: Option<Number>,
+    #[serde(
+        rename = "totalDistance",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub total_distance: Option<Number>,
+    #[serde(
+        rename = "totalDuration",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub total_duration: Option<Number>,
+    #[serde(
+        rename = "totalCalories",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub total_calories: Option<Number>,
+    /// Keys the shape does not know.
+    #[serde(flatten)]
+    pub extra: Map<String, Value>,
+}
+
+impl UnknownFields for CalendarYearYearSummaries {
+    fn unknown_fields(&self) -> usize {
+        self.extra.len()
+            + self.activity_type_id.unknown_fields()
+            + self.number_of_activities.unknown_fields()
+            + self.total_distance.unknown_fields()
+            + self.total_duration.unknown_fields()
+            + self.total_calories.unknown_fields()
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+pub struct Course {
+    #[serde(rename = "courseId", default, skip_serializing_if = "Option::is_none")]
+    pub course_id: Option<Number>,
+    #[serde(
+        rename = "userProfileId",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub user_profile_id: Option<Number>,
+    #[serde(
+        rename = "displayName",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub display_name: Option<String>,
+    #[serde(
+        rename = "userGroupId",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub user_group_id: Option<Value>,
+    #[serde(
+        rename = "geoRoutePk",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub geo_route_pk: Option<Value>,
+    #[serde(
+        rename = "activityType",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub activity_type: Option<CourseActivityType>,
+    #[serde(
+        rename = "courseName",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub course_name: Option<String>,
+    #[serde(
+        rename = "courseDescription",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub course_description: Option<Value>,
+    #[serde(
+        rename = "createdDate",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub created_date: Option<Number>,
+    #[serde(
+        rename = "updatedDate",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub updated_date: Option<Number>,
+    #[serde(
+        rename = "privacyRule",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub privacy_rule: Option<CoursePrivacyRule>,
+    #[serde(
+        rename = "distanceInMeters",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub distance_in_meters: Option<Number>,
+    #[serde(
+        rename = "elevationGainInMeters",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub elevation_gain_in_meters: Option<Number>,
+    #[serde(
+        rename = "elevationLossInMeters",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub elevation_loss_in_meters: Option<Number>,
+    #[serde(
+        rename = "startLatitude",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub start_latitude: Option<Number>,
+    #[serde(
+        rename = "startLongitude",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub start_longitude: Option<Number>,
+    #[serde(
+        rename = "speedInMetersPerSecond",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub speed_in_meters_per_second: Option<Number>,
+    #[serde(
+        rename = "sourceTypeId",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub source_type_id: Option<Number>,
+    #[serde(rename = "sourcePk", default, skip_serializing_if = "Option::is_none")]
+    pub source_pk: Option<Value>,
+    #[serde(
+        rename = "elapsedSeconds",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub elapsed_seconds: Option<Value>,
+    #[serde(
+        rename = "coordinateSystem",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub coordinate_system: Option<String>,
+    #[serde(
+        rename = "originalCoordinateSystem",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub original_coordinate_system: Option<String>,
+    #[serde(rename = "consumer", default, skip_serializing_if = "Option::is_none")]
+    pub consumer: Option<String>,
+    #[serde(
+        rename = "elevationSource",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub elevation_source: Option<Number>,
+    #[serde(
+        rename = "hasShareableEvent",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub has_shareable_event: Option<bool>,
+    #[serde(
+        rename = "hasPaceBand",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub has_pace_band: Option<bool>,
+    #[serde(
+        rename = "hasPowerGuide",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub has_power_guide: Option<bool>,
+    #[serde(rename = "favorite", default, skip_serializing_if = "Option::is_none")]
+    pub favorite: Option<bool>,
+    #[serde(
+        rename = "hasTurnDetectionDisabled",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub has_turn_detection_disabled: Option<bool>,
+    #[serde(
+        rename = "curatedCourseId",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub curated_course_id: Option<Value>,
+    #[serde(rename = "startNote", default, skip_serializing_if = "Option::is_none")]
+    pub start_note: Option<Value>,
+    #[serde(
+        rename = "finishNote",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub finish_note: Option<Value>,
+    #[serde(
+        rename = "cutoffDuration",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub cutoff_duration: Option<Value>,
+    #[serde(
+        rename = "cutoffTimeOfDay",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub cutoff_time_of_day: Option<Value>,
+    #[serde(
+        rename = "activityTypeId",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub activity_type_id: Option<CourseActivityTypeId>,
+    #[serde(rename = "public", default, skip_serializing_if = "Option::is_none")]
+    pub public: Option<bool>,
+    #[serde(
+        rename = "createdDateFormatted",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub created_date_formatted: Option<String>,
+    #[serde(
+        rename = "updatedDateFormatted",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub updated_date_formatted: Option<String>,
+    /// Keys the shape does not know.
+    #[serde(flatten)]
+    pub extra: Map<String, Value>,
+}
+
+impl UnknownFields for Course {
+    fn unknown_fields(&self) -> usize {
+        self.extra.len()
+            + self.course_id.unknown_fields()
+            + self.user_profile_id.unknown_fields()
+            + self.display_name.unknown_fields()
+            + self.user_group_id.unknown_fields()
+            + self.geo_route_pk.unknown_fields()
+            + self.activity_type.unknown_fields()
+            + self.course_name.unknown_fields()
+            + self.course_description.unknown_fields()
+            + self.created_date.unknown_fields()
+            + self.updated_date.unknown_fields()
+            + self.privacy_rule.unknown_fields()
+            + self.distance_in_meters.unknown_fields()
+            + self.elevation_gain_in_meters.unknown_fields()
+            + self.elevation_loss_in_meters.unknown_fields()
+            + self.start_latitude.unknown_fields()
+            + self.start_longitude.unknown_fields()
+            + self.speed_in_meters_per_second.unknown_fields()
+            + self.source_type_id.unknown_fields()
+            + self.source_pk.unknown_fields()
+            + self.elapsed_seconds.unknown_fields()
+            + self.coordinate_system.unknown_fields()
+            + self.original_coordinate_system.unknown_fields()
+            + self.consumer.unknown_fields()
+            + self.elevation_source.unknown_fields()
+            + self.has_shareable_event.unknown_fields()
+            + self.has_pace_band.unknown_fields()
+            + self.has_power_guide.unknown_fields()
+            + self.favorite.unknown_fields()
+            + self.has_turn_detection_disabled.unknown_fields()
+            + self.curated_course_id.unknown_fields()
+            + self.start_note.unknown_fields()
+            + self.finish_note.unknown_fields()
+            + self.cutoff_duration.unknown_fields()
+            + self.cutoff_time_of_day.unknown_fields()
+            + self.activity_type_id.unknown_fields()
+            + self.public.unknown_fields()
+            + self.created_date_formatted.unknown_fields()
+            + self.updated_date_formatted.unknown_fields()
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+pub struct CourseActivityType {
+    #[serde(rename = "typeId", default, skip_serializing_if = "Option::is_none")]
+    pub type_id: Option<Number>,
+    #[serde(rename = "typeKey", default, skip_serializing_if = "Option::is_none")]
+    pub type_key: Option<String>,
+    #[serde(
+        rename = "parentTypeId",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub parent_type_id: Option<Number>,
+    #[serde(rename = "isHidden", default, skip_serializing_if = "Option::is_none")]
+    pub is_hidden: Option<bool>,
+    #[serde(
+        rename = "restricted",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub restricted: Option<bool>,
+    #[serde(rename = "trimmable", default, skip_serializing_if = "Option::is_none")]
+    pub trimmable: Option<bool>,
+    /// Keys the shape does not know.
+    #[serde(flatten)]
+    pub extra: Map<String, Value>,
+}
+
+impl UnknownFields for CourseActivityType {
+    fn unknown_fields(&self) -> usize {
+        self.extra.len()
+            + self.type_id.unknown_fields()
+            + self.type_key.unknown_fields()
+            + self.parent_type_id.unknown_fields()
+            + self.is_hidden.unknown_fields()
+            + self.restricted.unknown_fields()
+            + self.trimmable.unknown_fields()
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+pub struct CourseActivityTypeId {
+    #[serde(rename = "typeId", default, skip_serializing_if = "Option::is_none")]
+    pub type_id: Option<Number>,
+    #[serde(rename = "typeKey", default, skip_serializing_if = "Option::is_none")]
+    pub type_key: Option<String>,
+    #[serde(
+        rename = "parentTypeId",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub parent_type_id: Option<Number>,
+    #[serde(rename = "isHidden", default, skip_serializing_if = "Option::is_none")]
+    pub is_hidden: Option<bool>,
+    #[serde(
+        rename = "restricted",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub restricted: Option<bool>,
+    #[serde(rename = "trimmable", default, skip_serializing_if = "Option::is_none")]
+    pub trimmable: Option<bool>,
+    /// Keys the shape does not know.
+    #[serde(flatten)]
+    pub extra: Map<String, Value>,
+}
+
+impl UnknownFields for CourseActivityTypeId {
+    fn unknown_fields(&self) -> usize {
+        self.extra.len()
+            + self.type_id.unknown_fields()
+            + self.type_key.unknown_fields()
+            + self.parent_type_id.unknown_fields()
+            + self.is_hidden.unknown_fields()
+            + self.restricted.unknown_fields()
+            + self.trimmable.unknown_fields()
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+pub struct CoursePrivacyRule {
+    #[serde(rename = "typeId", default, skip_serializing_if = "Option::is_none")]
+    pub type_id: Option<Number>,
+    #[serde(rename = "typeKey", default, skip_serializing_if = "Option::is_none")]
+    pub type_key: Option<String>,
+    /// Keys the shape does not know.
+    #[serde(flatten)]
+    pub extra: Map<String, Value>,
+}
+
+impl UnknownFields for CoursePrivacyRule {
+    fn unknown_fields(&self) -> usize {
+        self.extra.len() + self.type_id.unknown_fields() + self.type_key.unknown_fields()
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
 pub struct CyclingFtp {
     #[serde(
         rename = "userProfilePK",
@@ -4102,6 +5921,3400 @@ impl UnknownFields for DailyTrainingStatusRecordedDevices {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+pub struct Device {
+    #[serde(
+        rename = "appSupport",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub app_support: Option<bool>,
+    #[serde(
+        rename = "applicationKey",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub application_key: Option<String>,
+    #[serde(
+        rename = "deviceTypePk",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub device_type_pk: Option<Number>,
+    #[serde(
+        rename = "bestInClassVideoLink",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub best_in_class_video_link: Option<Value>,
+    #[serde(
+        rename = "bluetoothClassicDevice",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub bluetooth_classic_device: Option<bool>,
+    #[serde(
+        rename = "bluetoothLowEnergyDevice",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub bluetooth_low_energy_device: Option<bool>,
+    #[serde(
+        rename = "deviceCategories",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub device_categories: Option<Vec<Option<String>>>,
+    #[serde(
+        rename = "deviceEmbedVideoLink",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub device_embed_video_link: Option<Value>,
+    #[serde(
+        rename = "deviceSettingsFile",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub device_settings_file: Option<String>,
+    #[serde(
+        rename = "gcmSettingsFile",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub gcm_settings_file: Option<Value>,
+    #[serde(
+        rename = "deviceVideoPageLink",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub device_video_page_link: Option<Value>,
+    #[serde(
+        rename = "displayOrder",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub display_order: Option<Number>,
+    #[serde(
+        rename = "golfDisplayOrder",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub golf_display_order: Option<Number>,
+    #[serde(
+        rename = "hasOpticalHeartRate",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub has_optical_heart_rate: Option<bool>,
+    #[serde(
+        rename = "highlighted",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub highlighted: Option<bool>,
+    #[serde(rename = "hybrid", default, skip_serializing_if = "Option::is_none")]
+    pub hybrid: Option<bool>,
+    #[serde(rename = "imageUrl", default, skip_serializing_if = "Option::is_none")]
+    pub image_url: Option<String>,
+    #[serde(
+        rename = "minGCMAndroidVersion",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub min_gcm_android_version: Option<Number>,
+    #[serde(
+        rename = "minGCMWindowsVersion",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub min_gcm_windows_version: Option<Number>,
+    #[serde(
+        rename = "minGCMiOSVersion",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub min_gc_mi_os_version: Option<Number>,
+    #[serde(
+        rename = "minGCMHarmonyVersion",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub min_gcm_harmony_version: Option<Number>,
+    #[serde(
+        rename = "minGolfAppiOSVersion",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub min_golf_appi_os_version: Option<Number>,
+    #[serde(
+        rename = "minGolfAppAndroidVersion",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub min_golf_app_android_version: Option<Number>,
+    #[serde(
+        rename = "partNumber",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub part_number: Option<String>,
+    #[serde(rename = "primary", default, skip_serializing_if = "Option::is_none")]
+    pub primary: Option<bool>,
+    #[serde(
+        rename = "productDisplayName",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub product_display_name: Option<String>,
+    #[serde(
+        rename = "deviceTags",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub device_tags: Option<Value>,
+    #[serde(
+        rename = "productSku",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub product_sku: Option<String>,
+    #[serde(rename = "wasp", default, skip_serializing_if = "Option::is_none")]
+    pub wasp: Option<bool>,
+    #[serde(
+        rename = "weightScale",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub weight_scale: Option<bool>,
+    #[serde(rename = "wellness", default, skip_serializing_if = "Option::is_none")]
+    pub wellness: Option<bool>,
+    #[serde(rename = "wifi", default, skip_serializing_if = "Option::is_none")]
+    pub wifi: Option<bool>,
+    #[serde(
+        rename = "hasPowerButton",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub has_power_button: Option<bool>,
+    #[serde(
+        rename = "supportsSecondaryUsers",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub supports_secondary_users: Option<bool>,
+    #[serde(
+        rename = "primaryApplication",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub primary_application: Option<String>,
+    #[serde(
+        rename = "incompatibleApplications",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub incompatible_applications: Option<Vec<Option<String>>>,
+    #[serde(
+        rename = "deviceTypeSimpleName",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub device_type_simple_name: Option<String>,
+    #[serde(
+        rename = "abnormalHeartRateAlertCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub abnormal_heart_rate_alert_capable: Option<bool>,
+    #[serde(
+        rename = "activitySummFitFileCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub activity_summ_fit_file_capable: Option<bool>,
+    #[serde(
+        rename = "aerobicTrainingEffectCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub aerobic_training_effect_capable: Option<bool>,
+    #[serde(
+        rename = "alarmDaysCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub alarm_days_capable: Option<bool>,
+    #[serde(
+        rename = "allDayStressCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub all_day_stress_capable: Option<bool>,
+    #[serde(
+        rename = "anaerobicTrainingEffectCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub anaerobic_training_effect_capable: Option<bool>,
+    #[serde(
+        rename = "atpWorkoutCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub atp_workout_capable: Option<bool>,
+    #[serde(
+        rename = "bodyBatteryCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub body_battery_capable: Option<bool>,
+    #[serde(
+        rename = "brickWorkoutCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub brick_workout_capable: Option<bool>,
+    #[serde(
+        rename = "cardioCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub cardio_capable: Option<bool>,
+    #[serde(
+        rename = "cardioOptionCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub cardio_option_capable: Option<bool>,
+    #[serde(
+        rename = "cardioSportsCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub cardio_sports_capable: Option<bool>,
+    #[serde(
+        rename = "cardioWorkoutCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub cardio_workout_capable: Option<bool>,
+    #[serde(
+        rename = "cellularCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub cellular_capable: Option<bool>,
+    #[serde(
+        rename = "changeLogCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub change_log_capable: Option<bool>,
+    #[serde(
+        rename = "contactManagementCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub contact_management_capable: Option<bool>,
+    #[serde(
+        rename = "courseCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub course_capable: Option<bool>,
+    #[serde(
+        rename = "courseFileType",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub course_file_type: Option<String>,
+    #[serde(
+        rename = "coursePromptCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub course_prompt_capable: Option<bool>,
+    #[serde(
+        rename = "customIntensityMinutesCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub custom_intensity_minutes_capable: Option<bool>,
+    #[serde(
+        rename = "customWorkoutCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub custom_workout_capable: Option<bool>,
+    #[serde(
+        rename = "cyclingSegmentCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub cycling_segment_capable: Option<bool>,
+    #[serde(
+        rename = "cyclingSportsCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub cycling_sports_capable: Option<bool>,
+    #[serde(
+        rename = "cyclingWorkoutCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub cycling_workout_capable: Option<bool>,
+    #[serde(
+        rename = "defaultSettingCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub default_setting_capable: Option<bool>,
+    #[serde(
+        rename = "deviceSettingCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub device_setting_capable: Option<bool>,
+    #[serde(
+        rename = "deviceSettingFileType",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub device_setting_file_type: Option<Value>,
+    #[serde(
+        rename = "displayFieldsExtCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub display_fields_ext_capable: Option<bool>,
+    #[serde(
+        rename = "divingCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub diving_capable: Option<bool>,
+    #[serde(
+        rename = "ellipticalOptionCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub elliptical_option_capable: Option<bool>,
+    #[serde(
+        rename = "floorsClimbedGoalCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub floors_climbed_goal_capable: Option<bool>,
+    #[serde(
+        rename = "ftpCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub ftp_capable: Option<bool>,
+    #[serde(
+        rename = "gcj02CourseCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub gcj02_course_capable: Option<bool>,
+    #[serde(
+        rename = "glonassCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub glonass_capable: Option<bool>,
+    #[serde(
+        rename = "goalCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub goal_capable: Option<bool>,
+    #[serde(
+        rename = "goalFileType",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub goal_file_type: Option<String>,
+    #[serde(
+        rename = "golfAppSyncCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub golf_app_sync_capable: Option<bool>,
+    #[serde(
+        rename = "gpsRouteCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub gps_route_capable: Option<bool>,
+    #[serde(
+        rename = "handednessCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub handedness_capable: Option<bool>,
+    #[serde(
+        rename = "hrZoneCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub hr_zone_capable: Option<bool>,
+    #[serde(
+        rename = "hrvStressCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub hrv_stress_capable: Option<bool>,
+    #[serde(
+        rename = "intensityMinutesGoalCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub intensity_minutes_goal_capable: Option<bool>,
+    #[serde(
+        rename = "lactateThresholdCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub lactate_threshold_capable: Option<bool>,
+    #[serde(
+        rename = "languageSettingCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub language_setting_capable: Option<bool>,
+    #[serde(
+        rename = "languageSettingFileType",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub language_setting_file_type: Option<Value>,
+    #[serde(
+        rename = "lowHrAlertCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub low_hr_alert_capable: Option<bool>,
+    #[serde(
+        rename = "maxHRCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub max_hr_capable: Option<bool>,
+    #[serde(
+        rename = "maxWorkoutCount",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub max_workout_count: Option<Number>,
+    #[serde(
+        rename = "metricsFitFileReceiveCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub metrics_fit_file_receive_capable: Option<bool>,
+    #[serde(
+        rename = "metricsUploadCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub metrics_upload_capable: Option<bool>,
+    #[serde(
+        rename = "militaryTimeCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub military_time_capable: Option<bool>,
+    #[serde(
+        rename = "moderateIntensityMinutesGoalCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub moderate_intensity_minutes_goal_capable: Option<bool>,
+    #[serde(
+        rename = "nfcCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub nfc_capable: Option<bool>,
+    #[serde(
+        rename = "otherOptionCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub other_option_capable: Option<bool>,
+    #[serde(
+        rename = "otherSportsCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub other_sports_capable: Option<bool>,
+    #[serde(
+        rename = "personalRecordCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub personal_record_capable: Option<bool>,
+    #[serde(
+        rename = "personalRecordFileType",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub personal_record_file_type: Option<String>,
+    #[serde(
+        rename = "poolSwimOptionCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub pool_swim_option_capable: Option<bool>,
+    #[serde(
+        rename = "powerCurveCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub power_curve_capable: Option<bool>,
+    #[serde(
+        rename = "powerZonesCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub power_zones_capable: Option<bool>,
+    #[serde(
+        rename = "pulseOxAllDayCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub pulse_ox_all_day_capable: Option<bool>,
+    #[serde(
+        rename = "pulseOxOnDemandCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub pulse_ox_on_demand_capable: Option<bool>,
+    #[serde(
+        rename = "pulseOxSleepCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub pulse_ox_sleep_capable: Option<bool>,
+    #[serde(
+        rename = "remCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub rem_capable: Option<bool>,
+    #[serde(
+        rename = "reminderAlarmCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub reminder_alarm_capable: Option<bool>,
+    #[serde(
+        rename = "reorderablePagesCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub reorderable_pages_capable: Option<bool>,
+    #[serde(
+        rename = "restingHRCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub resting_hr_capable: Option<bool>,
+    #[serde(
+        rename = "rideOptionsCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub ride_options_capable: Option<bool>,
+    #[serde(
+        rename = "runOptionIndoorCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub run_option_indoor_capable: Option<bool>,
+    #[serde(
+        rename = "runOptionsCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub run_options_capable: Option<bool>,
+    #[serde(
+        rename = "runningSegmentCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub running_segment_capable: Option<bool>,
+    #[serde(
+        rename = "runningSportsCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub running_sports_capable: Option<bool>,
+    #[serde(
+        rename = "runningWorkoutCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub running_workout_capable: Option<bool>,
+    #[serde(
+        rename = "scheduleCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub schedule_capable: Option<bool>,
+    #[serde(
+        rename = "scheduleFileType",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub schedule_file_type: Option<String>,
+    #[serde(
+        rename = "segmentCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub segment_capable: Option<bool>,
+    #[serde(
+        rename = "segmentPointCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub segment_point_capable: Option<bool>,
+    #[serde(
+        rename = "settingCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub setting_capable: Option<bool>,
+    #[serde(
+        rename = "settingFileType",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub setting_file_type: Option<String>,
+    #[serde(
+        rename = "sleepTimeCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub sleep_time_capable: Option<bool>,
+    #[serde(
+        rename = "smallFitFileOnlyCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub small_fit_file_only_capable: Option<bool>,
+    #[serde(
+        rename = "sportCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub sport_capable: Option<bool>,
+    #[serde(
+        rename = "sportFileType",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub sport_file_type: Option<String>,
+    #[serde(
+        rename = "stairStepperOptionCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub stair_stepper_option_capable: Option<bool>,
+    #[serde(
+        rename = "strengthOptionsCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub strength_options_capable: Option<bool>,
+    #[serde(
+        rename = "strengthWorkoutCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub strength_workout_capable: Option<bool>,
+    #[serde(
+        rename = "supportedHrZones",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub supported_hr_zones: Option<Vec<Option<String>>>,
+    #[serde(
+        rename = "swimWorkoutCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub swim_workout_capable: Option<bool>,
+    #[serde(
+        rename = "trainingPlanCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub training_plan_capable: Option<bool>,
+    #[serde(
+        rename = "trainingStatusCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub training_status_capable: Option<bool>,
+    #[serde(
+        rename = "trainingStatusPauseCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub training_status_pause_capable: Option<bool>,
+    #[serde(
+        rename = "userProfileCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub user_profile_capable: Option<bool>,
+    #[serde(
+        rename = "userProfileFileType",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub user_profile_file_type: Option<Value>,
+    #[serde(
+        rename = "userTcxExportCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub user_tcx_export_capable: Option<bool>,
+    #[serde(
+        rename = "vo2MaxBikeCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub vo2_max_bike_capable: Option<bool>,
+    #[serde(
+        rename = "vo2MaxRunCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub vo2_max_run_capable: Option<bool>,
+    #[serde(
+        rename = "walkOptionCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub walk_option_capable: Option<bool>,
+    #[serde(
+        rename = "walkingSportsCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub walking_sports_capable: Option<bool>,
+    #[serde(
+        rename = "weatherAlertsCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub weather_alerts_capable: Option<bool>,
+    #[serde(
+        rename = "weatherSettingsCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub weather_settings_capable: Option<bool>,
+    #[serde(
+        rename = "workoutCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub workout_capable: Option<bool>,
+    #[serde(
+        rename = "workoutFileType",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub workout_file_type: Option<String>,
+    #[serde(
+        rename = "yogaCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub yoga_capable: Option<bool>,
+    #[serde(
+        rename = "yogaOptionCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub yoga_option_capable: Option<bool>,
+    #[serde(
+        rename = "heatAndAltitudeAcclimationCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub heat_and_altitude_acclimation_capable: Option<bool>,
+    #[serde(
+        rename = "trainingLoadBalanceCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub training_load_balance_capable: Option<bool>,
+    #[serde(
+        rename = "indoorTrackOptionsCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub indoor_track_options_capable: Option<bool>,
+    #[serde(
+        rename = "indoorBikeOptionsCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub indoor_bike_options_capable: Option<bool>,
+    #[serde(
+        rename = "indoorWalkOptionsCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub indoor_walk_options_capable: Option<bool>,
+    #[serde(
+        rename = "trainingEffectLabelCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub training_effect_label_capable: Option<bool>,
+    #[serde(
+        rename = "pacebandCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub paceband_capable: Option<bool>,
+    #[serde(
+        rename = "respirationCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub respiration_capable: Option<bool>,
+    #[serde(
+        rename = "openWaterSwimOptionCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub open_water_swim_option_capable: Option<bool>,
+    #[serde(
+        rename = "phoneVerificationCheckRequired",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub phone_verification_check_required: Option<bool>,
+    #[serde(
+        rename = "weightGoalCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub weight_goal_capable: Option<bool>,
+    #[serde(
+        rename = "yogaWorkoutCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub yoga_workout_capable: Option<bool>,
+    #[serde(
+        rename = "pilatesWorkoutCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub pilates_workout_capable: Option<bool>,
+    #[serde(
+        rename = "connectedGPSCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub connected_gps_capable: Option<bool>,
+    #[serde(
+        rename = "diveAppSyncCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub dive_app_sync_capable: Option<bool>,
+    #[serde(
+        rename = "golfLiveScoringCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub golf_live_scoring_capable: Option<bool>,
+    #[serde(
+        rename = "solarPanelUtilizationCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub solar_panel_utilization_capable: Option<bool>,
+    #[serde(
+        rename = "sweatLossCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub sweat_loss_capable: Option<bool>,
+    #[serde(
+        rename = "diveAlertCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub dive_alert_capable: Option<bool>,
+    #[serde(
+        rename = "requiresInitialDeviceNickname",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub requires_initial_device_nickname: Option<bool>,
+    #[serde(
+        rename = "defaultSettingsHbaseMigrated",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub default_settings_hbase_migrated: Option<bool>,
+    #[serde(
+        rename = "sleepScoreCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub sleep_score_capable: Option<bool>,
+    #[serde(
+        rename = "fitnessAgeV2Capable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub fitness_age_v2_capable: Option<bool>,
+    #[serde(
+        rename = "intensityMinutesV2Capable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub intensity_minutes_v2_capable: Option<bool>,
+    #[serde(
+        rename = "collapsibleControlMenuCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub collapsible_control_menu_capable: Option<bool>,
+    #[serde(
+        rename = "measurementUnitSettingCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub measurement_unit_setting_capable: Option<bool>,
+    #[serde(
+        rename = "onDeviceSleepCalculationCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub on_device_sleep_calculation_capable: Option<bool>,
+    #[serde(
+        rename = "hiitWorkoutCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub hiit_workout_capable: Option<bool>,
+    #[serde(
+        rename = "runningHeartRateZoneCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub running_heart_rate_zone_capable: Option<bool>,
+    #[serde(
+        rename = "cyclingHeartRateZoneCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub cycling_heart_rate_zone_capable: Option<bool>,
+    #[serde(
+        rename = "swimmingHeartRateZoneCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub swimming_heart_rate_zone_capable: Option<bool>,
+    #[serde(
+        rename = "defaultHeartRateZoneCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub default_heart_rate_zone_capable: Option<bool>,
+    #[serde(
+        rename = "cyclingPowerZonesCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub cycling_power_zones_capable: Option<bool>,
+    #[serde(
+        rename = "xcSkiPowerZonesCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub xc_ski_power_zones_capable: Option<bool>,
+    #[serde(
+        rename = "swimAlgorithmCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub swim_algorithm_capable: Option<bool>,
+    #[serde(
+        rename = "benchmarkExerciseCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub benchmark_exercise_capable: Option<bool>,
+    #[serde(
+        rename = "spectatorMessagingCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub spectator_messaging_capable: Option<bool>,
+    #[serde(
+        rename = "ecgCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub ecg_capable: Option<bool>,
+    #[serde(
+        rename = "lteLiveEventSharingCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub lte_live_event_sharing_capable: Option<bool>,
+    #[serde(
+        rename = "sleepFitFileReceiveCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub sleep_fit_file_receive_capable: Option<bool>,
+    #[serde(
+        rename = "secondaryWorkoutStepTargetCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub secondary_workout_step_target_capable: Option<bool>,
+    #[serde(
+        rename = "assistancePlusCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub assistance_plus_capable: Option<bool>,
+    #[serde(
+        rename = "powerGuidanceCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub power_guidance_capable: Option<bool>,
+    #[serde(
+        rename = "airIntegrationCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub air_integration_capable: Option<bool>,
+    #[serde(
+        rename = "healthSnapshotCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub health_snapshot_capable: Option<bool>,
+    #[serde(
+        rename = "racePredictionsRunCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub race_predictions_run_capable: Option<bool>,
+    #[serde(
+        rename = "vivohubCompatible",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub vivohub_compatible: Option<bool>,
+    #[serde(
+        rename = "stepsTrueUpChartCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub steps_true_up_chart_capable: Option<bool>,
+    #[serde(
+        rename = "sportingEventCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub sporting_event_capable: Option<bool>,
+    #[serde(
+        rename = "solarChargeCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub solar_charge_capable: Option<bool>,
+    #[serde(
+        rename = "realTimeSettingsCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub real_time_settings_capable: Option<bool>,
+    #[serde(
+        rename = "emergencyCallingCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub emergency_calling_capable: Option<bool>,
+    #[serde(
+        rename = "personalRepRecordCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub personal_rep_record_capable: Option<bool>,
+    #[serde(
+        rename = "hrvStatusCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub hrv_status_capable: Option<bool>,
+    #[serde(
+        rename = "trainingReadinessCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub training_readiness_capable: Option<bool>,
+    #[serde(
+        rename = "publicBetaSoftwareCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub public_beta_software_capable: Option<bool>,
+    #[serde(
+        rename = "workoutAudioPromptsCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub workout_audio_prompts_capable: Option<bool>,
+    #[serde(
+        rename = "actualStepRecordingCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub actual_step_recording_capable: Option<bool>,
+    #[serde(
+        rename = "groupTrack2Capable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub group_track2_capable: Option<bool>,
+    #[serde(
+        rename = "golfAppPairingCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub golf_app_pairing_capable: Option<bool>,
+    #[serde(
+        rename = "localWindConditionsCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub local_wind_conditions_capable: Option<bool>,
+    #[serde(
+        rename = "multipleGolfCourseCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub multiple_golf_course_capable: Option<bool>,
+    #[serde(
+        rename = "beaconTrackingCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub beacon_tracking_capable: Option<bool>,
+    #[serde(
+        rename = "batteryStatusCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub battery_status_capable: Option<bool>,
+    #[serde(
+        rename = "runningPowerZonesCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub running_power_zones_capable: Option<bool>,
+    #[serde(
+        rename = "acuteTrainingLoadCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub acute_training_load_capable: Option<bool>,
+    #[serde(
+        rename = "criticalSwimSpeedCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub critical_swim_speed_capable: Option<bool>,
+    #[serde(
+        rename = "primaryTrainingCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub primary_training_capable: Option<bool>,
+    #[serde(
+        rename = "dayOfWeekSleepWindowCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub day_of_week_sleep_window_capable: Option<bool>,
+    #[serde(
+        rename = "golfCourseDownloadCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub golf_course_download_capable: Option<bool>,
+    #[serde(
+        rename = "launchMonitorEventSharingCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub launch_monitor_event_sharing_capable: Option<bool>,
+    #[serde(
+        rename = "lhaBackupCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub lha_backup_capable: Option<bool>,
+    #[serde(
+        rename = "jetlagCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub jetlag_capable: Option<bool>,
+    #[serde(
+        rename = "bloodPressureCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub blood_pressure_capable: Option<bool>,
+    #[serde(
+        rename = "bbiRecordingCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub bbi_recording_capable: Option<bool>,
+    #[serde(
+        rename = "wheelchairCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub wheelchair_capable: Option<bool>,
+    #[serde(
+        rename = "primaryActivityTrackerSettingCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub primary_activity_tracker_setting_capable: Option<bool>,
+    #[serde(
+        rename = "setBodyCompositionCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub set_body_composition_capable: Option<bool>,
+    #[serde(
+        rename = "acuteChronicWorkloadRatioCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub acute_chronic_workload_ratio_capable: Option<bool>,
+    #[serde(
+        rename = "sleepNeedCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub sleep_need_capable: Option<bool>,
+    #[serde(
+        rename = "wearableBackupRestoreCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub wearable_backup_restore_capable: Option<bool>,
+    #[serde(
+        rename = "cyclingComputerBackupRestoreCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub cycling_computer_backup_restore_capable: Option<bool>,
+    #[serde(
+        rename = "descriptiveTrainingEffectCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub descriptive_training_effect_capable: Option<bool>,
+    #[serde(
+        rename = "sleepSkinTemperatureCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub sleep_skin_temperature_capable: Option<bool>,
+    #[serde(
+        rename = "runningLactateThresholdCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub running_lactate_threshold_capable: Option<bool>,
+    #[serde(
+        rename = "altitudeAcclimationPercentageCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub altitude_acclimation_percentage_capable: Option<bool>,
+    #[serde(
+        rename = "hillScoreAndEnduranceScoreCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub hill_score_and_endurance_score_capable: Option<bool>,
+    #[serde(
+        rename = "swimWorkout2Capable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub swim_workout2_capable: Option<bool>,
+    #[serde(
+        rename = "enhancedWorkoutStepCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enhanced_workout_step_capable: Option<bool>,
+    #[serde(
+        rename = "primaryTrainingBackupCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub primary_training_backup_capable: Option<bool>,
+    #[serde(
+        rename = "hideSoftwareUpdateVersionCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub hide_software_update_version_capable: Option<bool>,
+    #[serde(
+        rename = "adaptiveCoachingScheduleCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub adaptive_coaching_schedule_capable: Option<bool>,
+    #[serde(
+        rename = "openWaterSwimWorkoutCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub open_water_swim_workout_capable: Option<bool>,
+    #[serde(
+        rename = "multisportWorkoutCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub multisport_workout_capable: Option<bool>,
+    #[serde(
+        rename = "fullNameSettingsCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub full_name_settings_capable: Option<bool>,
+    #[serde(
+        rename = "bodyBatteryTrueUpCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub body_battery_true_up_capable: Option<bool>,
+    #[serde(
+        rename = "skipLastWorkoutStepInRepeatBlockCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub skip_last_workout_step_in_repeat_block_capable: Option<bool>,
+    #[serde(
+        rename = "adaptiveCoachingStrengthCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub adaptive_coaching_strength_capable: Option<bool>,
+    #[serde(
+        rename = "mobilityWorkoutCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub mobility_workout_capable: Option<bool>,
+    #[serde(
+        rename = "coursePlannerCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub course_planner_capable: Option<bool>,
+    #[serde(
+        rename = "trainableTriathlonEventCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub trainable_triathlon_event_capable: Option<bool>,
+    #[serde(
+        rename = "passcodeLockCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub passcode_lock_capable: Option<bool>,
+    #[serde(
+        rename = "strengthTrainingPlanCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub strength_training_plan_capable: Option<bool>,
+    #[serde(
+        rename = "breathingDisruptionsCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub breathing_disruptions_capable: Option<bool>,
+    #[serde(
+        rename = "standaloneFirstbeatActivityProcessingCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub standalone_firstbeat_activity_processing_capable: Option<bool>,
+    #[serde(
+        rename = "rts20Capable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub rts20_capable: Option<bool>,
+    #[serde(
+        rename = "accessorySensorCanGenerateActivityCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub accessory_sensor_can_generate_activity_capable: Option<bool>,
+    #[serde(
+        rename = "adaptiveCoachingWorkoutSettingsCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub adaptive_coaching_workout_settings_capable: Option<bool>,
+    #[serde(
+        rename = "lifestyleLoggingCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub lifestyle_logging_capable: Option<bool>,
+    #[serde(
+        rename = "topoactiveMapsRealTimeSettingCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub topoactive_maps_real_time_setting_capable: Option<bool>,
+    #[serde(
+        rename = "runningToleranceCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub running_tolerance_capable: Option<bool>,
+    #[serde(
+        rename = "rechargeableSensorCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub rechargeable_sensor_capable: Option<bool>,
+    #[serde(
+        rename = "lapByCoursePointsCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub lap_by_course_points_capable: Option<bool>,
+    #[serde(
+        rename = "sleepAlignmentCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub sleep_alignment_capable: Option<bool>,
+    #[serde(
+        rename = "runningEconomyCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub running_economy_capable: Option<bool>,
+    #[serde(
+        rename = "projectedRaceTimePredictionCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub projected_race_time_prediction_capable: Option<bool>,
+    #[serde(
+        rename = "cyclingAbilityCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub cycling_ability_capable: Option<bool>,
+    #[serde(
+        rename = "archeryXCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub archery_x_capable: Option<bool>,
+    #[serde(
+        rename = "registrationMetricsBackfillUnsupported",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub registration_metrics_backfill_unsupported: Option<bool>,
+    #[serde(
+        rename = "healthStatusCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub health_status_capable: Option<bool>,
+    #[serde(
+        rename = "adaptiveCoachingFitnessCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub adaptive_coaching_fitness_capable: Option<bool>,
+    #[serde(
+        rename = "vbtCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub vbt_capable: Option<bool>,
+    #[serde(
+        rename = "healthStatusTrueUpCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub health_status_true_up_capable: Option<bool>,
+    #[serde(
+        rename = "walkWorkoutCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub walk_workout_capable: Option<bool>,
+    #[serde(
+        rename = "adaptiveCoachingNoviceCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub adaptive_coaching_novice_capable: Option<bool>,
+    #[serde(
+        rename = "adaptiveCoachingWalkCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub adaptive_coaching_walk_capable: Option<bool>,
+    #[serde(
+        rename = "rowingCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub rowing_capable: Option<bool>,
+    #[serde(
+        rename = "gearTrackingCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub gear_tracking_capable: Option<bool>,
+    #[serde(
+        rename = "liveTrackCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub live_track_capable: Option<bool>,
+    #[serde(
+        rename = "adaptiveCoachingStrengthReceiveCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub adaptive_coaching_strength_receive_capable: Option<bool>,
+    #[serde(
+        rename = "incidentDetectionCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub incident_detection_capable: Option<bool>,
+    #[serde(
+        rename = "garminEpicsCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub garmin_epics_capable: Option<bool>,
+    #[serde(
+        rename = "syncActivityEditsCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub sync_activity_edits_capable: Option<bool>,
+    #[serde(
+        rename = "startActivityCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub start_activity_capable: Option<bool>,
+    #[serde(
+        rename = "pendingActivityCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub pending_activity_capable: Option<bool>,
+    #[serde(
+        rename = "fixedLocationCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub fixed_location_capable: Option<bool>,
+    #[serde(
+        rename = "inReachServicesCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub in_reach_services_capable: Option<bool>,
+    #[serde(
+        rename = "startStopWorkoutCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub start_stop_workout_capable: Option<bool>,
+    #[serde(
+        rename = "fallDetectionCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub fall_detection_capable: Option<bool>,
+    #[serde(
+        rename = "activityAutoDetectionCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub activity_auto_detection_capable: Option<bool>,
+    #[serde(
+        rename = "serverOnlyDSWRecalculationCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub server_only_dsw_recalculation_capable: Option<bool>,
+    #[serde(
+        rename = "screenlessDeviceCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub screenless_device_capable: Option<bool>,
+    #[serde(
+        rename = "staminaCurveCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub stamina_curve_capable: Option<bool>,
+    #[serde(
+        rename = "ruckingWorkoutsCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub rucking_workouts_capable: Option<bool>,
+    #[serde(
+        rename = "inReachServicesDirectActivationCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub in_reach_services_direct_activation_capable: Option<bool>,
+    #[serde(
+        rename = "dogTaggingCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub dog_tagging_capable: Option<bool>,
+    #[serde(
+        rename = "hybridTrainingRaceActivityCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub hybrid_training_race_activity_capable: Option<bool>,
+    #[serde(
+        rename = "adaptiveCoachingNoviceCyclingCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub adaptive_coaching_novice_cycling_capable: Option<bool>,
+    #[serde(
+        rename = "rfmCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub rfm_capable: Option<bool>,
+    #[serde(
+        rename = "bctuCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub bctu_capable: Option<bool>,
+    #[serde(rename = "wcCapable", default, skip_serializing_if = "Option::is_none")]
+    pub wc_capable: Option<bool>,
+    #[serde(rename = "cpCapable", default, skip_serializing_if = "Option::is_none")]
+    pub cp_capable: Option<bool>,
+    #[serde(
+        rename = "wtrCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub wtr_capable: Option<bool>,
+    #[serde(
+        rename = "lfeCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub lfe_capable: Option<bool>,
+    #[serde(
+        rename = "weightAsyncCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub weight_async_capable: Option<bool>,
+    #[serde(
+        rename = "ac3Capable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub ac3_capable: Option<bool>,
+    #[serde(
+        rename = "rinCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub rin_capable: Option<bool>,
+    #[serde(
+        rename = "dhsCapable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub dhs_capable: Option<bool>,
+    #[serde(
+        rename = "datasource",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub datasource: Option<String>,
+    #[serde(
+        rename = "deviceStatus",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub device_status: Option<String>,
+    #[serde(
+        rename = "registeredDate",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub registered_date: Option<Number>,
+    #[serde(
+        rename = "actualProductSku",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub actual_product_sku: Option<String>,
+    #[serde(
+        rename = "vivohubConfigurable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub vivohub_configurable: Option<Value>,
+    #[serde(
+        rename = "capabilities",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub capabilities: Option<Vec<DeviceCapabilities>>,
+    #[serde(
+        rename = "registrationId",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub registration_id: Option<Number>,
+    #[serde(
+        rename = "serialNumber",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub serial_number: Option<String>,
+    #[serde(rename = "shortName", default, skip_serializing_if = "Option::is_none")]
+    pub short_name: Option<Value>,
+    #[serde(
+        rename = "displayName",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub display_name: Option<String>,
+    #[serde(
+        rename = "primaryActivityTrackerIndicator",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub primary_activity_tracker_indicator: Option<bool>,
+    #[serde(rename = "activeInd", default, skip_serializing_if = "Option::is_none")]
+    pub active_ind: Option<Number>,
+    #[serde(rename = "unitId", default, skip_serializing_if = "Option::is_none")]
+    pub unit_id: Option<Number>,
+    #[serde(rename = "wifiSetup", default, skip_serializing_if = "Option::is_none")]
+    pub wifi_setup: Option<bool>,
+    #[serde(
+        rename = "currentFirmwareVersionMajor",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub current_firmware_version_major: Option<Number>,
+    #[serde(
+        rename = "currentFirmwareVersionMinor",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub current_firmware_version_minor: Option<Number>,
+    #[serde(
+        rename = "currentFirmwareVersion",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub current_firmware_version: Option<String>,
+    #[serde(
+        rename = "corporateDevice",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub corporate_device: Option<bool>,
+    #[serde(
+        rename = "prePairedWithHRM",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub pre_paired_with_hrm: Option<bool>,
+    #[serde(rename = "deviceId", default, skip_serializing_if = "Option::is_none")]
+    pub device_id: Option<Number>,
+    #[serde(
+        rename = "isPrimaryUser",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub is_primary_user: Option<bool>,
+    #[serde(
+        rename = "unRetirable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub un_retirable: Option<bool>,
+    #[serde(
+        rename = "otherAssociation",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub other_association: Option<bool>,
+    /// Keys the shape does not know.
+    #[serde(flatten)]
+    pub extra: Map<String, Value>,
+}
+
+impl UnknownFields for Device {
+    fn unknown_fields(&self) -> usize {
+        self.extra.len()
+            + self.app_support.unknown_fields()
+            + self.application_key.unknown_fields()
+            + self.device_type_pk.unknown_fields()
+            + self.best_in_class_video_link.unknown_fields()
+            + self.bluetooth_classic_device.unknown_fields()
+            + self.bluetooth_low_energy_device.unknown_fields()
+            + self.device_categories.unknown_fields()
+            + self.device_embed_video_link.unknown_fields()
+            + self.device_settings_file.unknown_fields()
+            + self.gcm_settings_file.unknown_fields()
+            + self.device_video_page_link.unknown_fields()
+            + self.display_order.unknown_fields()
+            + self.golf_display_order.unknown_fields()
+            + self.has_optical_heart_rate.unknown_fields()
+            + self.highlighted.unknown_fields()
+            + self.hybrid.unknown_fields()
+            + self.image_url.unknown_fields()
+            + self.min_gcm_android_version.unknown_fields()
+            + self.min_gcm_windows_version.unknown_fields()
+            + self.min_gc_mi_os_version.unknown_fields()
+            + self.min_gcm_harmony_version.unknown_fields()
+            + self.min_golf_appi_os_version.unknown_fields()
+            + self.min_golf_app_android_version.unknown_fields()
+            + self.part_number.unknown_fields()
+            + self.primary.unknown_fields()
+            + self.product_display_name.unknown_fields()
+            + self.device_tags.unknown_fields()
+            + self.product_sku.unknown_fields()
+            + self.wasp.unknown_fields()
+            + self.weight_scale.unknown_fields()
+            + self.wellness.unknown_fields()
+            + self.wifi.unknown_fields()
+            + self.has_power_button.unknown_fields()
+            + self.supports_secondary_users.unknown_fields()
+            + self.primary_application.unknown_fields()
+            + self.incompatible_applications.unknown_fields()
+            + self.device_type_simple_name.unknown_fields()
+            + self.abnormal_heart_rate_alert_capable.unknown_fields()
+            + self.activity_summ_fit_file_capable.unknown_fields()
+            + self.aerobic_training_effect_capable.unknown_fields()
+            + self.alarm_days_capable.unknown_fields()
+            + self.all_day_stress_capable.unknown_fields()
+            + self.anaerobic_training_effect_capable.unknown_fields()
+            + self.atp_workout_capable.unknown_fields()
+            + self.body_battery_capable.unknown_fields()
+            + self.brick_workout_capable.unknown_fields()
+            + self.cardio_capable.unknown_fields()
+            + self.cardio_option_capable.unknown_fields()
+            + self.cardio_sports_capable.unknown_fields()
+            + self.cardio_workout_capable.unknown_fields()
+            + self.cellular_capable.unknown_fields()
+            + self.change_log_capable.unknown_fields()
+            + self.contact_management_capable.unknown_fields()
+            + self.course_capable.unknown_fields()
+            + self.course_file_type.unknown_fields()
+            + self.course_prompt_capable.unknown_fields()
+            + self.custom_intensity_minutes_capable.unknown_fields()
+            + self.custom_workout_capable.unknown_fields()
+            + self.cycling_segment_capable.unknown_fields()
+            + self.cycling_sports_capable.unknown_fields()
+            + self.cycling_workout_capable.unknown_fields()
+            + self.default_setting_capable.unknown_fields()
+            + self.device_setting_capable.unknown_fields()
+            + self.device_setting_file_type.unknown_fields()
+            + self.display_fields_ext_capable.unknown_fields()
+            + self.diving_capable.unknown_fields()
+            + self.elliptical_option_capable.unknown_fields()
+            + self.floors_climbed_goal_capable.unknown_fields()
+            + self.ftp_capable.unknown_fields()
+            + self.gcj02_course_capable.unknown_fields()
+            + self.glonass_capable.unknown_fields()
+            + self.goal_capable.unknown_fields()
+            + self.goal_file_type.unknown_fields()
+            + self.golf_app_sync_capable.unknown_fields()
+            + self.gps_route_capable.unknown_fields()
+            + self.handedness_capable.unknown_fields()
+            + self.hr_zone_capable.unknown_fields()
+            + self.hrv_stress_capable.unknown_fields()
+            + self.intensity_minutes_goal_capable.unknown_fields()
+            + self.lactate_threshold_capable.unknown_fields()
+            + self.language_setting_capable.unknown_fields()
+            + self.language_setting_file_type.unknown_fields()
+            + self.low_hr_alert_capable.unknown_fields()
+            + self.max_hr_capable.unknown_fields()
+            + self.max_workout_count.unknown_fields()
+            + self.metrics_fit_file_receive_capable.unknown_fields()
+            + self.metrics_upload_capable.unknown_fields()
+            + self.military_time_capable.unknown_fields()
+            + self
+                .moderate_intensity_minutes_goal_capable
+                .unknown_fields()
+            + self.nfc_capable.unknown_fields()
+            + self.other_option_capable.unknown_fields()
+            + self.other_sports_capable.unknown_fields()
+            + self.personal_record_capable.unknown_fields()
+            + self.personal_record_file_type.unknown_fields()
+            + self.pool_swim_option_capable.unknown_fields()
+            + self.power_curve_capable.unknown_fields()
+            + self.power_zones_capable.unknown_fields()
+            + self.pulse_ox_all_day_capable.unknown_fields()
+            + self.pulse_ox_on_demand_capable.unknown_fields()
+            + self.pulse_ox_sleep_capable.unknown_fields()
+            + self.rem_capable.unknown_fields()
+            + self.reminder_alarm_capable.unknown_fields()
+            + self.reorderable_pages_capable.unknown_fields()
+            + self.resting_hr_capable.unknown_fields()
+            + self.ride_options_capable.unknown_fields()
+            + self.run_option_indoor_capable.unknown_fields()
+            + self.run_options_capable.unknown_fields()
+            + self.running_segment_capable.unknown_fields()
+            + self.running_sports_capable.unknown_fields()
+            + self.running_workout_capable.unknown_fields()
+            + self.schedule_capable.unknown_fields()
+            + self.schedule_file_type.unknown_fields()
+            + self.segment_capable.unknown_fields()
+            + self.segment_point_capable.unknown_fields()
+            + self.setting_capable.unknown_fields()
+            + self.setting_file_type.unknown_fields()
+            + self.sleep_time_capable.unknown_fields()
+            + self.small_fit_file_only_capable.unknown_fields()
+            + self.sport_capable.unknown_fields()
+            + self.sport_file_type.unknown_fields()
+            + self.stair_stepper_option_capable.unknown_fields()
+            + self.strength_options_capable.unknown_fields()
+            + self.strength_workout_capable.unknown_fields()
+            + self.supported_hr_zones.unknown_fields()
+            + self.swim_workout_capable.unknown_fields()
+            + self.training_plan_capable.unknown_fields()
+            + self.training_status_capable.unknown_fields()
+            + self.training_status_pause_capable.unknown_fields()
+            + self.user_profile_capable.unknown_fields()
+            + self.user_profile_file_type.unknown_fields()
+            + self.user_tcx_export_capable.unknown_fields()
+            + self.vo2_max_bike_capable.unknown_fields()
+            + self.vo2_max_run_capable.unknown_fields()
+            + self.walk_option_capable.unknown_fields()
+            + self.walking_sports_capable.unknown_fields()
+            + self.weather_alerts_capable.unknown_fields()
+            + self.weather_settings_capable.unknown_fields()
+            + self.workout_capable.unknown_fields()
+            + self.workout_file_type.unknown_fields()
+            + self.yoga_capable.unknown_fields()
+            + self.yoga_option_capable.unknown_fields()
+            + self.heat_and_altitude_acclimation_capable.unknown_fields()
+            + self.training_load_balance_capable.unknown_fields()
+            + self.indoor_track_options_capable.unknown_fields()
+            + self.indoor_bike_options_capable.unknown_fields()
+            + self.indoor_walk_options_capable.unknown_fields()
+            + self.training_effect_label_capable.unknown_fields()
+            + self.paceband_capable.unknown_fields()
+            + self.respiration_capable.unknown_fields()
+            + self.open_water_swim_option_capable.unknown_fields()
+            + self.phone_verification_check_required.unknown_fields()
+            + self.weight_goal_capable.unknown_fields()
+            + self.yoga_workout_capable.unknown_fields()
+            + self.pilates_workout_capable.unknown_fields()
+            + self.connected_gps_capable.unknown_fields()
+            + self.dive_app_sync_capable.unknown_fields()
+            + self.golf_live_scoring_capable.unknown_fields()
+            + self.solar_panel_utilization_capable.unknown_fields()
+            + self.sweat_loss_capable.unknown_fields()
+            + self.dive_alert_capable.unknown_fields()
+            + self.requires_initial_device_nickname.unknown_fields()
+            + self.default_settings_hbase_migrated.unknown_fields()
+            + self.sleep_score_capable.unknown_fields()
+            + self.fitness_age_v2_capable.unknown_fields()
+            + self.intensity_minutes_v2_capable.unknown_fields()
+            + self.collapsible_control_menu_capable.unknown_fields()
+            + self.measurement_unit_setting_capable.unknown_fields()
+            + self.on_device_sleep_calculation_capable.unknown_fields()
+            + self.hiit_workout_capable.unknown_fields()
+            + self.running_heart_rate_zone_capable.unknown_fields()
+            + self.cycling_heart_rate_zone_capable.unknown_fields()
+            + self.swimming_heart_rate_zone_capable.unknown_fields()
+            + self.default_heart_rate_zone_capable.unknown_fields()
+            + self.cycling_power_zones_capable.unknown_fields()
+            + self.xc_ski_power_zones_capable.unknown_fields()
+            + self.swim_algorithm_capable.unknown_fields()
+            + self.benchmark_exercise_capable.unknown_fields()
+            + self.spectator_messaging_capable.unknown_fields()
+            + self.ecg_capable.unknown_fields()
+            + self.lte_live_event_sharing_capable.unknown_fields()
+            + self.sleep_fit_file_receive_capable.unknown_fields()
+            + self.secondary_workout_step_target_capable.unknown_fields()
+            + self.assistance_plus_capable.unknown_fields()
+            + self.power_guidance_capable.unknown_fields()
+            + self.air_integration_capable.unknown_fields()
+            + self.health_snapshot_capable.unknown_fields()
+            + self.race_predictions_run_capable.unknown_fields()
+            + self.vivohub_compatible.unknown_fields()
+            + self.steps_true_up_chart_capable.unknown_fields()
+            + self.sporting_event_capable.unknown_fields()
+            + self.solar_charge_capable.unknown_fields()
+            + self.real_time_settings_capable.unknown_fields()
+            + self.emergency_calling_capable.unknown_fields()
+            + self.personal_rep_record_capable.unknown_fields()
+            + self.hrv_status_capable.unknown_fields()
+            + self.training_readiness_capable.unknown_fields()
+            + self.public_beta_software_capable.unknown_fields()
+            + self.workout_audio_prompts_capable.unknown_fields()
+            + self.actual_step_recording_capable.unknown_fields()
+            + self.group_track2_capable.unknown_fields()
+            + self.golf_app_pairing_capable.unknown_fields()
+            + self.local_wind_conditions_capable.unknown_fields()
+            + self.multiple_golf_course_capable.unknown_fields()
+            + self.beacon_tracking_capable.unknown_fields()
+            + self.battery_status_capable.unknown_fields()
+            + self.running_power_zones_capable.unknown_fields()
+            + self.acute_training_load_capable.unknown_fields()
+            + self.critical_swim_speed_capable.unknown_fields()
+            + self.primary_training_capable.unknown_fields()
+            + self.day_of_week_sleep_window_capable.unknown_fields()
+            + self.golf_course_download_capable.unknown_fields()
+            + self.launch_monitor_event_sharing_capable.unknown_fields()
+            + self.lha_backup_capable.unknown_fields()
+            + self.jetlag_capable.unknown_fields()
+            + self.blood_pressure_capable.unknown_fields()
+            + self.bbi_recording_capable.unknown_fields()
+            + self.wheelchair_capable.unknown_fields()
+            + self
+                .primary_activity_tracker_setting_capable
+                .unknown_fields()
+            + self.set_body_composition_capable.unknown_fields()
+            + self.acute_chronic_workload_ratio_capable.unknown_fields()
+            + self.sleep_need_capable.unknown_fields()
+            + self.wearable_backup_restore_capable.unknown_fields()
+            + self
+                .cycling_computer_backup_restore_capable
+                .unknown_fields()
+            + self.descriptive_training_effect_capable.unknown_fields()
+            + self.sleep_skin_temperature_capable.unknown_fields()
+            + self.running_lactate_threshold_capable.unknown_fields()
+            + self
+                .altitude_acclimation_percentage_capable
+                .unknown_fields()
+            + self.hill_score_and_endurance_score_capable.unknown_fields()
+            + self.swim_workout2_capable.unknown_fields()
+            + self.enhanced_workout_step_capable.unknown_fields()
+            + self.primary_training_backup_capable.unknown_fields()
+            + self.hide_software_update_version_capable.unknown_fields()
+            + self.adaptive_coaching_schedule_capable.unknown_fields()
+            + self.open_water_swim_workout_capable.unknown_fields()
+            + self.multisport_workout_capable.unknown_fields()
+            + self.full_name_settings_capable.unknown_fields()
+            + self.body_battery_true_up_capable.unknown_fields()
+            + self
+                .skip_last_workout_step_in_repeat_block_capable
+                .unknown_fields()
+            + self.adaptive_coaching_strength_capable.unknown_fields()
+            + self.mobility_workout_capable.unknown_fields()
+            + self.course_planner_capable.unknown_fields()
+            + self.trainable_triathlon_event_capable.unknown_fields()
+            + self.passcode_lock_capable.unknown_fields()
+            + self.strength_training_plan_capable.unknown_fields()
+            + self.breathing_disruptions_capable.unknown_fields()
+            + self
+                .standalone_firstbeat_activity_processing_capable
+                .unknown_fields()
+            + self.rts20_capable.unknown_fields()
+            + self
+                .accessory_sensor_can_generate_activity_capable
+                .unknown_fields()
+            + self
+                .adaptive_coaching_workout_settings_capable
+                .unknown_fields()
+            + self.lifestyle_logging_capable.unknown_fields()
+            + self
+                .topoactive_maps_real_time_setting_capable
+                .unknown_fields()
+            + self.running_tolerance_capable.unknown_fields()
+            + self.rechargeable_sensor_capable.unknown_fields()
+            + self.lap_by_course_points_capable.unknown_fields()
+            + self.sleep_alignment_capable.unknown_fields()
+            + self.running_economy_capable.unknown_fields()
+            + self.projected_race_time_prediction_capable.unknown_fields()
+            + self.cycling_ability_capable.unknown_fields()
+            + self.archery_x_capable.unknown_fields()
+            + self
+                .registration_metrics_backfill_unsupported
+                .unknown_fields()
+            + self.health_status_capable.unknown_fields()
+            + self.adaptive_coaching_fitness_capable.unknown_fields()
+            + self.vbt_capable.unknown_fields()
+            + self.health_status_true_up_capable.unknown_fields()
+            + self.walk_workout_capable.unknown_fields()
+            + self.adaptive_coaching_novice_capable.unknown_fields()
+            + self.adaptive_coaching_walk_capable.unknown_fields()
+            + self.rowing_capable.unknown_fields()
+            + self.gear_tracking_capable.unknown_fields()
+            + self.live_track_capable.unknown_fields()
+            + self
+                .adaptive_coaching_strength_receive_capable
+                .unknown_fields()
+            + self.incident_detection_capable.unknown_fields()
+            + self.garmin_epics_capable.unknown_fields()
+            + self.sync_activity_edits_capable.unknown_fields()
+            + self.start_activity_capable.unknown_fields()
+            + self.pending_activity_capable.unknown_fields()
+            + self.fixed_location_capable.unknown_fields()
+            + self.in_reach_services_capable.unknown_fields()
+            + self.start_stop_workout_capable.unknown_fields()
+            + self.fall_detection_capable.unknown_fields()
+            + self.activity_auto_detection_capable.unknown_fields()
+            + self.server_only_dsw_recalculation_capable.unknown_fields()
+            + self.screenless_device_capable.unknown_fields()
+            + self.stamina_curve_capable.unknown_fields()
+            + self.rucking_workouts_capable.unknown_fields()
+            + self
+                .in_reach_services_direct_activation_capable
+                .unknown_fields()
+            + self.dog_tagging_capable.unknown_fields()
+            + self.hybrid_training_race_activity_capable.unknown_fields()
+            + self
+                .adaptive_coaching_novice_cycling_capable
+                .unknown_fields()
+            + self.rfm_capable.unknown_fields()
+            + self.bctu_capable.unknown_fields()
+            + self.wc_capable.unknown_fields()
+            + self.cp_capable.unknown_fields()
+            + self.wtr_capable.unknown_fields()
+            + self.lfe_capable.unknown_fields()
+            + self.weight_async_capable.unknown_fields()
+            + self.ac3_capable.unknown_fields()
+            + self.rin_capable.unknown_fields()
+            + self.dhs_capable.unknown_fields()
+            + self.datasource.unknown_fields()
+            + self.device_status.unknown_fields()
+            + self.registered_date.unknown_fields()
+            + self.actual_product_sku.unknown_fields()
+            + self.vivohub_configurable.unknown_fields()
+            + self.capabilities.unknown_fields()
+            + self.registration_id.unknown_fields()
+            + self.serial_number.unknown_fields()
+            + self.short_name.unknown_fields()
+            + self.display_name.unknown_fields()
+            + self.primary_activity_tracker_indicator.unknown_fields()
+            + self.active_ind.unknown_fields()
+            + self.unit_id.unknown_fields()
+            + self.wifi_setup.unknown_fields()
+            + self.current_firmware_version_major.unknown_fields()
+            + self.current_firmware_version_minor.unknown_fields()
+            + self.current_firmware_version.unknown_fields()
+            + self.corporate_device.unknown_fields()
+            + self.pre_paired_with_hrm.unknown_fields()
+            + self.device_id.unknown_fields()
+            + self.is_primary_user.unknown_fields()
+            + self.un_retirable.unknown_fields()
+            + self.other_association.unknown_fields()
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+pub struct DeviceCapabilities {
+    #[serde(
+        rename = "capabilityId",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub capability_id: Option<String>,
+    #[serde(rename = "capable", default, skip_serializing_if = "Option::is_none")]
+    pub capable: Option<bool>,
+    /// Keys the shape does not know.
+    #[serde(flatten)]
+    pub extra: Map<String, Value>,
+}
+
+impl UnknownFields for DeviceCapabilities {
+    fn unknown_fields(&self) -> usize {
+        self.extra.len() + self.capability_id.unknown_fields() + self.capable.unknown_fields()
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+pub struct DeviceSettings {
+    #[serde(rename = "deviceId", default, skip_serializing_if = "Option::is_none")]
+    pub device_id: Option<Number>,
+    #[serde(
+        rename = "timeFormat",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub time_format: Option<String>,
+    #[serde(
+        rename = "dateFormat",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub date_format: Option<String>,
+    #[serde(
+        rename = "measurementUnits",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub measurement_units: Option<String>,
+    #[serde(rename = "allUnits", default, skip_serializing_if = "Option::is_none")]
+    pub all_units: Option<String>,
+    #[serde(
+        rename = "visibleScreens",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub visible_screens: Option<Value>,
+    #[serde(
+        rename = "enabledScreens",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enabled_screens: Option<DeviceSettingsEnabledScreens>,
+    #[serde(
+        rename = "screenLists",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub screen_lists: Option<Value>,
+    #[serde(
+        rename = "isVivohubEnabled",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub is_vivohub_enabled: Option<Value>,
+    #[serde(rename = "alarms", default, skip_serializing_if = "Option::is_none")]
+    pub alarms: Option<Vec<Value>>,
+    #[serde(
+        rename = "supportedAlarmModes",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub supported_alarm_modes: Option<Value>,
+    #[serde(
+        rename = "multipleAlarmEnabled",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub multiple_alarm_enabled: Option<bool>,
+    #[serde(rename = "maxAlarm", default, skip_serializing_if = "Option::is_none")]
+    pub max_alarm: Option<Value>,
+    #[serde(
+        rename = "activityTracking",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub activity_tracking: Option<DeviceSettingsActivityTracking>,
+    #[serde(
+        rename = "keyTonesEnabled",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub key_tones_enabled: Option<Value>,
+    #[serde(
+        rename = "keyVibrationEnabled",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub key_vibration_enabled: Option<Value>,
+    #[serde(
+        rename = "alertTonesEnabled",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub alert_tones_enabled: Option<Value>,
+    #[serde(
+        rename = "userNoticeTonesEnabled",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub user_notice_tones_enabled: Option<Value>,
+    #[serde(
+        rename = "glonassEnabled",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub glonass_enabled: Option<Value>,
+    #[serde(
+        rename = "turnPromptEnabled",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub turn_prompt_enabled: Option<Value>,
+    #[serde(
+        rename = "segmentPromptEnabled",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub segment_prompt_enabled: Option<Value>,
+    #[serde(
+        rename = "supportedLanguages",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub supported_languages: Option<Vec<DeviceSettingsSupportedLanguages>>,
+    #[serde(rename = "language", default, skip_serializing_if = "Option::is_none")]
+    pub language: Option<Number>,
+    #[serde(
+        rename = "supportedAudioPromptDialects",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub supported_audio_prompt_dialects: Option<Vec<Option<String>>>,
+    #[serde(
+        rename = "defaultPage",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub default_page: Option<Value>,
+    #[serde(
+        rename = "displayOrientation",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub display_orientation: Option<Value>,
+    #[serde(
+        rename = "mountingSide",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub mounting_side: Option<String>,
+    #[serde(
+        rename = "backlightMode",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub backlight_mode: Option<Value>,
+    #[serde(
+        rename = "backlightSetting",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub backlight_setting: Option<Value>,
+    #[serde(
+        rename = "customWheelSize",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub custom_wheel_size: Option<Value>,
+    #[serde(
+        rename = "gestureMode",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub gesture_mode: Option<Value>,
+    #[serde(
+        rename = "goalAnimation",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub goal_animation: Option<Value>,
+    #[serde(
+        rename = "autoSyncStepsBeforeSync",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub auto_sync_steps_before_sync: Option<Number>,
+    #[serde(
+        rename = "autoSyncMinutesBeforeSync",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub auto_sync_minutes_before_sync: Option<Number>,
+    #[serde(
+        rename = "bandOrientation",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub band_orientation: Option<Value>,
+    #[serde(
+        rename = "screenOrientation",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub screen_orientation: Option<Value>,
+    #[serde(
+        rename = "duringActivity",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub during_activity: Option<Value>,
+    #[serde(
+        rename = "phoneVibrationEnabled",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub phone_vibration_enabled: Option<Value>,
+    #[serde(rename = "connectIQ", default, skip_serializing_if = "Option::is_none")]
+    pub connect_iq: Option<DeviceSettingsConnectIQ>,
+    #[serde(
+        rename = "opticalHeartRateEnabled",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub optical_heart_rate_enabled: Option<bool>,
+    #[serde(
+        rename = "autoUploadEnabled",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub auto_upload_enabled: Option<Value>,
+    #[serde(
+        rename = "bleConnectionAlertEnabled",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub ble_connection_alert_enabled: Option<bool>,
+    #[serde(
+        rename = "phoneNotificationMode",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub phone_notification_mode: Option<Value>,
+    #[serde(
+        rename = "lactateThresholdAutoDetectEnabled",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub lactate_threshold_auto_detect_enabled: Option<Value>,
+    #[serde(
+        rename = "wiFiAutoUploadEnabled",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub wi_fi_auto_upload_enabled: Option<Value>,
+    #[serde(
+        rename = "blueToothEnabled",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub blue_tooth_enabled: Option<Value>,
+    #[serde(
+        rename = "smartNotificationsStatus",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub smart_notifications_status: Option<Value>,
+    #[serde(
+        rename = "smartNotificationsSound",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub smart_notifications_sound: Option<Value>,
+    #[serde(
+        rename = "dndEnabled",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub dnd_enabled: Option<bool>,
+    #[serde(
+        rename = "distanceUnit",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub distance_unit: Option<Value>,
+    #[serde(
+        rename = "paceSpeedUnit",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub pace_speed_unit: Option<Value>,
+    #[serde(
+        rename = "elevationUnit",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub elevation_unit: Option<Value>,
+    #[serde(
+        rename = "weightUnit",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub weight_unit: Option<Value>,
+    #[serde(
+        rename = "heightUnit",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub height_unit: Option<Value>,
+    #[serde(
+        rename = "temperatureUnit",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub temperature_unit: Option<Value>,
+    #[serde(
+        rename = "runningFormat",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub running_format: Option<Value>,
+    #[serde(
+        rename = "cyclingFormat",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub cycling_format: Option<Value>,
+    #[serde(
+        rename = "hikingFormat",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub hiking_format: Option<Value>,
+    #[serde(
+        rename = "strengthFormat",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub strength_format: Option<Value>,
+    #[serde(
+        rename = "cardioFormat",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub cardio_format: Option<Value>,
+    #[serde(
+        rename = "xcSkiFormat",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub xc_ski_format: Option<Value>,
+    #[serde(
+        rename = "otherFormat",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub other_format: Option<Value>,
+    #[serde(
+        rename = "startOfWeek",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub start_of_week: Option<String>,
+    #[serde(
+        rename = "dataRecording",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub data_recording: Option<Value>,
+    #[serde(
+        rename = "soundVibrationEnabled",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub sound_vibration_enabled: Option<Value>,
+    #[serde(
+        rename = "soundInAppOnlyEnabled",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub sound_in_app_only_enabled: Option<Value>,
+    #[serde(
+        rename = "backlightKeysAndAlertsEnabled",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub backlight_keys_and_alerts_enabled: Option<Value>,
+    #[serde(
+        rename = "backlightWristTurnEnabled",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub backlight_wrist_turn_enabled: Option<Value>,
+    #[serde(
+        rename = "backlightTimeout",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub backlight_timeout: Option<Value>,
+    #[serde(
+        rename = "supportedBacklightTimeouts",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub supported_backlight_timeouts: Option<Value>,
+    #[serde(
+        rename = "screenTimeout",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub screen_timeout: Option<Value>,
+    #[serde(
+        rename = "colorTheme",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub color_theme: Option<Value>,
+    #[serde(
+        rename = "autoActivityDetect",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub auto_activity_detect: Option<Value>,
+    #[serde(rename = "sleep", default, skip_serializing_if = "Option::is_none")]
+    pub sleep: Option<Value>,
+    #[serde(
+        rename = "screenMode",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub screen_mode: Option<Value>,
+    #[serde(rename = "watchFace", default, skip_serializing_if = "Option::is_none")]
+    pub watch_face: Option<Value>,
+    #[serde(
+        rename = "watchFaceItemList",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub watch_face_item_list: Option<Value>,
+    #[serde(
+        rename = "multipleSupportedWatchFace",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub multiple_supported_watch_face: Option<DeviceSettingsMultipleSupportedWatchFace>,
+    #[serde(
+        rename = "supportedScreenModes",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub supported_screen_modes: Option<Value>,
+    #[serde(
+        rename = "supportedWatchFaces",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub supported_watch_faces: Option<Value>,
+    #[serde(
+        rename = "supportedWatchFaceColors",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub supported_watch_face_colors: Option<Value>,
+    #[serde(
+        rename = "autoSyncFrequency",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub auto_sync_frequency: Option<Value>,
+    #[serde(
+        rename = "supportedBacklightSettings",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub supported_backlight_settings: Option<Value>,
+    #[serde(
+        rename = "supportedColorThemes",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub supported_color_themes: Option<Value>,
+    #[serde(
+        rename = "disableLastEnabledScreen",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub disable_last_enabled_screen: Option<Value>,
+    #[serde(rename = "nickname", default, skip_serializing_if = "Option::is_none")]
+    pub nickname: Option<Value>,
+    #[serde(rename = "avatar", default, skip_serializing_if = "Option::is_none")]
+    pub avatar: Option<Value>,
+    #[serde(
+        rename = "controlsMenuList",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub controls_menu_list: Option<Value>,
+    #[serde(
+        rename = "customUserText",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub custom_user_text: Option<Value>,
+    #[serde(
+        rename = "metricsFileTrueupEnabled",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub metrics_file_trueup_enabled: Option<bool>,
+    #[serde(
+        rename = "relaxRemindersEnabled",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub relax_reminders_enabled: Option<Value>,
+    #[serde(
+        rename = "smartNotificationTimeout",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub smart_notification_timeout: Option<Value>,
+    #[serde(
+        rename = "intensityMinutesCalcMethod",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub intensity_minutes_calc_method: Option<String>,
+    #[serde(
+        rename = "moderateIntensityMinutesHrZone",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub moderate_intensity_minutes_hr_zone: Option<Number>,
+    #[serde(
+        rename = "vigorousIntensityMinutesHrZone",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub vigorous_intensity_minutes_hr_zone: Option<Number>,
+    #[serde(
+        rename = "keepUserNamePrivate",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub keep_user_name_private: Option<Value>,
+    #[serde(
+        rename = "audioPromptLapEnabled",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub audio_prompt_lap_enabled: Option<Value>,
+    #[serde(
+        rename = "audioPromptSpeedPaceEnabled",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub audio_prompt_speed_pace_enabled: Option<Value>,
+    #[serde(
+        rename = "audioPromptSpeedPaceType",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub audio_prompt_speed_pace_type: Option<Value>,
+    #[serde(
+        rename = "audioPromptSpeedPaceFrequency",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub audio_prompt_speed_pace_frequency: Option<Value>,
+    #[serde(
+        rename = "audioPromptSpeedPaceDuration",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub audio_prompt_speed_pace_duration: Option<Value>,
+    #[serde(
+        rename = "audioPromptHeartRateEnabled",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub audio_prompt_heart_rate_enabled: Option<Value>,
+    #[serde(
+        rename = "audioPromptHeartRateType",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub audio_prompt_heart_rate_type: Option<Value>,
+    #[serde(
+        rename = "audioPromptHeartRateFrequency",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub audio_prompt_heart_rate_frequency: Option<Value>,
+    #[serde(
+        rename = "audioPromptHeartRateDuration",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub audio_prompt_heart_rate_duration: Option<Value>,
+    #[serde(
+        rename = "audioPromptDialectType",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub audio_prompt_dialect_type: Option<Value>,
+    #[serde(
+        rename = "audioPromptActivityAlertsEnabled",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub audio_prompt_activity_alerts_enabled: Option<Value>,
+    #[serde(
+        rename = "audioPromptPowerEnabled",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub audio_prompt_power_enabled: Option<Value>,
+    #[serde(
+        rename = "audioPromptPowerType",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub audio_prompt_power_type: Option<Value>,
+    #[serde(
+        rename = "audioPromptPowerFrequency",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub audio_prompt_power_frequency: Option<Value>,
+    #[serde(
+        rename = "audioPromptPowerDuration",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub audio_prompt_power_duration: Option<Value>,
+    #[serde(
+        rename = "weightOnlyModeEnabled",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub weight_only_mode_enabled: Option<Value>,
+    #[serde(
+        rename = "phoneNotificationPrivacyMode",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub phone_notification_privacy_mode: Option<Value>,
+    #[serde(
+        rename = "diveAlerts",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub dive_alerts: Option<Value>,
+    #[serde(
+        rename = "liveEventSharingEnabled",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub live_event_sharing_enabled: Option<bool>,
+    #[serde(
+        rename = "liveTrackEnabled",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub live_track_enabled: Option<bool>,
+    #[serde(
+        rename = "liveEventSharingEndTimestamp",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub live_event_sharing_end_timestamp: Option<Number>,
+    #[serde(
+        rename = "liveEventSharingMsgContents",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub live_event_sharing_msg_contents: Option<Vec<Option<String>>>,
+    #[serde(
+        rename = "liveEventSharingTargetDistance",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub live_event_sharing_target_distance: Option<Value>,
+    #[serde(
+        rename = "liveEventSharingMsgTriggers",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub live_event_sharing_msg_triggers: Option<Vec<Option<String>>>,
+    #[serde(
+        rename = "liveEventSharingTriggerDistance",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub live_event_sharing_trigger_distance: Option<Value>,
+    #[serde(
+        rename = "liveEventSharingTriggerTime",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub live_event_sharing_trigger_time: Option<Value>,
+    #[serde(
+        rename = "dbDrivenDefaults",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub db_driven_defaults: Option<bool>,
+    #[serde(
+        rename = "schoolMode",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub school_mode: Option<Value>,
+    #[serde(
+        rename = "customMeasurementDate",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub custom_measurement_date: Option<Value>,
+    #[serde(
+        rename = "customBodyFatPercent",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub custom_body_fat_percent: Option<Value>,
+    #[serde(
+        rename = "customMuscleMass",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub custom_muscle_mass: Option<Value>,
+    #[serde(
+        rename = "customDeviceWeight",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub custom_device_weight: Option<Value>,
+    #[serde(
+        rename = "customDeviceBodyFatPercent",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub custom_device_body_fat_percent: Option<Value>,
+    #[serde(
+        rename = "customDeviceMuscleMass",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub custom_device_muscle_mass: Option<Value>,
+    #[serde(rename = "latitude", default, skip_serializing_if = "Option::is_none")]
+    pub latitude: Option<Value>,
+    #[serde(rename = "longitude", default, skip_serializing_if = "Option::is_none")]
+    pub longitude: Option<Value>,
+    #[serde(
+        rename = "autoActivityDetectEnabledV2",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub auto_activity_detect_enabled_v2: Option<Value>,
+    #[serde(
+        rename = "favoriteActivitySportsSubsports",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub favorite_activity_sports_subsports: Option<Value>,
+    #[serde(
+        rename = "vivohubEnabled",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub vivohub_enabled: Option<Value>,
+    /// Keys the shape does not know.
+    #[serde(flatten)]
+    pub extra: Map<String, Value>,
+}
+
+impl UnknownFields for DeviceSettings {
+    fn unknown_fields(&self) -> usize {
+        self.extra.len()
+            + self.device_id.unknown_fields()
+            + self.time_format.unknown_fields()
+            + self.date_format.unknown_fields()
+            + self.measurement_units.unknown_fields()
+            + self.all_units.unknown_fields()
+            + self.visible_screens.unknown_fields()
+            + self.enabled_screens.unknown_fields()
+            + self.screen_lists.unknown_fields()
+            + self.is_vivohub_enabled.unknown_fields()
+            + self.alarms.unknown_fields()
+            + self.supported_alarm_modes.unknown_fields()
+            + self.multiple_alarm_enabled.unknown_fields()
+            + self.max_alarm.unknown_fields()
+            + self.activity_tracking.unknown_fields()
+            + self.key_tones_enabled.unknown_fields()
+            + self.key_vibration_enabled.unknown_fields()
+            + self.alert_tones_enabled.unknown_fields()
+            + self.user_notice_tones_enabled.unknown_fields()
+            + self.glonass_enabled.unknown_fields()
+            + self.turn_prompt_enabled.unknown_fields()
+            + self.segment_prompt_enabled.unknown_fields()
+            + self.supported_languages.unknown_fields()
+            + self.language.unknown_fields()
+            + self.supported_audio_prompt_dialects.unknown_fields()
+            + self.default_page.unknown_fields()
+            + self.display_orientation.unknown_fields()
+            + self.mounting_side.unknown_fields()
+            + self.backlight_mode.unknown_fields()
+            + self.backlight_setting.unknown_fields()
+            + self.custom_wheel_size.unknown_fields()
+            + self.gesture_mode.unknown_fields()
+            + self.goal_animation.unknown_fields()
+            + self.auto_sync_steps_before_sync.unknown_fields()
+            + self.auto_sync_minutes_before_sync.unknown_fields()
+            + self.band_orientation.unknown_fields()
+            + self.screen_orientation.unknown_fields()
+            + self.during_activity.unknown_fields()
+            + self.phone_vibration_enabled.unknown_fields()
+            + self.connect_iq.unknown_fields()
+            + self.optical_heart_rate_enabled.unknown_fields()
+            + self.auto_upload_enabled.unknown_fields()
+            + self.ble_connection_alert_enabled.unknown_fields()
+            + self.phone_notification_mode.unknown_fields()
+            + self.lactate_threshold_auto_detect_enabled.unknown_fields()
+            + self.wi_fi_auto_upload_enabled.unknown_fields()
+            + self.blue_tooth_enabled.unknown_fields()
+            + self.smart_notifications_status.unknown_fields()
+            + self.smart_notifications_sound.unknown_fields()
+            + self.dnd_enabled.unknown_fields()
+            + self.distance_unit.unknown_fields()
+            + self.pace_speed_unit.unknown_fields()
+            + self.elevation_unit.unknown_fields()
+            + self.weight_unit.unknown_fields()
+            + self.height_unit.unknown_fields()
+            + self.temperature_unit.unknown_fields()
+            + self.running_format.unknown_fields()
+            + self.cycling_format.unknown_fields()
+            + self.hiking_format.unknown_fields()
+            + self.strength_format.unknown_fields()
+            + self.cardio_format.unknown_fields()
+            + self.xc_ski_format.unknown_fields()
+            + self.other_format.unknown_fields()
+            + self.start_of_week.unknown_fields()
+            + self.data_recording.unknown_fields()
+            + self.sound_vibration_enabled.unknown_fields()
+            + self.sound_in_app_only_enabled.unknown_fields()
+            + self.backlight_keys_and_alerts_enabled.unknown_fields()
+            + self.backlight_wrist_turn_enabled.unknown_fields()
+            + self.backlight_timeout.unknown_fields()
+            + self.supported_backlight_timeouts.unknown_fields()
+            + self.screen_timeout.unknown_fields()
+            + self.color_theme.unknown_fields()
+            + self.auto_activity_detect.unknown_fields()
+            + self.sleep.unknown_fields()
+            + self.screen_mode.unknown_fields()
+            + self.watch_face.unknown_fields()
+            + self.watch_face_item_list.unknown_fields()
+            + self.multiple_supported_watch_face.unknown_fields()
+            + self.supported_screen_modes.unknown_fields()
+            + self.supported_watch_faces.unknown_fields()
+            + self.supported_watch_face_colors.unknown_fields()
+            + self.auto_sync_frequency.unknown_fields()
+            + self.supported_backlight_settings.unknown_fields()
+            + self.supported_color_themes.unknown_fields()
+            + self.disable_last_enabled_screen.unknown_fields()
+            + self.nickname.unknown_fields()
+            + self.avatar.unknown_fields()
+            + self.controls_menu_list.unknown_fields()
+            + self.custom_user_text.unknown_fields()
+            + self.metrics_file_trueup_enabled.unknown_fields()
+            + self.relax_reminders_enabled.unknown_fields()
+            + self.smart_notification_timeout.unknown_fields()
+            + self.intensity_minutes_calc_method.unknown_fields()
+            + self.moderate_intensity_minutes_hr_zone.unknown_fields()
+            + self.vigorous_intensity_minutes_hr_zone.unknown_fields()
+            + self.keep_user_name_private.unknown_fields()
+            + self.audio_prompt_lap_enabled.unknown_fields()
+            + self.audio_prompt_speed_pace_enabled.unknown_fields()
+            + self.audio_prompt_speed_pace_type.unknown_fields()
+            + self.audio_prompt_speed_pace_frequency.unknown_fields()
+            + self.audio_prompt_speed_pace_duration.unknown_fields()
+            + self.audio_prompt_heart_rate_enabled.unknown_fields()
+            + self.audio_prompt_heart_rate_type.unknown_fields()
+            + self.audio_prompt_heart_rate_frequency.unknown_fields()
+            + self.audio_prompt_heart_rate_duration.unknown_fields()
+            + self.audio_prompt_dialect_type.unknown_fields()
+            + self.audio_prompt_activity_alerts_enabled.unknown_fields()
+            + self.audio_prompt_power_enabled.unknown_fields()
+            + self.audio_prompt_power_type.unknown_fields()
+            + self.audio_prompt_power_frequency.unknown_fields()
+            + self.audio_prompt_power_duration.unknown_fields()
+            + self.weight_only_mode_enabled.unknown_fields()
+            + self.phone_notification_privacy_mode.unknown_fields()
+            + self.dive_alerts.unknown_fields()
+            + self.live_event_sharing_enabled.unknown_fields()
+            + self.live_track_enabled.unknown_fields()
+            + self.live_event_sharing_end_timestamp.unknown_fields()
+            + self.live_event_sharing_msg_contents.unknown_fields()
+            + self.live_event_sharing_target_distance.unknown_fields()
+            + self.live_event_sharing_msg_triggers.unknown_fields()
+            + self.live_event_sharing_trigger_distance.unknown_fields()
+            + self.live_event_sharing_trigger_time.unknown_fields()
+            + self.db_driven_defaults.unknown_fields()
+            + self.school_mode.unknown_fields()
+            + self.custom_measurement_date.unknown_fields()
+            + self.custom_body_fat_percent.unknown_fields()
+            + self.custom_muscle_mass.unknown_fields()
+            + self.custom_device_weight.unknown_fields()
+            + self.custom_device_body_fat_percent.unknown_fields()
+            + self.custom_device_muscle_mass.unknown_fields()
+            + self.latitude.unknown_fields()
+            + self.longitude.unknown_fields()
+            + self.auto_activity_detect_enabled_v2.unknown_fields()
+            + self.favorite_activity_sports_subsports.unknown_fields()
+            + self.vivohub_enabled.unknown_fields()
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+pub struct DeviceSettingsActivityTracking {
+    #[serde(
+        rename = "activityTrackingEnabled",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub activity_tracking_enabled: Option<Value>,
+    #[serde(
+        rename = "moveAlertEnabled",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub move_alert_enabled: Option<bool>,
+    #[serde(
+        rename = "moveBarEnabled",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub move_bar_enabled: Option<Value>,
+    #[serde(
+        rename = "pulseOxSleepTrackingEnabled",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub pulse_ox_sleep_tracking_enabled: Option<bool>,
+    #[serde(
+        rename = "spo2Threshold",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub spo2_threshold: Option<Value>,
+    #[serde(
+        rename = "lowSpo2AlertEnabled",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub low_spo2_alert_enabled: Option<Value>,
+    #[serde(
+        rename = "highHrAlertEnabled",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub high_hr_alert_enabled: Option<Value>,
+    #[serde(
+        rename = "highHrAlertThreshold",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub high_hr_alert_threshold: Option<Value>,
+    #[serde(
+        rename = "pulseOxAcclimationEnabled",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub pulse_ox_acclimation_enabled: Option<bool>,
+    #[serde(
+        rename = "lowHrAlertEnabled",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub low_hr_alert_enabled: Option<Value>,
+    #[serde(
+        rename = "lowHrAlertThreshold",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub low_hr_alert_threshold: Option<Value>,
+    #[serde(
+        rename = "bloodEfficiencySleepTrackingEnabled",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub blood_efficiency_sleep_tracking_enabled: Option<Value>,
+    #[serde(
+        rename = "bloodEfficiencyAcclimationEnabled",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub blood_efficiency_acclimation_enabled: Option<Value>,
+    /// Keys the shape does not know.
+    #[serde(flatten)]
+    pub extra: Map<String, Value>,
+}
+
+impl UnknownFields for DeviceSettingsActivityTracking {
+    fn unknown_fields(&self) -> usize {
+        self.extra.len()
+            + self.activity_tracking_enabled.unknown_fields()
+            + self.move_alert_enabled.unknown_fields()
+            + self.move_bar_enabled.unknown_fields()
+            + self.pulse_ox_sleep_tracking_enabled.unknown_fields()
+            + self.spo2_threshold.unknown_fields()
+            + self.low_spo2_alert_enabled.unknown_fields()
+            + self.high_hr_alert_enabled.unknown_fields()
+            + self.high_hr_alert_threshold.unknown_fields()
+            + self.pulse_ox_acclimation_enabled.unknown_fields()
+            + self.low_hr_alert_enabled.unknown_fields()
+            + self.low_hr_alert_threshold.unknown_fields()
+            + self
+                .blood_efficiency_sleep_tracking_enabled
+                .unknown_fields()
+            + self.blood_efficiency_acclimation_enabled.unknown_fields()
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+pub struct DeviceSettingsConnectIQ {
+    #[serde(
+        rename = "autoUpdate",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub auto_update: Option<bool>,
+    /// Keys the shape does not know.
+    #[serde(flatten)]
+    pub extra: Map<String, Value>,
+}
+
+impl UnknownFields for DeviceSettingsConnectIQ {
+    fn unknown_fields(&self) -> usize {
+        self.extra.len() + self.auto_update.unknown_fields()
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+pub struct DeviceSettingsEnabledScreens {
+    /// Keys the shape does not know.
+    #[serde(flatten)]
+    pub extra: Map<String, Value>,
+}
+
+impl UnknownFields for DeviceSettingsEnabledScreens {
+    fn unknown_fields(&self) -> usize {
+        self.extra.len()
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+pub struct DeviceSettingsMultipleSupportedWatchFace {
+    /// Keys the shape does not know.
+    #[serde(flatten)]
+    pub extra: Map<String, Value>,
+}
+
+impl UnknownFields for DeviceSettingsMultipleSupportedWatchFace {
+    fn unknown_fields(&self) -> usize {
+        self.extra.len()
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+pub struct DeviceSettingsSupportedLanguages {
+    #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
+    pub id: Option<Number>,
+    #[serde(rename = "name", default, skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    /// Keys the shape does not know.
+    #[serde(flatten)]
+    pub extra: Map<String, Value>,
+}
+
+impl UnknownFields for DeviceSettingsSupportedLanguages {
+    fn unknown_fields(&self) -> usize {
+        self.extra.len() + self.id.unknown_fields() + self.name.unknown_fields()
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+pub struct DeviceSyncStatus {
+    #[serde(rename = "deviceId", default, skip_serializing_if = "Option::is_none")]
+    pub device_id: Option<Number>,
+    #[serde(rename = "userId", default, skip_serializing_if = "Option::is_none")]
+    pub user_id: Option<Number>,
+    #[serde(
+        rename = "applicationVersionId",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub application_version_id: Option<Number>,
+    #[serde(
+        rename = "applicationId",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub application_id: Option<Number>,
+    #[serde(
+        rename = "lastUploadTimestamp",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub last_upload_timestamp: Option<Number>,
+    #[serde(
+        rename = "lastDownloadTimestamp",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub last_download_timestamp: Option<Number>,
+    #[serde(
+        rename = "deviceStatus",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub device_status: Option<Value>,
+    /// Keys the shape does not know.
+    #[serde(flatten)]
+    pub extra: Map<String, Value>,
+}
+
+impl UnknownFields for DeviceSyncStatus {
+    fn unknown_fields(&self) -> usize {
+        self.extra.len()
+            + self.device_id.unknown_fields()
+            + self.user_id.unknown_fields()
+            + self.application_version_id.unknown_fields()
+            + self.application_id.unknown_fields()
+            + self.last_upload_timestamp.unknown_fields()
+            + self.last_download_timestamp.unknown_fields()
+            + self.device_status.unknown_fields()
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
 pub struct EnduranceScore {
     #[serde(
         rename = "userProfilePK",
@@ -4549,6 +9762,148 @@ pub struct FloorsDataFloorsValueDescriptorDTOList {
 impl UnknownFields for FloorsDataFloorsValueDescriptorDTOList {
     fn unknown_fields(&self) -> usize {
         self.extra.len() + self.index.unknown_fields() + self.key.unknown_fields()
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+pub struct FoodLogs {
+    #[serde(rename = "mealDate", default, skip_serializing_if = "Option::is_none")]
+    pub meal_date: Option<String>,
+    #[serde(
+        rename = "dayStartTime",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub day_start_time: Option<String>,
+    #[serde(
+        rename = "dayEndTime",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub day_end_time: Option<String>,
+    #[serde(
+        rename = "dailyViewType",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub daily_view_type: Option<String>,
+    #[serde(
+        rename = "mealDetails",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub meal_details: Option<Vec<Value>>,
+    #[serde(
+        rename = "loggedFoodsWithServingSizes",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub logged_foods_with_serving_sizes: Option<Vec<Value>>,
+    /// Keys the shape does not know.
+    #[serde(flatten)]
+    pub extra: Map<String, Value>,
+}
+
+impl UnknownFields for FoodLogs {
+    fn unknown_fields(&self) -> usize {
+        self.extra.len()
+            + self.meal_date.unknown_fields()
+            + self.day_start_time.unknown_fields()
+            + self.day_end_time.unknown_fields()
+            + self.daily_view_type.unknown_fields()
+            + self.meal_details.unknown_fields()
+            + self.logged_foods_with_serving_sizes.unknown_fields()
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+pub struct GearActivityType {
+    #[serde(rename = "uuid", default, skip_serializing_if = "Option::is_none")]
+    pub uuid: Option<String>,
+    #[serde(
+        rename = "activityTypePk",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub activity_type_pk: Option<Number>,
+    #[serde(
+        rename = "defaultGear",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub default_gear: Option<bool>,
+    /// Keys the shape does not know.
+    #[serde(flatten)]
+    pub extra: Map<String, Value>,
+}
+
+impl UnknownFields for GearActivityType {
+    fn unknown_fields(&self) -> usize {
+        self.extra.len()
+            + self.uuid.unknown_fields()
+            + self.activity_type_pk.unknown_fields()
+            + self.default_gear.unknown_fields()
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+pub struct GearStats {
+    #[serde(rename = "gearPk", default, skip_serializing_if = "Option::is_none")]
+    pub gear_pk: Option<Number>,
+    #[serde(rename = "uuid", default, skip_serializing_if = "Option::is_none")]
+    pub uuid: Option<String>,
+    #[serde(
+        rename = "createDate",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub create_date: Option<Number>,
+    #[serde(
+        rename = "updateDate",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub update_date: Option<Number>,
+    #[serde(
+        rename = "totalDistance",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub total_distance: Option<Number>,
+    #[serde(
+        rename = "totalActivities",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub total_activities: Option<Number>,
+    #[serde(
+        rename = "isProcessing",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub is_processing: Option<bool>,
+    #[serde(
+        rename = "processing",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub processing: Option<bool>,
+    /// Keys the shape does not know.
+    #[serde(flatten)]
+    pub extra: Map<String, Value>,
+}
+
+impl UnknownFields for GearStats {
+    fn unknown_fields(&self) -> usize {
+        self.extra.len()
+            + self.gear_pk.unknown_fields()
+            + self.uuid.unknown_fields()
+            + self.create_date.unknown_fields()
+            + self.update_date.unknown_fields()
+            + self.total_distance.unknown_fields()
+            + self.total_activities.unknown_fields()
+            + self.is_processing.unknown_fields()
+            + self.processing.unknown_fields()
     }
 }
 
@@ -5092,6 +10447,67 @@ impl UnknownFields for LactateThreshold {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+pub struct LastUsedDevice {
+    #[serde(
+        rename = "userDeviceId",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub user_device_id: Option<Number>,
+    #[serde(
+        rename = "userProfileNumber",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub user_profile_number: Option<Number>,
+    #[serde(
+        rename = "applicationNumber",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub application_number: Option<Number>,
+    #[serde(
+        rename = "lastUsedDeviceApplicationKey",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub last_used_device_application_key: Option<String>,
+    #[serde(
+        rename = "lastUsedDeviceName",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub last_used_device_name: Option<String>,
+    #[serde(
+        rename = "lastUsedDeviceUploadTime",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub last_used_device_upload_time: Option<Number>,
+    #[serde(rename = "imageUrl", default, skip_serializing_if = "Option::is_none")]
+    pub image_url: Option<String>,
+    #[serde(rename = "released", default, skip_serializing_if = "Option::is_none")]
+    pub released: Option<bool>,
+    /// Keys the shape does not know.
+    #[serde(flatten)]
+    pub extra: Map<String, Value>,
+}
+
+impl UnknownFields for LastUsedDevice {
+    fn unknown_fields(&self) -> usize {
+        self.extra.len()
+            + self.user_device_id.unknown_fields()
+            + self.user_profile_number.unknown_fields()
+            + self.application_number.unknown_fields()
+            + self.last_used_device_application_key.unknown_fields()
+            + self.last_used_device_name.unknown_fields()
+            + self.last_used_device_upload_time.unknown_fields()
+            + self.image_url.unknown_fields()
+            + self.released.unknown_fields()
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
 pub struct LatestWeight {
     #[serde(rename = "date", default, skip_serializing_if = "Option::is_none")]
     pub date: Option<Number>,
@@ -5382,6 +10798,68 @@ impl UnknownFields for MaxMetricsLatestHeatAltitudeAcclimation {
             + self.acclimation_percentage.unknown_fields()
             + self.previous_acclimation_percentage.unknown_fields()
             + self.altitude_acclimation_local_timestamp.unknown_fields()
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+pub struct Meals {
+    #[serde(rename = "meals", default, skip_serializing_if = "Option::is_none")]
+    pub meals: Option<Vec<Value>>,
+    #[serde(
+        rename = "dailyViewType",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub daily_view_type: Option<String>,
+    /// Keys the shape does not know.
+    #[serde(flatten)]
+    pub extra: Map<String, Value>,
+}
+
+impl UnknownFields for Meals {
+    fn unknown_fields(&self) -> usize {
+        self.extra.len() + self.meals.unknown_fields() + self.daily_view_type.unknown_fields()
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+pub struct MenstrualCalendar {
+    #[serde(
+        rename = "cycleSummaries",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub cycle_summaries: Option<Vec<Value>>,
+    #[serde(
+        rename = "loggedSymptomDays",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub logged_symptom_days: Option<Vec<Value>>,
+    #[serde(
+        rename = "loggedOvulationDays",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub logged_ovulation_days: Option<Vec<Value>>,
+    #[serde(
+        rename = "loggedNoteDays",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub logged_note_days: Option<Vec<Value>>,
+    /// Keys the shape does not know.
+    #[serde(flatten)]
+    pub extra: Map<String, Value>,
+}
+
+impl UnknownFields for MenstrualCalendar {
+    fn unknown_fields(&self) -> usize {
+        self.extra.len()
+            + self.cycle_summaries.unknown_fields()
+            + self.logged_symptom_days.unknown_fields()
+            + self.logged_ovulation_days.unknown_fields()
+            + self.logged_note_days.unknown_fields()
     }
 }
 
@@ -6885,6 +12363,110 @@ impl UnknownFields for TrainingLoadBalanceRecordedDevices {
             + self.image_url.unknown_fields()
             + self.device_name.unknown_fields()
             + self.category.unknown_fields()
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+pub struct TrainingPlans {
+    #[serde(
+        rename = "trainingPlanList",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub training_plan_list: Option<Vec<Value>>,
+    #[serde(
+        rename = "searchFilter",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub search_filter: Option<TrainingPlansSearchFilter>,
+    /// Keys the shape does not know.
+    #[serde(flatten)]
+    pub extra: Map<String, Value>,
+}
+
+impl UnknownFields for TrainingPlans {
+    fn unknown_fields(&self) -> usize {
+        self.extra.len()
+            + self.training_plan_list.unknown_fields()
+            + self.search_filter.unknown_fields()
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+pub struct TrainingPlansSearchFilter {
+    #[serde(rename = "ownerId", default, skip_serializing_if = "Option::is_none")]
+    pub owner_id: Option<Number>,
+    #[serde(
+        rename = "ownerDisplayName",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub owner_display_name: Option<Value>,
+    #[serde(
+        rename = "trainingLevels",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub training_levels: Option<Value>,
+    #[serde(
+        rename = "trainingStatusList",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub training_status_list: Option<Vec<Value>>,
+    #[serde(
+        rename = "trainingTypes",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub training_types: Option<Value>,
+    #[serde(
+        rename = "trainingSubTypes",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub training_sub_types: Option<Value>,
+    #[serde(
+        rename = "trainingVersions",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub training_versions: Option<Value>,
+    #[serde(
+        rename = "allowedPrivacyList",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub allowed_privacy_list: Option<Value>,
+    #[serde(rename = "locale", default, skip_serializing_if = "Option::is_none")]
+    pub locale: Option<Value>,
+    #[serde(rename = "start", default, skip_serializing_if = "Option::is_none")]
+    pub start: Option<Number>,
+    #[serde(rename = "limit", default, skip_serializing_if = "Option::is_none")]
+    pub limit: Option<Number>,
+    #[serde(rename = "planKey", default, skip_serializing_if = "Option::is_none")]
+    pub plan_key: Option<bool>,
+    /// Keys the shape does not know.
+    #[serde(flatten)]
+    pub extra: Map<String, Value>,
+}
+
+impl UnknownFields for TrainingPlansSearchFilter {
+    fn unknown_fields(&self) -> usize {
+        self.extra.len()
+            + self.owner_id.unknown_fields()
+            + self.owner_display_name.unknown_fields()
+            + self.training_levels.unknown_fields()
+            + self.training_status_list.unknown_fields()
+            + self.training_types.unknown_fields()
+            + self.training_sub_types.unknown_fields()
+            + self.training_versions.unknown_fields()
+            + self.allowed_privacy_list.unknown_fields()
+            + self.locale.unknown_fields()
+            + self.start.unknown_fields()
+            + self.limit.unknown_fields()
+            + self.plan_key.unknown_fields()
     }
 }
 

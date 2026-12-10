@@ -1,0 +1,162 @@
+{
+  "list": {
+    "object": {
+      "activityId": "number",
+      "activityName": "string",
+      "startTimeLocal": "string",
+      "startTimeGMT": "string",
+      "activityType": {
+        "object": {
+          "typeId": "number",
+          "typeKey": "string",
+          "parentTypeId": "number",
+          "isHidden": "bool",
+          "usesConnectedGps": "bool",
+          "restricted": "bool",
+          "trimmable": "bool"
+        }
+      },
+      "eventType": {
+        "object": {
+          "typeId": "number",
+          "typeKey": "string",
+          "sortOrder": "number"
+        }
+      },
+      "isFavorite": "bool",
+      "isPR": "bool",
+      "isAutoCalcCalories": "bool",
+      "isParent": "bool",
+      "distance": "number",
+      "duration": "number",
+      "elapsedDuration": "number",
+      "movingDuration": "number",
+      "elevationGain": "number",
+      "elevationLoss": "number",
+      "averageSpeed": "number",
+      "maxSpeed": "number",
+      "startLatitude": "number",
+      "startLongitude": "number",
+      "hasPolyline": "bool",
+      "hasImages": "bool",
+      "ownerId": "number",
+      "ownerDisplayName": "string",
+      "ownerFullName": "string",
+      "ownerProfileImageUrlSmall": "string",
+      "ownerProfileImageUrlMedium": "string",
+      "ownerProfileImageUrlLarge": "string",
+      "calories": "number",
+      "bmrCalories": "number",
+      "averageHR": "number",
+      "maxHR": "number",
+      "averageRunningCadenceInStepsPerMinute": "number",
+      "maxRunningCadenceInStepsPerMinute": "number",
+      "steps": "number",
+      "userRoles": {
+        "list": "string"
+      },
+      "privacy": {
+        "object": {
+          "typeId": "number",
+          "typeKey": "string"
+        }
+      },
+      "userPro": "bool",
+      "hasVideo": "bool",
+      "isPurposeful": "bool",
+      "timeZoneId": "number",
+      "beginTimestamp": "number",
+      "sportTypeId": "number",
+      "avgPower": "number",
+      "maxPower": "number",
+      "aerobicTrainingEffect": "number",
+      "anaerobicTrainingEffect": "number",
+      "normPower": "number",
+      "avgVerticalOscillation": "number",
+      "avgGroundContactTime": "number",
+      "avgStrideLength": "number",
+      "avgVerticalRatio": "number",
+      "deviceId": "number",
+      "minElevation": "number",
+      "maxElevation": "number",
+      "maxDoubleCadence": "number",
+      "isElevationCorrected": "bool",
+      "isDecoDive": "bool",
+      "summarizedDiveInfo": {
+        "object": {
+          "summarizedDiveGases": "emptylist"
+        }
+      },
+      "maxVerticalSpeed": "number",
+      "manufacturer": "string",
+      "locationName": "string",
+      "lapCount": "number",
+      "endLatitude": "number",
+      "endLongitude": "number",
+      "isAtpActivity": "bool",
+      "waterEstimated": "number",
+      "trainingEffectLabel": "string",
+      "activityTrainingLoad": "number",
+      "minActivityLapDuration": "number",
+      "aerobicTrainingEffectMessage": "string",
+      "anaerobicTrainingEffectMessage": "string",
+      "splitSummaries": {
+        "list": {
+          "object": {
+            "noOfSplits": "number",
+            "totalAscent": "number",
+            "duration": "number",
+            "splitType": "string",
+            "numClimbSends": "number",
+            "numClimbsAttempted": "number",
+            "numClimbsCompleted": "number",
+            "maxElevationGain": "number",
+            "averageElevationGain": "number",
+            "maxDistance": "number",
+            "distance": "number",
+            "averageSpeed": "number",
+            "maxSpeed": "number",
+            "numFalls": "number",
+            "elevationLoss": "number"
+          }
+        }
+      },
+      "hasSplits": "bool",
+      "isManualActivity": "bool",
+      "moderateIntensityMinutes": "number",
+      "vigorousIntensityMinutes": "number",
+      "avgGradeAdjustedSpeed": "number",
+      "differenceBodyBattery": "number",
+      "hasHeatMap": "bool",
+      "hrTimeInZone_1": "number",
+      "hrTimeInZone_2": "number",
+      "hrTimeInZone_3": "number",
+      "hrTimeInZone_4": "number",
+      "hrTimeInZone_5": "number",
+      "powerTimeInZone_1": "number",
+      "powerTimeInZone_2": "number",
+      "powerTimeInZone_3": "number",
+      "powerTimeInZone_4": "number",
+      "powerTimeInZone_5": "number",
+      "endTimeGMT": "string",
+      "qualifyingDive": "bool",
+      "activityUUID": "string",
+      "pr": "bool",
+      "favorite": "bool",
+      "purposeful": "bool",
+      "parent": "bool",
+      "decoDive": "bool",
+      "manualActivity": "bool",
+      "autoCalcCalories": "bool",
+      "elevationCorrected": "bool",
+      "atpActivity": "bool",
+      "fastestSplit_1000": "number",
+      "fastestSplit_1609": "number",
+      "fastestSplit_5000": "number",
+      "workoutId": "number",
+      "minRespirationRate": "number",
+      "maxRespirationRate": "number",
+      "avgRespirationRate": "number"
+    }
+  }
+}

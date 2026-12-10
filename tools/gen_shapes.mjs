@@ -42,7 +42,7 @@ const ROOTS = {
   // the heart rate and power time in zones (`ActivityZoneTime`). The details, weather and laps
   // come from an activity with GPS and the exercise sets from a strength activity, which have
   // the richer shapes.
-  ActivitySummary: "activitylist_service_activities_search_activities",
+  ActivitySummary: ["activitylist_service_activities_search_activities", "activitylist_service_activities_gear_gear"],
   ActivityDetails: "activity_service_activity_gps_details",
   ActivityLaps: "activity_service_activity_gps_laps",
   ActivityTypedSplits: "activity_service_activity_gps_typedsplits",
@@ -86,6 +86,25 @@ const ROOTS = {
   BloodPressure: "bloodpressure_service_bloodpressure_range_start_date",
   ActivityStatsEntry: "fitnessstats_service_activity",
   RhrDaily: "userstats_service_wellness_daily_name",
+  // account objects (v0.9.0). Shapes recorded only where the probe account had something to
+  // answer: the goals, plans, ad hoc history and in-progress or completed challenge lists were
+  // empty, so those stay a `Value`.
+  GearStats: "gear_service_gear_stats_gear",
+  GearActivityType: "gear_service_gear_user__profileId__activityTypes",
+  Device: ["device_service_deviceregistration_devices", "device_service_deviceregistration_devices_device"],
+  DeviceSettings: "device_service_deviceservice_device_info_settings_device",
+  DeviceSyncStatus: "device_service_deviceservice_user_device_device",
+  LastUsedDevice: "device_service_deviceservice_mylastused",
+  Badge: ["badge_service_badge_earned", "badge_service_badge_available"],
+  BadgeChallenge: ["badgechallenge_service_badgeChallenge_available", "badgechallenge_service_virtualChallenge_available"],
+  CalendarYear: "calendar_service_year_2026",
+  CalendarMonth: "calendar_service_year_2026_month_10",
+  CalendarWeek: "calendar_service_year_2026_month_11_day_5_start_1",
+  TrainingPlans: "trainingplan_service_trainingplan_plans",
+  Course: ["course_service_course", "course_service_course_owner_name"],
+  MenstrualCalendar: "periodichealth_service_menstrualcycle_calendar_start_date",
+  FoodLogs: "nutrition_service_food_logs_date",
+  Meals: "nutrition_service_meals_date",
   // not probed as one answer: `get_sleep_scores` picks three fields out of the sleep stats
   SleepScore: {
     object: { calendarDate: "string", sleepScore: "number", sleepScoreQuality: "string" },
@@ -137,6 +156,10 @@ function load(file) {
   const shapes = [].concat(file)
     .map((f) => JSON.parse(readFileSync(join(shapes_dir, `${f}.json`), "utf8")))
     .filter((sh) => sh !== "emptylist");
+  // a list answer and the answer for one item (devices and one device) share the item's type
+  if (shapes.some((sh) => sh.list) && shapes.some((sh) => sh.object)) {
+    return shapes.map((sh) => sh.list ?? sh).reduce(merge);
+  }
   return shapes.reduce(merge);
 }
 

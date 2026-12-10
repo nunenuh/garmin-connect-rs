@@ -1,0 +1,33 @@
+{
+  "object": {
+    "userInfo": {
+      "object": {
+        "birthDate": "string",
+        "genderType": "string",
+        "email": "string",
+        "locale": "string",
+        "timeZone": "string",
+        "age": "number",
+        "countryCode": "string"
+      }
+    },
+    "biometricProfile": {
+      "object": {
+        "userId": "number",
+        "height": "number",
+        "weight": "number",
+        "vo2Max": "number",
+        "vo2MaxCycling": "null",
+        "vo2MaxRowing": "null",
+        "lactateThresholdHeartRate": "number",
+        "activityClass": "null",
+        "functionalThresholdPower": "null",
+        "criticalSwimSpeed": "null"
+      }
+    },
+    "timeZone": "string",
+    "locale": "string",
+    "gender": "string",
+    "birthDate": "string"
+  }
+}

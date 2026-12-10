@@ -1,0 +1,12 @@
+{
+  "object": {
+    "userDeviceId": "number",
+    "userProfileNumber": "number",
+    "applicationNumber": "number",
+    "lastUsedDeviceApplicationKey": "string",
+    "lastUsedDeviceName": "string",
+    "lastUsedDeviceUploadTime": "number",
+    "imageUrl": "string",
+    "released": "bool"
+  }
+}

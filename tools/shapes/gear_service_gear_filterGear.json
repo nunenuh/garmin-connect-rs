@@ -14,7 +14,7 @@
       "imageNameMedium": "null",
       "imageNameSmall": "null",
       "dateBegin": "string",
-      "dateEnd": "null",
+      "dateEnd": "string",
       "maximumMeters": "number",
       "notified": "bool",
       "createDate": "string",

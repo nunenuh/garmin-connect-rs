@@ -1,0 +1,67 @@
+{
+  "list": {
+    "object": {
+      "courseId": "number",
+      "userProfileId": "number",
+      "displayName": "string",
+      "userGroupId": "null",
+      "geoRoutePk": "null",
+      "activityType": {
+        "object": {
+          "typeId": "number",
+          "typeKey": "string",
+          "parentTypeId": "number",
+          "isHidden": "bool",
+          "restricted": "bool",
+          "trimmable": "bool"
+        }
+      },
+      "courseName": "string",
+      "courseDescription": "null",
+      "createdDate": "number",
+      "updatedDate": "number",
+      "privacyRule": {
+        "object": {
+          "typeId": "number",
+          "typeKey": "string"
+        }
+      },
+      "distanceInMeters": "number",
+      "elevationGainInMeters": "number",
+      "elevationLossInMeters": "number",
+      "startLatitude": "number",
+      "startLongitude": "number",
+      "speedInMetersPerSecond": "number",
+      "sourceTypeId": "number",
+      "sourcePk": "null",
+      "elapsedSeconds": "null",
+      "coordinateSystem": "string",
+      "originalCoordinateSystem": "string",
+      "consumer": "string",
+      "elevationSource": "number",
+      "hasShareableEvent": "bool",
+      "hasPaceBand": "bool",
+      "hasPowerGuide": "bool",
+      "favorite": "bool",
+      "hasTurnDetectionDisabled": "bool",
+      "curatedCourseId": "null",
+      "startNote": "null",
+      "finishNote": "null",
+      "cutoffDuration": "null",
+      "cutoffTimeOfDay": "null",
+      "createdDateFormatted": "string",
+      "updatedDateFormatted": "string",
+      "activityTypeId": {
+        "object": {
+          "typeId": "number",
+          "typeKey": "string",
+          "parentTypeId": "number",
+          "isHidden": "bool",
+          "restricted": "bool",
+          "trimmable": "bool"
+        }
+      },
+      "public": "bool"
+    }
+  }
+}

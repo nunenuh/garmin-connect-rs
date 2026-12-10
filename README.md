@@ -149,8 +149,8 @@ extension in this release writes).
 | `get_goals(status, start, limit)` / `get_steps_goal(date)` | your goals by status (`GoalStatus`: active, future, past; Garmin counts from `start = 1`), and the daily step goal in force on a day (taken from the steps series; Garmin has no effective-goals path) |
 | `get_calendar_year(year)` / `get_calendar_month(year, month)` / `get_calendar_week(year, month, day, monday_start)` | the calendar: the year's summary, and a month's or week's items (activities, scheduled workouts, weigh-ins, naps; each has an `itemType`). Months are 1 to 12 here; Garmin counts from 0 and this converts |
 | `get_training_plans(start, limit)` / `get_courses()` / `get_course(id)` | your training plans (empty on the probe account), your courses and one course (Garmin has no path for a plan by id that answered) |
-| `get_menstrual_day(date)` / `get_menstrual_summary(date)` / `get_menstrual_calendar(start, end)` / `get_pregnancy_snapshot()` | menstrual cycle and pregnancy data (an empty string where nothing is logged; no typed forms, the probe account had none to record) |
-| `get_food_logs(date)` / `get_nutrition_settings(date)` / `get_meals(date)` | nutrition logs, settings and meals of a day (food search is 403 and the recent, favorites, range and summary paths are 404, so they are not wrapped; no typed forms) |
+| `get_menstrual_day(date)` / `get_menstrual_summary(date)` / `get_menstrual_calendar(start, end)` / `get_pregnancy_snapshot()` | menstrual cycle and pregnancy data (an empty string where nothing is logged; only the calendar has a typed form, `get_menstrual_calendar_typed`: the probe account had nothing in the others to record) |
+| `get_food_logs(date)` / `get_nutrition_settings(date)` / `get_meals(date)` | nutrition logs, settings and meals of a day (food search is 403 and the recent, favorites, range and summary paths are 404, so they are not wrapped; `get_food_logs_typed` and `get_meals_typed` are typed, the settings are not: the probe account's answer was empty) |
 | `start_login()` / `resume_login(&mut challenge, code)` | **experimental** two-step login for an account with MFA: `start_login` answers `LoginOutcome::MfaRequired(MfaChallenge)` (Garmin sends the code by email or SMS), `resume_login` checks the code (a wrong one is `Error::MfaCodeRejected` and the challenge can be used again) and finishes the login; the challenge is `serde`-savable, so the code can be entered in another process; `login()` on an MFA account is `Error::MfaRequired` |
 
 ## Typed responses
@@ -187,6 +187,15 @@ The wellness reads have typed forms as well (`get_user_summary_typed`, `get_dail
 monthly series share `WeeklyStatEntry`, and the activity totals (`ActivityStatsEntry`) keep their
 per-activity-type `stats` map as a `Value`, because its keys are the account's activity types.
 `get_naps` and `get_activity_stats_metrics` have no typed form.
+The account reads have typed forms too: gear (`get_gear_list_typed`, `get_gear_stats_typed`, ...),
+devices (`get_devices_typed`, `get_device_settings_typed`, ...), `get_personal_records_typed`, badges
+and available challenges, the calendar (`get_calendar_year_typed`, `_month_`, `_week_`),
+`get_training_plans_typed`, `get_courses_typed`, `get_menstrual_calendar_typed`, `get_food_logs_typed`
+and `get_meals_typed`. A piece of gear and a list of gear share `ActivityGear`, a device and the
+list of devices share `Device`, and the earned and available badges share `Badge`. No typed form
+for what the probe account had nothing to record (goals, the in-progress and completed challenges,
+the ad hoc history, the plans list) or for `get_device_solar`, `get_primary_training_device` and
+`get_course`.
 
 ## Roadmap
 

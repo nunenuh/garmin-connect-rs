@@ -1,0 +1,12 @@
+{
+  "object": {
+    "gearPk": "number",
+    "uuid": "string",
+    "createDate": "number",
+    "updateDate": "number",
+    "totalDistance": "number",
+    "totalActivities": "number",
+    "isProcessing": "bool",
+    "processing": "bool"
+  }
+}

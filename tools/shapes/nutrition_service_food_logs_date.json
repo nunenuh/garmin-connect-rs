@@ -1,0 +1,10 @@
+{
+  "object": {
+    "mealDate": "string",
+    "dayStartTime": "string",
+    "dayEndTime": "string",
+    "dailyViewType": "string",
+    "mealDetails": "emptylist",
+    "loggedFoodsWithServingSizes": "emptylist"
+  }
+}
