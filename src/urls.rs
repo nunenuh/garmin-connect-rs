@@ -1,0 +1,93 @@
+//! Garmin endpoint URLs. Ports `dist/garmin/UrlClass.js` (garmin-connect 1.6.2)
+//! and the consumer URL hard-coded at `dist/common/HttpClient.js:67`.
+
+const DEFAULT_DOMAIN: &str = "garmin.com";
+const OAUTH_CONSUMER_URL: &str = "https://thegarth.s3.amazonaws.com/oauth_consumer.json";
+
+/// The URLs the client talks to. `Urls::new("garmin.cn")` for China;
+/// [`Urls::with_bases`] to point everything at a test server.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Urls {
+    sso_origin: String,
+    api: String,
+    modern: String,
+    oauth_consumer: String,
+}
+
+impl Default for Urls {
+    fn default() -> Self {
+        Self::new(DEFAULT_DOMAIN)
+    }
+}
+
+impl Urls {
+    /// URLs for a Garmin domain, as `new UrlClass(domain)` builds them.
+    pub fn new(domain: &str) -> Self {
+        Self::with_bases(
+            &format!("https://sso.{domain}"),
+            &format!("https://connectapi.{domain}"),
+            &format!("https://connect.{domain}/modern"),
+        )
+    }
+
+    /// URLs with explicit bases: the SSO origin, the Connect API and Connect "modern".
+    pub fn with_bases(sso_origin: &str, connect_api: &str, connect_modern: &str) -> Self {
+        Self {
+            sso_origin: sso_origin.to_owned(),
+            api: connect_api.to_owned(),
+            modern: connect_modern.to_owned(),
+            oauth_consumer: OAUTH_CONSUMER_URL.to_owned(),
+        }
+    }
+
+    /// Replace the URL of the OAuth consumer key file.
+    pub fn with_oauth_consumer_url(mut self, url: &str) -> Self {
+        url.clone_into(&mut self.oauth_consumer);
+        self
+    }
+
+    /// `GC_MODERN`.
+    pub fn gc_modern(&self) -> String {
+        self.modern.clone()
+    }
+
+    /// `GARMIN_SSO_ORIGIN`.
+    pub fn garmin_sso_origin(&self) -> String {
+        self.sso_origin.clone()
+    }
+
+    /// `GC_API`.
+    pub fn gc_api(&self) -> String {
+        self.api.clone()
+    }
+
+    /// `GARMIN_SSO`.
+    pub fn garmin_sso(&self) -> String {
+        format!("{}/sso", self.sso_origin)
+    }
+
+    /// `GARMIN_SSO_EMBED`.
+    pub fn garmin_sso_embed(&self) -> String {
+        format!("{}/sso/embed", self.sso_origin)
+    }
+
+    /// `SIGNIN_URL`.
+    pub fn signin_url(&self) -> String {
+        format!("{}/signin", self.garmin_sso())
+    }
+
+    /// `OAUTH_URL`.
+    pub fn oauth_url(&self) -> String {
+        format!("{}/oauth-service/oauth", self.api)
+    }
+
+    /// `USER_PROFILE`.
+    pub fn user_profile(&self) -> String {
+        format!("{}/userprofile-service/socialProfile", self.api)
+    }
+
+    /// `OAUTH_CONSUMER_URL`.
+    pub fn oauth_consumer_url(&self) -> String {
+        self.oauth_consumer.clone()
+    }
+}

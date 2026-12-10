@@ -2,7 +2,7 @@
 //!
 //! Ported from the JavaScript library `garmin-connect` 1.6.2
 //! (<https://github.com/Pythe1337N/garmin-connect>, MIT). Not affiliated with Garmin.
-//! Work in progress: no public API yet.
+//! Work in progress.
 
 mod client;
 mod error;
@@ -10,4 +10,6 @@ mod http;
 mod oauth1;
 mod sso;
 mod token;
-mod url;
+mod urls;
+
+pub use urls::Urls;
