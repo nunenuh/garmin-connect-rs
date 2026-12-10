@@ -281,3 +281,19 @@ the edits read them first.
 
 python-garminconnect says a night cannot be deleted (405). It takes the profile's zone from the profile; here the zone
 is an argument.
+
+### Goals and zones
+
+`GET /wellness-service/wellness/wellness-goals/consolidated/steps/<day>` (200, an object with `userGoal`, `userGoalCategory`,
+`deviceGoal`, `effective`, `goalType`, `syncedToDevice`) and `GET /biometric-service/heartRateZones/v2` (200, a list) were
+confirmed against a real account. `GET /biometric-service/powerZones/all` answers 405: it is write-only.
+
+| Method | Verb and path | Body |
+|---|---|---|
+| `set_daily_goal` | PUT `/goal-service/goal/user/effective/<goal-type>/<day>` (lower-case dashed; `WEIGHT_GRAMS` as is) | `{"goalValue", "goalType"}` |
+| `set_steps_goal` | GET, then PUT `/wellness-service/wellness/wellness-goals/consolidated/steps/<day>` | the goal object with `userGoal` and `userGoalCategory` (`manual`, or `my-auto` with `userGoal` 0) |
+| `update_heart_rate_zones` | PUT `/biometric-service/heartRateZones/` | a list of per-sport zone objects |
+| `update_power_zones` | PUT `/biometric-service/powerZones/all` | a list of per-sport zone objects |
+
+Goals themselves (`get_goals`) were empty on the probe account, so there is no create or edit for them: python-garminconnect
+has none either.
