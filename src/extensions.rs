@@ -103,4 +103,30 @@ impl GarminConnect {
         )
         .await
     }
+
+    /// `getRespirationData(date)`: the day's breathing rate.
+    pub async fn get_respiration_data(&self, date: Option<DateTime<Utc>>) -> Result<Value> {
+        self.read_day(
+            "getRespirationData",
+            "/wellness-service/wellness/daily/respiration",
+            date,
+        )
+        .await
+    }
+
+    /// `getSpo2Data(date)`: the day's blood-oxygen readings.
+    pub async fn get_spo2_data(&self, date: Option<DateTime<Utc>>) -> Result<Value> {
+        self.read_day("getSpo2Data", "/wellness-service/wellness/daily/spo2", date)
+            .await
+    }
+
+    /// `getHealthStatus(date)`: the Health Status summary of the day.
+    pub async fn get_health_status(&self, date: Option<DateTime<Utc>>) -> Result<Value> {
+        self.read_day(
+            "getHealthStatus",
+            "/healthstatus-service/healthstatus/summary",
+            date,
+        )
+        .await
+    }
 }

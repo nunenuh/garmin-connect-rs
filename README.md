@@ -105,6 +105,8 @@ They return a `serde_json::Value`; errors read `Error in <method>: <message>`.
 | `get_hrv_data(date)` | heart-rate variability for the night |
 | `get_stress_data(date)` | the day's stress levels |
 | `get_body_battery(start, end)` / `get_body_battery_events(date)` | Body Battery reports and the events behind them |
+| `get_respiration_data(date)` / `get_spo2_data(date)` | breathing rate and blood oxygen for the day |
+| `get_health_status(date)` | the Health Status summary |
 
 ## Typed responses
 
