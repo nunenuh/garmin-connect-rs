@@ -187,6 +187,24 @@ impl GarminConnect {
             .map(String::as_str)
     }
 
+    /// The profile's `profileId`, read once with `getUserProfile` and kept.
+    pub(crate) async fn profile_id(&self) -> Result<&str> {
+        self.profile_id
+            .get_or_try_init(|| async {
+                let profile = self.get_user_profile().await?;
+                profile
+                    .get("profileId")
+                    .and_then(|v| match v {
+                        Value::Number(n) => Some(n.to_string()),
+                        Value::String(s) if !s.is_empty() => Some(s.clone()),
+                        _ => None,
+                    })
+                    .ok_or(Error::MissingProfileId)
+            })
+            .await
+            .map(String::as_str)
+    }
+
     /// `getMaxMetrics(start, end)`: the VO2 max entries from `start` to `end` (no end means
     /// today). An empty list means no update in that span.
     pub async fn get_max_metrics(

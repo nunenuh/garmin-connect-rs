@@ -104,3 +104,14 @@ sends the code by email or SMS on its own, so there is no request to ask for one
 earlier answers and the sign-in URL as `Referer`; success is a page with a ticket. The client
 keeps no cookie store, so `sso::sign_in` collects each `Set-Cookie` of the first three answers
 by hand and the challenge holds them.
+
+## Gear (v0.9.0, confirmed against a real account)
+
+| Path | Result |
+|---|---|
+| `/gear-service/gear/filterGear?userProfilePk=<profileId>` | 200, list of gear (`uuid`, `gearPk`, make, model, status, dates) |
+| `/gear-service/gear/<uuid>` | 200, one piece of gear |
+| `/gear-service/gear/stats/<uuid>` | 200, `totalActivities`, `totalDistance`, dates |
+| `/gear-service/gear/user/<profileId>/activityTypes` | 200, list of `{activityTypePk, defaultGear, uuid}` |
+| `/activitylist-service/activities/<uuid>/gear?start=&limit=` | 200, list of activities (the activity summary shape) |
+| `/gear-service/gear/activities/<uuid>/gear`, `/gear-service/gear/activities/<uuid>`, `/gear-service/gear/user/<profileId>/gear/default` | 404 |

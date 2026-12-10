@@ -115,6 +115,7 @@ pub struct GarminConnect {
     pub(crate) client: HttpClient,
     pub(crate) clock: Arc<dyn Clock>,
     pub(crate) display_name: tokio::sync::OnceCell<String>,
+    pub(crate) profile_id: tokio::sync::OnceCell<String>,
     request_timeout: Duration,
     refresh_deadline: Duration,
 }
@@ -210,6 +211,7 @@ impl Builder {
             client,
             clock: self.clock,
             display_name: tokio::sync::OnceCell::new(),
+            profile_id: tokio::sync::OnceCell::new(),
             request_timeout: self.request_timeout,
             refresh_deadline: self.refresh_deadline,
         })

@@ -71,6 +71,9 @@ pub enum Error {
     /// An extension that needs the profile's `displayName` found none.
     #[error("The profile has no displayName")]
     MissingDisplayName,
+    /// An extension that needs the profile's `profileId` found none.
+    #[error("The profile has no profileId")]
+    MissingProfileId,
     /// `getWorkoutDetail` with an empty workout id.
     #[error("Missing workoutId")]
     MissingWorkoutId,
