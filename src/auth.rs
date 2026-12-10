@@ -112,9 +112,35 @@ impl Auth {
         Ok(token)
     }
 
-    /// `exchange`: signed POST to `exchange/user/2.0` with the OAuth params in the query
-    /// string and no body. The OAuth2 token is cleared first, so a failure leaves none.
+    /// `exchange` as `login` uses it: the OAuth2 token is cleared first, so a failure
+    /// leaves none (pinned by the `login_exchange_500` capture).
     pub async fn exchange(&mut self, oauth1: &OAuth1Token) -> Result<()> {
+        self.tokens.oauth2 = None;
+        let token = self.exchange_request(oauth1).await?;
+        self.tokens.oauth2 = Some(token);
+        Ok(())
+    }
+
+    /// `refreshOauth2Token`: fetch the consumer if missing, then re-run the exchange with
+    /// the stored OAuth1 token. Intended difference: the OAuth2 token is replaced only on
+    /// success (the original clears it first), so a failed or abandoned refresh leaves the
+    /// client able to try again.
+    pub async fn refresh_oauth2_token(&mut self) -> Result<()> {
+        if self.consumer.is_none() {
+            self.fetch_oauth_consumer().await?;
+        }
+        let (Some(oauth1), Some(_)) = (self.tokens.oauth1.clone(), self.tokens.oauth2.as_ref())
+        else {
+            return Err(Error::NoTokens);
+        };
+        let token = self.exchange_request(&oauth1).await?;
+        self.tokens.oauth2 = Some(token);
+        Ok(())
+    }
+
+    /// The exchange request itself: signed POST to `exchange/user/2.0` with the OAuth
+    /// params in the query string and no body. Changes no state.
+    async fn exchange_request(&self, oauth1: &OAuth1Token) -> Result<OAuth2Token> {
         let consumer = self.consumer.clone().ok_or(Error::NoOauthConsumer)?;
         let token = KeySecret::new(
             oauth1.oauth_token().unwrap_or_default(),
@@ -130,7 +156,6 @@ impl Auth {
             &self.clock.nonce(),
             self.clock.timestamp(),
         )?;
-        self.tokens.oauth2 = None;
         let body = send_text(
             self.http
                 .post(format!("{base}?{}", params.to_query()))
@@ -144,12 +169,7 @@ impl Auth {
         .await?;
         let response: Map<String, Value> = serde_json::from_str(&body).map_err(Error::Json)?;
         let now = self.clock.now_ms();
-        self.tokens.oauth2 = Some(OAuth2Token::from_exchange(
-            response,
-            now,
-            &self.clock.offset_at(now),
-        )?);
-        Ok(())
+        OAuth2Token::from_exchange(response, now, &self.clock.offset_at(now))
     }
 }
 

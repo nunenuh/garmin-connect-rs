@@ -53,3 +53,223 @@ pub(crate) fn http_error(status: reqwest::StatusCode, body: &str) -> Error {
         status.canonical_reason().unwrap_or_default()
     ))
 }
+
+use crate::auth::Auth;
+use crate::clock::Clock;
+use crate::token::{OAuth1Token, OAuth2Token, Tokens};
+use crate::urls::Urls;
+use reqwest::{Method, StatusCode};
+use serde_json::Value;
+use std::sync::Arc;
+
+/// The original `HttpClient`: holds the tokens, adds `Authorization: Bearer …`, and on a
+/// 401 refreshes once and retries once.
+///
+/// Unlike the original there is no process-wide "refresh in progress" flag. One refresh
+/// runs at a time per client (a `tokio::sync::Mutex`, released even if the caller is
+/// dropped); requests that hit a 401 while it runs use its new token, or get its error.
+/// A failed, timed-out or abandoned refresh leaves the old token, so the next request can
+/// try again.
+pub struct HttpClient {
+    http: reqwest::Client,
+    state: tokio::sync::Mutex<State>,
+    refresh_deadline: Duration,
+}
+
+struct State {
+    auth: Auth,
+    /// Finished refresh attempts.
+    epoch: u64,
+    /// The text of the last failed refresh, for requests that waited on it.
+    last_refresh_error: Option<String>,
+}
+
+/// What goes in the request body.
+enum Body<'a> {
+    /// No data: `Content-Type: application/x-www-form-urlencoded`, empty body (axios with `null`).
+    Empty,
+    /// A JSON value: `Content-Type: application/json`.
+    Json(&'a Value),
+}
+
+impl HttpClient {
+    /// A client with no tokens. `refresh_deadline` bounds each token refresh.
+    pub fn new(
+        http: reqwest::Client,
+        urls: Urls,
+        clock: Arc<dyn Clock>,
+        refresh_deadline: Duration,
+    ) -> Self {
+        let auth = Auth::new(http.clone(), urls, clock);
+        Self {
+            http,
+            state: tokio::sync::Mutex::new(State {
+                auth,
+                epoch: 0,
+                last_refresh_error: None,
+            }),
+            refresh_deadline,
+        }
+    }
+
+    /// `login(username, password)`.
+    pub async fn login(&self, username: &str, password: &str) -> Result<()> {
+        self.state.lock().await.auth.login(username, password).await
+    }
+
+    /// A copy of the tokens held.
+    pub async fn tokens(&self) -> Tokens {
+        self.state.lock().await.auth.tokens().clone()
+    }
+
+    /// `loadToken(oauth1, oauth2)`.
+    pub async fn load_tokens(&self, oauth1: OAuth1Token, oauth2: OAuth2Token) {
+        self.state
+            .lock()
+            .await
+            .auth
+            .tokens_mut()
+            .load(oauth1, oauth2);
+    }
+
+    /// Replace all tokens (for `loadTokenByFile`).
+    pub async fn set_tokens(&self, tokens: Tokens) {
+        *self.state.lock().await.auth.tokens_mut() = tokens;
+    }
+
+    /// `get(url)`: the response body, parsed as JSON when it is JSON, else a string.
+    pub async fn get(&self, url: &str) -> Result<Value> {
+        self.request(Method::GET, url, Body::Empty, false).await
+    }
+
+    /// `post(url, data)`.
+    pub async fn post(&self, url: &str, data: Option<&Value>) -> Result<Value> {
+        self.request(Method::POST, url, body_of(data), false).await
+    }
+
+    /// `put(url, data)`.
+    pub async fn put(&self, url: &str, data: Option<&Value>) -> Result<Value> {
+        self.request(Method::PUT, url, body_of(data), false).await
+    }
+
+    /// `delete(url)`: a POST with `X-Http-Method-Override: DELETE`, as the original sends it.
+    pub async fn delete(&self, url: &str) -> Result<Value> {
+        self.request(Method::POST, url, Body::Empty, true).await
+    }
+
+    async fn request(
+        &self,
+        method: Method,
+        url: &str,
+        body: Body<'_>,
+        delete: bool,
+    ) -> Result<Value> {
+        let (sent, epoch) = {
+            let s = self.state.lock().await;
+            (access_token(&s.auth), s.epoch)
+        };
+        let response = self
+            .send(&method, url, &body, delete, sent.as_deref())
+            .await?;
+        if response.status() != StatusCode::UNAUTHORIZED {
+            return finish(response).await;
+        }
+        let Some(sent) = sent else {
+            return Err(Error::NotLoggedIn);
+        };
+        let fresh = self.token_after_401(&sent, epoch).await?;
+        finish(self.send(&method, url, &body, delete, Some(&fresh)).await?).await
+    }
+
+    /// The token to retry with after a 401 on `sent`, refreshing only if nobody else has.
+    async fn token_after_401(&self, sent: &str, seen_epoch: u64) -> Result<String> {
+        let mut s = self.state.lock().await;
+        match access_token(&s.auth) {
+            Some(current) if current != sent => return Ok(current),
+            None => return Err(Error::NotLoggedIn),
+            Some(_) => {}
+        }
+        if s.epoch != seen_epoch {
+            let text = s
+                .last_refresh_error
+                .clone()
+                .unwrap_or_else(|| Error::NoTokens.to_string());
+            return Err(Error::RefreshFailed(text));
+        }
+        let outcome = match tokio::time::timeout(
+            self.refresh_deadline,
+            s.auth.refresh_oauth2_token(),
+        )
+        .await
+        {
+            Ok(r) => r,
+            Err(_) => Err(Error::RefreshTimeout(self.refresh_deadline.as_millis())),
+        };
+        s.epoch += 1;
+        match outcome {
+            Ok(()) => {
+                s.last_refresh_error = None;
+                access_token(&s.auth).ok_or(Error::NoTokens)
+            }
+            Err(e) => {
+                s.last_refresh_error = Some(e.to_string());
+                Err(e)
+            }
+        }
+    }
+
+    async fn send(
+        &self,
+        method: &Method,
+        url: &str,
+        body: &Body<'_>,
+        delete: bool,
+        token: Option<&str>,
+    ) -> Result<reqwest::Response> {
+        let mut request = self.http.request(method.clone(), url);
+        if let Some(t) = token {
+            request = request.header(reqwest::header::AUTHORIZATION, format!("Bearer {t}"));
+        }
+        if delete {
+            request = request.header("X-Http-Method-Override", "DELETE");
+        }
+        request = match body {
+            Body::Empty if *method == Method::GET => request,
+            Body::Empty => request
+                .header(
+                    reqwest::header::CONTENT_TYPE,
+                    "application/x-www-form-urlencoded",
+                )
+                .header(reqwest::header::CONTENT_LENGTH, "0"),
+            Body::Json(v) => request
+                .header(reqwest::header::CONTENT_TYPE, "application/json")
+                .body(v.to_string()),
+        };
+        request.send().await.map_err(Error::transport)
+    }
+}
+
+fn body_of(data: Option<&Value>) -> Body<'_> {
+    match data {
+        None | Some(Value::Null) => Body::Empty,
+        Some(v) => Body::Json(v),
+    }
+}
+
+fn access_token(auth: &Auth) -> Option<String> {
+    auth.tokens()
+        .oauth2
+        .as_ref()
+        .and_then(|t| t.access_token())
+        .map(str::to_owned)
+}
+
+/// axios: a 2xx body is `JSON.parse`d when it parses, else kept as a string.
+async fn finish(response: reqwest::Response) -> Result<Value> {
+    let status = response.status();
+    let text = response.text().await.map_err(Error::transport)?;
+    if !status.is_success() {
+        return Err(http_error(status, &text));
+    }
+    Ok(serde_json::from_str(&text).unwrap_or(Value::String(text)))
+}

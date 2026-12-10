@@ -49,6 +49,19 @@ pub enum Error {
     /// `getOauth1Token` or `exchange` before the consumer was fetched.
     #[error("No OAUTH_CONSUMER")]
     NoOauthConsumer,
+    /// `refreshOauth2Token` without both tokens.
+    #[error("No Oauth2Token or Oauth1Token")]
+    NoTokens,
+    /// A 401 while the client holds no OAuth2 token. (The original resolves such a call
+    /// with `undefined`; this port reports it.)
+    #[error("Garmin answered 401 and the client holds no OAuth2 token: log in first")]
+    NotLoggedIn,
+    /// The token refresh did not finish within the refresh deadline.
+    #[error("Garmin token refresh timed out after {0}ms")]
+    RefreshTimeout(u128),
+    /// Another request's refresh, which this request waited for, failed with this text.
+    #[error("{0}")]
+    RefreshFailed(String),
     /// The request could not be sent or the answer not read (network, timeout, TLS).
     #[error("transport: {0}")]
     Transport(reqwest::Error),
