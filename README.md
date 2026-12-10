@@ -9,7 +9,7 @@ A Rust client for Garmin Connect, ported from the JavaScript library
 
 ## Status
 
-`v0.1.0` is the first release (git tag only; not on crates.io). It covers:
+`v0.1.0` (git tag, not on crates.io) is the first release. It covers:
 
 - SSO login with username + password (no MFA, same as the original)
 - OAuth1 → OAuth2 token exchange and refresh
@@ -67,7 +67,7 @@ refresh deadline (default 90 s), other hosts, or a fixed clock for tests.
   requests waiting on it get its new token or its error.
 - Every request has a timeout, and each refresh has a deadline.
 - Token files are written with mode `0600`.
-- A 401 when no token is loaded is an error (`not logged in`), not `undefined`.
+- A 401 when no token is loaded is an error, not `undefined`.
 - `Accept-Encoding` leaves out the obsolete `compress`.
 
 ## How it is built

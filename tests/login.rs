@@ -414,3 +414,26 @@ fn qs_edge_cases_recorded_from_node() {
     );
     assert_eq!(p("k=1=2"), json!({"k": "1=2"}));
 }
+
+#[tokio::test]
+async fn the_facade_sends_the_same_requests_as_the_original() {
+    let g = golden("login_ok");
+    let server = fake_garmin("login_ok").await;
+    let gc = garmin_connect::GarminConnect::builder(garmin_connect::Credentials::new(
+        "test-user@example.com",
+        "test-pass word&+",
+    ))
+    .base_urls(
+        &server.uri(),
+        &server.uri(),
+        "https://connect.garmin.com/modern",
+    )
+    .oauth_consumer_url(&format!("{}/oauth_consumer.json", server.uri()))
+    .clock(Arc::new(FixedClock {
+        nonces: Mutex::new(recorded_nonces(&g)),
+    }))
+    .build()
+    .unwrap();
+    gc.login().await.unwrap();
+    check_requests("login_ok", &server).await;
+}

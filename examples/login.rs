@@ -12,16 +12,23 @@ use std::path::PathBuf;
 
 #[tokio::main(flavor = "current_thread")]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let email = std::env::var("GARMIN_EMAIL").unwrap_or_default();
-    let password = std::env::var("GARMIN_PASSWORD").unwrap_or_default();
     let dir = PathBuf::from(std::env::var("GARMIN_TOKEN_DIR").unwrap_or_else(|_| "tokens".into()));
+    let env = |name: &str| std::env::var(name).ok().filter(|v| !v.is_empty());
 
-    let gc = GarminConnect::new(Credentials::new(email, password), "garmin.com")?;
+    let mut gc = GarminConnect::new(Credentials::new("", ""), "garmin.com")?;
     if gc.load_token_by_file(&dir).await.is_ok() {
         eprintln!("loaded tokens from {}", dir.display());
     } else {
+        // Only now are credentials needed; stop before any request if they are missing.
+        let (Some(email), Some(password)) = (env("GARMIN_EMAIL"), env("GARMIN_PASSWORD")) else {
+            eprintln!(
+                "no tokens in {}; set GARMIN_EMAIL and GARMIN_PASSWORD to log in",
+                dir.display()
+            );
+            std::process::exit(2);
+        };
         eprintln!("logging in…");
-        gc.login().await?;
+        gc.login_with(&email, &password).await?;
     }
     let profile = gc.get_user_profile().await?;
     println!("display name: {}", profile["displayName"]);

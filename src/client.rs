@@ -182,9 +182,11 @@ impl GarminConnect {
     }
 
     /// `login(username, password)`: like the original, replaces the stored credentials
-    /// first, then logs in with them.
+    /// when both are non-empty, then logs in with the stored ones.
     pub async fn login_with(&mut self, username: &str, password: &str) -> Result<()> {
-        self.credentials = Credentials::new(username, password);
+        if !username.is_empty() && !password.is_empty() {
+            self.credentials = Credentials::new(username, password);
+        }
         self.login().await
     }
 

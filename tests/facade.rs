@@ -163,6 +163,33 @@ async fn login_with_replaces_the_stored_credentials_like_the_original() {
     assert_eq!(gc.credentials().username, "other@example.com");
 }
 
+#[tokio::test]
+async fn login_with_empty_arguments_keeps_the_stored_credentials_like_the_original() {
+    let server = fake_garmin().await;
+    let mut gc = gc(&server);
+    gc.login_with("", "pw").await.unwrap();
+    assert_eq!(gc.credentials().username, "test-user@example.com");
+    assert_eq!(gc.credentials().password, "test-pass word&+");
+}
+
+#[test]
+fn the_client_and_its_futures_can_cross_threads() {
+    fn is_send<T: Send>(_: &T) {}
+    fn is_send_sync<T: Send + Sync>() {}
+    is_send_sync::<GarminConnect>();
+    let gc = GarminConnect::new(Credentials::new("u", "p"), "garmin.com").unwrap();
+    let dir = Path::new("x");
+    is_send(&gc.login());
+    is_send(&gc.get_user_profile());
+    is_send(&gc.get("u"));
+    is_send(&gc.post("u", None));
+    is_send(&gc.put("u", None));
+    is_send(&gc.delete("u"));
+    is_send(&gc.load_token_by_file(dir));
+    is_send(&gc.export_token_to_file(dir));
+    is_send(&gc.export_token());
+}
+
 #[test]
 fn default_domain_and_timeouts() {
     let gc = GarminConnect::new(Credentials::new("u", "p"), "garmin.com").unwrap();
