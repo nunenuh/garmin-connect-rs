@@ -214,6 +214,13 @@ fn the_client_and_its_futures_can_cross_threads() {
     is_send(&gc.get_training_status(None));
     is_send(&gc.get_daily_training_status(None));
     is_send(&gc.get_training_load_balance(None));
+    let d = chrono::Utc::now();
+    is_send(&gc.get_max_metrics(d, None));
+    is_send(&gc.get_max_metrics_latest(None));
+    is_send(&gc.get_race_predictions());
+    is_send(&gc.get_endurance_score(d, None));
+    is_send(&gc.get_hill_score(d, None));
+    is_send(&gc.get_fitness_age(None));
     is_send(&gc.add_running_workout("n", 1.0, "d"));
     is_send(&gc.add_workout(&garmin_connect::Workout::Detail(Default::default())));
     is_send(&gc.get_with_query("u", &[("a", Some("1"))]));

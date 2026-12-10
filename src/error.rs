@@ -68,6 +68,9 @@ pub enum Error {
         /// What serde reports.
         message: String,
     },
+    /// An extension that needs the profile's `displayName` found none.
+    #[error("The profile has no displayName")]
+    MissingDisplayName,
     /// `getWorkoutDetail` with an empty workout id.
     #[error("Missing workoutId")]
     MissingWorkoutId,
