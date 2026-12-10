@@ -230,6 +230,10 @@ fn the_client_and_its_futures_can_cross_threads() {
     is_send(&gc.get_adjacent_activities(1));
     is_send(&gc.get_activity_details(1, None, None));
     is_send(&gc.get_activity_polyline(1, None));
+    is_send(&gc.get_activity_splits(1));
+    is_send(&gc.get_activity_typed_splits(1));
+    is_send(&gc.get_activity_laps(1));
+    is_send(&gc.get_activity_split_summaries(1));
     is_send(&gc.get_body_battery_typed(None, None));
     is_send(&gc.get_hrv_data_typed(None));
     is_send(&gc.get_stress_data_typed(None));
