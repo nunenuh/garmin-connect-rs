@@ -11,7 +11,7 @@ A Rust client for Garmin Connect, ported from the JavaScript library
 
 ## Status
 
-`v0.9.x` (on crates.io) is a **full port**: every member of the JavaScript
+`v0.10.x` (on crates.io) is a **full port**: every member of the JavaScript
 library's `GarminConnect` class has a Rust counterpart (33 of 33; a test reads the list from the
 pinned library and fails if one is missing). It covers:
 
@@ -28,10 +28,12 @@ pinned library and fails if one is missing). It covers:
 - request options: query parameters, raw bytes and multipart uploads
 - typed responses: `*_typed` methods that return structs generated from the original's
   TypeScript declarations (see "Typed responses")
-- extensions beyond the original: 92 reads (health and training metrics, activity search and
+- extensions beyond the original: 96 reads (health and training metrics, activity search and
   detail, daily and weekly statistics, sleep, weight and blood pressure, lifetime totals, gear,
   devices, personal records, badges and challenges, goals, the calendar, training plans and
-  courses, menstrual data and nutrition), 75 of them with typed forms (see "Extensions")
+  courses, menstrual data and nutrition), 75 of them with typed forms (see "Extensions"), and 60
+  writes (the calendar, activities, gear, weigh-ins and blood pressure, sleep, goals and zones,
+  courses, nutrition and devices) that **have never run against a real account** (see "Writes")
 
 How far each part is checked: every request is compared with golden captures of the real
 JavaScript library (garmin-connect 1.6.2) against a fake server, and the reads were also run
@@ -39,7 +41,10 @@ against a real account. **The writes** (`update_weight`, `update_hydration_log_o
 `upload_activity`, `delete_activity`) have been checked against the captures only, not against a
 real account. The extension reads have no original to capture: each has a fake-server test for its
 request and answer, its path was confirmed with a read-only probe of a real account, and its
-typed form was loaded from a real account (nothing was written). **The multi-factor login has
+typed form was loaded from a real account (nothing was written). **The 60 extension writes have
+only run against a fake server**: each follows the request python-garminconnect sends and is
+tested for its verb, path, query, body bytes, error and empty answer, and none has been sent to
+Garmin, so try one on an account you can spare before you rely on it. **The multi-factor login has
 only run against a fake server**: its requests follow garth 0.4.46's sign-in, and no account with
 MFA has tried it, so treat it as experimental. The `garmin.cn` domain is checked by how every
 request is built (each URL is the `garmin.com` one with the host swapped), not by an answer from
@@ -49,7 +54,7 @@ China's servers. The 429/427 backoff is tested against a fake server too.
 
 ```toml
 [dependencies]
-garmin-connect = "0.9"
+garmin-connect = "0.10"
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 ```
 
@@ -150,6 +155,8 @@ are in their own section below).
 | `get_goals(status, start, limit)` / `get_steps_goal(date)` | your goals by status (`GoalStatus`: active, future, past; Garmin counts from `start = 1`), and the daily step goal in force on a day (taken from the steps series; Garmin has no effective-goals path) |
 | `get_calendar_year(year)` / `get_calendar_month(year, month)` / `get_calendar_week(year, month, day, monday_start)` | the calendar: the year's summary, and a month's or week's items (activities, scheduled workouts, weigh-ins, naps; each has an `itemType`). Months are 1 to 12 here; Garmin counts from 0 and this converts |
 | `get_training_plans(start, limit)` / `get_courses()` / `get_course(id)` | your training plans (empty on the probe account), your courses and one course (Garmin has no path for a plan by id that answered) |
+| `get_gear_list_v2(start, limit)` / `get_gear_details_v2(uuid)` | gear as the newer service lists it (the dashed `uuid` that the gear writes take), and one piece of it |
+| `get_course_favorites()` / `convert_activity_to_course(activity_id)` | the courses marked as favourite, and an activity's track as a course object that is not saved yet (what `create_course` takes) |
 | `get_menstrual_day(date)` / `get_menstrual_summary(date)` / `get_menstrual_calendar(start, end)` / `get_pregnancy_snapshot()` | menstrual cycle and pregnancy data (an empty string where nothing is logged; only the calendar has a typed form, `get_menstrual_calendar_typed`: the probe account had nothing in the others to record) |
 | `get_food_logs(date)` / `get_nutrition_settings(date)` / `get_meals(date)` | nutrition logs, settings and meals of a day (food search is 403 and the recent, favorites, range and summary paths are 404, so they are not wrapped; `get_food_logs_typed` and `get_meals_typed` are typed, the settings are not: the probe account's answer was empty) |
 | `start_login()` / `resume_login(&mut challenge, code)` | **experimental** two-step login for an account with MFA: `start_login` answers `LoginOutcome::MfaRequired(MfaChallenge)` (Garmin sends the code by email or SMS), `resume_login` checks the code (a wrong one is `Error::MfaCodeRejected` and the challenge can be used again) and finishes the login; the challenge is `serde`-savable, so the code can be entered in another process; `login()` on an MFA account is `Error::MfaRequired` |
@@ -200,7 +207,7 @@ the ad hoc history, the plans list) or for `get_device_solar`, `get_primary_trai
 
 ## Writes (beyond the JavaScript library; **never run against a real account**)
 
-Each write follows the request python-garminconnect sends (`docs/endpoints.md` names the source
+60 methods. Each write follows the request python-garminconnect sends (`docs/endpoints.md` names the source
 and the path) and is checked **only against a fake server**: its verb, path, query and body bytes,
 its error and its empty answer. None has been sent to Garmin, and no example or probe calls one,
 so treat each as unverified until you have tried it on an account you can spare. Errors read
@@ -243,8 +250,13 @@ Planned, in order (the issues and milestones are on GitHub; this is a plan, not 
   training plans and courses, menstrual data and nutrition (36 reads, 23 typed forms). Goals, plans
   and the in-progress and completed challenge lists were empty on the account they were checked
   against, so they have no typed form.
-- **v0.10.0**: writes (each one needs a real-account check before it is called done).
-- **v1.0.0**: an API review, a guide, and a semver and MSRV policy.
+- **Done, v0.10.0**: 60 writes (the calendar, activities, gear, weigh-ins and blood pressure,
+  sleep, goals and zones, courses, nutrition and devices) and four reads they need. **Checked
+  against a fake server only**: none has been sent to a real account, so each is unverified until
+  someone runs it on an account they can spare; the nutrition service answers 403 for the account
+  the reads were checked against.
+- **v1.0.0**: an API review (including what to do about the unverified writes), a guide, and a
+  semver and MSRV policy.
 
 ## Rate limits and blocking
 
