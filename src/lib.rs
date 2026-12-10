@@ -12,4 +12,5 @@ mod sso;
 mod token;
 mod urls;
 
+pub use error::{Error, Result};
 pub use urls::Urls;
