@@ -78,6 +78,60 @@ impl GarminConnect {
             .await?;
         Ok(json!({"previous": previous, "next": next}))
     }
+
+    /// `getActivityDetails(activityId, maxChartSize, maxPolylineSize)`: the activity's metric
+    /// series (`activityDetailMetrics`, described by `metricDescriptors`), its GPS polyline and
+    /// heart rate. The two sizes ask for about that many points (Garmin may return a few more); left out,
+    /// Garmin picks them.
+    pub async fn get_activity_details(
+        &self,
+        activity_id: u64,
+        max_chart_size: Option<i64>,
+        max_polyline_size: Option<i64>,
+    ) -> Result<Value> {
+        const METHOD: &str = "getActivityDetails";
+        let id = checked_id(METHOD, activity_id)?;
+        let (chart, poly) = (
+            max_chart_size.map(|v| v.to_string()),
+            max_polyline_size.map(|v| v.to_string()),
+        );
+        self.read(
+            METHOD,
+            &format!("/activity-service/activity/{id}/details"),
+            &[
+                ("maxChartSize", chart.as_deref()),
+                ("maxPolylineSize", poly.as_deref()),
+            ],
+        )
+        .await
+    }
+
+    /// `getActivityPolyline(activityId, maxPoints)`: the GPS track (`geoPolylineDTO`: start and
+    /// end point, bounds and the points), or `null` for an activity without GPS. Garmin has no
+    /// path for it, so this reads the details with a one-row chart and takes the polyline.
+    pub async fn get_activity_polyline(
+        &self,
+        activity_id: u64,
+        max_points: Option<i64>,
+    ) -> Result<Value> {
+        const METHOD: &str = "getActivityPolyline";
+        let id = checked_id(METHOD, activity_id)?;
+        let points = max_points.map(|v| v.to_string());
+        let details = self
+            .read(
+                METHOD,
+                &format!("/activity-service/activity/{id}/details"),
+                &[
+                    ("maxChartSize", Some("1")),
+                    ("maxPolylineSize", points.as_deref()),
+                ],
+            )
+            .await?;
+        Ok(match details {
+            Value::Object(mut m) => m.remove("geoPolylineDTO").unwrap_or(Value::Null),
+            other => other,
+        })
+    }
 }
 
 /// An activity id of `0` is rejected before any request, like `getActivity`.
