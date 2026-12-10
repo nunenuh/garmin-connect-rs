@@ -1,0 +1,15 @@
+{
+  "list": {
+    "object": {
+      "userProfilePK": "number",
+      "version": "number",
+      "calendarDate": "string",
+      "sequence": "number",
+      "speed": "number",
+      "hearRate": "number",
+      "heartRateCycling": "number",
+      "rowSpeed": "null",
+      "heartRateRowing": "null"
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "list": {
+    "object": {
+      "trainingMethod": "string",
+      "restingHeartRateUsed": "number",
+      "lactateThresholdHeartRateUsed": "number",
+      "zone1Floor": "number",
+      "zone2Floor": "number",
+      "zone3Floor": "number",
+      "zone4Floor": "number",
+      "zone5Floor": "number",
+      "maxHeartRateUsed": "number",
+      "restingHrAutoUpdateUsed": "bool",
+      "sport": "string",
+      "changeState": "string"
+    }
+  }
+}

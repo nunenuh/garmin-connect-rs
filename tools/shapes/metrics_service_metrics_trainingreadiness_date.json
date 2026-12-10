@@ -1,0 +1,35 @@
+{
+  "list": {
+    "object": {
+      "userProfilePK": "number",
+      "calendarDate": "string",
+      "timestamp": "string",
+      "timestampLocal": "string",
+      "deviceId": "number",
+      "level": "string",
+      "feedbackLong": "string",
+      "feedbackShort": "string",
+      "score": "number",
+      "sleepScore": "number",
+      "sleepScoreFactorPercent": "number",
+      "sleepScoreFactorFeedback": "string",
+      "recoveryTime": "number",
+      "recoveryTimeFactorPercent": "number",
+      "recoveryTimeFactorFeedback": "string",
+      "acwrFactorPercent": "number",
+      "acwrFactorFeedback": "string",
+      "acuteLoad": "number",
+      "stressHistoryFactorPercent": "number",
+      "stressHistoryFactorFeedback": "string",
+      "hrvFactorPercent": "number",
+      "hrvFactorFeedback": "string",
+      "hrvWeeklyAverage": "number",
+      "sleepHistoryFactorPercent": "number",
+      "sleepHistoryFactorFeedback": "string",
+      "validSleep": "bool",
+      "inputContext": "string",
+      "primaryActivityTracker": "bool",
+      "recoveryTimeChangePhrase": "string"
+    }
+  }
+}

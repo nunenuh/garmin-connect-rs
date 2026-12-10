@@ -1,0 +1,133 @@
+{
+  "object": {
+    "userId": "number",
+    "mostRecentVO2Max": {
+      "object": {
+        "userId": "number",
+        "generic": {
+          "object": {
+            "calendarDate": "string",
+            "vo2MaxPreciseValue": "number",
+            "vo2MaxValue": "number",
+            "fitnessAge": "null",
+            "fitnessAgeDescription": "null",
+            "maxMetCategory": "number",
+            "sport": "string",
+            "subSport": "string"
+          }
+        },
+        "cycling": "null",
+        "heatAltitudeAcclimation": {
+          "object": {
+            "calendarDate": "string",
+            "altitudeAcclimationDate": "string",
+            "previousAltitudeAcclimationDate": "string",
+            "heatAcclimationDate": "string",
+            "previousHeatAcclimationDate": "string",
+            "altitudeAcclimation": "number",
+            "previousAltitudeAcclimation": "number",
+            "heatAcclimationPercentage": "number",
+            "previousHeatAcclimationPercentage": "number",
+            "heatTrend": "string",
+            "altitudeTrend": "null",
+            "currentAltitude": "number",
+            "previousAltitude": "number",
+            "acclimationPercentage": "number",
+            "previousAcclimationPercentage": "number",
+            "altitudeAcclimationLocalTimestamp": "string"
+          }
+        }
+      }
+    },
+    "mostRecentTrainingLoadBalance": {
+      "object": {
+        "userId": "number",
+        "metricsTrainingLoadBalanceDTOMap": {
+          "object": {
+            "3479855686": {
+              "object": {
+                "calendarDate": "string",
+                "deviceId": "number",
+                "monthlyLoadAerobicLow": "number",
+                "monthlyLoadAerobicHigh": "number",
+                "monthlyLoadAnaerobic": "number",
+                "monthlyLoadAerobicLowTargetMin": "number",
+                "monthlyLoadAerobicLowTargetMax": "number",
+                "monthlyLoadAerobicHighTargetMin": "number",
+                "monthlyLoadAerobicHighTargetMax": "number",
+                "monthlyLoadAnaerobicTargetMin": "number",
+                "monthlyLoadAnaerobicTargetMax": "number",
+                "trainingBalanceFeedbackPhrase": "string",
+                "primaryTrainingDevice": "bool"
+              }
+            }
+          }
+        },
+        "recordedDevices": {
+          "list": {
+            "object": {
+              "deviceId": "number",
+              "imageURL": "string",
+              "deviceName": "string",
+              "category": "number"
+            }
+          }
+        }
+      }
+    },
+    "mostRecentTrainingStatus": {
+      "object": {
+        "userId": "number",
+        "latestTrainingStatusData": {
+          "object": {
+            "3479855686": {
+              "object": {
+                "calendarDate": "string",
+                "sinceDate": "string",
+                "weeklyTrainingLoad": "null",
+                "trainingStatus": "number",
+                "timestamp": "number",
+                "deviceId": "number",
+                "loadTunnelMin": "null",
+                "loadTunnelMax": "null",
+                "loadLevelTrend": "null",
+                "sport": "string",
+                "subSport": "string",
+                "fitnessTrendSport": "string",
+                "fitnessTrend": "number",
+                "trainingStatusFeedbackPhrase": "string",
+                "trainingPaused": "bool",
+                "acuteTrainingLoadDTO": {
+                  "object": {
+                    "acwrPercent": "number",
+                    "acwrStatus": "string",
+                    "acwrStatusFeedback": "string",
+                    "dailyTrainingLoadAcute": "number",
+                    "maxTrainingLoadChronic": "number",
+                    "minTrainingLoadChronic": "number",
+                    "dailyTrainingLoadChronic": "number",
+                    "dailyAcuteChronicWorkloadRatio": "number"
+                  }
+                },
+                "primaryTrainingDevice": "bool"
+              }
+            }
+          }
+        },
+        "recordedDevices": {
+          "list": {
+            "object": {
+              "deviceId": "number",
+              "imageURL": "string",
+              "deviceName": "string",
+              "category": "number"
+            }
+          }
+        },
+        "showSelector": "bool",
+        "lastPrimarySyncDate": "string"
+      }
+    },
+    "heatAltitudeAcclimationDTO": "null"
+  }
+}

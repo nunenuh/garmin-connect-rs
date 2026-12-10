@@ -1,0 +1,15 @@
+{
+  "object": {
+    "userProfilePK": "number",
+    "deviceId": "number",
+    "calendarDate": "string",
+    "strengthScore": "number",
+    "enduranceScore": "number",
+    "hillScoreClassificationId": "number",
+    "overallScore": "number",
+    "hillScoreFeedbackPhraseId": "number",
+    "vo2Max": "number",
+    "vo2MaxPreciseValue": "number",
+    "primaryTrainingDevice": "bool"
+  }
+}

@@ -15,6 +15,11 @@ use garmin_connect::{Credentials, Error, GarminConnect};
 use serde::Serialize;
 use std::path::PathBuf;
 
+/// No top-level key names to list (the unknown-key count is still printed).
+fn none<T>(_: &T) -> Vec<String> {
+    Vec::new()
+}
+
 fn report<T: Serialize + UnknownFields>(
     name: &str,
     got: Result<T, Error>,
@@ -105,6 +110,86 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     report("get_golf_summary", gc.get_golf_summary_typed().await, |t| {
         keys(&t.extra)
     });
+
+    // The health and training metrics (extensions): shapes recorded by examples/probe.rs.
+    let day = Some(chrono::Utc::now() - chrono::Duration::days(2));
+    report("get_hrv_data", gc.get_hrv_data_typed(day).await, none);
+    report("get_stress_data", gc.get_stress_data_typed(day).await, none);
+    report(
+        "get_body_battery",
+        gc.get_body_battery_typed(day, day).await,
+        none,
+    );
+    report(
+        "get_body_battery_events",
+        gc.get_body_battery_events_typed(day).await,
+        none,
+    );
+    report(
+        "get_respiration_data",
+        gc.get_respiration_data_typed(day).await,
+        none,
+    );
+    report("get_spo2_data", gc.get_spo2_data_typed(day).await, none);
+    report(
+        "get_health_status",
+        gc.get_health_status_typed(day).await,
+        none,
+    );
+    report(
+        "get_training_readiness",
+        gc.get_training_readiness_typed(day).await,
+        none,
+    );
+    report(
+        "get_training_status",
+        gc.get_training_status_typed(day).await,
+        none,
+    );
+    report(
+        "get_daily_training_status",
+        gc.get_daily_training_status_typed(day).await,
+        none,
+    );
+    report(
+        "get_training_load_balance",
+        gc.get_training_load_balance_typed(day).await,
+        none,
+    );
+    report(
+        "get_max_metrics_latest",
+        gc.get_max_metrics_latest_typed(day).await,
+        none,
+    );
+    report(
+        "get_race_predictions",
+        gc.get_race_predictions_typed().await,
+        none,
+    );
+    let week_ago = chrono::Utc::now() - chrono::Duration::days(7);
+    report(
+        "get_endurance_score",
+        gc.get_endurance_score_typed(week_ago, day).await,
+        none,
+    );
+    report(
+        "get_hill_score",
+        gc.get_hill_score_typed(week_ago, day).await,
+        none,
+    );
+    report("get_fitness_age", gc.get_fitness_age_typed(day).await, none);
+    report(
+        "get_heart_rate_zones",
+        gc.get_heart_rate_zones_typed().await,
+        none,
+    );
+    report("get_power_zones", gc.get_power_zones_typed().await, none);
+    report("get_cycling_ftp", gc.get_cycling_ftp_typed().await, none);
+    report(
+        "get_lactate_threshold",
+        gc.get_lactate_threshold_typed().await,
+        none,
+    );
 
     gc.export_token_to_file(&tokens).await?;
     Ok(())

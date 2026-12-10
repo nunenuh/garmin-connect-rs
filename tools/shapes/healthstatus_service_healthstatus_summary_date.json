@@ -1,0 +1,21 @@
+{
+  "object": {
+    "calendarDate": "string",
+    "createTimestampUTC": "string",
+    "updateTimestampUTC": "string",
+    "outliersCount": "number",
+    "metrics": {
+      "list": {
+        "object": {
+          "type": "string",
+          "value": "number",
+          "baselineUpperLimit": "number",
+          "baselineLowerLimit": "number",
+          "status": "string",
+          "percentage": "number",
+          "feedbackKey": "string"
+        }
+      }
+    }
+  }
+}

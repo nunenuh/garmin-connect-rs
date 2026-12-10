@@ -1,0 +1,16 @@
+{
+  "list": {
+    "object": {
+      "sport": "string",
+      "functionalThresholdPower": "number",
+      "zone1Floor": "number",
+      "zone2Floor": "number",
+      "zone3Floor": "number",
+      "zone4Floor": "number",
+      "zone5Floor": "number",
+      "zone6Floor": "number",
+      "zone7Floor": "number",
+      "userLocalTime": "null"
+    }
+  }
+}

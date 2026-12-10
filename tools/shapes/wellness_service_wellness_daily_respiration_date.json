@@ -1,0 +1,50 @@
+{
+  "object": {
+    "userProfilePK": "number",
+    "calendarDate": "string",
+    "startTimestampGMT": "string",
+    "endTimestampGMT": "string",
+    "startTimestampLocal": "string",
+    "endTimestampLocal": "string",
+    "sleepStartTimestampGMT": "string",
+    "sleepEndTimestampGMT": "string",
+    "sleepStartTimestampLocal": "string",
+    "sleepEndTimestampLocal": "string",
+    "tomorrowSleepStartTimestampGMT": "null",
+    "tomorrowSleepEndTimestampGMT": "null",
+    "tomorrowSleepStartTimestampLocal": "null",
+    "tomorrowSleepEndTimestampLocal": "null",
+    "lowestRespirationValue": "number",
+    "highestRespirationValue": "number",
+    "avgWakingRespirationValue": "number",
+    "avgSleepRespirationValue": "number",
+    "avgTomorrowSleepRespirationValue": "null",
+    "respirationValueDescriptorsDTOList": {
+      "list": {
+        "object": {
+          "index": "number",
+          "key": "string"
+        }
+      }
+    },
+    "respirationValuesArray": {
+      "list": {
+        "list": "number"
+      }
+    },
+    "respirationAveragesValueDescriptorDTOList": {
+      "list": {
+        "object": {
+          "respirationAveragesValueDescriptorIndex": "number",
+          "respirationAveragesValueDescriptionKey": "string"
+        }
+      }
+    },
+    "respirationAveragesValuesArray": {
+      "list": {
+        "list": "number"
+      }
+    },
+    "respirationVersion": "number"
+  }
+}

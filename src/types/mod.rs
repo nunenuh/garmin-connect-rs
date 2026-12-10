@@ -1,5 +1,7 @@
 //! Typed responses: serde structs for what the methods return, generated from the
-//! original's TypeScript declarations (`tools/gen_types.mjs`, garmin-connect 1.6.2).
+//! original's TypeScript declarations (`tools/gen_types.mjs`, garmin-connect 1.6.2) and, for the
+//! reads the original lacks (health and training metrics), from shapes recorded by a read-only
+//! probe (`tools/gen_shapes.mjs`).
 //!
 //! The structs have the original's names (`IActivity`, `SleepData`, ...). Every field is
 //! optional, so a response that lacks a declared field still loads; keys the declaration does
@@ -9,8 +11,10 @@
 //! methods that return a [`serde_json::Value`] stay lossless; use them when that matters.
 
 mod generated;
+mod metrics;
 
 pub use generated::*;
+pub use metrics::*;
 use serde_json::{Number, Value};
 
 /// How many keys, at any depth, the declaration did not know. Zero means every key of the

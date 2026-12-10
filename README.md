@@ -131,6 +131,16 @@ a real account contradicts the declaration are read as plain values: `HeartRate.
 (Garmin sends `[timestamp, bpm]` pairs, the declaration says objects), and `countActivities`
 has no typed form (Garmin sends a list, the declaration says an object).
 
+The extension reads (health and training metrics, listed above) have typed forms too:
+`get_hrv_data_typed`, `get_training_readiness_typed`, `get_race_predictions_typed`,
+`get_heart_rate_zones_typed`, and so on. The original declares no types for them, so their
+structs (`HrvData`, `TrainingReadiness`, `RacePredictions`, ...) come from the shape of what a
+real account's answers hold, recorded by a read-only probe (key names and kinds, never values:
+`tools/shapes`, `node tools/gen_shapes.mjs`). Every field is optional, a gap in a series is an
+`Option`, and unknown keys are kept in `extra`. Before a day has data Garmin answers with an
+empty body, which is an `Error::Typed`; the `Value` method returns the empty answer instead.
+`get_max_metrics` (a span) and `get_critical_swim_speed` (a bare number) have no typed form.
+
 ## Differences from the JavaScript library (on purpose)
 
 - No process-wide "refresh in progress" flag: a failed token refresh returns an

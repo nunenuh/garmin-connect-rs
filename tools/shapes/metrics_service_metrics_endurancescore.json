@@ -1,0 +1,28 @@
+{
+  "object": {
+    "userProfilePK": "number",
+    "deviceId": "number",
+    "calendarDate": "string",
+    "overallScore": "number",
+    "classification": "number",
+    "feedbackPhrase": "number",
+    "primaryTrainingDevice": "bool",
+    "gaugeLowerLimit": "number",
+    "classificationLowerLimitIntermediate": "number",
+    "classificationLowerLimitTrained": "number",
+    "classificationLowerLimitWellTrained": "number",
+    "classificationLowerLimitExpert": "number",
+    "classificationLowerLimitSuperior": "number",
+    "classificationLowerLimitElite": "number",
+    "gaugeUpperLimit": "number",
+    "contributors": {
+      "list": {
+        "object": {
+          "activityTypeId": "number",
+          "group": "number",
+          "contribution": "number"
+        }
+      }
+    }
+  }
+}

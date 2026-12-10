@@ -1,0 +1,47 @@
+{
+  "list": {
+    "object": {
+      "event": {
+        "object": {
+          "eventType": "string",
+          "eventStartTimeGmt": "string",
+          "timezoneOffset": "number",
+          "durationInMilliseconds": "number",
+          "bodyBatteryImpact": "number",
+          "feedbackType": "string",
+          "shortFeedback": "string"
+        }
+      },
+      "activityName": "string",
+      "activityType": "string",
+      "activityId": "number",
+      "averageStress": "number",
+      "stressValueDescriptorsDTOList": {
+        "list": {
+          "object": {
+            "index": "number",
+            "key": "string"
+          }
+        }
+      },
+      "stressValuesArray": {
+        "list": {
+          "list": "number"
+        }
+      },
+      "bodyBatteryValueDescriptorsDTOList": {
+        "list": {
+          "object": {
+            "bodyBatteryValueDescriptorIndex": "number",
+            "bodyBatteryValueDescriptorKey": "string"
+          }
+        }
+      },
+      "bodyBatteryValuesArray": {
+        "list": {
+          "list": "mixed"
+        }
+      }
+    }
+  }
+}
