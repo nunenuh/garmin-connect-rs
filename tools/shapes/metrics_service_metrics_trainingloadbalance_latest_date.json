@@ -1,0 +1,36 @@
+{
+  "object": {
+    "userId": "number",
+    "metricsTrainingLoadBalanceDTOMap": {
+      "object": {
+        "3479855686": {
+          "object": {
+            "calendarDate": "string",
+            "deviceId": "number",
+            "monthlyLoadAerobicLow": "number",
+            "monthlyLoadAerobicHigh": "number",
+            "monthlyLoadAnaerobic": "number",
+            "monthlyLoadAerobicLowTargetMin": "number",
+            "monthlyLoadAerobicLowTargetMax": "number",
+            "monthlyLoadAerobicHighTargetMin": "number",
+            "monthlyLoadAerobicHighTargetMax": "number",
+            "monthlyLoadAnaerobicTargetMin": "number",
+            "monthlyLoadAnaerobicTargetMax": "number",
+            "trainingBalanceFeedbackPhrase": "string",
+            "primaryTrainingDevice": "bool"
+          }
+        }
+      }
+    },
+    "recordedDevices": {
+      "list": {
+        "object": {
+          "deviceId": "number",
+          "imageURL": "string",
+          "deviceName": "string",
+          "category": "number"
+        }
+      }
+    }
+  }
+}

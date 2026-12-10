@@ -1,0 +1,138 @@
+// Generates src/types/metrics.rs (serde structs) and tests/golden/metrics_fixtures.json (one
+// synthetic response per root type) from the shapes `examples/probe.rs` writes to
+// tools/shapes (key names and JSON kinds only, never values).
+//
+//   PROBE_SHAPES_DIR=tools/shapes cargo run --example probe     # read-only; refresh shapes
+//   node tools/gen_shapes.mjs
+//
+// Rules are the same as tools/gen_types.mjs: every field is `Option<T>` with `default` and
+// `skip_serializing_if`, `number` is `serde_json::Number`, a nested object becomes its own
+// struct named `<Root><Field>`, a scalar in a list is an `Option` (a series can have gaps), a `null`, mixed or id-keyed field is a `Value`, and every
+// struct keeps unknown keys in `extra`.
+import { readFileSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+const shapes = join(root, "tools/shapes");
+
+// root type name -> shape file (a list root is the type of one item)
+const ROOTS = {
+  HrvData: "hrv_service_hrv_date",
+  StressData: "wellness_service_wellness_dailyStress_date",
+  BodyBatteryDay: "wellness_service_wellness_bodyBattery_reports_daily",
+  BodyBatteryEvent: "wellness_service_wellness_bodyBattery_events_date",
+  RespirationData: "wellness_service_wellness_daily_respiration_date",
+  Spo2Data: "wellness_service_wellness_daily_spo2_date",
+  HealthStatus: "healthstatus_service_healthstatus_summary_date",
+  TrainingReadiness: "metrics_service_metrics_trainingreadiness_date",
+  TrainingStatus: "metrics_service_metrics_trainingstatus_aggregated_date",
+  DailyTrainingStatus: "metrics_service_metrics_trainingstatus_daily_date",
+  TrainingLoadBalance: "metrics_service_metrics_trainingloadbalance_latest_date",
+  MaxMetricsLatest: "metrics_service_metrics_maxmet_latest_date",
+  RacePredictions: "metrics_service_metrics_racepredictions_latest_name",
+  EnduranceScore: "metrics_service_metrics_endurancescore",
+  HillScore: "metrics_service_metrics_hillscore",
+  FitnessAge: "fitnessage_service_fitnessage_v2_date",
+  HeartRateZones: "biometric_service_heartRateZones",
+  PowerZone: "biometric_service_powerZones_sports_all",
+  CyclingFtp: "biometric_service_biometric_latestFunctionalThresholdPower_CYCLING",
+  LactateThreshold: "biometric_service_biometric_latestLactateThreshold",
+};
+
+const KEYWORDS = new Set(["as", "break", "const", "continue", "crate", "else", "enum", "extern", "false", "fn", "for", "if", "impl", "in", "let", "loop", "match", "mod", "move", "mut", "pub", "ref", "return", "self", "Self", "static", "struct", "super", "trait", "true", "type", "unsafe", "use", "where", "while", "async", "await", "dyn", "abstract", "become", "box", "do", "final", "macro", "override", "priv", "typeof", "unsized", "virtual", "yield", "try"]);
+
+function snake(name) {
+  let s = name
+    .replace(/([a-z0-9])([A-Z])/g, "$1_$2")
+    .replace(/([A-Z]+)([A-Z][a-z])/g, "$1_$2")
+    .toLowerCase()
+    .replace(/[^a-z0-9_]/g, "_");
+  if (/^[0-9]/.test(s)) s = "_" + s;
+  return s;
+}
+const pascal = (s) => s.replace(/(^|[^A-Za-z0-9])([A-Za-z0-9])/g, (_, __, c) => c.toUpperCase());
+
+const structs = []; // { name, fields: [{ key, ident, ty, shape }] }
+
+/** The Rust type of a shape; nested objects are hoisted into `structs`. */
+function typeOf(shape, name) {
+  if (typeof shape === "string") {
+    return { number: "Number", string: "String", bool: "bool" }[shape] ?? (shape === "emptylist" ? "Vec<Value>" : "Value");
+  }
+  if (shape.object) {
+    build(name, shape.object);
+    return name;
+  }
+  if (shape.list) {
+    // a number, string or bool inside a list may be null (a gap in a series): `Option` keeps it
+    const item = typeOf(shape.list, name);
+    return `Vec<${["Number", "String", "bool"].includes(item) ? `Option<${item}>` : item}>`;
+  }
+  return "Value"; // map keyed by ids
+}
+
+function build(name, object) {
+  const used = new Set(["extra"]);
+  const fields = [];
+  for (const [key, shape] of Object.entries(object)) {
+    let ident = snake(key);
+    while (used.has(ident)) ident += "_";
+    used.add(ident);
+    fields.push({ key, ident: KEYWORDS.has(ident) ? `r#${ident}` : ident, ty: typeOf(shape, name + pascal(key)), shape });
+  }
+  structs.push({ name, fields });
+}
+
+const fixtures = {};
+let n = 0;
+function sample(shape) {
+  if (typeof shape === "string") {
+    if (shape === "number") return n++ % 2 === 0 ? 1 + (n % 7) : 1.5 + (n % 7);
+    if (shape === "string") return "s";
+    if (shape === "bool") return true;
+    if (shape === "emptylist") return [];
+    return "x"; // mixed
+  }
+  if (shape.object) {
+    const out = {};
+    for (const [k, v] of Object.entries(shape.object)) if (v !== "null") out[k] = sample(v);
+    return out;
+  }
+  if (shape.list) return [sample(shape.list)];
+  return { "1111": 1 };
+}
+
+for (const [name, file] of Object.entries(ROOTS)) {
+  const shape = JSON.parse(readFileSync(join(shapes, `${file}.json`), "utf8"));
+  const item = shape.list ?? shape;
+  if (!item.object) throw new Error(`${file}: root is not an object`);
+  build(name, item.object);
+  fixtures[name] = { list: !!shape.list, body: shape.list ? [sample(item)] : sample(item) };
+}
+
+let out = `// @generated by tools/gen_shapes.mjs from the shapes in tools/shapes (read-only probes of a real
+// account: key names and kinds, no values). Do not edit by hand: change the generator or
+// refresh the shapes and run \`node tools/gen_shapes.mjs\`.
+//
+// Every field is optional. \`number\` is \`serde_json::Number\`; a field that is always null, of
+// mixed kinds or keyed by ids is a \`Value\`. A \`null\` from the server reads as absent and is
+// not written back. Unknown keys are kept in \`extra\`.
+#![allow(missing_docs)]
+
+use super::UnknownFields;
+use serde::{Deserialize, Serialize};
+use serde_json::{Map, Number, Value};
+
+`;
+for (const s of structs.sort((a, b) => a.name.localeCompare(b.name))) {
+  out += `#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]\npub struct ${s.name} {\n`;
+  for (const f of s.fields) {
+    out += `    #[serde(rename = ${JSON.stringify(f.key)}, default, skip_serializing_if = "Option::is_none")]\n    pub ${f.ident}: Option<${f.ty}>,\n`;
+  }
+  out += `    /// Keys the shape does not know.\n    #[serde(flatten)]\n    pub extra: Map<String, Value>,\n}\n\n`;
+  out += `impl UnknownFields for ${s.name} {\n    fn unknown_fields(&self) -> usize {\n        self.extra.len()${s.fields.map((f) => `\n            + self.${f.ident}.unknown_fields()`).join("")}\n    }\n}\n\n`;
+}
+writeFileSync(join(root, "src/types/metrics.rs"), out);
+writeFileSync(join(root, "tests/golden/metrics_fixtures.json"), JSON.stringify(fixtures, null, 2) + "\n");
+console.log(`${structs.length} structs, ${Object.keys(fixtures).length} roots`);

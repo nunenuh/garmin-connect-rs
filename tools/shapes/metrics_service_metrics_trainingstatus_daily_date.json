@@ -1,0 +1,53 @@
+{
+  "object": {
+    "userId": "number",
+    "latestTrainingStatusData": {
+      "object": {
+        "3479855686": {
+          "object": {
+            "calendarDate": "string",
+            "sinceDate": "string",
+            "weeklyTrainingLoad": "null",
+            "trainingStatus": "number",
+            "timestamp": "number",
+            "deviceId": "number",
+            "loadTunnelMin": "null",
+            "loadTunnelMax": "null",
+            "loadLevelTrend": "null",
+            "sport": "string",
+            "subSport": "string",
+            "fitnessTrendSport": "string",
+            "fitnessTrend": "number",
+            "trainingStatusFeedbackPhrase": "string",
+            "trainingPaused": "bool",
+            "acuteTrainingLoadDTO": {
+              "object": {
+                "acwrPercent": "number",
+                "acwrStatus": "string",
+                "acwrStatusFeedback": "string",
+                "dailyTrainingLoadAcute": "number",
+                "maxTrainingLoadChronic": "number",
+                "minTrainingLoadChronic": "number",
+                "dailyTrainingLoadChronic": "number",
+                "dailyAcuteChronicWorkloadRatio": "number"
+              }
+            },
+            "primaryTrainingDevice": "bool"
+          }
+        }
+      }
+    },
+    "recordedDevices": {
+      "list": {
+        "object": {
+          "deviceId": "number",
+          "imageURL": "string",
+          "deviceName": "string",
+          "category": "number"
+        }
+      }
+    },
+    "showSelector": "bool",
+    "lastPrimarySyncDate": "string"
+  }
+}

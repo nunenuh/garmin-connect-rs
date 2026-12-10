@@ -1,0 +1,38 @@
+{
+  "object": {
+    "userId": "number",
+    "generic": {
+      "object": {
+        "calendarDate": "string",
+        "vo2MaxPreciseValue": "number",
+        "vo2MaxValue": "number",
+        "fitnessAge": "null",
+        "fitnessAgeDescription": "null",
+        "maxMetCategory": "number",
+        "sport": "string",
+        "subSport": "string"
+      }
+    },
+    "cycling": "null",
+    "heatAltitudeAcclimation": {
+      "object": {
+        "calendarDate": "string",
+        "altitudeAcclimationDate": "string",
+        "previousAltitudeAcclimationDate": "string",
+        "heatAcclimationDate": "string",
+        "previousHeatAcclimationDate": "string",
+        "altitudeAcclimation": "number",
+        "previousAltitudeAcclimation": "number",
+        "heatAcclimationPercentage": "number",
+        "previousHeatAcclimationPercentage": "number",
+        "heatTrend": "string",
+        "altitudeTrend": "null",
+        "currentAltitude": "number",
+        "previousAltitude": "number",
+        "acclimationPercentage": "number",
+        "previousAcclimationPercentage": "number",
+        "altitudeAcclimationLocalTimestamp": "string"
+      }
+    }
+  }
+}

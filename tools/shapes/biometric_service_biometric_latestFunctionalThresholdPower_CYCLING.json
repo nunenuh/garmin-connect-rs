@@ -1,0 +1,12 @@
+{
+  "object": {
+    "userProfilePK": "number",
+    "version": "null",
+    "calendarDate": "null",
+    "isStale": "null",
+    "sequence": "null",
+    "sport": "null",
+    "functionalThresholdPower": "null",
+    "biometricSourceType": "null"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "object": {
+    "userId": "number",
+    "fromCalendarDate": "null",
+    "toCalendarDate": "null",
+    "calendarDate": "string",
+    "time5K": "number",
+    "time10K": "number",
+    "timeHalfMarathon": "number",
+    "timeMarathon": "number"
+  }
+}

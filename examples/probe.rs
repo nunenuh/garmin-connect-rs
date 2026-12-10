@@ -7,7 +7,13 @@
 //! GARMIN_EMAIL=me@example.com GARMIN_PASSWORD='…' GARMIN_TOKEN_DIR=./tokens \
 //!     cargo run --example probe            # every group
 //! cargo run --example probe -- health      # only paths whose group name contains "health"
+//! PROBE_SHAPES_DIR=tools/shapes cargo run --example probe   # also write each answer's shape
 //! ```
+//!
+//! A shape file holds key names and JSON kinds only (`number`, `string`, `bool`, `null`, nested
+//! objects, lists, and `map` for objects keyed by ids), merged over every item of a list. It
+//! never holds a value, so it is safe to commit; `tools/gen_shapes.mjs` turns shapes into the
+//! typed structs.
 //!
 //! Paths use `{date}`, `{start}`, `{end}`, `{displayName}`, `{profileId}` and `{activityId}`
 //! (the latest activity); a path whose placeholder cannot be filled is skipped. Several
@@ -174,6 +180,76 @@ const CANDIDATES: &[(&str, &str)] = &[
     ("account", "/calendar-service/year/2026"),
 ];
 
+/// The shape of a value: kinds and key names, never values.
+fn infer(v: &Value) -> Value {
+    use serde_json::json;
+    match v {
+        Value::Null => json!("null"),
+        Value::Bool(_) => json!("bool"),
+        Value::Number(_) => json!("number"),
+        Value::String(_) => json!("string"),
+        Value::Array(a) => match a.iter().map(infer).reduce(|x, y| merge(&x, &y)) {
+            Some(item) => json!({"list": item}),
+            None => json!("emptylist"),
+        },
+        Value::Object(m) => {
+            let id_keys = m.len() > 1
+                && m.keys()
+                    .all(|k| k.len() >= 4 && k.chars().all(|c| c.is_ascii_digit()));
+            if id_keys {
+                let item = m.values().map(infer).reduce(|x, y| merge(&x, &y));
+                return json!({"map": item.unwrap_or(json!("mixed"))});
+            }
+            let fields: serde_json::Map<String, Value> =
+                m.iter().map(|(k, v)| (k.clone(), infer(v))).collect();
+            json!({"object": fields})
+        }
+    }
+}
+
+/// Merge two shapes of the same position (items of a list): `null` gives way to anything,
+/// two different kinds become `mixed`, objects take the union of their keys.
+fn merge(a: &Value, b: &Value) -> Value {
+    use serde_json::json;
+    match (a, b) {
+        _ if a == b => a.clone(),
+        (Value::String(x), other) | (other, Value::String(x)) if x == "null" => other.clone(),
+        (Value::String(x), other) | (other, Value::String(x))
+            if x == "emptylist" && other.get("list").is_some() =>
+        {
+            other.clone()
+        }
+        (Value::Object(x), Value::Object(y)) => {
+            if let (Some(p), Some(q)) = (x.get("object"), y.get("object")) {
+                let (p, q) = (p.as_object().unwrap(), q.as_object().unwrap());
+                let mut out = p.clone();
+                for (k, v) in q {
+                    let merged = out.get(k).map_or_else(|| v.clone(), |old| merge(old, v));
+                    out.insert(k.clone(), merged);
+                }
+                json!({"object": out})
+            } else if let (Some(p), Some(q)) = (x.get("list"), y.get("list")) {
+                json!({"list": merge(p, q)})
+            } else if let (Some(p), Some(q)) = (x.get("map"), y.get("map")) {
+                json!({"map": merge(p, q)})
+            } else {
+                json!("mixed")
+            }
+        }
+        _ => json!("mixed"),
+    }
+}
+
+fn slug(template: &str) -> String {
+    let path = template.split('?').next().unwrap_or(template);
+    path.trim_matches('/')
+        .replace("{date}", "date")
+        .replace("{displayName}", "name")
+        .replace("{activityId}", "activity")
+        .replace("{start}", "start")
+        .replace(|c: char| !c.is_ascii_alphanumeric(), "_")
+}
+
 fn shape(v: &Value) -> String {
     let keys = |m: &serde_json::Map<String, Value>| {
         let mut k: Vec<&str> = m.keys().map(String::as_str).collect();
@@ -251,7 +327,14 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
             continue;
         }
         match gc.get(&format!("{base}{path}")).await {
-            Ok(v) => println!("{group:9} 200   {template}  ->  {}", shape(&v)),
+            Ok(v) => {
+                println!("{group:9} 200   {template}  ->  {}", shape(&v));
+                if let Some(dir) = env("PROBE_SHAPES_DIR") {
+                    std::fs::create_dir_all(&dir)?;
+                    let file = format!("{dir}/{}.json", slug(template));
+                    std::fs::write(file, serde_json::to_string_pretty(&infer(&v))? + "\n")?;
+                }
+            }
             Err(e) => {
                 let text = e.to_string();
                 let status = text.split(['(', ')']).nth(1).unwrap_or("err");

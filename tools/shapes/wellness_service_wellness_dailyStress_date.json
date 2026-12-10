@@ -1,0 +1,40 @@
+{
+  "object": {
+    "userProfilePK": "number",
+    "calendarDate": "string",
+    "startTimestampGMT": "string",
+    "endTimestampGMT": "string",
+    "startTimestampLocal": "string",
+    "endTimestampLocal": "string",
+    "maxStressLevel": "number",
+    "avgStressLevel": "number",
+    "stressChartValueOffset": "number",
+    "stressChartYAxisOrigin": "number",
+    "stressValueDescriptorsDTOList": {
+      "list": {
+        "object": {
+          "index": "number",
+          "key": "string"
+        }
+      }
+    },
+    "stressValuesArray": {
+      "list": {
+        "list": "number"
+      }
+    },
+    "bodyBatteryValueDescriptorsDTOList": {
+      "list": {
+        "object": {
+          "bodyBatteryValueDescriptorIndex": "number",
+          "bodyBatteryValueDescriptorKey": "string"
+        }
+      }
+    },
+    "bodyBatteryValuesArray": {
+      "list": {
+        "list": "mixed"
+      }
+    }
+  }
+}

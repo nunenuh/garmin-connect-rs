@@ -6,8 +6,11 @@
 use crate::client::GarminConnect;
 use crate::error::{Error, Result};
 use crate::types::{
-    GolfScorecard, GolfSummary, HeartRate, IActivity, ISocialProfile, IUserSettings, IWorkout,
-    IWorkoutDetail, SleepData, UpdateWeight, WaterIntake, WeightData,
+    BodyBatteryDay, BodyBatteryEvent, CyclingFtp, DailyTrainingStatus, EnduranceScore, FitnessAge,
+    GolfScorecard, GolfSummary, HealthStatus, HeartRate, HeartRateZones, HillScore, HrvData,
+    IActivity, ISocialProfile, IUserSettings, IWorkout, IWorkoutDetail, LactateThreshold,
+    MaxMetricsLatest, PowerZone, RacePredictions, RespirationData, SleepData, Spo2Data, StressData,
+    TrainingLoadBalance, TrainingReadiness, TrainingStatus, UpdateWeight, WaterIntake, WeightData,
 };
 use crate::workout::Workout;
 use chrono::{DateTime, Utc};
@@ -130,5 +133,144 @@ impl GarminConnect {
     /// `getHeartRate(..)` as a [`HeartRate`].
     pub async fn get_heart_rate_typed(&self, date: Option<DateTime<Utc>>) -> Result<HeartRate> {
         typed(self.get_heart_rate(date).await?)
+    }
+
+    // The metrics reads (extensions): each is the `Value` method read as a struct whose shape
+    // was recorded from a real account (`tools/gen_shapes.mjs`).
+
+    /// `get_hrv_data(..)` as [`HrvData`]: HRV for a day.
+    pub async fn get_hrv_data_typed(&self, date: Option<DateTime<Utc>>) -> Result<HrvData> {
+        typed(self.get_hrv_data(date).await?)
+    }
+
+    /// `get_stress_data(..)` as [`StressData`]: stress for a day.
+    pub async fn get_stress_data_typed(&self, date: Option<DateTime<Utc>>) -> Result<StressData> {
+        typed(self.get_stress_data(date).await?)
+    }
+
+    /// `get_body_battery(..)` as a list of [`BodyBatteryDay`]: Body Battery reports over a span.
+    pub async fn get_body_battery_typed(
+        &self,
+        start: Option<DateTime<Utc>>,
+        end: Option<DateTime<Utc>>,
+    ) -> Result<Vec<BodyBatteryDay>> {
+        typed(self.get_body_battery(start, end).await?)
+    }
+
+    /// `get_body_battery_events(..)` as a list of [`BodyBatteryEvent`]: what moved the Body Battery.
+    pub async fn get_body_battery_events_typed(
+        &self,
+        date: Option<DateTime<Utc>>,
+    ) -> Result<Vec<BodyBatteryEvent>> {
+        typed(self.get_body_battery_events(date).await?)
+    }
+
+    /// `get_respiration_data(..)` as [`RespirationData`]: respiration for a day.
+    pub async fn get_respiration_data_typed(
+        &self,
+        date: Option<DateTime<Utc>>,
+    ) -> Result<RespirationData> {
+        typed(self.get_respiration_data(date).await?)
+    }
+
+    /// `get_spo2_data(..)` as [`Spo2Data`]: pulse oximetry for a day.
+    pub async fn get_spo2_data_typed(&self, date: Option<DateTime<Utc>>) -> Result<Spo2Data> {
+        typed(self.get_spo2_data(date).await?)
+    }
+
+    /// `get_health_status(..)` as [`HealthStatus`]: the health status summary.
+    pub async fn get_health_status_typed(
+        &self,
+        date: Option<DateTime<Utc>>,
+    ) -> Result<HealthStatus> {
+        typed(self.get_health_status(date).await?)
+    }
+
+    /// `get_training_readiness(..)` as a list of [`TrainingReadiness`]: training readiness.
+    pub async fn get_training_readiness_typed(
+        &self,
+        date: Option<DateTime<Utc>>,
+    ) -> Result<Vec<TrainingReadiness>> {
+        typed(self.get_training_readiness(date).await?)
+    }
+
+    /// `get_training_status(..)` as [`TrainingStatus`]: the aggregated training status.
+    pub async fn get_training_status_typed(
+        &self,
+        date: Option<DateTime<Utc>>,
+    ) -> Result<TrainingStatus> {
+        typed(self.get_training_status(date).await?)
+    }
+
+    /// `get_daily_training_status(..)` as [`DailyTrainingStatus`]: the daily training status.
+    pub async fn get_daily_training_status_typed(
+        &self,
+        date: Option<DateTime<Utc>>,
+    ) -> Result<DailyTrainingStatus> {
+        typed(self.get_daily_training_status(date).await?)
+    }
+
+    /// `get_training_load_balance(..)` as [`TrainingLoadBalance`]: the training load balance.
+    pub async fn get_training_load_balance_typed(
+        &self,
+        date: Option<DateTime<Utc>>,
+    ) -> Result<TrainingLoadBalance> {
+        typed(self.get_training_load_balance(date).await?)
+    }
+
+    /// `get_max_metrics_latest(..)` as [`MaxMetricsLatest`]: the latest VO2 max and related metrics.
+    pub async fn get_max_metrics_latest_typed(
+        &self,
+        date: Option<DateTime<Utc>>,
+    ) -> Result<MaxMetricsLatest> {
+        typed(self.get_max_metrics_latest(date).await?)
+    }
+
+    /// `get_race_predictions(..)` as [`RacePredictions`]: the race predictions.
+    pub async fn get_race_predictions_typed(&self) -> Result<RacePredictions> {
+        typed(self.get_race_predictions().await?)
+    }
+
+    /// `get_endurance_score(..)` as [`EnduranceScore`]: the Endurance Score over a span.
+    pub async fn get_endurance_score_typed(
+        &self,
+        start: DateTime<Utc>,
+        end: Option<DateTime<Utc>>,
+    ) -> Result<EnduranceScore> {
+        typed(self.get_endurance_score(start, end).await?)
+    }
+
+    /// `get_hill_score(..)` as [`HillScore`]: the Hill Score over a span.
+    pub async fn get_hill_score_typed(
+        &self,
+        start: DateTime<Utc>,
+        end: Option<DateTime<Utc>>,
+    ) -> Result<HillScore> {
+        typed(self.get_hill_score(start, end).await?)
+    }
+
+    /// `get_fitness_age(..)` as [`FitnessAge`]: the fitness age.
+    pub async fn get_fitness_age_typed(&self, date: Option<DateTime<Utc>>) -> Result<FitnessAge> {
+        typed(self.get_fitness_age(date).await?)
+    }
+
+    /// `get_heart_rate_zones(..)` as a list of [`HeartRateZones`]: the heart rate zones.
+    pub async fn get_heart_rate_zones_typed(&self) -> Result<Vec<HeartRateZones>> {
+        typed(self.get_heart_rate_zones().await?)
+    }
+
+    /// `get_power_zones(..)` as a list of [`PowerZone`]: the power zones.
+    pub async fn get_power_zones_typed(&self) -> Result<Vec<PowerZone>> {
+        typed(self.get_power_zones().await?)
+    }
+
+    /// `get_cycling_ftp(..)` as [`CyclingFtp`]: the cycling functional threshold power.
+    pub async fn get_cycling_ftp_typed(&self) -> Result<CyclingFtp> {
+        typed(self.get_cycling_ftp().await?)
+    }
+
+    /// `get_lactate_threshold(..)` as a list of [`LactateThreshold`]: the lactate threshold.
+    pub async fn get_lactate_threshold_typed(&self) -> Result<Vec<LactateThreshold>> {
+        typed(self.get_lactate_threshold().await?)
     }
 }

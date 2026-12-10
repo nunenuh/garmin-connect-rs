@@ -1,0 +1,47 @@
+{
+  "object": {
+    "chronologicalAge": "number",
+    "fitnessAge": "number",
+    "achievableFitnessAge": "number",
+    "previousFitnessAge": "number",
+    "components": {
+      "object": {
+        "vigorousDaysAvg": {
+          "object": {
+            "value": "number",
+            "targetValue": "number",
+            "potentialAge": "number",
+            "priority": "number",
+            "stale": "bool",
+            "numOfWeeksForIm": "number"
+          }
+        },
+        "rhr": {
+          "object": {
+            "value": "number",
+            "stale": "bool"
+          }
+        },
+        "vigorousMinutesAvg": {
+          "object": {
+            "value": "number",
+            "stale": "bool",
+            "numOfWeeksForIm": "number"
+          }
+        },
+        "bmi": {
+          "object": {
+            "value": "number",
+            "targetValue": "number",
+            "improvementValue": "number",
+            "potentialAge": "number",
+            "priority": "number",
+            "stale": "bool",
+            "lastMeasurementDate": "string"
+          }
+        }
+      }
+    },
+    "lastUpdated": "string"
+  }
+}

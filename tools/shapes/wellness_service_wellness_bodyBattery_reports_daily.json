@@ -1,0 +1,47 @@
+{
+  "list": {
+    "object": {
+      "date": "string",
+      "charged": "number",
+      "drained": "number",
+      "startTimestampGMT": "string",
+      "endTimestampGMT": "string",
+      "startTimestampLocal": "string",
+      "endTimestampLocal": "string",
+      "bodyBatteryValuesArray": {
+        "list": {
+          "list": "number"
+        }
+      },
+      "bodyBatteryValueDescriptorDTOList": {
+        "list": {
+          "object": {
+            "bodyBatteryValueDescriptorIndex": "number",
+            "bodyBatteryValueDescriptorKey": "string"
+          }
+        }
+      },
+      "bodyBatteryDynamicFeedbackEvent": {
+        "object": {
+          "eventTimestampGmt": "string",
+          "bodyBatteryLevel": "string",
+          "feedbackShortType": "null",
+          "feedbackLongType": "string"
+        }
+      },
+      "bodyBatteryActivityEvent": {
+        "list": {
+          "object": {
+            "eventType": "string",
+            "eventStartTimeGmt": "string",
+            "timezoneOffset": "number",
+            "durationInMilliseconds": "number",
+            "bodyBatteryImpact": "number",
+            "feedbackType": "string",
+            "shortFeedback": "string"
+          }
+        }
+      }
+    }
+  }
+}

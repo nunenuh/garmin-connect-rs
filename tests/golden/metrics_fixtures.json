@@ -1,0 +1,641 @@
+{
+  "HrvData": {
+    "list": false,
+    "body": {
+      "userProfilePk": 2,
+      "hrvSummary": {
+        "calendarDate": "s",
+        "weeklyAvg": 3.5,
+        "lastNightAvg": 4,
+        "lastNight5MinHigh": 5.5,
+        "baseline": {
+          "lowUpper": 6,
+          "balancedLow": 7.5,
+          "balancedUpper": 1,
+          "markerValue": 2.5
+        },
+        "status": "s",
+        "feedbackPhrase": "s",
+        "createTimeStamp": "s"
+      },
+      "hrvReadings": [
+        {
+          "hrvValue": 3,
+          "readingTimeGMT": "s",
+          "readingTimeLocal": "s"
+        }
+      ],
+      "startTimestampGMT": "s",
+      "endTimestampGMT": "s",
+      "startTimestampLocal": "s",
+      "endTimestampLocal": "s",
+      "sleepStartTimestampGMT": "s",
+      "sleepEndTimestampGMT": "s",
+      "sleepStartTimestampLocal": "s",
+      "sleepEndTimestampLocal": "s"
+    }
+  },
+  "StressData": {
+    "list": false,
+    "body": {
+      "userProfilePK": 4.5,
+      "calendarDate": "s",
+      "startTimestampGMT": "s",
+      "endTimestampGMT": "s",
+      "startTimestampLocal": "s",
+      "endTimestampLocal": "s",
+      "maxStressLevel": 5,
+      "avgStressLevel": 6.5,
+      "stressChartValueOffset": 7,
+      "stressChartYAxisOrigin": 1.5,
+      "stressValueDescriptorsDTOList": [
+        {
+          "index": 2,
+          "key": "s"
+        }
+      ],
+      "stressValuesArray": [
+        [
+          3.5
+        ]
+      ],
+      "bodyBatteryValueDescriptorsDTOList": [
+        {
+          "bodyBatteryValueDescriptorIndex": 4,
+          "bodyBatteryValueDescriptorKey": "s"
+        }
+      ],
+      "bodyBatteryValuesArray": [
+        [
+          "x"
+        ]
+      ]
+    }
+  },
+  "BodyBatteryDay": {
+    "list": true,
+    "body": [
+      {
+        "date": "s",
+        "charged": 5.5,
+        "drained": 6,
+        "startTimestampGMT": "s",
+        "endTimestampGMT": "s",
+        "startTimestampLocal": "s",
+        "endTimestampLocal": "s",
+        "bodyBatteryValuesArray": [
+          [
+            7.5
+          ]
+        ],
+        "bodyBatteryValueDescriptorDTOList": [
+          {
+            "bodyBatteryValueDescriptorIndex": 1,
+            "bodyBatteryValueDescriptorKey": "s"
+          }
+        ],
+        "bodyBatteryDynamicFeedbackEvent": {
+          "eventTimestampGmt": "s",
+          "bodyBatteryLevel": "s",
+          "feedbackLongType": "s"
+        },
+        "bodyBatteryActivityEvent": [
+          {
+            "eventType": "s",
+            "eventStartTimeGmt": "s",
+            "timezoneOffset": 2.5,
+            "durationInMilliseconds": 3,
+            "bodyBatteryImpact": 4.5,
+            "feedbackType": "s",
+            "shortFeedback": "s"
+          }
+        ]
+      }
+    ]
+  },
+  "BodyBatteryEvent": {
+    "list": true,
+    "body": [
+      {
+        "event": {
+          "eventType": "s",
+          "eventStartTimeGmt": "s",
+          "timezoneOffset": 5,
+          "durationInMilliseconds": 6.5,
+          "bodyBatteryImpact": 7,
+          "feedbackType": "s",
+          "shortFeedback": "s"
+        },
+        "activityName": "s",
+        "activityType": "s",
+        "activityId": 1.5,
+        "averageStress": 2,
+        "stressValueDescriptorsDTOList": [
+          {
+            "index": 3.5,
+            "key": "s"
+          }
+        ],
+        "stressValuesArray": [
+          [
+            4
+          ]
+        ],
+        "bodyBatteryValueDescriptorsDTOList": [
+          {
+            "bodyBatteryValueDescriptorIndex": 5.5,
+            "bodyBatteryValueDescriptorKey": "s"
+          }
+        ],
+        "bodyBatteryValuesArray": [
+          [
+            "x"
+          ]
+        ]
+      }
+    ]
+  },
+  "RespirationData": {
+    "list": false,
+    "body": {
+      "userProfilePK": 6,
+      "calendarDate": "s",
+      "startTimestampGMT": "s",
+      "endTimestampGMT": "s",
+      "startTimestampLocal": "s",
+      "endTimestampLocal": "s",
+      "sleepStartTimestampGMT": "s",
+      "sleepEndTimestampGMT": "s",
+      "sleepStartTimestampLocal": "s",
+      "sleepEndTimestampLocal": "s",
+      "lowestRespirationValue": 7.5,
+      "highestRespirationValue": 1,
+      "avgWakingRespirationValue": 2.5,
+      "avgSleepRespirationValue": 3,
+      "respirationValueDescriptorsDTOList": [
+        {
+          "index": 4.5,
+          "key": "s"
+        }
+      ],
+      "respirationValuesArray": [
+        [
+          5
+        ]
+      ],
+      "respirationAveragesValueDescriptorDTOList": [
+        {
+          "respirationAveragesValueDescriptorIndex": 6.5,
+          "respirationAveragesValueDescriptionKey": "s"
+        }
+      ],
+      "respirationAveragesValuesArray": [
+        [
+          7
+        ]
+      ],
+      "respirationVersion": 1.5
+    }
+  },
+  "Spo2Data": {
+    "list": false,
+    "body": {
+      "userProfilePK": 2,
+      "calendarDate": "s",
+      "startTimestampGMT": "s",
+      "endTimestampGMT": "s",
+      "startTimestampLocal": "s",
+      "endTimestampLocal": "s",
+      "sleepStartTimestampGMT": "s",
+      "sleepEndTimestampGMT": "s",
+      "sleepStartTimestampLocal": "s",
+      "sleepEndTimestampLocal": "s",
+      "averageSpO2": 3.5,
+      "lowestSpO2": 4,
+      "lastSevenDaysAvgSpO2": 5.5,
+      "latestSpO2": 6,
+      "latestSpO2TimestampGMT": "s",
+      "latestSpO2TimestampLocal": "s",
+      "avgSleepSpO2": 7.5,
+      "spO2ValueDescriptorsDTOList": [
+        {
+          "spo2ValueDescriptorIndex": 1,
+          "spo2ValueDescriptorKey": "s"
+        }
+      ],
+      "spO2HourlyAverages": [
+        [
+          2.5
+        ]
+      ]
+    }
+  },
+  "HealthStatus": {
+    "list": false,
+    "body": {
+      "calendarDate": "s",
+      "createTimestampUTC": "s",
+      "updateTimestampUTC": "s",
+      "outliersCount": 3,
+      "metrics": [
+        {
+          "type": "s",
+          "value": 4.5,
+          "baselineUpperLimit": 5,
+          "baselineLowerLimit": 6.5,
+          "status": "s",
+          "percentage": 7,
+          "feedbackKey": "s"
+        }
+      ]
+    }
+  },
+  "TrainingReadiness": {
+    "list": true,
+    "body": [
+      {
+        "userProfilePK": 1.5,
+        "calendarDate": "s",
+        "timestamp": "s",
+        "timestampLocal": "s",
+        "deviceId": 2,
+        "level": "s",
+        "feedbackLong": "s",
+        "feedbackShort": "s",
+        "score": 3.5,
+        "sleepScore": 4,
+        "sleepScoreFactorPercent": 5.5,
+        "sleepScoreFactorFeedback": "s",
+        "recoveryTime": 6,
+        "recoveryTimeFactorPercent": 7.5,
+        "recoveryTimeFactorFeedback": "s",
+        "acwrFactorPercent": 1,
+        "acwrFactorFeedback": "s",
+        "acuteLoad": 2.5,
+        "stressHistoryFactorPercent": 3,
+        "stressHistoryFactorFeedback": "s",
+        "hrvFactorPercent": 4.5,
+        "hrvFactorFeedback": "s",
+        "hrvWeeklyAverage": 5,
+        "sleepHistoryFactorPercent": 6.5,
+        "sleepHistoryFactorFeedback": "s",
+        "validSleep": true,
+        "inputContext": "s",
+        "primaryActivityTracker": true,
+        "recoveryTimeChangePhrase": "s"
+      }
+    ]
+  },
+  "TrainingStatus": {
+    "list": false,
+    "body": {
+      "userId": 7,
+      "mostRecentVO2Max": {
+        "userId": 1.5,
+        "generic": {
+          "calendarDate": "s",
+          "vo2MaxPreciseValue": 2,
+          "vo2MaxValue": 3.5,
+          "maxMetCategory": 4,
+          "sport": "s",
+          "subSport": "s"
+        },
+        "heatAltitudeAcclimation": {
+          "calendarDate": "s",
+          "altitudeAcclimationDate": "s",
+          "previousAltitudeAcclimationDate": "s",
+          "heatAcclimationDate": "s",
+          "previousHeatAcclimationDate": "s",
+          "altitudeAcclimation": 5.5,
+          "previousAltitudeAcclimation": 6,
+          "heatAcclimationPercentage": 7.5,
+          "previousHeatAcclimationPercentage": 1,
+          "heatTrend": "s",
+          "currentAltitude": 2.5,
+          "previousAltitude": 3,
+          "acclimationPercentage": 4.5,
+          "previousAcclimationPercentage": 5,
+          "altitudeAcclimationLocalTimestamp": "s"
+        }
+      },
+      "mostRecentTrainingLoadBalance": {
+        "userId": 6.5,
+        "metricsTrainingLoadBalanceDTOMap": {
+          "3479855686": {
+            "calendarDate": "s",
+            "deviceId": 7,
+            "monthlyLoadAerobicLow": 1.5,
+            "monthlyLoadAerobicHigh": 2,
+            "monthlyLoadAnaerobic": 3.5,
+            "monthlyLoadAerobicLowTargetMin": 4,
+            "monthlyLoadAerobicLowTargetMax": 5.5,
+            "monthlyLoadAerobicHighTargetMin": 6,
+            "monthlyLoadAerobicHighTargetMax": 7.5,
+            "monthlyLoadAnaerobicTargetMin": 1,
+            "monthlyLoadAnaerobicTargetMax": 2.5,
+            "trainingBalanceFeedbackPhrase": "s",
+            "primaryTrainingDevice": true
+          }
+        },
+        "recordedDevices": [
+          {
+            "deviceId": 3,
+            "imageURL": "s",
+            "deviceName": "s",
+            "category": 4.5
+          }
+        ]
+      },
+      "mostRecentTrainingStatus": {
+        "userId": 5,
+        "latestTrainingStatusData": {
+          "3479855686": {
+            "calendarDate": "s",
+            "sinceDate": "s",
+            "trainingStatus": 6.5,
+            "timestamp": 7,
+            "deviceId": 1.5,
+            "sport": "s",
+            "subSport": "s",
+            "fitnessTrendSport": "s",
+            "fitnessTrend": 2,
+            "trainingStatusFeedbackPhrase": "s",
+            "trainingPaused": true,
+            "acuteTrainingLoadDTO": {
+              "acwrPercent": 3.5,
+              "acwrStatus": "s",
+              "acwrStatusFeedback": "s",
+              "dailyTrainingLoadAcute": 4,
+              "maxTrainingLoadChronic": 5.5,
+              "minTrainingLoadChronic": 6,
+              "dailyTrainingLoadChronic": 7.5,
+              "dailyAcuteChronicWorkloadRatio": 1
+            },
+            "primaryTrainingDevice": true
+          }
+        },
+        "recordedDevices": [
+          {
+            "deviceId": 2.5,
+            "imageURL": "s",
+            "deviceName": "s",
+            "category": 3
+          }
+        ],
+        "showSelector": true,
+        "lastPrimarySyncDate": "s"
+      }
+    }
+  },
+  "DailyTrainingStatus": {
+    "list": false,
+    "body": {
+      "userId": 4.5,
+      "latestTrainingStatusData": {
+        "3479855686": {
+          "calendarDate": "s",
+          "sinceDate": "s",
+          "trainingStatus": 5,
+          "timestamp": 6.5,
+          "deviceId": 7,
+          "sport": "s",
+          "subSport": "s",
+          "fitnessTrendSport": "s",
+          "fitnessTrend": 1.5,
+          "trainingStatusFeedbackPhrase": "s",
+          "trainingPaused": true,
+          "acuteTrainingLoadDTO": {
+            "acwrPercent": 2,
+            "acwrStatus": "s",
+            "acwrStatusFeedback": "s",
+            "dailyTrainingLoadAcute": 3.5,
+            "maxTrainingLoadChronic": 4,
+            "minTrainingLoadChronic": 5.5,
+            "dailyTrainingLoadChronic": 6,
+            "dailyAcuteChronicWorkloadRatio": 7.5
+          },
+          "primaryTrainingDevice": true
+        }
+      },
+      "recordedDevices": [
+        {
+          "deviceId": 1,
+          "imageURL": "s",
+          "deviceName": "s",
+          "category": 2.5
+        }
+      ],
+      "showSelector": true,
+      "lastPrimarySyncDate": "s"
+    }
+  },
+  "TrainingLoadBalance": {
+    "list": false,
+    "body": {
+      "userId": 3,
+      "metricsTrainingLoadBalanceDTOMap": {
+        "3479855686": {
+          "calendarDate": "s",
+          "deviceId": 4.5,
+          "monthlyLoadAerobicLow": 5,
+          "monthlyLoadAerobicHigh": 6.5,
+          "monthlyLoadAnaerobic": 7,
+          "monthlyLoadAerobicLowTargetMin": 1.5,
+          "monthlyLoadAerobicLowTargetMax": 2,
+          "monthlyLoadAerobicHighTargetMin": 3.5,
+          "monthlyLoadAerobicHighTargetMax": 4,
+          "monthlyLoadAnaerobicTargetMin": 5.5,
+          "monthlyLoadAnaerobicTargetMax": 6,
+          "trainingBalanceFeedbackPhrase": "s",
+          "primaryTrainingDevice": true
+        }
+      },
+      "recordedDevices": [
+        {
+          "deviceId": 7.5,
+          "imageURL": "s",
+          "deviceName": "s",
+          "category": 1
+        }
+      ]
+    }
+  },
+  "MaxMetricsLatest": {
+    "list": false,
+    "body": {
+      "userId": 2.5,
+      "generic": {
+        "calendarDate": "s",
+        "vo2MaxPreciseValue": 3,
+        "vo2MaxValue": 4.5,
+        "maxMetCategory": 5,
+        "sport": "s",
+        "subSport": "s"
+      },
+      "heatAltitudeAcclimation": {
+        "calendarDate": "s",
+        "altitudeAcclimationDate": "s",
+        "previousAltitudeAcclimationDate": "s",
+        "heatAcclimationDate": "s",
+        "previousHeatAcclimationDate": "s",
+        "altitudeAcclimation": 6.5,
+        "previousAltitudeAcclimation": 7,
+        "heatAcclimationPercentage": 1.5,
+        "previousHeatAcclimationPercentage": 2,
+        "heatTrend": "s",
+        "currentAltitude": 3.5,
+        "previousAltitude": 4,
+        "acclimationPercentage": 5.5,
+        "previousAcclimationPercentage": 6,
+        "altitudeAcclimationLocalTimestamp": "s"
+      }
+    }
+  },
+  "RacePredictions": {
+    "list": false,
+    "body": {
+      "userId": 7.5,
+      "calendarDate": "s",
+      "time5K": 1,
+      "time10K": 2.5,
+      "timeHalfMarathon": 3,
+      "timeMarathon": 4.5
+    }
+  },
+  "EnduranceScore": {
+    "list": false,
+    "body": {
+      "userProfilePK": 5,
+      "deviceId": 6.5,
+      "calendarDate": "s",
+      "overallScore": 7,
+      "classification": 1.5,
+      "feedbackPhrase": 2,
+      "primaryTrainingDevice": true,
+      "gaugeLowerLimit": 3.5,
+      "classificationLowerLimitIntermediate": 4,
+      "classificationLowerLimitTrained": 5.5,
+      "classificationLowerLimitWellTrained": 6,
+      "classificationLowerLimitExpert": 7.5,
+      "classificationLowerLimitSuperior": 1,
+      "classificationLowerLimitElite": 2.5,
+      "gaugeUpperLimit": 3,
+      "contributors": [
+        {
+          "activityTypeId": 4.5,
+          "group": 5,
+          "contribution": 6.5
+        }
+      ]
+    }
+  },
+  "HillScore": {
+    "list": false,
+    "body": {
+      "userProfilePK": 7,
+      "deviceId": 1.5,
+      "calendarDate": "s",
+      "strengthScore": 2,
+      "enduranceScore": 3.5,
+      "hillScoreClassificationId": 4,
+      "overallScore": 5.5,
+      "hillScoreFeedbackPhraseId": 6,
+      "vo2Max": 7.5,
+      "vo2MaxPreciseValue": 1,
+      "primaryTrainingDevice": true
+    }
+  },
+  "FitnessAge": {
+    "list": false,
+    "body": {
+      "chronologicalAge": 2.5,
+      "fitnessAge": 3,
+      "achievableFitnessAge": 4.5,
+      "previousFitnessAge": 5,
+      "components": {
+        "vigorousDaysAvg": {
+          "value": 6.5,
+          "targetValue": 7,
+          "potentialAge": 1.5,
+          "priority": 2,
+          "stale": true,
+          "numOfWeeksForIm": 3.5
+        },
+        "rhr": {
+          "value": 4,
+          "stale": true
+        },
+        "vigorousMinutesAvg": {
+          "value": 5.5,
+          "stale": true,
+          "numOfWeeksForIm": 6
+        },
+        "bmi": {
+          "value": 7.5,
+          "targetValue": 1,
+          "improvementValue": 2.5,
+          "potentialAge": 3,
+          "priority": 4.5,
+          "stale": true,
+          "lastMeasurementDate": "s"
+        }
+      },
+      "lastUpdated": "s"
+    }
+  },
+  "HeartRateZones": {
+    "list": true,
+    "body": [
+      {
+        "trainingMethod": "s",
+        "restingHeartRateUsed": 5,
+        "lactateThresholdHeartRateUsed": 6.5,
+        "zone1Floor": 7,
+        "zone2Floor": 1.5,
+        "zone3Floor": 2,
+        "zone4Floor": 3.5,
+        "zone5Floor": 4,
+        "maxHeartRateUsed": 5.5,
+        "restingHrAutoUpdateUsed": true,
+        "sport": "s",
+        "changeState": "s"
+      }
+    ]
+  },
+  "PowerZone": {
+    "list": true,
+    "body": [
+      {
+        "sport": "s",
+        "functionalThresholdPower": 6,
+        "zone1Floor": 7.5,
+        "zone2Floor": 1,
+        "zone3Floor": 2.5,
+        "zone4Floor": 3,
+        "zone5Floor": 4.5,
+        "zone6Floor": 5,
+        "zone7Floor": 6.5
+      }
+    ]
+  },
+  "CyclingFtp": {
+    "list": false,
+    "body": {
+      "userProfilePK": 7
+    }
+  },
+  "LactateThreshold": {
+    "list": true,
+    "body": [
+      {
+        "userProfilePK": 1.5,
+        "version": 2,
+        "calendarDate": "s",
+        "sequence": 3.5,
+        "speed": 4,
+        "hearRate": 5.5,
+        "heartRateCycling": 6
+      }
+    ]
+  }
+}

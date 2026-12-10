@@ -1,0 +1,41 @@
+{
+  "object": {
+    "userProfilePK": "number",
+    "calendarDate": "string",
+    "startTimestampGMT": "string",
+    "endTimestampGMT": "string",
+    "startTimestampLocal": "string",
+    "endTimestampLocal": "string",
+    "sleepStartTimestampGMT": "string",
+    "sleepEndTimestampGMT": "string",
+    "sleepStartTimestampLocal": "string",
+    "sleepEndTimestampLocal": "string",
+    "tomorrowSleepStartTimestampGMT": "null",
+    "tomorrowSleepEndTimestampGMT": "null",
+    "tomorrowSleepStartTimestampLocal": "null",
+    "tomorrowSleepEndTimestampLocal": "null",
+    "averageSpO2": "number",
+    "lowestSpO2": "number",
+    "lastSevenDaysAvgSpO2": "number",
+    "latestSpO2": "number",
+    "latestSpO2TimestampGMT": "string",
+    "latestSpO2TimestampLocal": "string",
+    "avgSleepSpO2": "number",
+    "avgTomorrowSleepSpO2": "null",
+    "spO2ValueDescriptorsDTOList": {
+      "list": {
+        "object": {
+          "spo2ValueDescriptorIndex": "number",
+          "spo2ValueDescriptorKey": "string"
+        }
+      }
+    },
+    "spO2SingleValues": "null",
+    "continuousReadingDTOList": "null",
+    "spO2HourlyAverages": {
+      "list": {
+        "list": "number"
+      }
+    }
+  }
+}

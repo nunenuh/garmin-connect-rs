@@ -1,0 +1,41 @@
+{
+  "object": {
+    "userProfilePk": "number",
+    "hrvSummary": {
+      "object": {
+        "calendarDate": "string",
+        "weeklyAvg": "number",
+        "lastNightAvg": "number",
+        "lastNight5MinHigh": "number",
+        "baseline": {
+          "object": {
+            "lowUpper": "number",
+            "balancedLow": "number",
+            "balancedUpper": "number",
+            "markerValue": "number"
+          }
+        },
+        "status": "string",
+        "feedbackPhrase": "string",
+        "createTimeStamp": "string"
+      }
+    },
+    "hrvReadings": {
+      "list": {
+        "object": {
+          "hrvValue": "number",
+          "readingTimeGMT": "string",
+          "readingTimeLocal": "string"
+        }
+      }
+    },
+    "startTimestampGMT": "string",
+    "endTimestampGMT": "string",
+    "startTimestampLocal": "string",
+    "endTimestampLocal": "string",
+    "sleepStartTimestampGMT": "string",
+    "sleepEndTimestampGMT": "string",
+    "sleepStartTimestampLocal": "string",
+    "sleepEndTimestampLocal": "string"
+  }
+}
