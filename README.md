@@ -133,6 +133,8 @@ extension in this release writes).
 | `get_weekly_stats(stat, end, weeks)` / `get_weekly_intensity_minutes(start, end)` / `get_monthly_steps(end, months)` | weekly series (`WeeklyStat`: steps, stress, floors, calories, hydration), weekly intensity minutes with the goal, and monthly steps; Garmin has no weekly heart rate |
 | `get_sleep_stats(start, end)` / `get_sleep_scores(start, end)` / `get_naps(date)` | sleep per night with averages, the score of each night (taken from the stats: Garmin has no scores path), and the day's naps |
 | `get_weigh_ins(start, end)` / `get_body_composition(start, end)` / `get_latest_weight(date)` / `get_blood_pressure(start, end)` | weigh-ins over a range, the daily summaries with body fat, water, bone and muscle mass, the latest weight, and blood pressure measurements |
+| `get_lifetime_totals(metrics, group_by_type)` / `get_activity_stats(aggregation, start, end, metrics, type, group_by_type)` / `get_activity_stats_metrics()` | totals and averages of your activities: `{count, sum, avg, min, max}` per metric, per day, week, month, year or for all time (`StatsAggregation`), optionally per activity type; and which metrics exist |
+| `get_rhr_daily(start, end)` | the resting heart rate of each day (reads the profile once for its display name) |
 
 ## Typed responses
 

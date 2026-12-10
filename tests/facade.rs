@@ -256,6 +256,17 @@ fn the_client_and_its_futures_can_cross_threads() {
     is_send(&gc.get_body_composition(d, None));
     is_send(&gc.get_latest_weight(None));
     is_send(&gc.get_blood_pressure(d, None));
+    is_send(&gc.get_lifetime_totals(&["distance"], false));
+    is_send(&gc.get_activity_stats(
+        garmin_connect::StatsAggregation::Daily,
+        d,
+        None,
+        &["distance"],
+        None,
+        false,
+    ));
+    is_send(&gc.get_activity_stats_metrics());
+    is_send(&gc.get_rhr_daily(d, None));
     is_send(&gc.search_activities_typed(0, 1, &garmin_connect::ActivityFilters::default()));
     is_send(&gc.get_adjacent_activities_typed(1));
     is_send(&gc.get_activity_details_typed(1, None, None));
