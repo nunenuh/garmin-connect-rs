@@ -172,6 +172,36 @@ impl GarminConnect {
         self.read_activity_part("getActivitySplitSummaries", activity_id, "split_summaries")
             .await
     }
+
+    /// `getActivityHrInZones(activityId)`: seconds spent in each heart rate zone.
+    pub async fn get_activity_hr_in_zones(&self, activity_id: u64) -> Result<Value> {
+        self.read_activity_part("getActivityHrInZones", activity_id, "hrTimeInZones")
+            .await
+    }
+
+    /// `getActivityPowerInZones(activityId)`: seconds spent in each power zone.
+    pub async fn get_activity_power_in_zones(&self, activity_id: u64) -> Result<Value> {
+        self.read_activity_part("getActivityPowerInZones", activity_id, "powerTimeInZones")
+            .await
+    }
+
+    /// `getActivityWeather(activityId)`: the weather at the start of the activity.
+    pub async fn get_activity_weather(&self, activity_id: u64) -> Result<Value> {
+        self.read_activity_part("getActivityWeather", activity_id, "weather")
+            .await
+    }
+
+    /// `getActivityGear(activityId)`: the gear (shoes, a bike) used on the activity.
+    pub async fn get_activity_gear(&self, activity_id: u64) -> Result<Value> {
+        const METHOD: &str = "getActivityGear";
+        let id = checked_id(METHOD, activity_id)?.to_string();
+        self.read(
+            METHOD,
+            "/gear-service/gear/filterGear",
+            &[("activityId", Some(id.as_str()))],
+        )
+        .await
+    }
 }
 
 /// An activity id of `0` is rejected before any request, like `getActivity`.
