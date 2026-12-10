@@ -433,6 +433,13 @@ fn the_client_and_its_futures_can_cross_threads() {
     is_send(&gc.set_blood_pressure(120, 80, None, None, "UTC", ""));
     is_send(&gc.update_blood_pressure(&serde_json::json!({"version": 1}), "n"));
     is_send(&gc.delete_blood_pressure(1, note_day));
+    is_send(&gc.set_sleep_note(note_day, "n"));
+    is_send(&gc.delete_sleep_note(note_day));
+    is_send(&gc.add_nap(note_day, note_day, "UTC"));
+    is_send(&gc.set_nap_window(note_day, note_day, note_day, note_day, "UTC"));
+    is_send(&gc.delete_nap(note_day, note_day));
+    is_send(&gc.set_sleep_window(note_day, note_day, "UTC"));
+    is_send(&gc.create_sleep_window(note_day, note_day, "UTC"));
     is_send(&gc.start_login());
     is_send(&gc.resume_login(&mut challenge, "123456"));
     is_send(&gc.upload_activity(Path::new("u.fit"), Some("fit")));

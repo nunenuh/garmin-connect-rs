@@ -262,3 +262,22 @@ for `create_gear`; other gear and usage types are sent upper-cased as given.
 Timestamps are `YYYY-MM-DDTHH:MM:SS.mmm` wall clocks. Not added: body composition (python-garminconnect
 uploads a FIT file with a weight-scale record; this crate has no FIT writer), a weigh-in with
 explicit timestamps, and deleting every weigh-in of a day.
+
+### Sleep
+
+`GET /sleep-service/sleep/dailySleep?date=<day>` (200, an object with an `id`) and
+`GET /sleep-service/sleep/naps/<day>?includeOverlaps=true` (200, a list) were confirmed against a real account;
+the edits read them first.
+
+| Method | Verb and path | Body |
+|---|---|---|
+| `set_sleep_note` | PUT `/sleep-service/sleep/dailySleep/<day>/note` | `{"userNote"}` |
+| `delete_sleep_note` | DELETE the same path | none |
+| `add_nap` | POST `/sleep-service/sleep/nap` | `calendarDate`, `userProfilePK`, `napTimeSec`, `napStartTimestampGMT`, `napEndTimestampGMT` (`YYYY-MM-DDTHH:MM:SS.0`), `napStartTimeOffset`, `napEndTimeOffset` (minutes from GMT), `napSource` 2 |
+| `set_nap_window` | GET naps, then PUT `/sleep-service/sleep/nap/<day>/<oldStartMs>/<oldEndMs>` | the `add_nap` body, plus the nap's `deviceId` when it has one |
+| `delete_nap` | DELETE `/sleep-service/sleep/nap/<day>/<startMs>` | none |
+| `set_sleep_window` | GET dailySleep, PUT `/sleep-service/sleep/dailySleep/<id>`, GET again | the whole record with `sleepStartTimestampGMT`, `sleepEndTimestampGMT`, `sleepStartTimestampLocal`, `sleepEndTimestampLocal` replaced (local is the zone's wall clock encoded as epoch milliseconds) |
+| `create_sleep_window` | GET dailySleep, POST `/sleep-service/sleep/dailySleep`, GET again | `calendarDate`, the two GMT timestamps, `sleepTimeSeconds`, `napTimeSeconds` 0, `sleepWindowConfirmed` true, `userProfilePK`, `sleepWindowConfirmationType` `manually_confirmed` |
+
+python-garminconnect says a night cannot be deleted (405). It takes the profile's zone from the profile; here the zone
+is an argument.
