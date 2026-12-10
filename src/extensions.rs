@@ -129,4 +129,44 @@ impl GarminConnect {
         )
         .await
     }
+
+    /// `getTrainingReadiness(date)`: the Training Readiness entries of the day.
+    pub async fn get_training_readiness(&self, date: Option<DateTime<Utc>>) -> Result<Value> {
+        self.read_day(
+            "getTrainingReadiness",
+            "/metrics-service/metrics/trainingreadiness",
+            date,
+        )
+        .await
+    }
+
+    /// `getTrainingStatus(date)`: the aggregated Training Status (status, load balance, VO2 max).
+    pub async fn get_training_status(&self, date: Option<DateTime<Utc>>) -> Result<Value> {
+        self.read_day(
+            "getTrainingStatus",
+            "/metrics-service/metrics/trainingstatus/aggregated",
+            date,
+        )
+        .await
+    }
+
+    /// `getDailyTrainingStatus(date)`: the Training Status per device for the day.
+    pub async fn get_daily_training_status(&self, date: Option<DateTime<Utc>>) -> Result<Value> {
+        self.read_day(
+            "getDailyTrainingStatus",
+            "/metrics-service/metrics/trainingstatus/daily",
+            date,
+        )
+        .await
+    }
+
+    /// `getTrainingLoadBalance(date)`: the latest four-week training load balance.
+    pub async fn get_training_load_balance(&self, date: Option<DateTime<Utc>>) -> Result<Value> {
+        self.read_day(
+            "getTrainingLoadBalance",
+            "/metrics-service/metrics/trainingloadbalance/latest",
+            date,
+        )
+        .await
+    }
 }
