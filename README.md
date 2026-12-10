@@ -63,6 +63,7 @@ async fn main() -> garmin_connect::Result<()> {
 | `downloadOriginalActivityData(a, dir, type)` | `download_original_activity_data(id, dir, ExportFileType)` |
 | `getWorkouts(start, limit)` / `getWorkoutDetail({workoutId})` / `deleteWorkout({workoutId})` | `get_workouts(start, limit)` / `get_workout_detail(id)` / `delete_workout(id)` (ids are strings) |
 | `addWorkout(w)` / `addRunningWorkout(name, meters, description)` | `add_workout(&Workout)` / `add_running_workout(name, meters, description)` (`Workout::Running` or `Workout::Detail`) |
+| `getGolfSummary()` / `getGolfScorecard(id)` | `get_golf_summary()` / `get_golf_scorecard(i64)` |
 | `getDailyHydration(date)` / `updateHydrationLogOunces(date, oz)` | `get_daily_hydration(Option<DateTime<Utc>>) -> f64` (ounces) / `update_hydration_log_ounces(Option<DateTime<Utc>>, f64)` |
 | `getDailyWeightData(date)` / `getDailyWeightInPounds(date)` / `updateWeight(date, lbs, timezone)` | `get_daily_weight_data(Option<DateTime<Utc>>)` / `get_daily_weight_in_pounds(..) -> f64` / `update_weight(Option<DateTime<Utc>>, f64, &str)` (the zone is required here; the original falls back to the process zone) |
 | `getSleepData(date)` / `getSleepDuration(date)` | `get_sleep_data(Option<DateTime<Utc>>)` / `get_sleep_duration(Option<DateTime<Utc>>)` (duration is `{hours, minutes}`; errors wrapped as in the original, a failed duration read twice) |

@@ -52,6 +52,12 @@ pub enum Error {
     /// `getDailyHydration` when the answer is empty or `valueInML` is falsy (0 included).
     #[error("Invalid or empty hydration data response.")]
     EmptyHydrationData,
+    /// `getGolfSummary` when the answer is empty.
+    #[error("Invalid or empty golf summary data response.")]
+    EmptyGolfSummary,
+    /// `getGolfScorecard` when the answer is empty.
+    #[error("Invalid or empty golf scorecard data response.")]
+    EmptyGolfScorecard,
     /// `getWorkoutDetail` with an empty workout id.
     #[error("Missing workoutId")]
     MissingWorkoutId,

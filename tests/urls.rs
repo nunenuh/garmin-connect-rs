@@ -154,3 +154,16 @@ fn hydration_urls_match_the_original() {
         "https://connectapi.garmin.com/usersummary-service/usersummary/hydration/log"
     );
 }
+
+#[test]
+fn golf_urls_match_the_original() {
+    let u = Urls::default();
+    assert_eq!(
+        u.golf_scorecard_summary(),
+        "https://connectapi.garmin.com/gcs-golfcommunity/api/v2/scorecard/summary"
+    );
+    assert_eq!(
+        u.golf_scorecard_detail(),
+        "https://connectapi.garmin.com/gcs-golfcommunity/api/v2/scorecard/detail"
+    );
+}
