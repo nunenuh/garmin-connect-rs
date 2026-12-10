@@ -9,19 +9,23 @@ A Rust client for Garmin Connect, ported from the JavaScript library
 
 ## Status
 
-`v0.1.0` (git tag, not on crates.io) is the first release. It covers:
+`v0.2.0` (git tag, not on crates.io) ports the core and the activity methods. It is
+**not yet a full port**: workouts, health, weight, hydration and golf methods come in
+`v0.3.0` and `v0.4.0` (see the milestones). It covers:
 
 - SSO login with username + password (no MFA, same as the original)
 - OAuth1 → OAuth2 token exchange and refresh
 - token export/import, including the same `oauth1_token.json` / `oauth2_token.json`
   files the JavaScript library writes, so existing sessions keep working
-- `get_user_profile` and authenticated `get` / `post` / `put` / `delete`
+- `get_user_profile`, `get_user_settings` and authenticated `get` / `post` / `put` / `delete`
+- activities: list, get, count, delete, download the original file (ZIP, TCX, GPX, KML), upload (FIT, GPX, TCX)
+- request options: query parameters, raw bytes and multipart uploads
 
 ## Usage
 
 ```toml
 [dependencies]
-garmin-connect = { git = "https://github.com/nunenuh/garmin-connect-rs", tag = "v0.1.0" }
+garmin-connect = { git = "https://github.com/nunenuh/garmin-connect-rs", tag = "v0.2.0" }
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 ```
 
@@ -51,13 +55,20 @@ async fn main() -> garmin_connect::Result<()> {
 | `login()` / `login(u, p)` | `login()` / `login_with(u, p)` |
 | `exportTokenToFile(dir)` / `loadTokenByFile(dir)` | `export_token_to_file(dir)` / `load_token_by_file(dir)` |
 | `exportToken()` / `loadToken(o1, o2)` | `export_token()` / `load_token(o1, o2)` |
-| `getUserProfile()` | `get_user_profile()` |
+| `getUserProfile()` / `getUserSettings()` | `get_user_profile()` / `get_user_settings()` |
+| `getActivities(start, limit, type, subType)` | `get_activities(start, limit, type, sub_type)` |
+| `getActivity({activityId})` / `countActivities()` | `get_activity(id)` / `count_activities()` |
+| `deleteActivity({activityId})` | `delete_activity(id)` |
+| `downloadOriginalActivityData(a, dir, type)` | `download_original_activity_data(id, dir, ExportFileType)` |
+| `uploadActivity(file, format)` | `upload_activity(path, Option<&str>)` |
+| `get(url, {params})` / `get(url, {responseType: 'arraybuffer'})` | `get_with_query(url, &[(k, Option<v>)])` / `get_bytes(url)` |
 | `get` / `post` / `put` / `delete` | same names; bodies are `serde_json::Value` |
 
 `GarminConnect::builder(credentials)` sets the request timeout (default 45 s), the
 refresh deadline (default 90 s), other hosts, or a fixed clock for tests.
 `examples/login.rs` is a runnable version that reads `GARMIN_EMAIL`,
-`GARMIN_PASSWORD` and `GARMIN_TOKEN_DIR`.
+`GARMIN_PASSWORD` and `GARMIN_TOKEN_DIR`; `examples/activities.rs` is a read-only check of the
+activity methods (it prints only counts, ids and sizes).
 
 ## Differences from the JavaScript library (on purpose)
 
