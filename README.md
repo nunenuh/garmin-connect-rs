@@ -212,6 +212,9 @@ rejected before any request.
 | `schedule_workout(id, date)` / `unschedule_workout(scheduled_id)` / `move_calendar_item(item_type, id, date, item)` | put a workout on a day of the calendar (the answer has the id of the scheduled entry), take it off again, and move a calendar item to another day |
 | `create_calendar_event(&event)` / `update_calendar_event(id, &event)` / `delete_calendar_event(id)` | race and goal events on the calendar, from a full event object |
 | `create_calendar_note(date, name, content)` / `update_calendar_note(id, date, name, content)` / `delete_calendar_note(id)` | notes on a day of the calendar |
+| `update_activity(id, &fields)` / `set_activity_name(id, title)` / `set_activity_description(id, text)` / `set_activity_type(id, type_id, type_key, parent_type_id)` / `set_activity_favorite(id, bool)` | change an activity's fields (the id goes into the body as a string, as python-garminconnect sends it) |
+| `create_manual_activity_from_json(&payload)` / `create_manual_activity(start, time_zone, type_key, distance_km, duration_min, name)` | create a private activity by hand |
+| `upload_activity_image(id, path)` / `delete_activity_image(id, image_id)` | add a `.jpg`, `.jpeg` or `.png` photo to an activity (the answer has its `imageId`), and remove one |
 
 ## Roadmap
 
