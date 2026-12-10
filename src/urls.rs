@@ -145,6 +145,11 @@ impl Urls {
         format!("{}/gcs-golfcommunity/api/v2/scorecard/detail", self.api)
     }
 
+    /// An API path (starting with `/`) on the API host.
+    pub fn api_path(&self, path: &str) -> String {
+        format!("{}{path}", self.api)
+    }
+
     /// `DAILY_HEART_RATE`.
     pub fn daily_heart_rate(&self) -> String {
         format!("{}/wellness-service/wellness/dailyHeartRate", self.api)

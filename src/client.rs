@@ -109,9 +109,9 @@ fn is_directory(dir: &Path) -> bool {
 /// ```
 pub struct GarminConnect {
     credentials: Credentials,
-    urls: Urls,
-    client: HttpClient,
-    clock: Arc<dyn Clock>,
+    pub(crate) urls: Urls,
+    pub(crate) client: HttpClient,
+    pub(crate) clock: Arc<dyn Clock>,
     request_timeout: Duration,
     refresh_deadline: Duration,
 }
@@ -423,7 +423,7 @@ impl GarminConnect {
 
     /// The calendar date (`YYYY-MM-DD`, local time) the original's date methods ask for;
     /// no date means now.
-    fn date_string(&self, date: Option<DateTime<Utc>>) -> String {
+    pub(crate) fn date_string(&self, date: Option<DateTime<Utc>>) -> String {
         let ms = date.map_or_else(|| self.clock.now_ms(), |d| d.timestamp_millis());
         dates::to_date_string(self.clock.as_ref(), ms)
     }
