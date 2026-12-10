@@ -128,3 +128,16 @@ fn sleep_url_matches_the_original() {
         "https://connectapi.garmin.com/sleep-service/sleep/dailySleepData"
     );
 }
+
+#[test]
+fn weight_urls_match_the_original() {
+    let u = Urls::default();
+    assert_eq!(
+        u.daily_weight(),
+        "https://connectapi.garmin.com/weight-service/weight/dayview"
+    );
+    assert_eq!(
+        u.update_weight(),
+        "https://connectapi.garmin.com/weight-service/user-weight"
+    );
+}

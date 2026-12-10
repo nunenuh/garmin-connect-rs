@@ -63,6 +63,7 @@ async fn main() -> garmin_connect::Result<()> {
 | `downloadOriginalActivityData(a, dir, type)` | `download_original_activity_data(id, dir, ExportFileType)` |
 | `getWorkouts(start, limit)` / `getWorkoutDetail({workoutId})` / `deleteWorkout({workoutId})` | `get_workouts(start, limit)` / `get_workout_detail(id)` / `delete_workout(id)` (ids are strings) |
 | `addWorkout(w)` / `addRunningWorkout(name, meters, description)` | `add_workout(&Workout)` / `add_running_workout(name, meters, description)` (`Workout::Running` or `Workout::Detail`) |
+| `getDailyWeightData(date)` / `getDailyWeightInPounds(date)` / `updateWeight(date, lbs, timezone)` | `get_daily_weight_data(Option<DateTime<Utc>>)` / `get_daily_weight_in_pounds(..) -> f64` / `update_weight(Option<DateTime<Utc>>, f64, &str)` (the zone is required here; the original falls back to the process zone) |
 | `getSleepData(date)` / `getSleepDuration(date)` | `get_sleep_data(Option<DateTime<Utc>>)` / `get_sleep_duration(Option<DateTime<Utc>>)` (duration is `{hours, minutes}`; errors wrapped as in the original, a failed duration read twice) |
 | `getSteps(date)` / `getHeartRate(date)` | `get_steps(Option<DateTime<Utc>>)` / `get_heart_rate(Option<DateTime<Utc>>)` (no date means now; the date is the local calendar day) |
 | `uploadActivity(file, format)` | `upload_activity(path, Option<&str>)` |
@@ -88,6 +89,8 @@ back and deletes it (both print only counts, ids and pass/fail).
 - `Accept-Encoding` leaves out the obsolete `compress`.
 - An upload that gets a 401 is sent again with the same file after the refresh. The
   JavaScript library re-sends an already-read file stream and never gets an answer.
+- `update_weight` requires the time zone; the JavaScript library, given none, uses the
+  process's zone.
 
 ## How it is built
 

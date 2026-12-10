@@ -154,6 +154,19 @@ function respond(host, p, method, headers, res) {
     if (mode.endsWith("_null_start")) return send(200, { dailySleepDTO: { sleepStartTimestampGMT: null, sleepEndTimestampGMT: 5400000 } }, "application/json");
     return send(200, { dailySleepDTO: { calendarDate: "2025-12-10", sleepStartTimestampGMT: 1765299000000, sleepEndTimestampGMT: 1765326300000, sleepTimeSeconds: 27300 } }, "application/json");
   }
+  // Fixtures for weight (full-port step 11).
+  if (host === "connectapi.garmin.com" && p.startsWith("/weight-service/weight/dayview/")) {
+    if (mode.endsWith("_500")) return send(500, { error: "boom" }, "application/json");
+    if (mode.endsWith("_empty")) return send(200, "", "application/json");
+    if (mode.endsWith("_no_total_average")) return send(200, { dateWeightList: [] }, "application/json");
+    if (mode.endsWith("_string")) return send(200, { totalAverage: { weight: "80000" } }, "application/json");
+    if (mode.endsWith("_zero")) return send(200, { totalAverage: { weight: 0 } }, "application/json");
+    return send(200, { startDate: "2025-12-10", totalAverage: { weight: 80000.5 }, dateWeightList: [{ weight: 80000.5 }] }, "application/json");
+  }
+  if (host === "connectapi.garmin.com" && p === "/weight-service/user-weight" && method === "POST") {
+    if (mode.endsWith("_500")) return send(500, { error: "boom" }, "application/json");
+    return send(200, { status: "ok" }, "application/json");
+  }
   // Fixtures for the workout reads and delete (full-port step 06).
   if (host === "connectapi.garmin.com" && p === "/workout-service/workouts")
     return send(200, [{ workoutId: 9001, workoutName: "Easy 5k" }, { workoutId: 9002, workoutName: "Hill repeats" }], "application/json");
@@ -518,6 +531,24 @@ await scenario("get_sleep_duration_missing_end", () => loggedIn().getSleepDurati
 await scenario("get_sleep_duration_null_start", () => loggedIn().getSleepDuration());
 await scenario("get_sleep_duration_empty", () => loggedIn().getSleepDuration());
 await scenario("get_sleep_duration_500", () => loggedIn().getSleepDuration());
+
+// ---- weight (full-port step 11) ------------------------------------------------------
+await scenario("get_daily_weight_data", () => loggedIn().getDailyWeightData());
+await scenario("get_daily_weight_data_given_date", () => loggedIn().getDailyWeightData(new Date("2025-12-09T23:30:00Z")));
+await scenario("get_daily_weight_data_empty", () => loggedIn().getDailyWeightData());
+await scenario("get_daily_weight_data_500", () => loggedIn().getDailyWeightData());
+await scenario("get_daily_weight_in_pounds", () => loggedIn().getDailyWeightInPounds());
+await scenario("get_daily_weight_in_pounds_zero", () => loggedIn().getDailyWeightInPounds());
+await scenario("get_daily_weight_in_pounds_no_total_average", () => loggedIn().getDailyWeightInPounds());
+await scenario("get_daily_weight_in_pounds_string", () => loggedIn().getDailyWeightInPounds());
+await scenario("get_daily_weight_in_pounds_500", () => loggedIn().getDailyWeightInPounds());
+await scenario("update_weight_makassar_whole", () => loggedIn().updateWeight(new Date("2025-12-09T23:30:00.123Z"), 176, "Asia/Makassar"));
+await scenario("update_weight_new_york_fraction", () => loggedIn().updateWeight(new Date("2025-12-10T04:05:06.789Z"), 176.4, "America/New_York"));
+await scenario("update_weight_default_date", () => loggedIn().updateWeight(undefined, 150.25, "UTC"));
+await scenario("update_weight_nan", () => loggedIn().updateWeight(new Date("2025-12-10T04:05:06.789Z"), NaN, "UTC"));
+// An unknown zone throws before any request is made.
+await scenario("update_weight_bad_zone", () => loggedIn().updateWeight(new Date("2025-12-10T04:05:06.789Z"), 150, "Mars/Base"));
+await scenario("update_weight_500", () => loggedIn().updateWeight(new Date("2025-12-10T04:05:06.789Z"), 150, "UTC"));
 
 // The original's bug: a failed refresh leaves the module-global `isRefreshing`
 // set, so the next 401 waits forever. Recorded so the Rust port's intended

@@ -1,0 +1,61 @@
+{
+  "scenario": "update_weight_makassar_whole",
+  "versions": {
+    "garmin-connect": "1.6.2",
+    "axios": "1.18.1",
+    "form-data": "4.0.6",
+    "oauth-1.0a": "2.2.6",
+    "qs": "6.15.3",
+    "luxon": "3.7.2"
+  },
+  "frozen_now_ms": 1765324800000,
+  "tz": "UTC",
+  "result": {
+    "status": "ok"
+  },
+  "requests": [
+    {
+      "method": "POST",
+      "url": "https://connectapi.garmin.com/weight-service/user-weight",
+      "host": "connectapi.garmin.com",
+      "path": "/weight-service/user-weight",
+      "query": [],
+      "headers": [
+        [
+          "Accept",
+          "application/json, text/plain, */*"
+        ],
+        [
+          "Content-Type",
+          "application/json"
+        ],
+        [
+          "Authorization",
+          "Bearer AT1"
+        ],
+        [
+          "User-Agent",
+          "axios/1.18.1"
+        ],
+        [
+          "Content-Length",
+          "112"
+        ],
+        [
+          "Accept-Encoding",
+          "gzip, compress, deflate, br"
+        ],
+        [
+          "Host",
+          "connectapi.garmin.com"
+        ],
+        [
+          "Connection",
+          "keep-alive"
+        ]
+      ],
+      "body_utf8": "{\"dateTimestamp\":\"2025-12-10T07:30:00.000\",\"gmtTimestamp\":\"2025-12-09T23:30:00.123\",\"unitKey\":\"lbs\",\"value\":176}",
+      "body_base64": "eyJkYXRlVGltZXN0YW1wIjoiMjAyNS0xMi0xMFQwNzozMDowMC4wMDAiLCJnbXRUaW1lc3RhbXAiOiIyMDI1LTEyLTA5VDIzOjMwOjAwLjEyMyIsInVuaXRLZXkiOiJsYnMiLCJ2YWx1ZSI6MTc2fQ=="
+    }
+  ]
+}
