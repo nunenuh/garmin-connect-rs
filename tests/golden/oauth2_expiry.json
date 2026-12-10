@@ -1,0 +1,308 @@
+{
+  "versions": {
+    "garmin-connect": "1.6.2",
+    "axios": "1.18.1",
+    "form-data": "4.0.6",
+    "oauth-1.0a": "2.2.6",
+    "qs": "6.15.3",
+    "luxon": "3.7.2"
+  },
+  "runs": [
+    {
+      "tz": "UTC",
+      "now_ms": 1765324800000,
+      "cases": [
+        {
+          "input": {
+            "access_token": "AT1",
+            "expires_in": 3600,
+            "refresh_token_expires_in": 7200
+          },
+          "output": {
+            "access_token": "AT1",
+            "expires_in": 3600,
+            "refresh_token_expires_in": 7200,
+            "last_update_date": "2025-12-10T00:00:00.000+00:00",
+            "expires_date": "2025-12-10T01:00:00.000+00:00",
+            "expires_at": 1765328400,
+            "refresh_token_expires_at": 1765332000
+          }
+        },
+        {
+          "input": {
+            "access_token": "AT1"
+          },
+          "output": {
+            "access_token": "AT1",
+            "last_update_date": "2025-12-10T00:00:00.000+00:00",
+            "expires_date": "Invalid DateTime",
+            "expires_at": null,
+            "refresh_token_expires_at": null
+          }
+        },
+        {
+          "input": {
+            "access_token": "AT1",
+            "expires_in": null,
+            "refresh_token_expires_in": true
+          },
+          "output": {
+            "access_token": "AT1",
+            "expires_in": null,
+            "refresh_token_expires_in": true,
+            "last_update_date": "2025-12-10T00:00:00.000+00:00",
+            "expires_date": "2025-12-10T00:00:00.000+00:00",
+            "expires_at": 1765324800,
+            "refresh_token_expires_at": 1765324801
+          }
+        },
+        {
+          "input": {
+            "access_token": "AT1",
+            "expires_in": 3600,
+            "refresh_token_expires_in": "7200"
+          },
+          "output": {
+            "access_token": "AT1",
+            "expires_in": 3600,
+            "refresh_token_expires_in": "7200",
+            "last_update_date": "2025-12-10T00:00:00.000+00:00",
+            "expires_date": "2025-12-10T01:00:00.000+00:00",
+            "expires_at": 1765328400,
+            "refresh_token_expires_at": "17653248007200"
+          }
+        },
+        {
+          "input": {
+            "access_token": "AT1",
+            "expires_in": "3600",
+            "refresh_token_expires_in": 7200
+          },
+          "error": "Error: fromSeconds requires a numerical input"
+        }
+      ]
+    },
+    {
+      "tz": "UTC",
+      "now_ms": 1765324800123,
+      "cases": [
+        {
+          "input": {
+            "access_token": "AT1",
+            "expires_in": 3600,
+            "refresh_token_expires_in": 7200
+          },
+          "output": {
+            "access_token": "AT1",
+            "expires_in": 3600,
+            "refresh_token_expires_in": 7200,
+            "last_update_date": "2025-12-10T00:00:00.123+00:00",
+            "expires_date": "2025-12-10T01:00:00.123+00:00",
+            "expires_at": 1765328400.123,
+            "refresh_token_expires_at": 1765332000.123
+          }
+        },
+        {
+          "input": {
+            "access_token": "AT1"
+          },
+          "output": {
+            "access_token": "AT1",
+            "last_update_date": "2025-12-10T00:00:00.123+00:00",
+            "expires_date": "Invalid DateTime",
+            "expires_at": null,
+            "refresh_token_expires_at": null
+          }
+        },
+        {
+          "input": {
+            "access_token": "AT1",
+            "expires_in": null,
+            "refresh_token_expires_in": true
+          },
+          "output": {
+            "access_token": "AT1",
+            "expires_in": null,
+            "refresh_token_expires_in": true,
+            "last_update_date": "2025-12-10T00:00:00.123+00:00",
+            "expires_date": "2025-12-10T00:00:00.123+00:00",
+            "expires_at": 1765324800.123,
+            "refresh_token_expires_at": 1765324801.123
+          }
+        },
+        {
+          "input": {
+            "access_token": "AT1",
+            "expires_in": 3600,
+            "refresh_token_expires_in": "7200"
+          },
+          "output": {
+            "access_token": "AT1",
+            "expires_in": 3600,
+            "refresh_token_expires_in": "7200",
+            "last_update_date": "2025-12-10T00:00:00.123+00:00",
+            "expires_date": "2025-12-10T01:00:00.123+00:00",
+            "expires_at": 1765328400.123,
+            "refresh_token_expires_at": "1765324800.1237200"
+          }
+        },
+        {
+          "input": {
+            "access_token": "AT1",
+            "expires_in": "3600",
+            "refresh_token_expires_in": 7200
+          },
+          "error": "Error: fromSeconds requires a numerical input"
+        }
+      ]
+    },
+    {
+      "tz": "Asia/Makassar",
+      "now_ms": 1765324800000,
+      "cases": [
+        {
+          "input": {
+            "access_token": "AT1",
+            "expires_in": 3600,
+            "refresh_token_expires_in": 7200
+          },
+          "output": {
+            "access_token": "AT1",
+            "expires_in": 3600,
+            "refresh_token_expires_in": 7200,
+            "last_update_date": "2025-12-10T08:00:00.000+08:00",
+            "expires_date": "2025-12-10T09:00:00.000+08:00",
+            "expires_at": 1765328400,
+            "refresh_token_expires_at": 1765332000
+          }
+        },
+        {
+          "input": {
+            "access_token": "AT1"
+          },
+          "output": {
+            "access_token": "AT1",
+            "last_update_date": "2025-12-10T08:00:00.000+08:00",
+            "expires_date": "Invalid DateTime",
+            "expires_at": null,
+            "refresh_token_expires_at": null
+          }
+        },
+        {
+          "input": {
+            "access_token": "AT1",
+            "expires_in": null,
+            "refresh_token_expires_in": true
+          },
+          "output": {
+            "access_token": "AT1",
+            "expires_in": null,
+            "refresh_token_expires_in": true,
+            "last_update_date": "2025-12-10T08:00:00.000+08:00",
+            "expires_date": "2025-12-10T08:00:00.000+08:00",
+            "expires_at": 1765324800,
+            "refresh_token_expires_at": 1765324801
+          }
+        },
+        {
+          "input": {
+            "access_token": "AT1",
+            "expires_in": 3600,
+            "refresh_token_expires_in": "7200"
+          },
+          "output": {
+            "access_token": "AT1",
+            "expires_in": 3600,
+            "refresh_token_expires_in": "7200",
+            "last_update_date": "2025-12-10T08:00:00.000+08:00",
+            "expires_date": "2025-12-10T09:00:00.000+08:00",
+            "expires_at": 1765328400,
+            "refresh_token_expires_at": "17653248007200"
+          }
+        },
+        {
+          "input": {
+            "access_token": "AT1",
+            "expires_in": "3600",
+            "refresh_token_expires_in": 7200
+          },
+          "error": "Error: fromSeconds requires a numerical input"
+        }
+      ]
+    },
+    {
+      "tz": "Asia/Makassar",
+      "now_ms": 1765324800123,
+      "cases": [
+        {
+          "input": {
+            "access_token": "AT1",
+            "expires_in": 3600,
+            "refresh_token_expires_in": 7200
+          },
+          "output": {
+            "access_token": "AT1",
+            "expires_in": 3600,
+            "refresh_token_expires_in": 7200,
+            "last_update_date": "2025-12-10T08:00:00.123+08:00",
+            "expires_date": "2025-12-10T09:00:00.123+08:00",
+            "expires_at": 1765328400.123,
+            "refresh_token_expires_at": 1765332000.123
+          }
+        },
+        {
+          "input": {
+            "access_token": "AT1"
+          },
+          "output": {
+            "access_token": "AT1",
+            "last_update_date": "2025-12-10T08:00:00.123+08:00",
+            "expires_date": "Invalid DateTime",
+            "expires_at": null,
+            "refresh_token_expires_at": null
+          }
+        },
+        {
+          "input": {
+            "access_token": "AT1",
+            "expires_in": null,
+            "refresh_token_expires_in": true
+          },
+          "output": {
+            "access_token": "AT1",
+            "expires_in": null,
+            "refresh_token_expires_in": true,
+            "last_update_date": "2025-12-10T08:00:00.123+08:00",
+            "expires_date": "2025-12-10T08:00:00.123+08:00",
+            "expires_at": 1765324800.123,
+            "refresh_token_expires_at": 1765324801.123
+          }
+        },
+        {
+          "input": {
+            "access_token": "AT1",
+            "expires_in": 3600,
+            "refresh_token_expires_in": "7200"
+          },
+          "output": {
+            "access_token": "AT1",
+            "expires_in": 3600,
+            "refresh_token_expires_in": "7200",
+            "last_update_date": "2025-12-10T08:00:00.123+08:00",
+            "expires_date": "2025-12-10T09:00:00.123+08:00",
+            "expires_at": 1765328400.123,
+            "refresh_token_expires_at": "1765324800.1237200"
+          }
+        },
+        {
+          "input": {
+            "access_token": "AT1",
+            "expires_in": "3600",
+            "refresh_token_expires_in": 7200
+          },
+          "error": "Error: fromSeconds requires a numerical input"
+        }
+      ]
+    }
+  ]
+}

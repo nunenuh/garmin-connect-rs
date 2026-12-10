@@ -9,7 +9,7 @@ mod error;
 mod http;
 pub mod oauth1;
 mod sso;
-mod token;
+pub mod token;
 mod urls;
 
 pub use error::{Error, Result};

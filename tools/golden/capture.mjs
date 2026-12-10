@@ -311,5 +311,22 @@ await scenario("get_401_refresh_fails", async () => {
   console.log(`oauth1_vectors: ${vectors.length} vectors`);
 }
 
+// ---- OAuth2 expiry fields in other time zones ------------------------------------
+{
+  const { execFileSync } = await import("node:child_process");
+  const runs = [];
+  for (const tz of ["UTC", "Asia/Makassar"]) {
+    for (const nowMs of [NOW_MS, NOW_MS + 123]) {
+      const out = execFileSync(process.execPath, [path.join(HERE, "expiry.cjs"), String(nowMs)], {
+        env: { ...process.env, TZ: tz },
+        cwd: HERE,
+      });
+      runs.push(JSON.parse(out.toString()));
+    }
+  }
+  fs.writeFileSync(path.join(OUT, "oauth2_expiry.json"), JSON.stringify({ versions: VERSIONS, runs }, null, 2) + "\n");
+  console.log(`oauth2_expiry: ${runs.length} runs`);
+}
+
 server.close();
 process.exit(0);
