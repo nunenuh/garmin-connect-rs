@@ -8,6 +8,42 @@ use crate::error::{Error, Result};
 use chrono::{DateTime, Utc};
 use serde_json::Value;
 
+/// A series [`GarminConnect::get_daily_stats`] reads, one value (or a few) per day.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum DailyStat {
+    /// Steps and the step goal.
+    Steps,
+    /// Stress levels.
+    Stress,
+    /// Hydration intake and goal.
+    Hydration,
+    /// Moderate and vigorous intensity minutes.
+    IntensityMinutes,
+    /// Calories.
+    Calories,
+    /// Floors climbed.
+    Floors,
+    /// Body Battery.
+    BodyBattery,
+    /// Sleeping and waking respiration.
+    Respiration,
+}
+
+impl DailyStat {
+    fn segment(self) -> &'static str {
+        match self {
+            Self::Steps => "steps",
+            Self::Stress => "stress",
+            Self::Hydration => "hydration",
+            Self::IntensityMinutes => "im",
+            Self::Calories => "calories",
+            Self::Floors => "floors",
+            Self::BodyBattery => "bodybattery",
+            Self::Respiration => "respiration",
+        }
+    }
+}
+
 impl GarminConnect {
     /// The profile's display name, with a failure named under `method`.
     async fn display_name_for(&self, method: &'static str) -> Result<&str> {
@@ -51,6 +87,26 @@ impl GarminConnect {
             METHOD,
             &format!("/wellness-service/wellness/dailySummaryChart/{name}"),
             &[("date", Some(day.as_str()))],
+        )
+        .await
+    }
+
+    /// `getDailyStats(stat, start, end)`: one entry per day from `start` to `end` (no end means
+    /// today) for the chosen series.
+    pub async fn get_daily_stats(
+        &self,
+        stat: DailyStat,
+        start: DateTime<Utc>,
+        end: Option<DateTime<Utc>>,
+    ) -> Result<Value> {
+        let (from, to) = (self.date_string(Some(start)), self.date_string(end));
+        self.read(
+            "getDailyStats",
+            &format!(
+                "/usersummary-service/stats/{}/daily/{from}/{to}",
+                stat.segment()
+            ),
+            &[],
         )
         .await
     }
