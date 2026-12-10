@@ -360,6 +360,8 @@ fn the_client_and_its_futures_can_cross_threads() {
     is_send(&gc.get_available_virtual_challenges(1, 5));
     is_send(&gc.get_in_progress_virtual_challenges(1, 5));
     is_send(&gc.get_ad_hoc_challenge_history());
+    is_send(&gc.get_goals(garmin_connect::GoalStatus::Active, 1, 5));
+    is_send(&gc.get_steps_goal(None));
     is_send(&gc.start_login());
     is_send(&gc.resume_login(&mut challenge, "123456"));
     is_send(&gc.upload_activity(Path::new("u.fit"), Some("fit")));

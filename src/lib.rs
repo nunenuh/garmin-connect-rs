@@ -28,6 +28,7 @@ mod urls;
 mod workout;
 
 pub use error::{Error, Result};
+pub use ext_account::GoalStatus;
 pub use ext_activities::ActivityFilters;
 pub use ext_wellness::{DailyStat, StatsAggregation, WeeklyStat};
 pub use http::FilePart;

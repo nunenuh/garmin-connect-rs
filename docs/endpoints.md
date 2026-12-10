@@ -149,3 +149,11 @@ by hand and the challenge holds them.
 | `/adhocchallenge-service/adHocChallenge/available` | 400 |
 
 The empty lists could not show their entry shape, so those reads have no typed form.
+
+## Goals (v0.9.0, confirmed against a real account)
+
+`/goal-service/goal/goals?status=active|future|past` (with `start`, `limit`, `sortOrder`) answers 200
+(an empty list on the probe account, so the entry shape is unknown). The earlier 400 was the
+missing `status`. `/goal-service/goal/effective`, `.../goals/effective`, `.../effectivegoals` and
+`/wellness-service/wellness/dailyStepGoal` answer 404; the step goal is the `stepGoal` of
+`/usersummary-service/stats/steps/daily/<day>/<day>`.
