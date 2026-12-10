@@ -6,9 +6,9 @@
 
 mod client;
 mod error;
-mod http;
+pub mod http;
 pub mod oauth1;
-mod sso;
+pub mod sso;
 pub mod token;
 mod urls;
 

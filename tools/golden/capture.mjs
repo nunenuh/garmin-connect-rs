@@ -75,6 +75,8 @@ function respond(host, p, method, headers, res) {
   };
   if (host === "thegarth.s3.amazonaws.com" && p === "/oauth_consumer.json")
     return send(200, consumer, "application/json");
+  if (host === "sso.garmin.com" && p === "/sso/embed" && mode === "login_embed_500")
+    return send(500, "<h1>down</h1>", "text/html");
   if (host === "sso.garmin.com" && p === "/sso/embed")
     return send(200, page("embed", ""), "text/html", { "set-cookie": "GARMIN-SSO=cookie1; Path=/" });
   if (host === "sso.garmin.com" && p === "/sso/signin" && method === "GET") {
@@ -200,7 +202,7 @@ const loggedIn = (access = "AT1") => {
 
 fs.mkdirSync(OUT, { recursive: true });
 
-for (const name of ["login_ok", "login_no_csrf", "login_no_ticket", "login_account_locked", "login_account_locked_spaces", "login_update_phone"]) {
+for (const name of ["login_ok", "login_no_csrf", "login_no_ticket", "login_account_locked", "login_account_locked_spaces", "login_update_phone", "login_embed_500"]) {
   await scenario(name, async () => {
     const gc = newGc();
     await gc.login();

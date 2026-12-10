@@ -27,12 +27,34 @@ pub enum Error {
         /// The OS error.
         source: std::io::Error,
     },
+    /// The sign-in page had no CSRF token.
+    #[error("login - csrf not found")]
+    CsrfNotFound,
+    /// The sign-in answer says the account is locked.
+    #[error("login failed (AccountLocked), please open connect web page to unlock your account")]
+    AccountLocked,
+    /// Garmin asks to update the phone number before signing in.
+    #[error("login failed (Update Phone number), please update your phone number, currently I don't know where to update it")]
+    UpdatePhoneNumber,
+    /// No ticket in the sign-in answer: wrong credentials, or MFA (not supported).
+    #[error("login failed (Ticket not found or MFA), please check username and password")]
+    TicketNotFound,
+    /// Garmin answered with a non-2xx status: `ERROR: (<status>), <statusText>, <body>`.
+    #[error("{0}")]
+    Http(String),
+    /// The request could not be sent or the answer not read (network, timeout, TLS).
+    #[error("transport: {0}")]
+    Transport(reqwest::Error),
     /// A token file or response is not the JSON expected.
     #[error("JSON: {0}")]
     Json(serde_json::Error),
 }
 
 impl Error {
+    pub(crate) fn transport(e: reqwest::Error) -> Self {
+        Self::Transport(e.without_url())
+    }
+
     pub(crate) fn io(path: &Path, source: std::io::Error) -> Self {
         Self::Io {
             path: path.display().to_string(),
