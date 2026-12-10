@@ -202,6 +202,39 @@ impl GarminConnect {
         )
         .await
     }
+
+    /// `getActivityExerciseSets(activityId)`: the sets of a strength activity.
+    pub async fn get_activity_exercise_sets(&self, activity_id: u64) -> Result<Value> {
+        self.read_activity_part("getActivityExerciseSets", activity_id, "exerciseSets")
+            .await
+    }
+
+    /// `getPersonalRecordsForActivity(activityId)`: the personal records set in this activity.
+    /// Garmin has no path for it, so this reads the full list of records and keeps the ones
+    /// whose `activityId` matches (an empty list when the activity set none).
+    pub async fn get_personal_records_for_activity(&self, activity_id: u64) -> Result<Value> {
+        const METHOD: &str = "getPersonalRecordsForActivity";
+        let id = checked_id(METHOD, activity_id)?;
+        let name = self.display_name().await.map_err(|e| Error::InMethod {
+            method: METHOD,
+            message: e.to_string(),
+        })?;
+        let records = self
+            .read(
+                METHOD,
+                &format!("/personalrecord-service/personalrecord/prs/{name}"),
+                &[],
+            )
+            .await?;
+        Ok(match records {
+            Value::Array(list) => Value::Array(
+                list.into_iter()
+                    .filter(|r| r["activityId"].as_u64() == Some(id))
+                    .collect(),
+            ),
+            other => other,
+        })
+    }
 }
 
 /// An activity id of `0` is rejected before any request, like `getActivity`.
