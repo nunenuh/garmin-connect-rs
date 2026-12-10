@@ -132,7 +132,12 @@ impl HttpClient {
             .load(oauth1, oauth2);
     }
 
-    /// Replace all tokens (for `loadTokenByFile`).
+    /// `loadTokenByFile(dir)`, under the client's lock so a refresh cannot interleave.
+    pub async fn load_tokens_from_dir(&self, dir: &std::path::Path) -> Result<()> {
+        self.state.lock().await.auth.tokens_mut().load_from_dir(dir)
+    }
+
+    /// Replace all tokens.
     pub async fn set_tokens(&self, tokens: Tokens) {
         *self.state.lock().await.auth.tokens_mut() = tokens;
     }
