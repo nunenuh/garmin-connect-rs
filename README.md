@@ -9,9 +9,9 @@ A Rust client for Garmin Connect, ported from the JavaScript library
 
 ## Status
 
-`v0.2.0` (git tag, not on crates.io) ports the core and the activity methods. It is
-**not yet a full port**: workouts, health, weight, hydration and golf methods come in
-`v0.3.0` and `v0.4.0` (see the milestones). It covers:
+`v0.3.0` (git tag, not on crates.io) ports the core, the activity methods and the workout
+methods. It is **not yet a full port**: health, weight, hydration, golf and typed responses
+come in `v0.4.0` (see the milestones). It covers:
 
 - SSO login with username + password (no MFA, same as the original)
 - OAuth1 → OAuth2 token exchange and refresh
@@ -19,13 +19,14 @@ A Rust client for Garmin Connect, ported from the JavaScript library
   files the JavaScript library writes, so existing sessions keep working
 - `get_user_profile`, `get_user_settings` and authenticated `get` / `post` / `put` / `delete`
 - activities: list, get, count, delete, download the original file (ZIP, TCX, GPX, KML), upload (FIT, GPX, TCX)
+- workouts: list, detail, add (running template or any detail), delete
 - request options: query parameters, raw bytes and multipart uploads
 
 ## Usage
 
 ```toml
 [dependencies]
-garmin-connect = { git = "https://github.com/nunenuh/garmin-connect-rs", tag = "v0.2.0" }
+garmin-connect = { git = "https://github.com/nunenuh/garmin-connect-rs", tag = "v0.3.0" }
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 ```
 
@@ -70,7 +71,8 @@ async fn main() -> garmin_connect::Result<()> {
 refresh deadline (default 90 s), other hosts, or a fixed clock for tests.
 `examples/login.rs` is a runnable version that reads `GARMIN_EMAIL`,
 `GARMIN_PASSWORD` and `GARMIN_TOKEN_DIR`; `examples/activities.rs` is a read-only check of the
-activity methods (it prints only counts, ids and sizes).
+activity methods and `examples/workouts.rs` a round trip that adds a test workout, reads it
+back and deletes it (both print only counts, ids and pass/fail).
 
 ## Differences from the JavaScript library (on purpose)
 
