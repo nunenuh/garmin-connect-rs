@@ -86,6 +86,32 @@ impl Urls {
         format!("{}/userprofile-service/socialProfile", self.api)
     }
 
+    /// `USER_SETTINGS` (the original keeps the trailing slash).
+    pub fn user_settings(&self) -> String {
+        format!(
+            "{}/userprofile-service/userprofile/user-settings/",
+            self.api
+        )
+    }
+
+    /// `ACTIVITIES`.
+    pub fn activities(&self) -> String {
+        format!(
+            "{}/activitylist-service/activities/search/activities",
+            self.api
+        )
+    }
+
+    /// `ACTIVITY` (append the id).
+    pub fn activity(&self) -> String {
+        format!("{}/activity-service/activity/", self.api)
+    }
+
+    /// `STAT_ACTIVITIES`.
+    pub fn stat_activities(&self) -> String {
+        format!("{}/fitnessstats-service/activity", self.api)
+    }
+
     /// `OAUTH_CONSUMER_URL`.
     pub fn oauth_consumer_url(&self) -> String {
         self.oauth_consumer.clone()

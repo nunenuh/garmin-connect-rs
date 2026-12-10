@@ -16,6 +16,10 @@ pub enum Error {
     /// `exportToken` without both tokens.
     #[error("exportToken: Token not found")]
     TokenNotFound,
+    /// `getActivity` without an activity id: the original's falsy check throws this
+    /// before any request is sent.
+    #[error("Missing activityId")]
+    MissingActivityId,
     /// Luxon's `fromSeconds` got a non-number (a string `expires_in`).
     #[error("fromSeconds requires a numerical input")]
     FromSecondsNotNumeric,

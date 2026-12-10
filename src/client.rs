@@ -1,10 +1,11 @@
 //! Public facade. Ports `dist/garmin/GarminConnect.js` (garmin-connect 1.6.2).
 
 use crate::clock::{Clock, SystemClock};
-use crate::error::Result;
+use crate::error::{Error, Result};
 use crate::http::{self, FilePart, HttpClient};
 use crate::token::{OAuth1Token, OAuth2Token};
 use crate::urls::Urls;
+use chrono::{DateTime, TimeZone};
 use serde_json::Value;
 use std::fmt;
 use std::path::Path;
@@ -61,6 +62,7 @@ pub struct GarminConnect {
     credentials: Credentials,
     urls: Urls,
     client: HttpClient,
+    clock: Arc<dyn Clock>,
     request_timeout: Duration,
     refresh_deadline: Duration,
 }
@@ -126,11 +128,17 @@ impl Builder {
     /// Build the client. Fails only if the TLS backend cannot start.
     pub fn build(self) -> Result<GarminConnect> {
         let http = http::client(self.request_timeout)?;
-        let client = HttpClient::new(http, self.urls.clone(), self.clock, self.refresh_deadline);
+        let client = HttpClient::new(
+            http,
+            self.urls.clone(),
+            self.clock.clone(),
+            self.refresh_deadline,
+        );
         Ok(GarminConnect {
             credentials: self.credentials,
             urls: self.urls,
             client,
+            clock: self.clock,
             request_timeout: self.request_timeout,
             refresh_deadline: self.refresh_deadline,
         })
@@ -214,6 +222,71 @@ impl GarminConnect {
     /// `getUserProfile()`: GET `userprofile-service/socialProfile`.
     pub async fn get_user_profile(&self) -> Result<Value> {
         self.client.get(&self.urls.user_profile()).await
+    }
+
+    /// `getUserSettings()`: GET `userprofile-service/userprofile/user-settings/`
+    /// (the original keeps the trailing slash).
+    pub async fn get_user_settings(&self) -> Result<Value> {
+        self.client.get(&self.urls.user_settings()).await
+    }
+
+    /// `getActivities(start, limit, activityType, subActivityType)`: GET the
+    /// activities search with those params; values left `None` are not sent, the
+    /// way axios drops `undefined`.
+    pub async fn get_activities(
+        &self,
+        start: Option<i64>,
+        limit: Option<i64>,
+        activity_type: Option<&str>,
+        sub_activity_type: Option<&str>,
+    ) -> Result<Value> {
+        let start = start.map(|v| v.to_string());
+        let limit = limit.map(|v| v.to_string());
+        let query = [
+            ("start", start.as_deref()),
+            ("limit", limit.as_deref()),
+            ("activityType", activity_type),
+            ("subActivityType", sub_activity_type),
+        ];
+        self.client
+            .get_with_query(&self.urls.activities(), &query)
+            .await
+    }
+
+    /// `getActivity({ activityId })`: GET one activity. `0` is rejected before any
+    /// request (`Missing activityId`), like the original's falsy check.
+    pub async fn get_activity(&self, activity_id: u64) -> Result<Value> {
+        if activity_id == 0 {
+            return Err(Error::MissingActivityId);
+        }
+        self.client
+            .get(&format!("{}{activity_id}", self.urls.activity()))
+            .await
+    }
+
+    /// `countActivities()`: GET the lifetime totals. `endDate` is today in the
+    /// client's local time zone (`yyyy-MM-dd`), like the original's luxon
+    /// `DateTime.now().toFormat('yyyy-MM-dd')`.
+    pub async fn count_activities(&self) -> Result<Value> {
+        let ms = self.clock.now_ms();
+        let end_date = DateTime::from_timestamp_millis(ms)
+            .map(|utc| {
+                self.clock
+                    .offset_at(ms)
+                    .from_utc_datetime(&utc.naive_utc())
+                    .format("%Y-%m-%d")
+                    .to_string()
+            })
+            .unwrap_or_default();
+        let query = [
+            ("aggregation", Some("lifetime")),
+            ("startDate", Some("1970-01-01")),
+            ("endDate", Some(end_date.as_str())),
+            ("metric", Some("duration")),
+        ];
+        self.client
+            .get_with_query(&self.urls.stat_activities(), &query)
+            .await
     }
 
     /// `get(url)`: an authenticated GET; refreshes the token once on a 401.

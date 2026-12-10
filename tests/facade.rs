@@ -181,6 +181,10 @@ fn the_client_and_its_futures_can_cross_threads() {
     let dir = Path::new("x");
     is_send(&gc.login());
     is_send(&gc.get_user_profile());
+    is_send(&gc.get_user_settings());
+    is_send(&gc.get_activities(Some(0), Some(20), None, None));
+    is_send(&gc.get_activity(1));
+    is_send(&gc.count_activities());
     is_send(&gc.get("u"));
     is_send(&gc.post("u", None));
     is_send(&gc.put("u", None));
