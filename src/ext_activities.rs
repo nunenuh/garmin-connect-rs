@@ -235,6 +235,26 @@ impl GarminConnect {
             other => other,
         })
     }
+
+    /// `getActivityTypes()`: every activity type Garmin knows (`typeKey`, `typeId`, parent).
+    pub async fn get_activity_types(&self) -> Result<Value> {
+        self.read(
+            "getActivityTypes",
+            "/activity-service/activity/activityTypes",
+            &[],
+        )
+        .await
+    }
+
+    /// `getActivityEventTypes()`: the event types an activity can carry (race, training..).
+    pub async fn get_activity_event_types(&self) -> Result<Value> {
+        self.read(
+            "getActivityEventTypes",
+            "/activity-service/activity/eventTypes",
+            &[],
+        )
+        .await
+    }
 }
 
 /// An activity id of `0` is rejected before any request, like `getActivity`.

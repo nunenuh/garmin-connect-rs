@@ -240,6 +240,8 @@ fn the_client_and_its_futures_can_cross_threads() {
     is_send(&gc.get_activity_gear(1));
     is_send(&gc.get_activity_exercise_sets(1));
     is_send(&gc.get_personal_records_for_activity(1));
+    is_send(&gc.get_activity_types());
+    is_send(&gc.get_activity_event_types());
     is_send(&gc.get_body_battery_typed(None, None));
     is_send(&gc.get_hrv_data_typed(None));
     is_send(&gc.get_stress_data_typed(None));
