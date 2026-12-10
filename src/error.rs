@@ -20,6 +20,9 @@ pub enum Error {
     /// before any request is sent.
     #[error("Missing activityId")]
     MissingActivityId,
+    /// `downloadOriginalActivityData` with a type the original does not know.
+    #[error("downloadOriginalActivityData - Invalid type: {0}")]
+    InvalidDownloadType(String),
     /// Luxon's `fromSeconds` got a non-number (a string `expires_in`).
     #[error("fromSeconds requires a numerical input")]
     FromSecondsNotNumeric,

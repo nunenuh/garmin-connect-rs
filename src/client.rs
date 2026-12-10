@@ -45,6 +45,53 @@ impl fmt::Debug for Credentials {
     }
 }
 
+/// The file type `downloadOriginalActivityData` fetches. The original defaults to
+/// `zip` when no type is given.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum ExportFileType {
+    /// `tcx`: the activity as TCX text.
+    Tcx,
+    /// `gpx`: the activity as GPX text.
+    Gpx,
+    /// `kml`: the activity as KML text.
+    Kml,
+    /// `zip`: the original file bytes.
+    Zip,
+}
+
+impl ExportFileType {
+    /// The type string, as the file extension and in the error text.
+    pub fn as_str(&self) -> &'static str {
+        match self {
+            Self::Tcx => "tcx",
+            Self::Gpx => "gpx",
+            Self::Kml => "kml",
+            Self::Zip => "zip",
+        }
+    }
+}
+
+/// The original compares the type string exactly: `tcx`, `gpx`, `kml`, `zip`.
+impl std::str::FromStr for ExportFileType {
+    type Err = Error;
+
+    fn from_str(s: &str) -> std::result::Result<Self, Self::Err> {
+        match s {
+            "tcx" => Ok(Self::Tcx),
+            "gpx" => Ok(Self::Gpx),
+            "kml" => Ok(Self::Kml),
+            "zip" => Ok(Self::Zip),
+            _ => Err(Error::InvalidDownloadType(s.to_owned())),
+        }
+    }
+}
+
+/// `checkIsDirectory`: exists and is a directory, without following symlinks
+/// (the original uses `lstat`).
+fn is_directory(dir: &Path) -> bool {
+    dir.symlink_metadata().map(|m| m.is_dir()).unwrap_or(false)
+}
+
 /// The Garmin Connect client: `new GarminConnect(credentials, domain)`.
 ///
 /// ```no_run
@@ -324,5 +371,58 @@ impl GarminConnect {
     /// `delete(url)`: a POST with `X-Http-Method-Override: DELETE`, as the original sends.
     pub async fn delete(&self, url: &str) -> Result<Value> {
         self.client.delete(url).await
+    }
+
+    /// `deleteActivity({ activityId })`: DELETE one activity, sent as the original
+    /// sends it (a POST with `X-Http-Method-Override: DELETE`). `0` is rejected
+    /// before any request (`Missing activityId`), like the original's falsy check.
+    pub async fn delete_activity(&self, activity_id: u64) -> Result<()> {
+        if activity_id == 0 {
+            return Err(Error::MissingActivityId);
+        }
+        self.client
+            .delete(&format!("{}{activity_id}", self.urls.activity()))
+            .await
+            .map(|_| ())
+    }
+
+    /// `downloadOriginalActivityData({ activityId }, dir, type)`: fetch the activity's
+    /// original file and write `<dir>/<id>.<type>`. `Zip` (the original's default)
+    /// is the exact bytes; the text types come back the way the original's `get`
+    /// reads them, with a leading BOM dropped. A missing `dir` is created, one
+    /// level, like the original's `mkdirSync`.
+    pub async fn download_original_activity_data(
+        &self,
+        activity_id: u64,
+        dir: &Path,
+        file_type: ExportFileType,
+    ) -> Result<()> {
+        if activity_id == 0 {
+            return Err(Error::MissingActivityId);
+        }
+        if !is_directory(dir) {
+            std::fs::create_dir(dir).map_err(|source| Error::Io {
+                path: dir.display().to_string(),
+                source,
+            })?;
+        }
+        let base = match file_type {
+            ExportFileType::Tcx => self.urls.download_tcx(),
+            ExportFileType::Gpx => self.urls.download_gpx(),
+            ExportFileType::Kml => self.urls.download_kml(),
+            ExportFileType::Zip => self.urls.download_zip(),
+        };
+        let url = format!("{base}{activity_id}");
+        let bytes = match file_type {
+            ExportFileType::Zip => self.client.get_bytes(&url).await?,
+            ExportFileType::Tcx | ExportFileType::Gpx | ExportFileType::Kml => {
+                self.client.get_text(&url).await?.into_bytes()
+            }
+        };
+        let path = dir.join(format!("{activity_id}.{}", file_type.as_str()));
+        std::fs::write(&path, bytes).map_err(|source| Error::Io {
+            path: path.display().to_string(),
+            source,
+        })
     }
 }

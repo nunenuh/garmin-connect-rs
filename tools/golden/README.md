@@ -44,3 +44,10 @@ Re-run: `npm ci && node capture.mjs` from this folder (Node 22).
 15. `getActivities` sends `start`, `limit`, `activityType`, `subActivityType` in that order; arguments left `undefined` are not sent (`get_activities` has only `start` and `limit`; `get_activities_with_types` has all four).
 16. `getActivity` throws `Missing activityId` before any request for a falsy id — so `activityId: 0` is also an error (`get_activity_missing`: 0 requests); otherwise it GETs `activity-service/activity/<id>` (`get_activity`).
 17. `countActivities` sends `aggregation=lifetime`, `startDate=1970-01-01`, `endDate=<today>` and `metric=duration` (`count_activities`). `endDate` is luxon's local `yyyy-MM-dd`: it follows the process's time zone, so near midnight the day differs per zone (`count_end_date`: UTC 23:00Z → the earlier day, Asia/Makassar 16:00Z → the next day).
+
+### Activity download and delete (full-port step 03, 2026-12-10)
+18. `downloadOriginalActivityData` GETs `download-service/export/{tcx,gpx,kml}/activity/<id>` as text and `download-service/files/activity/<id>` as bytes (`responseType: 'arraybuffer'`). The text path drops a leading BOM before writing: the captured tcx answer carries a BOM on the wire and the file the original writes does not keep it (`download_tcx`).
+19. The file is written as `<dir>/<id>.<type>`; the goldens record it as `written_base64`, the byte-identical target for the port (`download_tcx`, `download_gpx`, `download_kml`, `download_zip`).
+20. A missing `dir` is created first, one level only (`download_missing_dir`: `dir_created`).
+21. An unknown type throws `downloadOriginalActivityData - Invalid type: <type>` — after the directory is already created (`download_invalid_type`). The Rust port moves this check into `ExportFileType::from_str` (before the call), so that quirk cannot happen there.
+22. `deleteActivity` POSTs `activity-service/activity/<id>` with `X-Http-Method-Override: DELETE`, `Content-Type: application/x-www-form-urlencoded` and `Content-Length: 0` (`delete_activity`). Falsy ids throw `Missing activityId` before any request (`delete_activity_missing`, `download_activity_missing`).

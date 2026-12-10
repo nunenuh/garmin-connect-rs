@@ -137,8 +137,24 @@ function respond(host, p, method, headers, res) {
     return send(200, { displayName: "test-display", activityClass: 4095, measurementSystem: "metric" }, "application/json");
   if (host === "connectapi.garmin.com" && p === "/activitylist-service/activities/search/activities")
     return send(200, [{ activityId: 123, activityName: "Morning Run" }, { activityId: 124, activityName: "Evening Turbo" }], "application/json");
+  if (host === "connectapi.garmin.com" && p.startsWith("/activity-service/activity/") && method === "POST")
+    return send(200, { deleted: true }, "application/json");
   if (host === "connectapi.garmin.com" && p.startsWith("/activity-service/activity/"))
     return send(200, { activityId: 123, activityName: "Morning Run", distance: 10234.5 }, "application/json");
+  // Download fixtures for the download/delete captures (full-port step 03). The tcx
+  // answer starts with a UTF-8 BOM: the text path drops it before writing.
+  if (host === "connectapi.garmin.com" && p.startsWith("/download-service/export/tcx/activity/")) {
+    res.writeHead(200, { "content-type": "application/tcx+xml" });
+    return res.end(Buffer.concat([Buffer.from([0xef, 0xbb, 0xbf]), Buffer.from('<?xml version="1.0" encoding="UTF-8"?><tcx><Activity>Café run</Activity></tcx>')]));
+  }
+  if (host === "connectapi.garmin.com" && p.startsWith("/download-service/export/gpx/activity/"))
+    return send(200, '<?xml version="1.0" encoding="UTF-8"?><gpx><trk><name>Café run</name></trk></gpx>', "application/gpx+xml");
+  if (host === "connectapi.garmin.com" && p.startsWith("/download-service/export/kml/activity/"))
+    return send(200, '<?xml version="1.0" encoding="UTF-8"?><kml><Document><name>Café run</name></Document></kml>', "application/vnd.google-earth.kml+xml");
+  if (host === "connectapi.garmin.com" && p.startsWith("/download-service/files/activity/")) {
+    res.writeHead(200, { "content-type": "application/zip" });
+    return res.end(BINARY);
+  }
   if (host === "connectapi.garmin.com" && p === "/fitnessstats-service/activity")
     return send(200, { activityTypeMetrics: [{ typeId: 1, typeName: "running", duration: { total: 367200 } }] }, "application/json");
   if (host === "connectapi.garmin.com" && p === "/userprofile-service/socialProfile")
@@ -333,6 +349,47 @@ await scenario("get_activity", () => loggedIn().getActivity({ activityId: 123 })
 // 0 is falsy in JavaScript, so the original throws before any request is sent.
 await scenario("get_activity_missing", () => loggedIn().getActivity({ activityId: 0 }));
 await scenario("count_activities", () => loggedIn().countActivities());
+
+// ---- activity download and delete (full-port step 03) ---------------------------
+// The download returns nothing, so the golden records the written file instead:
+// byte-identical is what the port must produce for the same answer.
+const downloadGolden = async (type) => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "gc-golden-"));
+  await loggedIn().downloadOriginalActivityData({ activityId: 123 }, dir, type);
+  return { written_base64: fs.readFileSync(path.join(dir, `123.${type}`)).toString("base64") };
+};
+await scenario("download_tcx", () => downloadGolden("tcx"));
+await scenario("download_gpx", () => downloadGolden("gpx"));
+await scenario("download_kml", () => downloadGolden("kml"));
+await scenario("download_zip", () => downloadGolden("zip"));
+// A missing directory is created first (one level), like the original's utils.
+let missing = 0;
+const freshMissingDir = () => path.join(os.tmpdir(), `gc-golden-missing-${++missing}`);
+await scenario("download_missing_dir", async () => {
+  const dir = freshMissingDir();
+  await loggedIn().downloadOriginalActivityData({ activityId: 123 }, dir, "zip");
+  const created = fs.existsSync(dir);
+  fs.rmSync(dir, { recursive: true, force: true });
+  return { dir_created: created };
+});
+// The falsy check fires before anything; the invalid type after the dir is made.
+const DL_DIR = fs.mkdtempSync(path.join(os.tmpdir(), "gc-golden-"));
+await scenario("download_activity_missing", () => loggedIn().downloadOriginalActivityData({}, DL_DIR, "zip"));
+await scenario("download_invalid_type", async () => {
+  const dir = freshMissingDir();
+  let error;
+  try {
+    await loggedIn().downloadOriginalActivityData({ activityId: 123 }, dir, "fit");
+  } catch (e) {
+    error = e.message;
+  } finally {
+    var created = fs.existsSync(dir);
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+  return { thrown: error, dir_created: created };
+});
+await scenario("delete_activity", () => loggedIn().deleteActivity({ activityId: 123 }));
+await scenario("delete_activity_missing", () => loggedIn().deleteActivity({ activityId: 0 }));
 
 // The original's bug: a failed refresh leaves the module-global `isRefreshing`
 // set, so the next 401 waits forever. Recorded so the Rust port's intended
