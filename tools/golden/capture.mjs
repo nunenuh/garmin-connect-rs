@@ -145,6 +145,15 @@ function respond(host, p, method, headers, res) {
     if (mode === "get_heart_rate_500") return send(500, { error: "boom" }, "application/json");
     return send(200, { calendarDate: "2025-12-10", restingHeartRate: 48, maxHeartRate: 171 }, "application/json");
   }
+  // Fixtures for sleep (full-port step 10).
+  if (host === "connectapi.garmin.com" && p === "/sleep-service/sleep/dailySleepData") {
+    if (mode.endsWith("_500")) return send(500, { error: "boom" }, "application/json");
+    if (mode.endsWith("_empty")) return send(200, "", "application/json");
+    if (mode.endsWith("_no_dto")) return send(200, { other: 1 }, "application/json");
+    if (mode.endsWith("_missing_end")) return send(200, { dailySleepDTO: { sleepStartTimestampGMT: 1765299000000 } }, "application/json");
+    if (mode.endsWith("_null_start")) return send(200, { dailySleepDTO: { sleepStartTimestampGMT: null, sleepEndTimestampGMT: 5400000 } }, "application/json");
+    return send(200, { dailySleepDTO: { calendarDate: "2025-12-10", sleepStartTimestampGMT: 1765299000000, sleepEndTimestampGMT: 1765326300000, sleepTimeSeconds: 27300 } }, "application/json");
+  }
   // Fixtures for the workout reads and delete (full-port step 06).
   if (host === "connectapi.garmin.com" && p === "/workout-service/workouts")
     return send(200, [{ workoutId: 9001, workoutName: "Easy 5k" }, { workoutId: 9002, workoutName: "Hill repeats" }], "application/json");
@@ -495,6 +504,20 @@ await scenario("get_steps_500", () => loggedIn().getSteps());
 await scenario("get_heart_rate", () => loggedIn().getHeartRate());
 await scenario("get_heart_rate_given_date", () => loggedIn().getHeartRate(new Date("2025-12-09T23:30:00Z")));
 await scenario("get_heart_rate_500", () => loggedIn().getHeartRate());
+
+// ---- sleep (full-port step 10) -----------------------------------------------------
+await scenario("get_sleep_data", () => loggedIn().getSleepData());
+await scenario("get_sleep_data_given_date", () => loggedIn().getSleepData(new Date("2025-12-09T23:30:00Z")));
+await scenario("get_sleep_data_empty", () => loggedIn().getSleepData());
+await scenario("get_sleep_data_500", () => loggedIn().getSleepData());
+await scenario("get_sleep_duration", () => loggedIn().getSleepDuration());
+await scenario("get_sleep_duration_given_date", () => loggedIn().getSleepDuration(new Date("2025-12-09T23:30:00Z")));
+await scenario("get_sleep_duration_no_dto", () => loggedIn().getSleepDuration());
+await scenario("get_sleep_duration_missing_end", () => loggedIn().getSleepDuration());
+// A null timestamp is not undefined, so it passes the check and counts as 0.
+await scenario("get_sleep_duration_null_start", () => loggedIn().getSleepDuration());
+await scenario("get_sleep_duration_empty", () => loggedIn().getSleepDuration());
+await scenario("get_sleep_duration_500", () => loggedIn().getSleepDuration());
 
 // The original's bug: a failed refresh leaves the module-global `isRefreshing`
 // set, so the next 401 waits forever. Recorded so the Rust port's intended

@@ -202,7 +202,7 @@ pub(crate) fn js_round(x: f64) -> f64 {
 
 /// A number as `JSON.stringify` writes it: whole numbers without `.0`, NaN and
 /// infinities as `null`.
-fn number(x: f64) -> Value {
+pub(crate) fn number(x: f64) -> Value {
     if !x.is_finite() {
         Value::Null
     } else if x.fract() == 0.0 && x.abs() < 9_007_199_254_740_992.0 {
