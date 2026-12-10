@@ -112,6 +112,16 @@ impl Urls {
         format!("{}/sleep-service/sleep/dailySleepData", self.api)
     }
 
+    /// `DAILY_WEIGHT`: the day view, to which `/<date>` is appended.
+    pub fn daily_weight(&self) -> String {
+        format!("{}/weight-service/weight/dayview", self.api)
+    }
+
+    /// `UPDATE_WEIGHT`.
+    pub fn update_weight(&self) -> String {
+        format!("{}/weight-service/user-weight", self.api)
+    }
+
     /// `DAILY_HEART_RATE`.
     pub fn daily_heart_rate(&self) -> String {
         format!("{}/wellness-service/wellness/dailyHeartRate", self.api)

@@ -507,6 +507,65 @@ impl GarminConnect {
         }))
     }
 
+    /// `getDailyWeightData(date)`: GET the day view. An empty (JavaScript-falsy) answer is
+    /// `Invalid or empty weight data response.`; every error is wrapped as
+    /// `Error in getDailyWeightData: <message>`.
+    pub async fn get_daily_weight_data(&self, date: Option<DateTime<Utc>>) -> Result<Value> {
+        let wrap = |e: Error| Error::InMethod {
+            method: "getDailyWeightData",
+            message: e.to_string(),
+        };
+        let day = self.date_string(date);
+        let url = format!("{}/{day}", self.urls.daily_weight());
+        let data = self.client.get(&url).await.map_err(wrap)?;
+        if is_falsy(&data) {
+            return Err(wrap(Error::EmptyWeightData));
+        }
+        Ok(data)
+    }
+
+    /// `getDailyWeightInPounds(date)`: `totalAverage.weight` (grams) in pounds, which
+    /// is `grams / 453.592`. A missing or non-numeric weight is
+    /// `Can't find valid daily weight for this date.`; a failed read keeps the
+    /// `getDailyWeightData` wrapper.
+    pub async fn get_daily_weight_in_pounds(&self, date: Option<DateTime<Utc>>) -> Result<f64> {
+        let data = self.get_daily_weight_data(date).await?;
+        data.get("totalAverage")
+            .and_then(|t| t.get("weight"))
+            .and_then(Value::as_f64)
+            .map(|grams| grams / GRAMS_PER_POUND)
+            .ok_or(Error::NoDailyWeight)
+    }
+
+    /// `updateWeight(date, lbs, timezone)`: POST the weight in pounds. `dateTimestamp` is
+    /// `getLocalTimestamp(date, timezone)` and `gmtTimestamp` the first 23 characters of
+    /// the ISO string. Every error, an unknown zone included (no request is sent then), is
+    /// wrapped as `Error in updateWeight: <message>`. Unlike the original, the zone is
+    /// required: there is no fall back to the process zone.
+    pub async fn update_weight(
+        &self,
+        date: Option<DateTime<Utc>>,
+        lbs: f64,
+        timezone: &str,
+    ) -> Result<Value> {
+        let wrap = |e: Error| Error::InMethod {
+            method: "updateWeight",
+            message: e.to_string(),
+        };
+        let ms = date.map_or_else(|| self.clock.now_ms(), |d| d.timestamp_millis());
+        let local = dates::get_local_timestamp(self.clock.as_ref(), ms, timezone).map_err(wrap)?;
+        let body = serde_json::json!({
+            "dateTimestamp": local,
+            "gmtTimestamp": iso_23(ms),
+            "unitKey": "lbs",
+            "value": workout::number(lbs),
+        });
+        self.client
+            .post(&self.urls.update_weight(), Some(&body))
+            .await
+            .map_err(wrap)
+    }
+
     /// `addWorkout(workout)`: POST the workout. A `Running` goes out as its template
     /// (an invalid one, as the original sends it, wrapped under `data`); a detail loses
     /// the server-owned keys. A missing description gets
@@ -640,4 +699,14 @@ fn js_number(v: &Value) -> f64 {
         Value::Null => 0.0,
         _ => f64::NAN,
     }
+}
+
+/// `WeightUtils.gramsToPounds`' constant.
+const GRAMS_PER_POUND: f64 = 453.592;
+
+/// `date.toISOString().substring(0, 23)`: the UTC time to the millisecond, without the `Z`.
+fn iso_23(ms: i64) -> String {
+    DateTime::from_timestamp_millis(ms)
+        .map(|t| t.format("%Y-%m-%dT%H:%M:%S%.3f").to_string())
+        .unwrap_or_default()
 }

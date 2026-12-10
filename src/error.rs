@@ -43,6 +43,12 @@ pub enum Error {
     /// `getSleepDuration` when the answer lacks the sleep start or end.
     #[error("Invalid or missing sleep data for the specified date.")]
     MissingSleepTimes,
+    /// `getDailyWeightData` when the answer is empty.
+    #[error("Invalid or empty weight data response.")]
+    EmptyWeightData,
+    /// `getDailyWeightInPounds` when the answer has no numeric `totalAverage.weight`.
+    #[error("Can't find valid daily weight for this date.")]
+    NoDailyWeight,
     /// `getWorkoutDetail` with an empty workout id.
     #[error("Missing workoutId")]
     MissingWorkoutId,
