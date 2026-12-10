@@ -283,6 +283,8 @@ const CANDIDATES: &[(&str, &str)] = &[
     ("goalw", "/wellness-service/wellness/wellness-goals/consolidated/steps/{date}"),
     ("goalw", "/biometric-service/heartRateZones/v2?generateDefaults=false"),
     ("goalw", "/biometric-service/heartRateZones/"),
+    ("coursew", "/course-service/course/convert/activity/{gpsActivityId}"),
+    ("coursew", "/course-service/course/favorites"),
     ("goalw", "/biometric-service/powerZones/all"),
     ("sleepw", "/sleep-service/sleep/dailySleep?date={date}"),
     ("sleepw", "/sleep-service/sleep/dailySleepData?date={date}"),

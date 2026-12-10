@@ -297,3 +297,18 @@ confirmed against a real account. `GET /biometric-service/powerZones/all` answer
 
 Goals themselves (`get_goals`) were empty on the probe account, so there is no create or edit for them: python-garminconnect
 has none either.
+
+### Courses
+
+`GET /course-service/course/convert/activity/<activityId>` (200, an unsaved course object with `courseName`, `courseLines`,
+`coursePoints`, `boundingBox`, `distanceMeter`, ...) and `GET /course-service/course/favorites` (200, a list) were confirmed
+against a real account.
+
+| Method | Verb and path | Body |
+|---|---|---|
+| `create_course` | POST `/course-service/course` | the full course object |
+| `update_course` | PUT `/course-service/course/<id>` | the full course object |
+| `delete_course` | DELETE `/course-service/course/<id>` | none |
+| `set_course_favorite` (true) | POST `/course-service/course/favorites` | `{"courseId"}` |
+| `set_course_favorite` (false) | DELETE `/course-service/course/favorites/course/<id>` | none |
+| `import_course` | POST `/course-service/course/import` | multipart field `file` (`.gpx`, `.tcx`, `.fit`) |

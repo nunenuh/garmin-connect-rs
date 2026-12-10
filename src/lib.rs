@@ -20,6 +20,7 @@ mod ext_wellness;
 mod ext_write;
 mod ext_write_activity;
 mod ext_write_body;
+mod ext_write_course;
 pub use ext_write_body::WeightUnit;
 mod ext_write_gear;
 mod ext_write_goal;
