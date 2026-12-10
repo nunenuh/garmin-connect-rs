@@ -335,6 +335,19 @@ const CANDIDATES: &[(&str, &str)] = &[
     ("nutrition", "/nutrition-service/food/logs/{date}"),
     ("nutrition", "/nutrition-service/settings/{date}"),
     ("nutrition", "/nutrition-service/meals/{date}"),
+    ("nutrition", "/nutrition-service/food/search?query=egg&start=0&limit=5"),
+    ("nutrition", "/nutrition-service/food/recent"),
+    ("nutrition", "/nutrition-service/food/recents"),
+    ("nutrition", "/nutrition-service/food/logs/{start}/{date}"),
+    ("nutrition", "/nutrition-service/meals/{start}/{date}"),
+    ("nutrition", "/nutrition-service/summary/{start}/{date}"),
+    ("nutrition", "/nutrition-service/food/summary/{start}/{date}"),
+    ("nutrition", "/nutrition-service/food/weekly/{date}"),
+    ("nutrition", "/nutrition-service/meals/weekly/{date}"),
+    ("nutrition", "/nutrition-service/food/favorites"),
+    ("menstrual", "/periodichealth-service/menstrualcycle/cyclesummary/{start}/{date}"),
+    ("menstrual", "/periodichealth-service/menstrualcycle/summary/{date}"),
+    ("menstrual", "/periodichealth-service/menstrualcycle/dayview/{start}"),
 ];
 
 /// The shape of a value: kinds and key names, never values.

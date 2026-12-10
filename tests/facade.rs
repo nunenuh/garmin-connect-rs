@@ -368,6 +368,10 @@ fn the_client_and_its_futures_can_cross_threads() {
     is_send(&gc.get_training_plans(1, 5));
     is_send(&gc.get_courses());
     is_send(&gc.get_course(1));
+    is_send(&gc.get_menstrual_day(None));
+    is_send(&gc.get_menstrual_summary(None));
+    is_send(&gc.get_menstrual_calendar(d, None));
+    is_send(&gc.get_pregnancy_snapshot());
     is_send(&gc.start_login());
     is_send(&gc.resume_login(&mut challenge, "123456"));
     is_send(&gc.upload_activity(Path::new("u.fit"), Some("fit")));
