@@ -444,6 +444,13 @@ fn the_client_and_its_futures_can_cross_threads() {
     is_send(&gc.set_steps_goal(Some(1), None));
     is_send(&gc.update_heart_rate_zones(&[]));
     is_send(&gc.update_power_zones(&[]));
+    is_send(&gc.get_course_favorites());
+    is_send(&gc.convert_activity_to_course(1));
+    is_send(&gc.create_course(&serde_json::json!({})));
+    is_send(&gc.update_course(1, &serde_json::json!({})));
+    is_send(&gc.delete_course(1));
+    is_send(&gc.set_course_favorite(1, true));
+    is_send(&gc.import_course(Path::new("c.gpx")));
     is_send(&gc.start_login());
     is_send(&gc.resume_login(&mut challenge, "123456"));
     is_send(&gc.upload_activity(Path::new("u.fit"), Some("fit")));
