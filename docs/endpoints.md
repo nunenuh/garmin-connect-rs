@@ -181,3 +181,13 @@ Scheduled workouts appear as calendar items, so there is no separate read.
 | `/periodichealth-service/menstrualcycle/calendar/<start>/<end>` | 200, `cycleSummaries`, `loggedNoteDays`, `loggedOvulationDays`, `loggedSymptomDays` |
 | `/periodichealth-service/menstrualcycle/pregnancysnapshot` | 200 (empty body on the probe account) |
 | `/periodichealth-service/menstrualcycle/cyclesummary/<start>/<end>` | 404 |
+
+## Nutrition (v0.9.0, confirmed against a real account)
+
+| Path | Result |
+|---|---|
+| `/nutrition-service/food/logs/<date>` | 200, `dailyViewType`, `dayEndTime`, `dayStartTime`, `loggedFoodsWithServingSizes`, `mealDate`, `mealDetails` |
+| `/nutrition-service/settings/<date>` | 200 (empty body on the probe account) |
+| `/nutrition-service/meals/<date>` | 200, `dailyViewType`, `meals` |
+| `/nutrition-service/food/search` | 403 |
+| recent, recents, favorites, logs range, meals range, summary, weekly under `/nutrition-service/` | 404 |
