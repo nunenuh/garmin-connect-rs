@@ -111,8 +111,8 @@ These have no counterpart in the original, so they are not part of the parity ta
 path was confirmed against a real account (`docs/endpoints.md`, found with `examples/probe.rs`).
 They return a `serde_json::Value` (most also have a `*_typed` form, see "Typed responses"); errors
 read `Error in <method>: <message>`. Each is checked by
-a test against a fake server, and its path was read once from a real account (reads only; no
-extension in this release writes).
+a test against a fake server, and its path was read once from a real account (reads only; the writes
+are in their own section below).
 
 | Method | Reads |
 |---|---|
@@ -197,6 +197,21 @@ list of devices share `Device`, and the earned and available badges share `Badge
 for what the probe account had nothing to record (goals, the in-progress and completed challenges,
 the ad hoc history, the plans list) or for `get_device_solar`, `get_primary_training_device` and
 `get_course`.
+
+## Writes (beyond the JavaScript library; **never run against a real account**)
+
+Each write follows the request python-garminconnect sends (`docs/endpoints.md` names the source
+and the path) and is checked **only against a fake server**: its verb, path, query and body bytes,
+its error and its empty answer. None has been sent to Garmin, and no example or probe calls one,
+so treat each as unverified until you have tried it on an account you can spare. Errors read
+`Error in <method>: <message>`; an empty 2xx answer is the empty string. Ids are positive: `0` is
+rejected before any request.
+
+| Method | Writes |
+|---|---|
+| `schedule_workout(id, date)` / `unschedule_workout(scheduled_id)` / `move_calendar_item(item_type, id, date, item)` | put a workout on a day of the calendar (the answer has the id of the scheduled entry), take it off again, and move a calendar item to another day |
+| `create_calendar_event(&event)` / `update_calendar_event(id, &event)` / `delete_calendar_event(id)` | race and goal events on the calendar, from a full event object |
+| `create_calendar_note(date, name, content)` / `update_calendar_note(id, date, name, content)` / `delete_calendar_note(id)` | notes on a day of the calendar |
 
 ## Roadmap
 

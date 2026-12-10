@@ -191,3 +191,23 @@ Scheduled workouts appear as calendar items, so there is no separate read.
 | `/nutrition-service/meals/<date>` | 200, `dailyViewType`, `meals` |
 | `/nutrition-service/food/search` | 403 |
 | recent, recents, favorites, logs range, meals range, summary, weekly under `/nutrition-service/` | 404 |
+
+## Writes (v0.10.0, fake server only)
+
+None of these was sent to Garmin. The shapes come from python-garminconnect (the source tree read
+for the extension reads). A real `DELETE` is used where it uses one; the original's `delete` (a
+POST with `X-Http-Method-Override: DELETE`) is not.
+
+### Calendar
+
+| Method | Verb and path | Body |
+|---|---|---|
+| `schedule_workout` | POST `/workout-service/schedule/<workoutId>` | `{"date": "<day>"}` |
+| `unschedule_workout` | DELETE `/workout-service/schedule/<scheduledWorkoutId>` | none |
+| `move_calendar_item` | PUT `/calendar-service/calendarItem/<itemType>/<id>/date/<day>` | the item with `date` set to the day |
+| `create_calendar_event` | POST `/calendar-service/event` | the event object |
+| `update_calendar_event` | PUT `/calendar-service/event/<id>` | the event object |
+| `delete_calendar_event` | DELETE `/calendar-service/event/<id>` | none |
+| `create_calendar_note` | POST `/calendar-service/note` | `{"noteName", "content", "date"}` |
+| `update_calendar_note` | PUT `/calendar-service/note/<id>` | `{"id", "noteName", "content", "date"}` |
+| `delete_calendar_note` | DELETE `/calendar-service/note/<id>` | none |

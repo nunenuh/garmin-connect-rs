@@ -381,6 +381,16 @@ impl HttpClient {
         finish(self.request(Method::PUT, url, body_of(data), false).await?).await
     }
 
+    /// A real `DELETE` (no override header, no body), as python-garminconnect sends it for the
+    /// calendar. The original's own `delete` is a POST with an override header.
+    pub async fn delete_verb(&self, url: &str) -> Result<Value> {
+        finish(
+            self.request(Method::DELETE, url, Body::Empty, false)
+                .await?,
+        )
+        .await
+    }
+
     /// `delete(url)`: a POST with `X-Http-Method-Override: DELETE`, as the original sends it.
     pub async fn delete(&self, url: &str) -> Result<Value> {
         finish(self.request(Method::POST, url, Body::Empty, true).await?).await
@@ -506,7 +516,7 @@ impl HttpClient {
             request = request.header("X-Http-Method-Override", "DELETE");
         }
         request = match body {
-            Body::Empty if *method == Method::GET => request,
+            Body::Empty if *method == Method::GET || *method == Method::DELETE => request,
             Body::Empty => request
                 .header(
                     reqwest::header::CONTENT_TYPE,

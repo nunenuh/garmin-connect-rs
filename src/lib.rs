@@ -17,6 +17,7 @@ mod error;
 mod ext_account;
 mod ext_activities;
 mod ext_wellness;
+mod ext_write;
 mod extensions;
 pub mod http;
 pub mod oauth1;
