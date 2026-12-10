@@ -44,6 +44,33 @@ impl DailyStat {
     }
 }
 
+/// A series [`GarminConnect::get_weekly_stats`] reads, one entry per week.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum WeeklyStat {
+    /// Steps.
+    Steps,
+    /// Stress.
+    Stress,
+    /// Floors climbed.
+    Floors,
+    /// Calories.
+    Calories,
+    /// Hydration (Garmin answers an empty list without logged water).
+    Hydration,
+}
+
+impl WeeklyStat {
+    fn segment(self) -> &'static str {
+        match self {
+            Self::Steps => "steps",
+            Self::Stress => "stress",
+            Self::Floors => "floors",
+            Self::Calories => "calories",
+            Self::Hydration => "hydration",
+        }
+    }
+}
+
 impl GarminConnect {
     /// The profile's display name, with a failure named under `method`.
     async fn display_name_for(&self, method: &'static str) -> Result<&str> {
@@ -106,6 +133,58 @@ impl GarminConnect {
                 "/usersummary-service/stats/{}/daily/{from}/{to}",
                 stat.segment()
             ),
+            &[],
+        )
+        .await
+    }
+
+    /// `getWeeklyStats(stat, end, weeks)`: one entry per week for the `weeks` weeks up to `end`
+    /// (no end means today).
+    pub async fn get_weekly_stats(
+        &self,
+        stat: WeeklyStat,
+        end: Option<DateTime<Utc>>,
+        weeks: u32,
+    ) -> Result<Value> {
+        let end = self.date_string(end);
+        self.read(
+            "getWeeklyStats",
+            &format!(
+                "/usersummary-service/stats/{}/weekly/{end}/{weeks}",
+                stat.segment()
+            ),
+            &[],
+        )
+        .await
+    }
+
+    /// `getWeeklyIntensityMinutes(start, end)`: moderate and vigorous intensity minutes per week
+    /// from `start` to `end` (no end means today), with the weekly goal.
+    pub async fn get_weekly_intensity_minutes(
+        &self,
+        start: DateTime<Utc>,
+        end: Option<DateTime<Utc>>,
+    ) -> Result<Value> {
+        let (from, to) = (self.date_string(Some(start)), self.date_string(end));
+        self.read(
+            "getWeeklyIntensityMinutes",
+            &format!("/usersummary-service/stats/im/weekly/{from}/{to}"),
+            &[],
+        )
+        .await
+    }
+
+    /// `getMonthlySteps(end, months)`: steps per month for the `months` months up to `end` (no
+    /// end means today).
+    pub async fn get_monthly_steps(
+        &self,
+        end: Option<DateTime<Utc>>,
+        months: u32,
+    ) -> Result<Value> {
+        let end = self.date_string(end);
+        self.read(
+            "getMonthlySteps",
+            &format!("/usersummary-service/stats/steps/monthly/{end}/{months}"),
             &[],
         )
         .await
