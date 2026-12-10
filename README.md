@@ -11,7 +11,7 @@ A Rust client for Garmin Connect, ported from the JavaScript library
 
 ## Status
 
-`v0.5.x` (on crates.io) is a **full port**: every member of the JavaScript
+`v0.6.x` (on crates.io) is a **full port**: every member of the JavaScript
 library's `GarminConnect` class has a Rust counterpart (33 of 33; a test reads the list from the
 pinned library and fails if one is missing). It covers:
 
@@ -27,8 +27,8 @@ pinned library and fails if one is missing). It covers:
 - request options: query parameters, raw bytes and multipart uploads
 - typed responses: `*_typed` methods that return structs generated from the original's
   TypeScript declarations (see "Typed responses")
-- extensions beyond the original: health and training metrics reads, 22 of them, with typed forms
-  for 20 (see "Extensions")
+- extensions beyond the original: 38 reads (health and training metrics, activity search and
+  detail), most with typed forms (see "Extensions")
 
 How far each part is checked: every request is compared with golden captures of the real
 JavaScript library (garmin-connect 1.6.2) against a fake server, and the reads were also run

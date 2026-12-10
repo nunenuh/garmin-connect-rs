@@ -1,5 +1,21 @@
 # Changelog
 
+## v0.6.0: activity detail (reads)
+
+- 16 new reads, none in the JavaScript library (see the README table): `search_activities`
+  (paging, type, dates, name, order), `get_adjacent_activities`, `get_activity_details`,
+  `get_activity_polyline`, splits, typed splits, laps, split summaries, heart rate and power time
+  in zones, weather, gear, exercise sets, the personal records set in an activity, and the
+  activity and event types. Paths confirmed against a real account (`docs/endpoints.md`).
+- `*_typed` forms of all 16, from shapes recorded by the read-only probe (`tools/shapes`,
+  `tools/gen_shapes.mjs`). `search_activities_typed` returns `ActivitySummary`.
+- Not added, because Garmin has no path for them (every candidate answered 404 or 500): a
+  separate map-details read and activity segments. The polyline is read from the details, and an
+  activity's personal records are picked from the full list.
+- The probe records richer shapes (an activity with GPS, a strength activity) and no longer lets
+  a narrower call replace a wider one's shape.
+- No change to the 33 ported methods.
+
 ## v0.5.0: health and training metrics (reads)
 
 - 22 new reads, none in the JavaScript library (see the README table): HRV, stress, Body Battery
