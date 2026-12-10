@@ -102,6 +102,19 @@ impl Urls {
         )
     }
 
+    /// `WORKOUTS`: the workout list.
+    pub fn workouts(&self) -> String {
+        format!("{}/workout-service/workouts", self.api)
+    }
+
+    /// `WORKOUT(id)`: one workout; without an id, the collection URL (used to add).
+    pub fn workout(&self, id: Option<&str>) -> String {
+        match id {
+            Some(id) if !id.is_empty() => format!("{}/workout-service/workout/{id}", self.api),
+            _ => format!("{}/workout-service/workout", self.api),
+        }
+    }
+
     /// `ACTIVITY` (append the id).
     pub fn activity(&self) -> String {
         format!("{}/activity-service/activity/", self.api)

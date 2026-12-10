@@ -60,6 +60,7 @@ async fn main() -> garmin_connect::Result<()> {
 | `getActivity({activityId})` / `countActivities()` | `get_activity(id)` / `count_activities()` |
 | `deleteActivity({activityId})` | `delete_activity(id)` |
 | `downloadOriginalActivityData(a, dir, type)` | `download_original_activity_data(id, dir, ExportFileType)` |
+| `getWorkouts(start, limit)` / `getWorkoutDetail({workoutId})` / `deleteWorkout({workoutId})` | `get_workouts(start, limit)` / `get_workout_detail(id)` / `delete_workout(id)` (ids are strings) |
 | `uploadActivity(file, format)` | `upload_activity(path, Option<&str>)` |
 | `get(url, {params})` / `get(url, {responseType: 'arraybuffer'})` | `get_with_query(url, &[(k, Option<v>)])` / `get_bytes(url)` |
 | `get` / `post` / `put` / `delete` | same names; bodies are `serde_json::Value` |

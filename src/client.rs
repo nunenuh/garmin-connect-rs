@@ -386,6 +386,39 @@ impl GarminConnect {
             .map(|_| ())
     }
 
+    /// `getWorkouts(start, limit)`: GET the workout list. Values left `None` are not
+    /// sent, the way axios drops `undefined`.
+    pub async fn get_workouts(&self, start: Option<i64>, limit: Option<i64>) -> Result<Value> {
+        let start = start.map(|v| v.to_string());
+        let limit = limit.map(|v| v.to_string());
+        let query = [("start", start.as_deref()), ("limit", limit.as_deref())];
+        self.client
+            .get_with_query(&self.urls.workouts(), &query)
+            .await
+    }
+
+    /// `getWorkoutDetail({ workoutId })`: GET one workout. An empty id is rejected
+    /// before any request (`Missing workoutId`); like the original's string id, `"0"` is
+    /// a valid id.
+    pub async fn get_workout_detail(&self, workout_id: &str) -> Result<Value> {
+        if workout_id.is_empty() {
+            return Err(Error::MissingWorkoutId);
+        }
+        self.client.get(&self.urls.workout(Some(workout_id))).await
+    }
+
+    /// `deleteWorkout({ workoutId })`: DELETE one workout, sent as the original sends
+    /// it (a POST with `X-Http-Method-Override: DELETE`). An empty id is rejected
+    /// before any request (`Missing workout`, a different text from the read's).
+    pub async fn delete_workout(&self, workout_id: &str) -> Result<Value> {
+        if workout_id.is_empty() {
+            return Err(Error::MissingWorkout);
+        }
+        self.client
+            .delete(&self.urls.workout(Some(workout_id)))
+            .await
+    }
+
     /// `downloadOriginalActivityData({ activityId }, dir, type)`: fetch the activity's
     /// original file and write `<dir>/<id>.<type>`. `Zip` (the original's default)
     /// is the exact bytes; the text types come back the way the original's `get`
