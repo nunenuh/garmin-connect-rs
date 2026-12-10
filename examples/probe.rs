@@ -279,6 +279,10 @@ const CANDIDATES: &[(&str, &str)] = &[
     ("gear", "/activitylist-service/activities/{gearUuid}/gear?start=0&limit=5"),
     ("gear", "/gear-service/gear/user/{profileId}/gear/default"),
     ("gear", "/gear-service/gear/{gearUuid}"),
+    ("gear", "/gear-service/gear/v2/list?start=0&limit=20"),
+    ("gear", "/gear-service/gear/v2/{gearV2Uuid}"),
+    ("gear", "/gear-service/gear/v2/user-gear-types"),
+    ("gear", "/gear-service/gear/types"),
     // devices
     ("devices", "/device-service/deviceregistration/devices"),
     ("devices", "/device-service/deviceservice/device-info/settings/{deviceId}"),
@@ -419,6 +423,7 @@ fn slug(template: &str) -> String {
         .replace("{gpsActivityId}", "gps")
         .replace("{strengthActivityId}", "strength")
         .replace("{gearUuid}", "gear")
+        .replace("{gearV2Uuid}", "gearv2")
         .replace("{deviceId}", "device")
         .replace("{start}", "start")
         .replace(|c: char| !c.is_ascii_alphanumeric(), "_")
@@ -514,6 +519,11 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         .await,
         &["uuid", "gearUUID"],
     );
+    let gear_v2_uuid = first(
+        gc.get("https://connectapi.garmin.com/gear-service/gear/v2/list?start=0&limit=20")
+            .await,
+        &["uuid"],
+    );
     let device_id = first(
         gc.get("https://connectapi.garmin.com/device-service/deviceregistration/devices")
             .await,
@@ -535,6 +545,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
             .replace("{gpsActivityId}", &gps_id)
             .replace("{strengthActivityId}", &strength_id)
             .replace("{gearUuid}", &gear_uuid)
+            .replace("{gearV2Uuid}", &gear_v2_uuid)
             .replace("{deviceId}", &device_id)
             .replace("{activityId}", &activity_id);
         let missing = (template.contains("{displayName}") && display_name.is_empty())
@@ -543,6 +554,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
             || (template.contains("{gpsActivityId}") && gps_id.is_empty())
             || (template.contains("{strengthActivityId}") && strength_id.is_empty())
             || (template.contains("{gearUuid}") && gear_uuid.is_empty())
+            || (template.contains("{gearV2Uuid}") && gear_v2_uuid.is_empty())
             || (template.contains("{deviceId}") && device_id.is_empty());
         if missing {
             println!("{group:9} SKIP  {template}");

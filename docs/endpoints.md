@@ -228,3 +228,23 @@ POST with `X-Http-Method-Override: DELETE`) is not.
 
 Not added: the exercise-sets replace (`PUT .../exerciseSets`, which overwrites every set) and the
 activity dogs.
+
+### Gear
+
+Two reads were confirmed against a real account to support the edit: `GET /gear-service/gear/v2/list?start&limit`
+(200, a list; each entry has the dashed `uuid`) and `GET /gear-service/gear/v2/<dashed uuid>` (200, an object; with
+the undashed uuid of the legacy list it is 404). `GET /gear-service/gear/v2/user-gear-types` and
+`/gear-service/gear/types` also answer 200 and are not wrapped.
+
+| Method | Verb and path | Body |
+|---|---|---|
+| `create_gear` | POST `/gear-service/gear/v2` | `uuid` null, `gearType`, `brand`, `model`, `name`, `firstUseDate`, `maxUsageDate` null, `maxUsageDistanceMeters` (0 for none), `maxUsageDurationSeconds`, `usageType`, `notes`, `associatedActivityTypes` |
+| `update_gear` | GET, then PUT `/gear-service/gear/v2/<uuid>`, then GET | the whole gear object with the changed fields replaced |
+| `set_gear_status` | PUT `/gear-service/gear/v2/<uuid>/status/<ACTIVE or RETIRED>` | none |
+| `delete_gear` | DELETE `/gear-service/gear/v2/<uuid>` | none |
+| `set_gear_default` | PUT `/gear-service/gear/<uuid>/activityType/<TYPE>/default/true`, or DELETE `/gear-service/gear/<uuid>/activityType/<TYPE>` | none |
+| `add_gear_to_activity` | PUT `/gear-service/gear/link/<uuid>/activity/<activityId>` | none |
+| `remove_gear_from_activity` | PUT `/gear-service/gear/unlink/<uuid>/activity/<activityId>` | none |
+
+python-garminconnect says only `SHOES` with `DISTANCE` tracking was confirmed against a real account
+for `create_gear`; other gear and usage types are sent upper-cased as given.

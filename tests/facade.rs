@@ -417,6 +417,17 @@ fn the_client_and_its_futures_can_cross_threads() {
     is_send(&gc.create_manual_activity("s", "UTC", "running", 1.0, 1, "n"));
     is_send(&gc.upload_activity_image(1, std::path::Path::new("p.jpg")));
     is_send(&gc.delete_activity_image(1, "i"));
+    is_send(&gc.get_gear_list_v2(0, 20));
+    is_send(&gc.get_gear_details_v2("u"));
+    is_send(&gc.create_gear(&garmin_connect::NewGear::new(
+        "SHOES", "b", "m", "n", note_day,
+    )));
+    is_send(&gc.update_gear("u", &garmin_connect::GearEdit::default()));
+    is_send(&gc.set_gear_status("u", garmin_connect::GearStatus::Active));
+    is_send(&gc.delete_gear("u"));
+    is_send(&gc.set_gear_default("RUNNING", "u", true));
+    is_send(&gc.add_gear_to_activity("u", 1));
+    is_send(&gc.remove_gear_from_activity("u", 1));
     is_send(&gc.start_login());
     is_send(&gc.resume_login(&mut challenge, "123456"));
     is_send(&gc.upload_activity(Path::new("u.fit"), Some("fit")));
