@@ -27,11 +27,21 @@ pub fn client(timeout: Duration) -> Result<reqwest::Client> {
         .map_err(Error::transport)
 }
 
+/// The body as text, the way axios's Node adapter makes it: UTF-8 with a leading BOM
+/// dropped (`utils.stripBOM`).
+async fn body_text(response: reqwest::Response) -> Result<String> {
+    let text = response.text().await.map_err(Error::transport)?;
+    Ok(match text.strip_prefix('\u{feff}') {
+        Some(rest) => rest.to_owned(),
+        None => text,
+    })
+}
+
 /// Send, and turn a non-2xx answer into the original's error. Returns the body text.
 pub(crate) async fn send_text(request: reqwest::RequestBuilder) -> Result<String> {
     let response = request.send().await.map_err(Error::transport)?;
     let status = response.status();
-    let text = response.text().await.map_err(Error::transport)?;
+    let text = body_text(response).await?;
     if status.is_success() {
         Ok(text)
     } else {
@@ -113,11 +123,20 @@ fn boundary() -> String {
     format!("{}{hex}", "-".repeat(26))
 }
 
-/// form-data's layout for one file part. Like form-data, the file name is not escaped.
+/// form-data's `escapeHeaderParam`: CR, LF and `"` become `%0D`, `%0A` and `%22`.
+fn escape_header_param(s: &str) -> String {
+    s.replace('\r', "%0D")
+        .replace('\n', "%0A")
+        .replace('"', "%22")
+}
+
+/// form-data's layout for one file part.
 fn multipart_body(part: &FilePart<'_>, boundary: &str) -> (String, Vec<u8>) {
     let mut body = format!(
         "--{boundary}\r\nContent-Disposition: form-data; name=\"{}\"; filename=\"{}\"\r\nContent-Type: {}\r\n\r\n",
-        part.field, part.filename, part.content_type
+        escape_header_param(part.field),
+        escape_header_param(part.filename),
+        part.content_type
     )
     .into_bytes();
     body.extend_from_slice(part.bytes);
@@ -175,6 +194,7 @@ pub struct FilePart<'a> {
     /// The form field name (`userfile` for activity uploads).
     pub field: &'a str,
     /// The file name sent in `Content-Disposition` (form-data sends the base name).
+    /// CR, LF and `"` are escaped as `%0D`, `%0A` and `%22`, like form-data.
     pub filename: &'a str,
     /// The part's `Content-Type` (form-data looks it up from the file extension).
     pub content_type: &'a str,
@@ -402,7 +422,7 @@ fn access_token(auth: &Auth) -> Option<String> {
 /// axios: a 2xx body is `JSON.parse`d when it parses, else kept as a string.
 async fn finish(response: reqwest::Response) -> Result<Value> {
     let status = response.status();
-    let text = response.text().await.map_err(Error::transport)?;
+    let text = body_text(response).await?;
     if !status.is_success() {
         return Err(http_error(status, &text));
     }

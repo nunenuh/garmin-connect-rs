@@ -126,6 +126,10 @@ function respond(host, p, method, headers, res) {
   }
   if (host === "connectapi.garmin.com" && p === "/test/xml")
     return send(200, '<?xml version="1.0" encoding="UTF-8"?><gpx><name>Café run</name></gpx>', "application/gpx+xml");
+  if (host === "connectapi.garmin.com" && p === "/test/bom") {
+    res.writeHead(200, { "content-type": "application/gpx+xml" });
+    return res.end(Buffer.concat([Buffer.from([0xef, 0xbb, 0xbf]), Buffer.from("<gpx><name>Café</name></gpx>")]));
+  }
   if (host === "connectapi.garmin.com" && p.startsWith("/upload-service/upload/"))
     return send(200, { detailedImportResult: { uploadId: 1, successes: [], failures: [] } }, "application/json");
   if (host === "connectapi.garmin.com" && p === "/userprofile-service/socialProfile")
@@ -293,6 +297,17 @@ await scenario("get_bytes_500", () => loggedIn().get(`${API}/test/binary`, { res
 await scenario("get_text_xml", () => loggedIn().get(`${API}/test/xml`));
 const UPLOAD = path.join(OUT, "fixtures", "upload_tiny.fit");
 await scenario("upload_fit", () => loggedIn().uploadActivity(UPLOAD, "fit"));
+await scenario("get_text_bom", async () => {
+  const r = await loggedIn().get(`${API}/test/bom`);
+  return { text: r, utf8_base64: Buffer.from(r, "utf8").toString("base64") };
+});
+// form-data escapes CR, LF and '"' in the file name; non-ASCII is sent as raw UTF-8.
+await scenario("upload_odd_name", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "gc-golden-"));
+  const odd = path.join(dir, 'run "café"\r\nx.fit');
+  fs.copyFileSync(UPLOAD, odd);
+  return loggedIn().uploadActivity(odd, "fit");
+});
 // A 401 on an upload: the retry re-sends a file stream that is already consumed.
 await scenario("upload_401_then_refresh", async () => {
   const gc = loggedIn("AT_EXPIRED");

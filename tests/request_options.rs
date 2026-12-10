@@ -275,6 +275,22 @@ fn boundary(content_type: &str) -> &str {
     content_type.split_once("boundary=").unwrap().1
 }
 
+/// Replace every `from` with `to` (same length) in raw bytes.
+fn replace_bytes(hay: &[u8], from: &[u8], to: &[u8]) -> Vec<u8> {
+    assert_eq!(from.len(), to.len());
+    let mut out = hay.to_vec();
+    let mut i = 0;
+    while i + from.len() <= out.len() {
+        if &out[i..i + from.len()] == from {
+            out[i..i + from.len()].copy_from_slice(to);
+            i += from.len();
+        } else {
+            i += 1;
+        }
+    }
+    out
+}
+
 /// Same bytes and headers as form-data sends, except the random boundary token.
 fn assert_same_upload(r: &wiremock::Request, g: &Value, i: usize) {
     let golden_ct = golden_header(g, i, "content-type");
@@ -284,12 +300,10 @@ fn assert_same_upload(r: &wiremock::Request, g: &Value, i: usize) {
     assert!(b.starts_with(&"-".repeat(26)) && b[26..].chars().all(|c| c.is_ascii_hexdigit()));
     assert_eq!(ct.replace(b, gb), golden_ct);
     let golden_body = b64(g["requests"][i]["body_base64"].as_str().unwrap());
-    let body = String::from_utf8_lossy(&r.body).replace(b, gb);
     assert_eq!(
-        body.as_bytes(),
-        String::from_utf8_lossy(&golden_body).as_bytes()
+        replace_bytes(&r.body, b.as_bytes(), gb.as_bytes()),
+        golden_body
     );
-    assert_eq!(r.body.len(), golden_body.len());
     assert_eq!(
         r.headers.get("content-length").unwrap().to_str().unwrap(),
         golden_header(g, i, "content-length")
@@ -325,4 +339,34 @@ async fn an_upload_after_a_refresh_resends_the_file_unlike_the_original() {
     assert_eq!(reqs.len(), 2);
     assert_same_upload(&reqs[0], &g, 0);
     assert_eq!(reqs[0].body, reqs[1].body);
+}
+
+#[tokio::test]
+async fn a_file_name_is_escaped_like_form_data() {
+    let (server, client) = setup("AT1").await;
+    let bytes = fixture();
+    let url = format!("{}/upload-service/upload/.fit", server.uri());
+    let p = FilePart {
+        filename: "run \"café\"\r\nx.fit",
+        ..part(&bytes)
+    };
+    client.post_multipart(&url, &p).await.unwrap();
+    let reqs = requests(&server, "/upload-service/upload/.fit").await;
+    assert_same_upload(&reqs[0], &golden("upload_odd_name"), 0);
+}
+
+#[tokio::test]
+async fn a_utf8_bom_is_dropped_from_text_like_axios() {
+    let (server, client) = setup("AT1").await;
+    let mut body = vec![0xef, 0xbb, 0xbf];
+    body.extend_from_slice("<gpx><name>Café</name></gpx>".as_bytes());
+    Mock::given(path("/test/bom"))
+        .respond_with(ResponseTemplate::new(200).set_body_raw(body, "application/gpx+xml"))
+        .mount(&server)
+        .await;
+    let out = client
+        .get(&format!("{}/test/bom", server.uri()))
+        .await
+        .unwrap();
+    assert_eq!(out, golden("get_text_bom")["result"]["text"]);
 }
