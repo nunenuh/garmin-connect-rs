@@ -132,6 +132,15 @@ function respond(host, p, method, headers, res) {
   }
   if (host === "connectapi.garmin.com" && p.startsWith("/upload-service/upload/"))
     return send(200, { detailedImportResult: { uploadId: 1, successes: [], failures: [] } }, "application/json");
+  // Fixtures for the activity reads and user settings (full-port step 02).
+  if (host === "connectapi.garmin.com" && p === "/userprofile-service/userprofile/user-settings/")
+    return send(200, { displayName: "test-display", activityClass: 4095, measurementSystem: "metric" }, "application/json");
+  if (host === "connectapi.garmin.com" && p === "/activitylist-service/activities/search/activities")
+    return send(200, [{ activityId: 123, activityName: "Morning Run" }, { activityId: 124, activityName: "Evening Turbo" }], "application/json");
+  if (host === "connectapi.garmin.com" && p.startsWith("/activity-service/activity/"))
+    return send(200, { activityId: 123, activityName: "Morning Run", distance: 10234.5 }, "application/json");
+  if (host === "connectapi.garmin.com" && p === "/fitnessstats-service/activity")
+    return send(200, { activityTypeMetrics: [{ typeId: 1, typeName: "running", duration: { total: 367200 } }] }, "application/json");
   if (host === "connectapi.garmin.com" && p === "/userprofile-service/socialProfile")
     return send(200, { displayName: "test-display", profileId: 42 }, "application/json");
   return send(404, { error: "no fixture", host, p }, "application/json");
@@ -315,6 +324,16 @@ await scenario("upload_401_then_refresh", async () => {
   return { response: r, exchange_calls: exchangeCalls };
 });
 
+// ---- activity reads and user settings (full-port step 02) ----------------------
+await scenario("get_user_settings", () => loggedIn().getUserSettings());
+await scenario("get_activities", () => loggedIn().getActivities(0, 20));
+// The optional type params: passed values are serialized, omitted ones are dropped.
+await scenario("get_activities_with_types", () => loggedIn().getActivities(10, 5, "running", "trail_running"));
+await scenario("get_activity", () => loggedIn().getActivity({ activityId: 123 }));
+// 0 is falsy in JavaScript, so the original throws before any request is sent.
+await scenario("get_activity_missing", () => loggedIn().getActivity({ activityId: 0 }));
+await scenario("count_activities", () => loggedIn().countActivities());
+
 // The original's bug: a failed refresh leaves the module-global `isRefreshing`
 // set, so the next 401 waits forever. Recorded so the Rust port's intended
 // difference is documented by evidence. Must run LAST: it poisons the module.
@@ -423,6 +442,24 @@ await scenario("get_401_refresh_fails", async () => {
   }
   fs.writeFileSync(path.join(OUT, "oauth2_expiry.json"), JSON.stringify({ versions: VERSIONS, runs }, null, 2) + "\n");
   console.log(`oauth2_expiry: ${runs.length} runs`);
+}
+
+// ---- countActivities endDate in other time zones (full-port step 02) -------------
+{
+  const { execFileSync } = await import("node:child_process");
+  const runs = [];
+  for (const tz of ["UTC", "Asia/Makassar"]) {
+    // 23:00Z the day before the frozen date, and 16:00Z (= midnight in Makassar).
+    for (const nowMs of [NOW_MS - 3600000, NOW_MS + 57600000]) {
+      const out = execFileSync(process.execPath, [path.join(HERE, "count_format.cjs"), String(nowMs)], {
+        env: { ...process.env, TZ: tz },
+        cwd: HERE,
+      });
+      runs.push(JSON.parse(out.toString()));
+    }
+  }
+  fs.writeFileSync(path.join(OUT, "count_end_date.json"), JSON.stringify({ versions: VERSIONS, runs }, null, 2) + "\n");
+  console.log(`count_end_date: ${runs.length} runs`);
 }
 
 server.close();

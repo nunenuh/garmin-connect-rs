@@ -1,0 +1,78 @@
+{
+  "scenario": "count_activities",
+  "versions": {
+    "garmin-connect": "1.6.2",
+    "axios": "1.18.1",
+    "form-data": "4.0.6",
+    "oauth-1.0a": "2.2.6",
+    "qs": "6.15.3",
+    "luxon": "3.7.2"
+  },
+  "frozen_now_ms": 1765324800000,
+  "tz": "UTC",
+  "result": {
+    "activityTypeMetrics": [
+      {
+        "typeId": 1,
+        "typeName": "running",
+        "duration": {
+          "total": 367200
+        }
+      }
+    ]
+  },
+  "requests": [
+    {
+      "method": "GET",
+      "url": "https://connectapi.garmin.com/fitnessstats-service/activity?aggregation=lifetime&startDate=1970-01-01&endDate=2025-12-10&metric=duration",
+      "host": "connectapi.garmin.com",
+      "path": "/fitnessstats-service/activity",
+      "query": [
+        [
+          "aggregation",
+          "lifetime"
+        ],
+        [
+          "startDate",
+          "1970-01-01"
+        ],
+        [
+          "endDate",
+          "2025-12-10"
+        ],
+        [
+          "metric",
+          "duration"
+        ]
+      ],
+      "headers": [
+        [
+          "Accept",
+          "application/json, text/plain, */*"
+        ],
+        [
+          "Authorization",
+          "Bearer AT1"
+        ],
+        [
+          "User-Agent",
+          "axios/1.18.1"
+        ],
+        [
+          "Accept-Encoding",
+          "gzip, compress, deflate, br"
+        ],
+        [
+          "Host",
+          "connectapi.garmin.com"
+        ],
+        [
+          "Connection",
+          "keep-alive"
+        ]
+      ],
+      "body_utf8": "",
+      "body_base64": ""
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "versions": {
+    "garmin-connect": "1.6.2",
+    "axios": "1.18.1",
+    "form-data": "4.0.6",
+    "oauth-1.0a": "2.2.6",
+    "qs": "6.15.3",
+    "luxon": "3.7.2"
+  },
+  "runs": [
+    {
+      "tz": "UTC",
+      "now_ms": 1765321200000,
+      "end_date": "2025-12-09"
+    },
+    {
+      "tz": "UTC",
+      "now_ms": 1765382400000,
+      "end_date": "2025-12-10"
+    },
+    {
+      "tz": "Asia/Makassar",
+      "now_ms": 1765321200000,
+      "end_date": "2025-12-10"
+    },
+    {
+      "tz": "Asia/Makassar",
+      "now_ms": 1765382400000,
+      "end_date": "2025-12-11"
+    }
+  ]
+}
