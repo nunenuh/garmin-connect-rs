@@ -107,3 +107,16 @@ fn workout_urls_match_the_original() {
     );
     assert_eq!(u.workout(Some("")), u.workout(None));
 }
+
+#[test]
+fn steps_and_heart_rate_urls_match_the_original() {
+    let u = Urls::default();
+    assert_eq!(
+        u.daily_steps(),
+        "https://connectapi.garmin.com/usersummary-service/stats/steps/daily/"
+    );
+    assert_eq!(
+        u.daily_heart_rate(),
+        "https://connectapi.garmin.com/wellness-service/wellness/dailyHeartRate"
+    );
+}

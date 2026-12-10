@@ -102,6 +102,16 @@ impl Urls {
         )
     }
 
+    /// `DAILY_STEPS` (append `<date>/<date>`).
+    pub fn daily_steps(&self) -> String {
+        format!("{}/usersummary-service/stats/steps/daily/", self.api)
+    }
+
+    /// `DAILY_HEART_RATE`.
+    pub fn daily_heart_rate(&self) -> String {
+        format!("{}/wellness-service/wellness/dailyHeartRate", self.api)
+    }
+
     /// `WORKOUTS`: the workout list.
     pub fn workouts(&self) -> String {
         format!("{}/workout-service/workouts", self.api)
