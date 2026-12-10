@@ -17,7 +17,7 @@
 - New error `MissingDisplayName`, for a profile without a display name.
 - No change to the 33 ported methods.
 
-## v0.4.1: on crates.io
+## v0.4.1: ready for crates.io (first uploaded as 0.5.0)
 
 - First crates.io release. Same code as v0.4.0; the package leaves out the capture tools and
   golden files, and `Cargo.toml` links the docs.

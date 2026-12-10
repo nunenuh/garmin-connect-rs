@@ -11,7 +11,7 @@ A Rust client for Garmin Connect, ported from the JavaScript library
 
 ## Status
 
-`v0.5.x` is a **full port** (v0.4.1 is on crates.io): every member of the JavaScript
+`v0.5.x` (on crates.io) is a **full port**: every member of the JavaScript
 library's `GarminConnect` class has a Rust counterpart (33 of 33; a test reads the list from the
 pinned library and fails if one is missing). It covers:
 
