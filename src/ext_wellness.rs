@@ -71,6 +71,33 @@ impl WeeklyStat {
     }
 }
 
+/// How [`GarminConnect::get_activity_stats`] groups activities in time.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum StatsAggregation {
+    /// One entry per day.
+    Daily,
+    /// One entry per week.
+    Weekly,
+    /// One entry per month.
+    Monthly,
+    /// One entry per year.
+    Yearly,
+    /// One entry for the whole span.
+    Lifetime,
+}
+
+impl StatsAggregation {
+    fn name(self) -> &'static str {
+        match self {
+            Self::Daily => "daily",
+            Self::Weekly => "weekly",
+            Self::Monthly => "monthly",
+            Self::Yearly => "yearly",
+            Self::Lifetime => "lifetime",
+        }
+    }
+}
+
 impl GarminConnect {
     /// The profile's display name, with a failure named under `method`.
     async fn display_name_for(&self, method: &'static str) -> Result<&str> {
@@ -311,5 +338,117 @@ impl GarminConnect {
             &[("includeAll", Some("true"))],
         )
         .await
+    }
+
+    /// `getActivityStats(aggregation, start, end, metrics, activityType, groupByActivityType)`:
+    /// the activities summed up per period. Each entry is `{date, countOfActivities, stats}`
+    /// and `stats.all.<metric>` (or `stats.<type>.<metric>` when grouped by activity type) is
+    /// `{count, sum, avg, min, max}`: the totals and the averages. `end` defaults to today.
+    /// [`get_activity_stats_metrics`](Self::get_activity_stats_metrics) lists the metrics.
+    pub async fn get_activity_stats(
+        &self,
+        aggregation: StatsAggregation,
+        start: DateTime<Utc>,
+        end: Option<DateTime<Utc>>,
+        metrics: &[&str],
+        activity_type: Option<&str>,
+        group_by_activity_type: bool,
+    ) -> Result<Value> {
+        let (from, to) = (self.date_string(Some(start)), self.date_string(end));
+        self.activity_stats(
+            "getActivityStats",
+            aggregation,
+            &from,
+            &to,
+            metrics,
+            activity_type,
+            group_by_activity_type,
+        )
+        .await
+    }
+
+    /// `getLifetimeTotals(metrics, groupByActivityType)`: the totals and averages of every
+    /// activity ever recorded, up to today (one entry; see
+    /// [`get_activity_stats`](Self::get_activity_stats) for its shape).
+    pub async fn get_lifetime_totals(
+        &self,
+        metrics: &[&str],
+        group_by_activity_type: bool,
+    ) -> Result<Value> {
+        let to = self.date_string(None);
+        self.activity_stats(
+            "getLifetimeTotals",
+            StatsAggregation::Lifetime,
+            "1970-01-01",
+            &to,
+            metrics,
+            None,
+            group_by_activity_type,
+        )
+        .await
+    }
+
+    /// `getActivityStatsMetrics()`: the metrics each activity type can be summed by.
+    pub async fn get_activity_stats_metrics(&self) -> Result<Value> {
+        self.read(
+            "getActivityStatsMetrics",
+            "/fitnessstats-service/activity/availableMetrics",
+            &[],
+        )
+        .await
+    }
+
+    /// `getRhrDaily(start, end)`: the resting heart rate of each day from `start` to `end` (no
+    /// end means today).
+    pub async fn get_rhr_daily(
+        &self,
+        start: DateTime<Utc>,
+        end: Option<DateTime<Utc>>,
+    ) -> Result<Value> {
+        const METHOD: &str = "getRhrDaily";
+        let name = self.display_name_for(METHOD).await?;
+        let (from, to) = (self.date_string(Some(start)), self.date_string(end));
+        self.read(
+            METHOD,
+            &format!("/userstats-service/wellness/daily/{name}"),
+            &[
+                ("fromDate", Some(from.as_str())),
+                ("untilDate", Some(to.as_str())),
+                ("metricId", Some("60")),
+            ],
+        )
+        .await
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    async fn activity_stats(
+        &self,
+        method: &'static str,
+        aggregation: StatsAggregation,
+        from: &str,
+        to: &str,
+        metrics: &[&str],
+        activity_type: Option<&str>,
+        group_by_activity_type: bool,
+    ) -> Result<Value> {
+        if metrics.is_empty() {
+            return Err(Error::InMethod {
+                method,
+                message: "Missing metric".into(),
+            });
+        }
+        let mut query = vec![
+            ("aggregation", Some(aggregation.name())),
+            ("startDate", Some(from)),
+            ("endDate", Some(to)),
+        ];
+        query.extend(metrics.iter().map(|m| ("metric", Some(*m))));
+        query.push(("activityType", activity_type));
+        query.push((
+            "groupByActivityType",
+            group_by_activity_type.then_some("true"),
+        ));
+        self.read(method, "/fitnessstats-service/activity", &query)
+            .await
     }
 }

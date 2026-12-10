@@ -87,6 +87,8 @@ Paths are relative to `https://connectapi.garmin.com`.
 | `/bloodpressure-service/bloodpressure/range/{start}/{end}?includeAll=true` | 200 | object (`measurementSummaries`, `categoryStats`) |
 | `/userstats-service/wellness/daily/{displayName}?fromDate=&untilDate=&metricId=60` | 200 | object (`allMetrics`, `groupedMetrics`): resting heart rate |
 | `/userstats-service/statistics/{displayName}` | 200 | object (`userMetrics`, ..) |
-| `/usersummary-service/usersummary/{connectLifetimeTotals,lifetimeTotals,lifetime/..,lifetimeStats/..}`, `/usersummary-service/stats/{lifetime,averages}/..`, `/userstats-service/wellness/averages/..` | **404** | no lifetime totals or averages path found yet |
+| `/usersummary-service/usersummary/{connectLifetimeTotals,lifetimeTotals,lifetime/..,lifetimeStats/..}`, `/usersummary-service/stats/{lifetime,averages}/..`, `/userstats-service/wellness/averages/..` | **404** | not found: the lifetime totals and averages are in `fitnessstats-service` (next row) |
+| `/fitnessstats-service/activity?aggregation=&startDate=&endDate=&metric=..&activityType=&groupByActivityType=` | 200 | the lifetime totals and the averages live here (the service `countActivities` reads): `aggregation` is `daily`, `weekly`, `monthly`, `yearly` or `lifetime`; several `metric` parameters are allowed; each entry is `{date, countOfActivities, stats}` and `stats.all.<metric>` is `{count, sum, avg, min, max}` (`stats.<type>.<metric>` with `groupByActivityType=true`). An unknown metric is not an error |
+| `/fitnessstats-service/activity/availableMetrics` | 200 | object: activity type to the list of metrics (24 for running) |
 
-The unconfirmed paths (lifetime totals, goals) are resolved in the step that adds them.
+The goals path (400) is resolved in the step that adds it.
