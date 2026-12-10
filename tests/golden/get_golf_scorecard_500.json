@@ -1,0 +1,56 @@
+{
+  "scenario": "get_golf_scorecard_500",
+  "versions": {
+    "garmin-connect": "1.6.2",
+    "axios": "1.18.1",
+    "form-data": "4.0.6",
+    "oauth-1.0a": "2.2.6",
+    "qs": "6.15.3",
+    "luxon": "3.7.2"
+  },
+  "frozen_now_ms": 1765324800000,
+  "tz": "UTC",
+  "error": "Error in getGolfScorecard: ERROR: (500), Internal Server Error, {\"error\":\"boom\"}",
+  "requests": [
+    {
+      "method": "GET",
+      "url": "https://connectapi.garmin.com/gcs-golfcommunity/api/v2/scorecard/detail?scorecard-ids=123456789012",
+      "host": "connectapi.garmin.com",
+      "path": "/gcs-golfcommunity/api/v2/scorecard/detail",
+      "query": [
+        [
+          "scorecard-ids",
+          "123456789012"
+        ]
+      ],
+      "headers": [
+        [
+          "Accept",
+          "application/json, text/plain, */*"
+        ],
+        [
+          "Authorization",
+          "Bearer AT1"
+        ],
+        [
+          "User-Agent",
+          "axios/1.18.1"
+        ],
+        [
+          "Accept-Encoding",
+          "gzip, compress, deflate, br"
+        ],
+        [
+          "Host",
+          "connectapi.garmin.com"
+        ],
+        [
+          "Connection",
+          "keep-alive"
+        ]
+      ],
+      "body_utf8": "",
+      "body_base64": ""
+    }
+  ]
+}

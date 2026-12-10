@@ -613,6 +613,48 @@ impl GarminConnect {
             .map_err(wrap)
     }
 
+    /// `getGolfSummary()`: the golf scorecard summaries. An empty (falsy) answer is
+    /// `Invalid or empty golf summary data response.`; every error is wrapped as
+    /// `Error in getGolfSummary: <message>`.
+    pub async fn get_golf_summary(&self) -> Result<Value> {
+        let wrap = |e: Error| Error::InMethod {
+            method: "getGolfSummary",
+            message: e.to_string(),
+        };
+        let data = self
+            .client
+            .get(&self.urls.golf_scorecard_summary())
+            .await
+            .map_err(wrap)?;
+        if is_falsy(&data) {
+            return Err(wrap(Error::EmptyGolfSummary));
+        }
+        Ok(data)
+    }
+
+    /// `getGolfScorecard(id)`: GET the scorecard with `?scorecard-ids=<id>`. An empty
+    /// answer is `Invalid or empty golf scorecard data response.`; every error is
+    /// wrapped as `Error in getGolfScorecard: <message>`.
+    pub async fn get_golf_scorecard(&self, scorecard_id: i64) -> Result<Value> {
+        let wrap = |e: Error| Error::InMethod {
+            method: "getGolfScorecard",
+            message: e.to_string(),
+        };
+        let id = scorecard_id.to_string();
+        let data = self
+            .client
+            .get_with_query(
+                &self.urls.golf_scorecard_detail(),
+                &[("scorecard-ids", Some(id.as_str()))],
+            )
+            .await
+            .map_err(wrap)?;
+        if is_falsy(&data) {
+            return Err(wrap(Error::EmptyGolfScorecard));
+        }
+        Ok(data)
+    }
+
     /// `addWorkout(workout)`: POST the workout. A `Running` goes out as its template
     /// (an invalid one, as the original sends it, wrapped under `data`); a detail loses
     /// the server-owned keys. A missing description gets

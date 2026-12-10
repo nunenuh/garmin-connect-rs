@@ -135,6 +135,16 @@ impl Urls {
         format!("{}/usersummary-service/usersummary/hydration/log", self.api)
     }
 
+    /// `GOLF_SCORECARD_SUMMARY`.
+    pub fn golf_scorecard_summary(&self) -> String {
+        format!("{}/gcs-golfcommunity/api/v2/scorecard/summary", self.api)
+    }
+
+    /// `GOLF_SCORECARD_DETAIL`: the query `scorecard-ids` is added by the caller.
+    pub fn golf_scorecard_detail(&self) -> String {
+        format!("{}/gcs-golfcommunity/api/v2/scorecard/detail", self.api)
+    }
+
     /// `DAILY_HEART_RATE`.
     pub fn daily_heart_rate(&self) -> String {
         format!("{}/wellness-service/wellness/dailyHeartRate", self.api)

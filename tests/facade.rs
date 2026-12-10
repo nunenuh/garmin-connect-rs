@@ -201,6 +201,8 @@ fn the_client_and_its_futures_can_cross_threads() {
     is_send(&gc.update_weight(None, 150.0, "UTC"));
     is_send(&gc.get_daily_hydration(None));
     is_send(&gc.update_hydration_log_ounces(None, 16.0));
+    is_send(&gc.get_golf_summary());
+    is_send(&gc.get_golf_scorecard(1));
     is_send(&gc.add_running_workout("n", 1.0, "d"));
     is_send(&gc.add_workout(&garmin_connect::Workout::Detail(Default::default())));
     is_send(&gc.get_with_query("u", &[("a", Some("1"))]));

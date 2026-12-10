@@ -185,6 +185,13 @@ function respond(host, p, method, headers, res) {
     if (mode.endsWith("_put_500")) return send(500, { error: "boom" }, "application/json");
     return send(200, { status: "logged" }, "application/json");
   }
+  // Fixtures for golf (full-port step 13).
+  if (host === "connectapi.garmin.com" && p.startsWith("/gcs-golfcommunity/api/v2/scorecard/")) {
+    if (mode.endsWith("_500")) return send(500, { error: "boom" }, "application/json");
+    if (mode.endsWith("_empty")) return send(200, "", "application/json");
+    if (p.endsWith("/summary")) return send(200, { scorecardSummaries: [{ id: 123456789012, courseName: "Test GC", strokes: 82 }] }, "application/json");
+    return send(200, { scorecardDetails: [{ scorecard: { id: 123456789012, holes: [{ number: 1, strokes: 5 }] } }] }, "application/json");
+  }
   // Fixtures for the workout reads and delete (full-port step 06).
   if (host === "connectapi.garmin.com" && p === "/workout-service/workouts")
     return send(200, [{ workoutId: 9001, workoutName: "Easy 5k" }, { workoutId: 9002, workoutName: "Hill repeats" }], "application/json");
@@ -597,6 +604,14 @@ await scenario("update_hydration_no_profile_id", () => loggedIn().updateHydratio
 await scenario("update_hydration_null_profile_id", () => loggedIn().updateHydrationLogOunces(new Date("2025-12-10T04:05:06.789Z"), 16));
 await scenario("update_hydration_profile_500", () => loggedIn().updateHydrationLogOunces(new Date("2025-12-10T04:05:06.789Z"), 16));
 await scenario("update_hydration_put_500", () => loggedIn().updateHydrationLogOunces(new Date("2025-12-10T04:05:06.789Z"), 16));
+
+// ---- golf (full-port step 13) ---------------------------------------------------------
+await scenario("get_golf_summary", () => loggedIn().getGolfSummary());
+await scenario("get_golf_summary_empty", () => loggedIn().getGolfSummary());
+await scenario("get_golf_summary_500", () => loggedIn().getGolfSummary());
+await scenario("get_golf_scorecard", () => loggedIn().getGolfScorecard(123456789012));
+await scenario("get_golf_scorecard_empty", () => loggedIn().getGolfScorecard(123456789012));
+await scenario("get_golf_scorecard_500", () => loggedIn().getGolfScorecard(123456789012));
 
 // The original's bug: a failed refresh leaves the module-global `isRefreshing`
 // set, so the next 401 waits forever. Recorded so the Rust port's intended
