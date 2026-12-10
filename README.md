@@ -34,13 +34,15 @@ How far each part is checked: every request is compared with golden captures of 
 JavaScript library (garmin-connect 1.6.2) against a fake server, and the reads were also run
 against a real account. **The writes** (`update_weight`, `update_hydration_log_ounces`,
 `upload_activity`, `delete_activity`) have been checked against the captures only, not against a
-real account.
+real account. The extension reads have no original to capture: each has a fake-server test for its
+request and answer, its path was confirmed with a read-only probe of a real account, and its
+typed form was loaded from a real account (nothing was written).
 
 ## Usage
 
 ```toml
 [dependencies]
-garmin-connect = "0.4"
+garmin-connect = "0.6"
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 ```
 
@@ -100,7 +102,8 @@ path of a mismatch). Neither writes anything.
 
 These have no counterpart in the original, so they are not part of the parity table above. Each
 path was confirmed against a real account (`docs/endpoints.md`, found with `examples/probe.rs`).
-They return a `serde_json::Value`; errors read `Error in <method>: <message>`. Each is checked by
+They return a `serde_json::Value` (each also has a `*_typed` form, see "Typed responses"); errors
+read `Error in <method>: <message>`. Each is checked by
 a test against a fake server, and its path was read once from a real account (reads only; no
 extension in this release writes).
 
@@ -155,6 +158,19 @@ The activity reads have typed forms too (`search_activities_typed`, `get_activit
 `get_activity_laps_typed`, ...), from shapes recorded the same way; the splits and the laps share
 `ActivityLaps`, and the heart rate and power time in zones share `ActivityZoneTime`.
 `get_activity_polyline_typed` is `None` for an activity without GPS.
+
+## Roadmap
+
+Planned, in order (the issues and milestones are on GitHub; this is a plan, not a promise):
+
+- **v0.7.0**: daily summaries and statistics (steps, stress and sleep series, weekly and monthly
+  stats, weight ranges, body composition, blood pressure, lifetime totals, resting heart rate).
+- **v0.8.0**: multi-factor (MFA) login and a backoff for Garmin's rate limits. MFA is written
+  against a fake server only, so it will be marked experimental.
+- **v0.9.0**: gear, devices, personal records, badges and challenges, goals, the calendar, training
+  plans and courses, menstrual data and nutrition.
+- **v0.10.0**: writes (each one needs a real-account check before it is called done).
+- **v1.0.0**: an API review, a guide, and a semver and MSRV policy.
 
 ## Differences from the JavaScript library (on purpose)
 
