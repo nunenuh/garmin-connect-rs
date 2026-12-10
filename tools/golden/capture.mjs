@@ -55,6 +55,7 @@ nodeCrypto.randomBytes = (n) => Buffer.from(Array.from({ length: n }, () => Math
 let mode = "ok";
 let log = [];
 let exchangeCalls = 0;
+let lastTokens;
 
 const consumer = { consumer_key: "CK", consumer_secret: "CS" };
 const tokensJson = (access) => ({
@@ -73,6 +74,12 @@ function respond(host, p, method, headers, res) {
     res.writeHead(status, { "content-type": type, ...extraHeaders });
     res.end(typeof body === "string" ? body : JSON.stringify(body));
   };
+  if (host === "thegarth.s3.amazonaws.com" && p === "/oauth_consumer.json" && mode === "login_consumer_404")
+    return send(404, "<Error>NoSuchKey</Error>", "application/xml");
+  if (host === "connectapi.garmin.com" && p === "/oauth-service/oauth/preauthorized" && mode === "login_preauth_500")
+    return send(500, { error: "preauth down" }, "application/json");
+  if (host === "connectapi.garmin.com" && p === "/oauth-service/oauth/exchange/user/2.0" && mode === "login_exchange_500")
+    return send(500, { error: "exchange down" }, "application/json");
   if (host === "thegarth.s3.amazonaws.com" && p === "/oauth_consumer.json")
     return send(200, consumer, "application/json");
   if (host === "sso.garmin.com" && p === "/sso/embed" && mode === "login_embed_500")
@@ -188,7 +195,8 @@ async function scenario(name, fn) {
     console.log = quiet;
     console.error = quietErr;
   }
-  const file = { scenario: name, versions: VERSIONS, frozen_now_ms: NOW_MS, tz: "UTC", ...outcome, requests: log };
+  const file = { scenario: name, versions: VERSIONS, frozen_now_ms: NOW_MS, tz: "UTC", ...outcome, ...(lastTokens ? { tokens_after: lastTokens } : {}), requests: log };
+  lastTokens = undefined;
   fs.writeFileSync(path.join(OUT, `${name}.json`), JSON.stringify(file, null, 2) + "\n");
   console.log(`${name}: ${log.length} request(s)${outcome.error ? `, error: ${outcome.error}` : ""}`);
 }
@@ -207,6 +215,18 @@ for (const name of ["login_ok", "login_no_csrf", "login_no_ticket", "login_accou
     const gc = newGc();
     await gc.login();
     return gc.exportToken();
+  });
+}
+// Failures inside the token steps; record which tokens the client holds afterwards.
+for (const name of ["login_consumer_404", "login_preauth_500", "login_exchange_500"]) {
+  let gc;
+  await scenario(name, async () => {
+    gc = newGc();
+    try {
+      await gc.login();
+    } finally {
+      lastTokens = { oauth1: gc.client.oauth1Token ?? "undefined", oauth2: gc.client.oauth2Token ?? "undefined" };
+    }
   });
 }
 await scenario("get_ok", () => loggedIn().get(`${API}/test/resource?b=2&a=1`));

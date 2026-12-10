@@ -1,0 +1,51 @@
+{
+  "scenario": "login_consumer_404",
+  "versions": {
+    "garmin-connect": "1.6.2",
+    "axios": "1.18.1",
+    "form-data": "4.0.6",
+    "oauth-1.0a": "2.2.6",
+    "qs": "6.15.3",
+    "luxon": "3.7.2"
+  },
+  "frozen_now_ms": 1765324800000,
+  "tz": "UTC",
+  "error": "Request failed with status code 404",
+  "tokens_after": {
+    "oauth1": "undefined",
+    "oauth2": "undefined"
+  },
+  "requests": [
+    {
+      "method": "GET",
+      "url": "https://thegarth.s3.amazonaws.com/oauth_consumer.json",
+      "host": "thegarth.s3.amazonaws.com",
+      "path": "/oauth_consumer.json",
+      "query": [],
+      "headers": [
+        [
+          "Accept",
+          "application/json, text/plain, */*"
+        ],
+        [
+          "User-Agent",
+          "axios/1.18.1"
+        ],
+        [
+          "Accept-Encoding",
+          "gzip, compress, deflate, br"
+        ],
+        [
+          "Host",
+          "thegarth.s3.amazonaws.com"
+        ],
+        [
+          "Connection",
+          "keep-alive"
+        ]
+      ],
+      "body_utf8": "",
+      "body_base64": ""
+    }
+  ]
+}
