@@ -1,0 +1,32 @@
+{
+  "object": {
+    "userProfilePK": "number",
+    "calendarDate": "string",
+    "startTimestampGMT": "string",
+    "endTimestampGMT": "string",
+    "startTimestampLocal": "string",
+    "endTimestampLocal": "string",
+    "weeklyModerate": "number",
+    "weeklyVigorous": "number",
+    "weeklyTotal": "number",
+    "weekGoal": "number",
+    "dayOfGoalMet": "string",
+    "startDayMinutes": "number",
+    "endDayMinutes": "number",
+    "moderateMinutes": "number",
+    "vigorousMinutes": "number",
+    "imValueDescriptorsDTOList": {
+      "list": {
+        "object": {
+          "index": "number",
+          "key": "string"
+        }
+      }
+    },
+    "imValuesArray": {
+      "list": {
+        "list": "number"
+      }
+    }
+  }
+}

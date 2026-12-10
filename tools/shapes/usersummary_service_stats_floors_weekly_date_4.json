@@ -1,0 +1,14 @@
+{
+  "list": {
+    "object": {
+      "calendarDate": "string",
+      "values": {
+        "object": {
+          "wellnessDataDaysCount": "number",
+          "wellnessFloorsAscended": "number",
+          "wellnessFloorsDescended": "number"
+        }
+      }
+    }
+  }
+}

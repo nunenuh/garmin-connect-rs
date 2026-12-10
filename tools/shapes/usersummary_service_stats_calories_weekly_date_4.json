@@ -1,0 +1,16 @@
+{
+  "list": {
+    "object": {
+      "calendarDate": "string",
+      "values": {
+        "object": {
+          "wellnessDataDaysCount": "number",
+          "restingCalories": "number",
+          "totalCalories": "number",
+          "averageDailyTotalCalories": "number",
+          "activeCalories": "number"
+        }
+      }
+    }
+  }
+}

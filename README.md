@@ -128,6 +128,7 @@ extension in this release writes).
 | `get_activity_hr_in_zones(id)` / `get_activity_power_in_zones(id)` / `get_activity_weather(id)` / `get_activity_gear(id)` | time in each heart rate and power zone, the weather at the start, and the gear used |
 | `get_activity_exercise_sets(id)` / `get_personal_records_for_activity(id)` | the sets of a strength activity, and the personal records set in an activity (picked from the full list; there is no segments read, Garmin has no path for it) |
 | `get_activity_types()` / `get_activity_event_types()` | the activity types and event types Garmin knows |
+| `get_user_summary(date)` / `get_floors(date)` / `get_daily_movement(date)` | the day's totals, floors climbed, and steps per interval (reads the profile once for its display name) |
 
 ## Typed responses
 

@@ -1,0 +1,14 @@
+{
+  "list": {
+    "object": {
+      "calendarDate": "string",
+      "values": {
+        "object": {
+          "restingCalories": "number",
+          "totalCalories": "number",
+          "activeCalories": "number"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "list": {
+    "object": {
+      "calendarDate": "string",
+      "avgWakingRespiration": "number",
+      "avgSleepRespiration": "number"
+    }
+  }
+}

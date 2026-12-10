@@ -1,0 +1,40 @@
+{
+  "object": {
+    "userProfileId": "number",
+    "statisticsStartDate": "null",
+    "statisticsEndDate": "null",
+    "userMetrics": {
+      "list": {
+        "object": {
+          "userProfileId": "null",
+          "activityType": {
+            "object": {
+              "typeId": "number",
+              "typeKey": "string",
+              "parentTypeId": "null",
+              "isHidden": "bool",
+              "restricted": "bool",
+              "trimmable": "null"
+            }
+          },
+          "parentActivityType": {
+            "object": {
+              "typeId": "number",
+              "typeKey": "string",
+              "parentTypeId": "null",
+              "isHidden": "bool",
+              "restricted": "bool",
+              "trimmable": "null"
+            }
+          },
+          "totalActivities": "number",
+          "totalDistance": "number",
+          "totalDuration": "number",
+          "totalCalories": "number",
+          "totalElevationGain": "number",
+          "visibleCount": "number"
+        }
+      }
+    }
+  }
+}

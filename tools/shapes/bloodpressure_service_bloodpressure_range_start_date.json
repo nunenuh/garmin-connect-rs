@@ -1,0 +1,8 @@
+{
+  "object": {
+    "from": "string",
+    "until": "string",
+    "measurementSummaries": "emptylist",
+    "categoryStats": "null"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "list": {
+    "object": {
+      "calendarDate": "string",
+      "weeklyGoal": "number",
+      "moderateValue": "number",
+      "vigorousValue": "number"
+    }
+  }
+}

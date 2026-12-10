@@ -14,6 +14,7 @@ pub mod clock;
 pub mod dates;
 mod error;
 mod ext_activities;
+mod ext_wellness;
 mod extensions;
 pub mod http;
 pub mod oauth1;

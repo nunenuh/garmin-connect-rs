@@ -1,0 +1,21 @@
+{
+  "object": {
+    "startTimestampGMT": "string",
+    "endTimestampGMT": "string",
+    "startTimestampLocal": "string",
+    "endTimestampLocal": "string",
+    "floorsValueDescriptorDTOList": {
+      "list": {
+        "object": {
+          "index": "number",
+          "key": "string"
+        }
+      }
+    },
+    "floorValuesArray": {
+      "list": {
+        "list": "mixed"
+      }
+    }
+  }
+}

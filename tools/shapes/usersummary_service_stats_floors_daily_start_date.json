@@ -1,0 +1,14 @@
+{
+  "list": {
+    "object": {
+      "calendarDate": "string",
+      "values": {
+        "object": {
+          "wellnessUserFloorsAscendedGoal": "number",
+          "wellnessFloorsAscended": "number",
+          "wellnessFloorsDescended": "number"
+        }
+      }
+    }
+  }
+}

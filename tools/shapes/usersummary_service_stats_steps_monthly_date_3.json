@@ -1,0 +1,15 @@
+{
+  "list": {
+    "object": {
+      "calendarDate": "string",
+      "values": {
+        "object": {
+          "wellnessDataDaysCount": "number",
+          "totalSteps": "number",
+          "totalDistance": "number",
+          "TotalStepsGoal": "number"
+        }
+      }
+    }
+  }
+}
