@@ -91,6 +91,48 @@ pub async fn last_request(server: &MockServer) -> (String, String, Option<String
     )
 }
 
+/// A write the server saw: its verb, path, query, body (as sent) and the headers that matter.
+#[derive(Debug)]
+pub struct Written {
+    pub method: String,
+    pub path: String,
+    pub query: Option<String>,
+    pub body: String,
+    pub content_type: Option<String>,
+    pub method_override: Option<String>,
+}
+
+/// The last request the server saw, with its body.
+pub async fn last_write(server: &MockServer) -> Written {
+    let reqs = server.received_requests().await.unwrap();
+    let r = reqs.last().expect("no request was made");
+    let header = |name: &str| r.headers.get(name).map(|v| v.to_str().unwrap().to_owned());
+    Written {
+        method: r.method.to_string(),
+        path: r.url.path().to_owned(),
+        query: r.url.query().map(str::to_owned),
+        body: String::from_utf8(r.body.clone()).unwrap(),
+        content_type: header("content-type"),
+        method_override: header("x-http-method-override"),
+    }
+}
+
+/// Call a write and check the answer and the request it sent, body bytes included.
+/// `wrote!(server, gc.x(..), "PUT", "/path", None, r#"{"a":1}"#)`; the body is `""` for none.
+#[macro_export]
+macro_rules! wrote {
+    ($server:expr, $call:expr, $verb:expr, $path:expr, $query:expr, $body:expr) => {{
+        let got = $call.await.unwrap_or_else(|e| panic!("{}: {e}", stringify!($call)));
+        assert_eq!(got, serde_json::json!({"ok": 1}), "{}", stringify!($call));
+        let w = $crate::common::last_write(&$server).await;
+        assert_eq!(w.method, $verb, "{}", stringify!($call));
+        assert_eq!(w.path, $path, "{}", stringify!($call));
+        assert_eq!(w.query.as_deref(), $query, "{}", stringify!($call));
+        assert_eq!(w.body, $body, "{}", stringify!($call));
+        assert_eq!(w.method_override, None, "{}", stringify!($call));
+    }};
+}
+
 /// `2025-12-09T12:00:00Z`, a date that is the 9th in every time zone the tests use.
 pub fn day9() -> Option<DateTime<Utc>> {
     Some("2025-12-09T12:00:00Z".parse().unwrap())

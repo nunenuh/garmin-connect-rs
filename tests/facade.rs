@@ -398,6 +398,16 @@ fn the_client_and_its_futures_can_cross_threads() {
     is_send(&gc.get_menstrual_calendar_typed(d, None));
     is_send(&gc.get_food_logs_typed(None));
     is_send(&gc.get_meals_typed(None));
+    let note_day = d;
+    is_send(&gc.schedule_workout(1, note_day));
+    is_send(&gc.unschedule_workout(1));
+    is_send(&gc.move_calendar_item("workout", 1, note_day, None));
+    is_send(&gc.create_calendar_event(&serde_json::json!({"a": 1})));
+    is_send(&gc.update_calendar_event(1, &serde_json::json!({"a": 1})));
+    is_send(&gc.delete_calendar_event(1));
+    is_send(&gc.create_calendar_note(note_day, "n", "c"));
+    is_send(&gc.update_calendar_note(1, note_day, "n", "c"));
+    is_send(&gc.delete_calendar_note(1));
     is_send(&gc.start_login());
     is_send(&gc.resume_login(&mut challenge, "123456"));
     is_send(&gc.upload_activity(Path::new("u.fit"), Some("fit")));
