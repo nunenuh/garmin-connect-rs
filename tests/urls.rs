@@ -120,3 +120,11 @@ fn steps_and_heart_rate_urls_match_the_original() {
         "https://connectapi.garmin.com/wellness-service/wellness/dailyHeartRate"
     );
 }
+
+#[test]
+fn sleep_url_matches_the_original() {
+    assert_eq!(
+        Urls::default().daily_sleep(),
+        "https://connectapi.garmin.com/sleep-service/sleep/dailySleepData"
+    );
+}

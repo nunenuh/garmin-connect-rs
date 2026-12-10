@@ -107,6 +107,11 @@ impl Urls {
         format!("{}/usersummary-service/stats/steps/daily/", self.api)
     }
 
+    /// `DAILY_SLEEP`.
+    pub fn daily_sleep(&self) -> String {
+        format!("{}/sleep-service/sleep/dailySleepData", self.api)
+    }
+
     /// `DAILY_HEART_RATE`.
     pub fn daily_heart_rate(&self) -> String {
         format!("{}/wellness-service/wellness/dailyHeartRate", self.api)

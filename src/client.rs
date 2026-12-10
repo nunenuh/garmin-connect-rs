@@ -460,6 +460,53 @@ impl GarminConnect {
             })
     }
 
+    /// `getSleepData(date)`: GET the day's sleep. An empty (JavaScript-falsy) answer is
+    /// `Invalid or empty sleep data response.`; every error is wrapped as
+    /// `Error in getSleepData: <message>`.
+    pub async fn get_sleep_data(&self, date: Option<DateTime<Utc>>) -> Result<Value> {
+        let wrap = |e: Error| Error::InMethod {
+            method: "getSleepData",
+            message: e.to_string(),
+        };
+        let day = self.date_string(date);
+        let data = self
+            .client
+            .get_with_query(&self.urls.daily_sleep(), &[("date", Some(day.as_str()))])
+            .await
+            .map_err(wrap)?;
+        if is_falsy(&data) {
+            return Err(wrap(Error::EmptySleepData));
+        }
+        Ok(data)
+    }
+
+    /// `getSleepDuration(date)`: `{hours, minutes}` between the sleep start and end.
+    /// A missing start or end (`undefined`) is an error; `null` passes and counts as 0.
+    /// Errors are wrapped again, so a failed read is
+    /// `Error in getSleepDuration: Error in getSleepData: <message>`.
+    pub async fn get_sleep_duration(&self, date: Option<DateTime<Utc>>) -> Result<Value> {
+        let wrap = |e: Error| Error::InMethod {
+            method: "getSleepDuration",
+            message: e.to_string(),
+        };
+        let data = self.get_sleep_data(date).await.map_err(wrap)?;
+        let times = data
+            .get("dailySleepDTO")
+            .and_then(|d| {
+                Some((
+                    d.get("sleepStartTimestampGMT")?,
+                    d.get("sleepEndTimestampGMT")?,
+                ))
+            })
+            .ok_or_else(|| wrap(Error::MissingSleepTimes))?;
+        let (hours, minutes) =
+            dates::calculate_time_difference(js_number(times.0), js_number(times.1));
+        Ok(serde_json::json!({
+            "hours": workout::number(hours),
+            "minutes": workout::number(minutes),
+        }))
+    }
+
     /// `addWorkout(workout)`: POST the workout. A `Running` goes out as its template
     /// (an invalid one, as the original sends it, wrapped under `data`); a detail loses
     /// the server-owned keys. A missing description gets
@@ -570,5 +617,27 @@ impl GarminConnect {
         };
         let url = format!("{}.{}", self.urls.upload(), format.unwrap_or("fit"));
         self.client.post_multipart(&url, &part).await
+    }
+}
+
+/// JavaScript truthiness of a decoded answer (`!value`): `null`, `false`, `0` and `""`
+/// are falsy; objects and arrays never are.
+fn is_falsy(v: &Value) -> bool {
+    match v {
+        Value::Null => true,
+        Value::Bool(b) => !b,
+        Value::Number(n) => n.as_f64().is_none_or(|x| x == 0.0),
+        Value::String(s) => s.is_empty(),
+        _ => false,
+    }
+}
+
+/// A JSON value as an arithmetic operand: numbers as they are, `null` as 0, anything
+/// else as `NaN` (strings, which JavaScript would parse, do not occur in these answers).
+fn js_number(v: &Value) -> f64 {
+    match v {
+        Value::Number(n) => n.as_f64().unwrap_or(f64::NAN),
+        Value::Null => 0.0,
+        _ => f64::NAN,
     }
 }

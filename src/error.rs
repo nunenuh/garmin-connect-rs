@@ -37,6 +37,12 @@ pub enum Error {
     /// `getSteps` when the day is not in the answer.
     #[error("Can't find daily steps for this date.")]
     StepsNotFound,
+    /// `getSleepData` when the answer is empty.
+    #[error("Invalid or empty sleep data response.")]
+    EmptySleepData,
+    /// `getSleepDuration` when the answer lacks the sleep start or end.
+    #[error("Invalid or missing sleep data for the specified date.")]
+    MissingSleepTimes,
     /// `getWorkoutDetail` with an empty workout id.
     #[error("Missing workoutId")]
     MissingWorkoutId,
