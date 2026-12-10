@@ -4,3 +4,7 @@
 oauth1_token.json
 oauth2_token.json
 .env
+/tools/golden/node_modules
+# fake token fixtures made by tools/golden (values like OT1/AT1, not real tokens)
+!/tests/golden/export_token_files/oauth1_token.json
+!/tests/golden/export_token_files/oauth2_token.json

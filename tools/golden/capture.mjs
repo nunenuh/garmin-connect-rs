@@ -1,0 +1,310 @@
+// Records the exact requests garmin-connect 1.6.2 sends, on the wire, against a
+// local fake server. Nothing leaves the machine: an axios adapter rewrites every
+// URL to http://127.0.0.1:<port>/<original-host>/<path> and then hands the request
+// to axios's real Node http adapter, so headers and body bytes are what the library
+// would really send. Clock and Math.random are frozen, so runs are byte-identical.
+//
+// Usage: node capture.mjs            (writes ../../tests/golden/*.json)
+process.env.TZ = "UTC";
+import http from "node:http";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { createRequire } from "node:module";
+import { fileURLToPath } from "node:url";
+
+const require = createRequire(import.meta.url);
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const OUT = path.resolve(HERE, "../../tests/golden");
+const NOW_MS = 1765324800000; // 2025-12-10T00:00:00Z
+const VERSIONS = Object.fromEntries(
+  ["garmin-connect", "axios", "form-data", "oauth-1.0a", "qs", "luxon"].map((n) => [
+    n,
+    require(`${n}/package.json`).version,
+  ]),
+);
+
+// ---- frozen clock and randomness -------------------------------------------
+let seed = 0;
+function reseed() {
+  seed = 0x9e3779b9;
+}
+Math.random = () => {
+  seed = (seed + 0x6d2b79f5) | 0;
+  let t = seed;
+  t = Math.imul(t ^ (t >>> 15), t | 1);
+  t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+};
+Date.now = () => NOW_MS;
+// oauth-1.0a reads the clock with `new Date()`, not Date.now().
+const RealDate = Date;
+globalThis.Date = class extends RealDate {
+  constructor(...args) {
+    super(...(args.length ? args : [NOW_MS]));
+  }
+  static now() {
+    return NOW_MS;
+  }
+};
+// form-data makes its multipart boundary with crypto.randomBytes(12).
+const nodeCrypto = require("node:crypto");
+nodeCrypto.randomBytes = (n) => Buffer.from(Array.from({ length: n }, () => Math.floor(Math.random() * 256)));
+
+// ---- fake server ------------------------------------------------------------
+let mode = "ok";
+let log = [];
+let exchangeCalls = 0;
+
+const consumer = { consumer_key: "CK", consumer_secret: "CS" };
+const tokensJson = (access) => ({
+  scope: "x",
+  jti: "j",
+  access_token: access,
+  token_type: "Bearer",
+  refresh_token: "RT1",
+  expires_in: 3600,
+  refresh_token_expires_in: 7200,
+});
+const page = (title, extra) => `<html><head><title>${title}</title></head><body>${extra}</body></html>`;
+
+function respond(host, p, method, headers, res) {
+  const send = (status, body, type, extraHeaders = {}) => {
+    res.writeHead(status, { "content-type": type, ...extraHeaders });
+    res.end(typeof body === "string" ? body : JSON.stringify(body));
+  };
+  if (host === "thegarth.s3.amazonaws.com" && p === "/oauth_consumer.json")
+    return send(200, consumer, "application/json");
+  if (host === "sso.garmin.com" && p === "/sso/embed")
+    return send(200, page("embed", ""), "text/html", { "set-cookie": "GARMIN-SSO=cookie1; Path=/" });
+  if (host === "sso.garmin.com" && p === "/sso/signin" && method === "GET") {
+    const csrf = mode === "login_no_csrf" ? "" : '<input type="hidden" name="_csrf" value="CSRF123" />';
+    return send(200, page("GARMIN Authentication Application", csrf), "text/html");
+  }
+  if (host === "sso.garmin.com" && p === "/sso/signin" && method === "POST") {
+    const ticket = 'var response_url = "https://sso.garmin.com/sso/embed?ticket=ST-TICKET-1";';
+    const bodies = {
+      login_account_locked: page("GARMIN Authentication Application", 'var status="LOCKED";'),
+      login_account_locked_spaces: page("Success", `var status = "LOCKED"; ${ticket}`),
+      login_update_phone: page("Update Phone Number", ""),
+      login_no_ticket: page("GARMIN Authentication Application", "Invalid sign in"),
+    };
+    return send(200, bodies[mode] ?? page("Success", ticket), "text/html");
+  }
+  if (host === "connectapi.garmin.com" && p === "/oauth-service/oauth/preauthorized")
+    return send(200, "oauth_token=OT1&oauth_token_secret=OS1", "text/plain");
+  if (host === "connectapi.garmin.com" && p === "/oauth-service/oauth/exchange/user/2.0") {
+    exchangeCalls++;
+    if (mode === "get_401_refresh_fails") return send(500, { error: "exchange down" }, "application/json");
+    return send(200, tokensJson(mode.startsWith("get_401") ? "AT2" : "AT1"), "application/json");
+  }
+  if (host === "connectapi.garmin.com" && p === "/test/resource") {
+    if (headers.authorization === "Bearer AT_EXPIRED") return send(401, { error: "expired" }, "application/json");
+    return send(200, { ok: true, method }, "application/json");
+  }
+  if (host === "connectapi.garmin.com" && p === "/test/fail") return send(500, { error: "boom" }, "application/json");
+  if (host === "connectapi.garmin.com" && p === "/userprofile-service/socialProfile")
+    return send(200, { displayName: "test-display", profileId: 42 }, "application/json");
+  return send(404, { error: "no fixture", host, p }, "application/json");
+}
+
+const server = http.createServer((req, res) => {
+  const chunks = [];
+  req.on("data", (c) => chunks.push(c));
+  req.on("end", () => {
+    const u = new URL(req.url, "http://x");
+    const [, host, ...rest] = u.pathname.split("/");
+    const p = "/" + rest.join("/");
+    const body = Buffer.concat(chunks);
+    const headers = [];
+    for (let i = 0; i < req.rawHeaders.length; i += 2) {
+      const k = req.rawHeaders[i];
+      // Host and Content-Length are set by the transport (rewritten URL / body size).
+      headers.push([k, k.toLowerCase() === "host" ? host : req.rawHeaders[i + 1]]);
+    }
+    log.push({
+      method: req.method,
+      url: `https://${host}${p}${u.search}`,
+      host,
+      path: p,
+      query: [...u.searchParams.entries()],
+      headers,
+      body_utf8: body.toString("utf8"),
+      body_base64: body.toString("base64"),
+    });
+    respond(host, p, req.method, req.headers, res);
+  });
+});
+await new Promise((r) => server.listen(0, "127.0.0.1", r));
+const PORT = server.address().port;
+
+// ---- route axios (shared instance) to the fake server -------------------------
+const axios = require("axios");
+const httpAdapter = axios.getAdapter("http");
+axios.defaults.adapter = (config) => {
+  // Copy, never mutate: the library retries with the same config object after a 401.
+  const full = new URL(axios.getUri(config));
+  // A retry after a 401 reuses the config the adapter already rewrote; keep it.
+  const local = full.host === `127.0.0.1:${PORT}`;
+  return httpAdapter({
+    ...config,
+    url: local ? `http://${full.host}${full.pathname}${full.search}` : `http://127.0.0.1:${PORT}/${full.host}${full.pathname}${full.search}`,
+    params: undefined,
+    baseURL: undefined,
+  });
+};
+
+const { GarminConnect } = require("garmin-connect");
+const { HttpClient } = require("garmin-connect/dist/common/HttpClient.js");
+
+const API = "https://connectapi.garmin.com";
+const OAUTH1 = { oauth_token: "OT1", oauth_token_secret: "OS1" };
+const oauth2 = (access) => ({
+  ...tokensJson(access),
+  expires_at: NOW_MS / 1000 + 3600,
+  refresh_token_expires_at: NOW_MS / 1000 + 7200,
+});
+
+const withTimeout = (p, ms) =>
+  Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error(`no answer after ${ms}ms`)), ms))]);
+
+async function scenario(name, fn) {
+  reseed();
+  mode = name;
+  log = [];
+  exchangeCalls = 0;
+  const quiet = console.log;
+  const quietErr = console.error;
+  console.log = () => {};
+  console.error = () => {};
+  let outcome;
+  try {
+    outcome = { result: await fn() };
+  } catch (e) {
+    outcome = { error: e.message };
+  } finally {
+    console.log = quiet;
+    console.error = quietErr;
+  }
+  const file = { scenario: name, versions: VERSIONS, frozen_now_ms: NOW_MS, tz: "UTC", ...outcome, requests: log };
+  fs.writeFileSync(path.join(OUT, `${name}.json`), JSON.stringify(file, null, 2) + "\n");
+  console.log(`${name}: ${log.length} request(s)${outcome.error ? `, error: ${outcome.error}` : ""}`);
+}
+
+const newGc = () => new GarminConnect({ username: "test-user@example.com", password: "test-pass word&+" });
+const loggedIn = (access = "AT1") => {
+  const gc = newGc();
+  gc.loadToken({ ...OAUTH1 }, oauth2(access));
+  return gc;
+};
+
+fs.mkdirSync(OUT, { recursive: true });
+
+for (const name of ["login_ok", "login_no_csrf", "login_no_ticket", "login_account_locked", "login_account_locked_spaces", "login_update_phone"]) {
+  await scenario(name, async () => {
+    const gc = newGc();
+    await gc.login();
+    return gc.exportToken();
+  });
+}
+await scenario("get_ok", () => loggedIn().get(`${API}/test/resource?b=2&a=1`));
+await scenario("post_ok", () => loggedIn().post(`${API}/test/resource`, { rpe: 7, note: "hi" }));
+await scenario("put_ok", () => loggedIn().put(`${API}/test/resource`, { name: "Run" }));
+await scenario("delete_ok", () => loggedIn().client.delete(`${API}/test/resource`));
+await scenario("get_500", () => loggedIn().get(`${API}/test/fail`));
+await scenario("get_profile", () => loggedIn().getUserProfile());
+await scenario("get_401_then_refresh", async () => {
+  const gc = loggedIn("AT_EXPIRED");
+  const r = await gc.get(`${API}/test/resource`);
+  return { response: r, tokens_after: gc.exportToken(), exchange_calls: exchangeCalls };
+});
+// The original's bug: a failed refresh leaves the module-global `isRefreshing`
+// set, so the next 401 waits forever. Recorded so the Rust port's intended
+// difference is documented by evidence. Must run LAST: it poisons the module.
+await scenario("get_401_refresh_fails", async () => {
+  const gc = loggedIn("AT_EXPIRED");
+  let first;
+  try {
+    await gc.get(`${API}/test/resource`);
+    first = "ok";
+  } catch (e) {
+    first = `error: ${e.message}`;
+  }
+  let second;
+  try {
+    await withTimeout(loggedIn("AT_EXPIRED").get(`${API}/test/resource`), 1500);
+    second = "ok";
+  } catch (e) {
+    second = `error: ${e.message}`;
+  }
+  return { first_call: first, second_call: second, exchange_calls: exchangeCalls };
+});
+
+// ---- token files --------------------------------------------------------------
+{
+  reseed();
+  mode = "login_ok";
+  log = [];
+  const origLog = console.log;
+  console.log = () => {};
+  const gc = newGc();
+  await gc.login();
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "gc-golden-"));
+  gc.exportTokenToFile(dir);
+  console.log = origLog;
+  const files = Object.fromEntries(fs.readdirSync(dir).sort().map((f) => [f, fs.readFileSync(path.join(dir, f), "utf8")]));
+  fs.mkdirSync(path.join(OUT, "export_token_files"), { recursive: true });
+  for (const [f, c] of Object.entries(files)) fs.writeFileSync(path.join(OUT, "export_token_files", f), c);
+  fs.rmSync(dir, { recursive: true });
+}
+
+// ---- OAuth1 signing vectors -----------------------------------------------------
+{
+  const OAuth = require("oauth-1.0a");
+  const crypto = require("node:crypto");
+  const qs = require("qs");
+  const client = (nonce, ts) => {
+    const o = new OAuth({
+      consumer: { key: "CK", secret: "CS" },
+      signature_method: "HMAC-SHA1",
+      hash_function: (base, key) => crypto.createHmac("sha1", key).update(base).digest("base64"),
+    });
+    o.getNonce = () => nonce;
+    o.getTimeStamp = () => ts;
+    return o;
+  };
+  const token = { key: "OT1", secret: "OS1" };
+  const cases = [
+    { name: "preauthorized_get_with_query", request: { url: `${API}/oauth-service/oauth/preauthorized?ticket=ST-TICKET-1&login-url=https%3A%2F%2Fsso.garmin.com%2Fsso%2Fembed&accepts-mfa-tokens=true`, method: "GET" }, token: null },
+    { name: "exchange_post_no_body_with_token", request: { url: `${API}/oauth-service/oauth/exchange/user/2.0`, method: "POST", data: null }, token },
+    { name: "get_no_query_no_token", request: { url: `${API}/a/b`, method: "GET" }, token: null },
+    { name: "get_query_with_token", request: { url: `${API}/a/b?z=1&a=2&a=1`, method: "GET" }, token },
+    { name: "special_characters", request: { url: `${API}/a/b?q=a+b%20c~d*e'f!g(h)`, method: "GET" }, token },
+    { name: "post_with_form_data", request: { url: `${API}/a/b`, method: "POST", data: { status: "Hello Ladies + Gentlemen, a signed OAuth request!", include_entities: true } }, token },
+  ];
+  const vectors = cases.map((c, i) => {
+    const nonce = `nonce${i}ABCDEFGHIJKLMNOPQRSTUVWXYZabcd`.slice(0, 32);
+    const ts = 1765324800 + i;
+    const o = client(nonce, ts);
+    const authorized = c.token ? o.authorize(c.request, c.token) : o.authorize(c.request);
+    return {
+      name: c.name,
+      consumer: { key: "CK", secret: "CS" },
+      token: c.token,
+      request: c.request,
+      nonce,
+      timestamp: ts,
+      authorize: authorized,
+      header: o.toHeader(authorized).Authorization,
+      query: qs.stringify(authorized),
+    };
+  });
+  // nonce/timestamp exactly as the real library makes them (length, alphabet, units)
+  const real = new OAuth({ consumer: { key: "CK", secret: "CS" } });
+  const sample = { nonce_length: real.nonce_length, nonce_example_shape: /^[A-Za-z0-9]+$/.test(real.getNonce()), timestamp_is_seconds: String(real.getTimeStamp()).length === 10 };
+  fs.writeFileSync(path.join(OUT, "oauth1_vectors.json"), JSON.stringify({ versions: VERSIONS, nonce_rules: sample, vectors }, null, 2) + "\n");
+  console.log(`oauth1_vectors: ${vectors.length} vectors`);
+}
+
+server.close();
+process.exit(0);

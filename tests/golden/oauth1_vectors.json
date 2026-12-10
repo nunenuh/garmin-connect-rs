@@ -1,0 +1,209 @@
+{
+  "versions": {
+    "garmin-connect": "1.6.2",
+    "axios": "1.18.1",
+    "form-data": "4.0.6",
+    "oauth-1.0a": "2.2.6",
+    "qs": "6.15.3",
+    "luxon": "3.7.2"
+  },
+  "nonce_rules": {
+    "nonce_length": 32,
+    "nonce_example_shape": true,
+    "timestamp_is_seconds": true
+  },
+  "vectors": [
+    {
+      "name": "preauthorized_get_with_query",
+      "consumer": {
+        "key": "CK",
+        "secret": "CS"
+      },
+      "token": null,
+      "request": {
+        "url": "https://connectapi.garmin.com/oauth-service/oauth/preauthorized?ticket=ST-TICKET-1&login-url=https%3A%2F%2Fsso.garmin.com%2Fsso%2Fembed&accepts-mfa-tokens=true",
+        "method": "GET",
+        "data": {
+          "ticket": "ST-TICKET-1",
+          "login-url": "https://sso.garmin.com/sso/embed",
+          "accepts-mfa-tokens": "true"
+        }
+      },
+      "nonce": "nonce0ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+      "timestamp": 1765324800,
+      "authorize": {
+        "oauth_consumer_key": "CK",
+        "oauth_nonce": "nonce0ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+        "oauth_signature_method": "HMAC-SHA1",
+        "oauth_timestamp": 1765324800,
+        "oauth_version": "1.0",
+        "ticket": "ST-TICKET-1",
+        "login-url": "https://sso.garmin.com/sso/embed",
+        "accepts-mfa-tokens": "true",
+        "oauth_signature": "7X7lHGT9eEB3+HydTDni7uqjivs="
+      },
+      "header": "OAuth oauth_consumer_key=\"CK\", oauth_nonce=\"nonce0ABCDEFGHIJKLMNOPQRSTUVWXYZ\", oauth_signature=\"7X7lHGT9eEB3%2BHydTDni7uqjivs%3D\", oauth_signature_method=\"HMAC-SHA1\", oauth_timestamp=\"1765324800\", oauth_version=\"1.0\"",
+      "query": "oauth_consumer_key=CK&oauth_nonce=nonce0ABCDEFGHIJKLMNOPQRSTUVWXYZ&oauth_signature_method=HMAC-SHA1&oauth_timestamp=1765324800&oauth_version=1.0&ticket=ST-TICKET-1&login-url=https%3A%2F%2Fsso.garmin.com%2Fsso%2Fembed&accepts-mfa-tokens=true&oauth_signature=7X7lHGT9eEB3%2BHydTDni7uqjivs%3D"
+    },
+    {
+      "name": "exchange_post_no_body_with_token",
+      "consumer": {
+        "key": "CK",
+        "secret": "CS"
+      },
+      "token": {
+        "key": "OT1",
+        "secret": "OS1"
+      },
+      "request": {
+        "url": "https://connectapi.garmin.com/oauth-service/oauth/exchange/user/2.0",
+        "method": "POST",
+        "data": {}
+      },
+      "nonce": "nonce1ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+      "timestamp": 1765324801,
+      "authorize": {
+        "oauth_consumer_key": "CK",
+        "oauth_nonce": "nonce1ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+        "oauth_signature_method": "HMAC-SHA1",
+        "oauth_timestamp": 1765324801,
+        "oauth_version": "1.0",
+        "oauth_token": "OT1",
+        "oauth_signature": "2UpOs9jLioHwPNAfiwmt6JkN3+s="
+      },
+      "header": "OAuth oauth_consumer_key=\"CK\", oauth_nonce=\"nonce1ABCDEFGHIJKLMNOPQRSTUVWXYZ\", oauth_signature=\"2UpOs9jLioHwPNAfiwmt6JkN3%2Bs%3D\", oauth_signature_method=\"HMAC-SHA1\", oauth_timestamp=\"1765324801\", oauth_token=\"OT1\", oauth_version=\"1.0\"",
+      "query": "oauth_consumer_key=CK&oauth_nonce=nonce1ABCDEFGHIJKLMNOPQRSTUVWXYZ&oauth_signature_method=HMAC-SHA1&oauth_timestamp=1765324801&oauth_version=1.0&oauth_token=OT1&oauth_signature=2UpOs9jLioHwPNAfiwmt6JkN3%2Bs%3D"
+    },
+    {
+      "name": "get_no_query_no_token",
+      "consumer": {
+        "key": "CK",
+        "secret": "CS"
+      },
+      "token": null,
+      "request": {
+        "url": "https://connectapi.garmin.com/a/b",
+        "method": "GET",
+        "data": {}
+      },
+      "nonce": "nonce2ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+      "timestamp": 1765324802,
+      "authorize": {
+        "oauth_consumer_key": "CK",
+        "oauth_nonce": "nonce2ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+        "oauth_signature_method": "HMAC-SHA1",
+        "oauth_timestamp": 1765324802,
+        "oauth_version": "1.0",
+        "oauth_signature": "OGBNe765mApTnpfKH8YY5TmEONE="
+      },
+      "header": "OAuth oauth_consumer_key=\"CK\", oauth_nonce=\"nonce2ABCDEFGHIJKLMNOPQRSTUVWXYZ\", oauth_signature=\"OGBNe765mApTnpfKH8YY5TmEONE%3D\", oauth_signature_method=\"HMAC-SHA1\", oauth_timestamp=\"1765324802\", oauth_version=\"1.0\"",
+      "query": "oauth_consumer_key=CK&oauth_nonce=nonce2ABCDEFGHIJKLMNOPQRSTUVWXYZ&oauth_signature_method=HMAC-SHA1&oauth_timestamp=1765324802&oauth_version=1.0&oauth_signature=OGBNe765mApTnpfKH8YY5TmEONE%3D"
+    },
+    {
+      "name": "get_query_with_token",
+      "consumer": {
+        "key": "CK",
+        "secret": "CS"
+      },
+      "token": {
+        "key": "OT1",
+        "secret": "OS1"
+      },
+      "request": {
+        "url": "https://connectapi.garmin.com/a/b?z=1&a=2&a=1",
+        "method": "GET",
+        "data": {
+          "z": "1",
+          "a": [
+            "2",
+            "1"
+          ]
+        }
+      },
+      "nonce": "nonce3ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+      "timestamp": 1765324803,
+      "authorize": {
+        "oauth_consumer_key": "CK",
+        "oauth_nonce": "nonce3ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+        "oauth_signature_method": "HMAC-SHA1",
+        "oauth_timestamp": 1765324803,
+        "oauth_version": "1.0",
+        "oauth_token": "OT1",
+        "z": "1",
+        "a": [
+          "2",
+          "1"
+        ],
+        "oauth_signature": "KMq6vE6bXSmddgrIcyVN2s/KIgw="
+      },
+      "header": "OAuth oauth_consumer_key=\"CK\", oauth_nonce=\"nonce3ABCDEFGHIJKLMNOPQRSTUVWXYZ\", oauth_signature=\"KMq6vE6bXSmddgrIcyVN2s%2FKIgw%3D\", oauth_signature_method=\"HMAC-SHA1\", oauth_timestamp=\"1765324803\", oauth_token=\"OT1\", oauth_version=\"1.0\"",
+      "query": "oauth_consumer_key=CK&oauth_nonce=nonce3ABCDEFGHIJKLMNOPQRSTUVWXYZ&oauth_signature_method=HMAC-SHA1&oauth_timestamp=1765324803&oauth_version=1.0&oauth_token=OT1&z=1&a%5B0%5D=2&a%5B1%5D=1&oauth_signature=KMq6vE6bXSmddgrIcyVN2s%2FKIgw%3D"
+    },
+    {
+      "name": "special_characters",
+      "consumer": {
+        "key": "CK",
+        "secret": "CS"
+      },
+      "token": {
+        "key": "OT1",
+        "secret": "OS1"
+      },
+      "request": {
+        "url": "https://connectapi.garmin.com/a/b?q=a+b%20c~d*e'f!g(h)",
+        "method": "GET",
+        "data": {
+          "q": "a+b c~d*e'f!g(h)"
+        }
+      },
+      "nonce": "nonce4ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+      "timestamp": 1765324804,
+      "authorize": {
+        "oauth_consumer_key": "CK",
+        "oauth_nonce": "nonce4ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+        "oauth_signature_method": "HMAC-SHA1",
+        "oauth_timestamp": 1765324804,
+        "oauth_version": "1.0",
+        "oauth_token": "OT1",
+        "q": "a+b c~d*e'f!g(h)",
+        "oauth_signature": "/EJ4Qh4kZmAeUTn4nwEMylajbtM="
+      },
+      "header": "OAuth oauth_consumer_key=\"CK\", oauth_nonce=\"nonce4ABCDEFGHIJKLMNOPQRSTUVWXYZ\", oauth_signature=\"%2FEJ4Qh4kZmAeUTn4nwEMylajbtM%3D\", oauth_signature_method=\"HMAC-SHA1\", oauth_timestamp=\"1765324804\", oauth_token=\"OT1\", oauth_version=\"1.0\"",
+      "query": "oauth_consumer_key=CK&oauth_nonce=nonce4ABCDEFGHIJKLMNOPQRSTUVWXYZ&oauth_signature_method=HMAC-SHA1&oauth_timestamp=1765324804&oauth_version=1.0&oauth_token=OT1&q=a%2Bb%20c~d%2Ae%27f%21g%28h%29&oauth_signature=%2FEJ4Qh4kZmAeUTn4nwEMylajbtM%3D"
+    },
+    {
+      "name": "post_with_form_data",
+      "consumer": {
+        "key": "CK",
+        "secret": "CS"
+      },
+      "token": {
+        "key": "OT1",
+        "secret": "OS1"
+      },
+      "request": {
+        "url": "https://connectapi.garmin.com/a/b",
+        "method": "POST",
+        "data": {
+          "status": "Hello Ladies + Gentlemen, a signed OAuth request!",
+          "include_entities": true
+        }
+      },
+      "nonce": "nonce5ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+      "timestamp": 1765324805,
+      "authorize": {
+        "oauth_consumer_key": "CK",
+        "oauth_nonce": "nonce5ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+        "oauth_signature_method": "HMAC-SHA1",
+        "oauth_timestamp": 1765324805,
+        "oauth_version": "1.0",
+        "oauth_token": "OT1",
+        "status": "Hello Ladies + Gentlemen, a signed OAuth request!",
+        "include_entities": true,
+        "oauth_signature": "z/dlW//sONEMwgGTN/dCjCaitc0="
+      },
+      "header": "OAuth oauth_consumer_key=\"CK\", oauth_nonce=\"nonce5ABCDEFGHIJKLMNOPQRSTUVWXYZ\", oauth_signature=\"z%2FdlW%2F%2FsONEMwgGTN%2FdCjCaitc0%3D\", oauth_signature_method=\"HMAC-SHA1\", oauth_timestamp=\"1765324805\", oauth_token=\"OT1\", oauth_version=\"1.0\"",
+      "query": "oauth_consumer_key=CK&oauth_nonce=nonce5ABCDEFGHIJKLMNOPQRSTUVWXYZ&oauth_signature_method=HMAC-SHA1&oauth_timestamp=1765324805&oauth_version=1.0&oauth_token=OT1&status=Hello%20Ladies%20%2B%20Gentlemen%2C%20a%20signed%20OAuth%20request%21&include_entities=true&oauth_signature=z%2FdlW%2F%2FsONEMwgGTN%2FdCjCaitc0%3D"
+    }
+  ]
+}

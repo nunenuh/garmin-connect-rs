@@ -1,0 +1,361 @@
+{
+  "scenario": "login_account_locked_spaces",
+  "versions": {
+    "garmin-connect": "1.6.2",
+    "axios": "1.18.1",
+    "form-data": "4.0.6",
+    "oauth-1.0a": "2.2.6",
+    "qs": "6.15.3",
+    "luxon": "3.7.2"
+  },
+  "frozen_now_ms": 1765324800000,
+  "tz": "UTC",
+  "result": {
+    "oauth1": {
+      "oauth_token": "OT1",
+      "oauth_token_secret": "OS1"
+    },
+    "oauth2": {
+      "scope": "x",
+      "jti": "j",
+      "access_token": "AT1",
+      "token_type": "Bearer",
+      "refresh_token": "RT1",
+      "expires_in": 3600,
+      "refresh_token_expires_in": 7200,
+      "last_update_date": "2025-12-10T00:00:00.000+00:00",
+      "expires_date": "2025-12-10T01:00:00.000+00:00",
+      "expires_at": 1765328400,
+      "refresh_token_expires_at": 1765332000
+    }
+  },
+  "requests": [
+    {
+      "method": "GET",
+      "url": "https://thegarth.s3.amazonaws.com/oauth_consumer.json",
+      "host": "thegarth.s3.amazonaws.com",
+      "path": "/oauth_consumer.json",
+      "query": [],
+      "headers": [
+        [
+          "Accept",
+          "application/json, text/plain, */*"
+        ],
+        [
+          "User-Agent",
+          "axios/1.18.1"
+        ],
+        [
+          "Accept-Encoding",
+          "gzip, compress, deflate, br"
+        ],
+        [
+          "Host",
+          "thegarth.s3.amazonaws.com"
+        ],
+        [
+          "Connection",
+          "keep-alive"
+        ]
+      ],
+      "body_utf8": "",
+      "body_base64": ""
+    },
+    {
+      "method": "GET",
+      "url": "https://sso.garmin.com/sso/embed?clientId=GarminConnect&locale=en&service=https%3A%2F%2Fconnect.garmin.com%2Fmodern",
+      "host": "sso.garmin.com",
+      "path": "/sso/embed",
+      "query": [
+        [
+          "clientId",
+          "GarminConnect"
+        ],
+        [
+          "locale",
+          "en"
+        ],
+        [
+          "service",
+          "https://connect.garmin.com/modern"
+        ]
+      ],
+      "headers": [
+        [
+          "Accept",
+          "application/json, text/plain, */*"
+        ],
+        [
+          "User-Agent",
+          "axios/1.18.1"
+        ],
+        [
+          "Accept-Encoding",
+          "gzip, compress, deflate, br"
+        ],
+        [
+          "Host",
+          "sso.garmin.com"
+        ],
+        [
+          "Connection",
+          "keep-alive"
+        ]
+      ],
+      "body_utf8": "",
+      "body_base64": ""
+    },
+    {
+      "method": "GET",
+      "url": "https://sso.garmin.com/sso/signin?id=gauth-widget&embedWidget=true&locale=en&gauthHost=https%3A%2F%2Fsso.garmin.com%2Fsso%2Fembed",
+      "host": "sso.garmin.com",
+      "path": "/sso/signin",
+      "query": [
+        [
+          "id",
+          "gauth-widget"
+        ],
+        [
+          "embedWidget",
+          "true"
+        ],
+        [
+          "locale",
+          "en"
+        ],
+        [
+          "gauthHost",
+          "https://sso.garmin.com/sso/embed"
+        ]
+      ],
+      "headers": [
+        [
+          "Accept",
+          "application/json, text/plain, */*"
+        ],
+        [
+          "User-Agent",
+          "axios/1.18.1"
+        ],
+        [
+          "Accept-Encoding",
+          "gzip, compress, deflate, br"
+        ],
+        [
+          "Host",
+          "sso.garmin.com"
+        ],
+        [
+          "Connection",
+          "keep-alive"
+        ]
+      ],
+      "body_utf8": "",
+      "body_base64": ""
+    },
+    {
+      "method": "POST",
+      "url": "https://sso.garmin.com/sso/signin?id=gauth-widget&embedWidget=true&clientId=GarminConnect&locale=en&gauthHost=https%3A%2F%2Fsso.garmin.com%2Fsso%2Fembed&service=https%3A%2F%2Fsso.garmin.com%2Fsso%2Fembed&source=https%3A%2F%2Fsso.garmin.com%2Fsso%2Fembed&redirectAfterAccountLoginUrl=https%3A%2F%2Fsso.garmin.com%2Fsso%2Fembed&redirectAfterAccountCreationUrl=https%3A%2F%2Fsso.garmin.com%2Fsso%2Fembed",
+      "host": "sso.garmin.com",
+      "path": "/sso/signin",
+      "query": [
+        [
+          "id",
+          "gauth-widget"
+        ],
+        [
+          "embedWidget",
+          "true"
+        ],
+        [
+          "clientId",
+          "GarminConnect"
+        ],
+        [
+          "locale",
+          "en"
+        ],
+        [
+          "gauthHost",
+          "https://sso.garmin.com/sso/embed"
+        ],
+        [
+          "service",
+          "https://sso.garmin.com/sso/embed"
+        ],
+        [
+          "source",
+          "https://sso.garmin.com/sso/embed"
+        ],
+        [
+          "redirectAfterAccountLoginUrl",
+          "https://sso.garmin.com/sso/embed"
+        ],
+        [
+          "redirectAfterAccountCreationUrl",
+          "https://sso.garmin.com/sso/embed"
+        ]
+      ],
+      "headers": [
+        [
+          "Accept",
+          "application/json, text/plain, */*"
+        ],
+        [
+          "Content-Type",
+          "multipart/form-data; boundary=--------------------------5b1bacea1a4d06776e8c824e"
+        ],
+        [
+          "Dnt",
+          "1"
+        ],
+        [
+          "Origin",
+          "https://sso.garmin.com"
+        ],
+        [
+          "Referer",
+          "https://sso.garmin.com/sso/signin"
+        ],
+        [
+          "User-Agent",
+          "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/117.0.0.0 Safari/537.36"
+        ],
+        [
+          "Content-Length",
+          "526"
+        ],
+        [
+          "Accept-Encoding",
+          "gzip, compress, deflate, br"
+        ],
+        [
+          "Host",
+          "sso.garmin.com"
+        ],
+        [
+          "Connection",
+          "keep-alive"
+        ]
+      ],
+      "body_utf8": "----------------------------5b1bacea1a4d06776e8c824e\r\nContent-Disposition: form-data; name=\"username\"\r\n\r\ntest-user@example.com\r\n----------------------------5b1bacea1a4d06776e8c824e\r\nContent-Disposition: form-data; name=\"password\"\r\n\r\ntest-pass word&+\r\n----------------------------5b1bacea1a4d06776e8c824e\r\nContent-Disposition: form-data; name=\"embed\"\r\n\r\ntrue\r\n----------------------------5b1bacea1a4d06776e8c824e\r\nContent-Disposition: form-data; name=\"_csrf\"\r\n\r\nCSRF123\r\n----------------------------5b1bacea1a4d06776e8c824e--\r\n",
+      "body_base64": "LS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLTViMWJhY2VhMWE0ZDA2Nzc2ZThjODI0ZQ0KQ29udGVudC1EaXNwb3NpdGlvbjogZm9ybS1kYXRhOyBuYW1lPSJ1c2VybmFtZSINCg0KdGVzdC11c2VyQGV4YW1wbGUuY29tDQotLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tNWIxYmFjZWExYTRkMDY3NzZlOGM4MjRlDQpDb250ZW50LURpc3Bvc2l0aW9uOiBmb3JtLWRhdGE7IG5hbWU9InBhc3N3b3JkIg0KDQp0ZXN0LXBhc3Mgd29yZCYrDQotLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tNWIxYmFjZWExYTRkMDY3NzZlOGM4MjRlDQpDb250ZW50LURpc3Bvc2l0aW9uOiBmb3JtLWRhdGE7IG5hbWU9ImVtYmVkIg0KDQp0cnVlDQotLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tNWIxYmFjZWExYTRkMDY3NzZlOGM4MjRlDQpDb250ZW50LURpc3Bvc2l0aW9uOiBmb3JtLWRhdGE7IG5hbWU9Il9jc3JmIg0KDQpDU1JGMTIzDQotLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tNWIxYmFjZWExYTRkMDY3NzZlOGM4MjRlLS0NCg=="
+    },
+    {
+      "method": "GET",
+      "url": "https://connectapi.garmin.com/oauth-service/oauth/preauthorized?ticket=ST-TICKET-1&login-url=https%3A%2F%2Fsso.garmin.com%2Fsso%2Fembed&accepts-mfa-tokens=true",
+      "host": "connectapi.garmin.com",
+      "path": "/oauth-service/oauth/preauthorized",
+      "query": [
+        [
+          "ticket",
+          "ST-TICKET-1"
+        ],
+        [
+          "login-url",
+          "https://sso.garmin.com/sso/embed"
+        ],
+        [
+          "accepts-mfa-tokens",
+          "true"
+        ]
+      ],
+      "headers": [
+        [
+          "Accept",
+          "application/json, text/plain, */*"
+        ],
+        [
+          "Authorization",
+          "OAuth oauth_consumer_key=\"CK\", oauth_nonce=\"3vgpq0lP7VY33Gpt8O0UEjUdvY8YeyqN\", oauth_signature=\"mL9qRit9H%2F7q6GG0uThnZ4d8f88%3D\", oauth_signature_method=\"HMAC-SHA1\", oauth_timestamp=\"1765324800\", oauth_version=\"1.0\""
+        ],
+        [
+          "User-Agent",
+          "com.garmin.android.apps.connectmobile"
+        ],
+        [
+          "Accept-Encoding",
+          "gzip, compress, deflate, br"
+        ],
+        [
+          "Host",
+          "connectapi.garmin.com"
+        ],
+        [
+          "Connection",
+          "keep-alive"
+        ]
+      ],
+      "body_utf8": "",
+      "body_base64": ""
+    },
+    {
+      "method": "POST",
+      "url": "https://connectapi.garmin.com/oauth-service/oauth/exchange/user/2.0?oauth_consumer_key=CK&oauth_nonce=c6wjLPMlZFkD9pi808mChK5jnm5EZekn&oauth_signature_method=HMAC-SHA1&oauth_timestamp=1765324800&oauth_version=1.0&oauth_token=OT1&oauth_signature=A2HyZ1Kc3T4G31BnIAwLpD9K3jU%3D",
+      "host": "connectapi.garmin.com",
+      "path": "/oauth-service/oauth/exchange/user/2.0",
+      "query": [
+        [
+          "oauth_consumer_key",
+          "CK"
+        ],
+        [
+          "oauth_nonce",
+          "c6wjLPMlZFkD9pi808mChK5jnm5EZekn"
+        ],
+        [
+          "oauth_signature_method",
+          "HMAC-SHA1"
+        ],
+        [
+          "oauth_timestamp",
+          "1765324800"
+        ],
+        [
+          "oauth_version",
+          "1.0"
+        ],
+        [
+          "oauth_token",
+          "OT1"
+        ],
+        [
+          "oauth_signature",
+          "A2HyZ1Kc3T4G31BnIAwLpD9K3jU="
+        ]
+      ],
+      "headers": [
+        [
+          "Accept",
+          "application/json, text/plain, */*"
+        ],
+        [
+          "Content-Type",
+          "application/x-www-form-urlencoded"
+        ],
+        [
+          "User-Agent",
+          "com.garmin.android.apps.connectmobile"
+        ],
+        [
+          "Accept-Encoding",
+          "gzip, compress, deflate, br"
+        ],
+        [
+          "Host",
+          "connectapi.garmin.com"
+        ],
+        [
+          "Connection",
+          "keep-alive"
+        ],
+        [
+          "Content-Length",
+          "0"
+        ]
+      ],
+      "body_utf8": "",
+      "body_base64": ""
+    }
+  ]
+}
