@@ -1,9 +1,12 @@
 //! SSO login ticket, ported from `getLoginTicket` and the `handle*` checks in
-//! `dist/common/HttpClient.js:273-368` (garmin-connect 1.6.2). As in the original, MFA is
-//! not supported: an MFA page ends in the "Ticket not found or MFA" error.
+//! `dist/common/HttpClient.js:273-368` (garmin-connect 1.6.2). The original does not handle
+//! MFA (an MFA page ends in its "Ticket not found or MFA" error). Here an MFA page is told
+//! apart, as an extension: [`sign_in`] returns an [`MfaChallenge`] and [`login_ticket`] the
+//! error [`Error::MfaRequired`]. The flow follows garth 0.4.46's embed sign-in; it has only
+//! been run against a fake server.
 
 use crate::error::{Error, Result};
-use crate::http::send_text;
+use crate::http::send_text_with_cookies;
 use crate::oauth1::encode;
 use crate::urls::Urls;
 use regex::Regex;
@@ -39,13 +42,92 @@ fn query(pairs: &[(&str, &str)]) -> String {
         .join("&")
 }
 
-/// Sign in with username and password and return Garmin's service ticket.
+/// Sign in with username and password and return Garmin's service ticket. An MFA page is
+/// [`Error::MfaRequired`]; use [`sign_in`] to get the challenge.
 pub async fn login_ticket(
     client: &reqwest::Client,
     urls: &Urls,
     username: &str,
     password: &str,
 ) -> Result<String> {
+    match sign_in(client, urls, username, password).await? {
+        SignIn::Ticket(ticket) => Ok(ticket),
+        SignIn::MfaRequired(_) => Err(Error::MfaRequired),
+    }
+}
+
+/// What the sign-in page answered.
+#[derive(Debug)]
+#[non_exhaustive]
+pub enum SignIn {
+    /// Signed in: Garmin's service ticket.
+    Ticket(String),
+    /// Garmin wants a multi-factor code, which it has sent by email or SMS.
+    MfaRequired(MfaChallenge),
+}
+
+/// What the code's check needs from the sign-in so far: the MFA page's CSRF token, the
+/// cookies the answers set (the client keeps no cookie store) and where the sign-in was
+/// posted (the check's `Referer`). `Debug` shows the cookie names, never a value.
+#[derive(Clone, PartialEq, Eq)]
+pub struct MfaChallenge {
+    csrf: String,
+    cookies: Vec<(String, String)>,
+    referer: String,
+}
+
+impl MfaChallenge {
+    /// The `_csrf` token of the MFA page.
+    pub fn csrf(&self) -> &str {
+        &self.csrf
+    }
+
+    /// The value of a cookie the sign-in set (a later answer replaced an earlier one).
+    pub fn cookie(&self, name: &str) -> Option<&str> {
+        self.cookies
+            .iter()
+            .find(|(k, _)| k == name)
+            .map(|(_, v)| v.as_str())
+    }
+
+    /// The URL the sign-in form was posted to.
+    pub fn referer(&self) -> &str {
+        &self.referer
+    }
+}
+
+impl std::fmt::Debug for MfaChallenge {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("MfaChallenge")
+            .field("csrf", &"<redacted>")
+            .field(
+                "cookies",
+                &self.cookies.iter().map(|(k, _)| k).collect::<Vec<_>>(),
+            )
+            .field("referer", &self.referer)
+            .finish()
+    }
+}
+
+/// Keep the latest value of each cookie name, in the order first seen.
+fn merge_cookies(jar: &mut Vec<(String, String)>, set: Vec<(String, String)>) {
+    for (name, value) in set {
+        match jar.iter_mut().find(|(k, _)| *k == name) {
+            Some(slot) => slot.1 = value,
+            None => jar.push((name, value)),
+        }
+    }
+}
+
+/// Sign in with username and password: Garmin's service ticket, or the MFA challenge when
+/// the answer is an MFA page. The requests are those of [`login_ticket`] in the original.
+pub async fn sign_in(
+    client: &reqwest::Client,
+    urls: &Urls,
+    username: &str,
+    password: &str,
+) -> Result<SignIn> {
+    let mut jar = Vec::new();
     let embed = urls.garmin_sso_embed();
     let signin = urls.signin_url();
 
@@ -58,7 +140,8 @@ pub async fn login_ticket(
             ("service", &urls.gc_modern())
         ])
     );
-    send_text(client.get(step1)).await?;
+    let (_, set) = send_text_with_cookies(client.get(step1)).await?;
+    merge_cookies(&mut jar, set);
 
     // Step 2: the sign-in page, for its CSRF token.
     let step2 = format!(
@@ -70,7 +153,8 @@ pub async fn login_ticket(
             ("gauthHost", &embed)
         ])
     );
-    let page = send_text(client.get(step2)).await?;
+    let (page, set) = send_text_with_cookies(client.get(step2)).await?;
+    merge_cookies(&mut jar, set);
     let csrf = CSRF_RE
         .captures(&page)
         .and_then(|c| c.get(1))
@@ -98,9 +182,9 @@ pub async fn login_ticket(
         .text("password", password.to_owned())
         .text("embed", "true")
         .text("_csrf", csrf);
-    let result = send_text(
+    let (result, set) = send_text_with_cookies(
         client
-            .post(step3)
+            .post(&step3)
             .multipart(form)
             .header("Dnt", "1")
             .header("Origin", urls.garmin_sso_origin())
@@ -108,8 +192,9 @@ pub async fn login_ticket(
             .header(reqwest::header::USER_AGENT, USER_AGENT_BROWSER),
     )
     .await?;
+    merge_cookies(&mut jar, set);
 
-    // Same checks, same order: account locked, page title, MFA (does nothing), ticket.
+    // Same checks, same order: account locked, page title, MFA, ticket.
     if ACCOUNT_LOCKED_RE.is_match(&result) {
         return Err(Error::AccountLocked);
     }
@@ -120,9 +205,23 @@ pub async fn login_ticket(
     if title.is_some_and(|t| t.contains("Update Phone Number")) {
         return Err(Error::UpdatePhoneNumber);
     }
+    // MFA: garth's check, the word in the title. The code is sent by Garmin on its own.
+    if title.is_some_and(|t| t.contains("MFA")) {
+        let csrf = CSRF_RE
+            .captures(&result)
+            .and_then(|c| c.get(1))
+            .ok_or(Error::CsrfNotFound)?
+            .as_str()
+            .to_owned();
+        return Ok(SignIn::MfaRequired(MfaChallenge {
+            csrf,
+            cookies: jar,
+            referer: step3,
+        }));
+    }
     TICKET_RE
         .captures(&result)
         .and_then(|c| c.get(1))
-        .map(|m| m.as_str().to_owned())
+        .map(|m| SignIn::Ticket(m.as_str().to_owned()))
         .ok_or(Error::TicketNotFound)
 }
