@@ -132,6 +132,13 @@ function respond(host, p, method, headers, res) {
   }
   if (host === "connectapi.garmin.com" && p.startsWith("/upload-service/upload/"))
     return send(200, { detailedImportResult: { uploadId: 1, successes: [], failures: [] } }, "application/json");
+  // Fixtures for the workout reads and delete (full-port step 06).
+  if (host === "connectapi.garmin.com" && p === "/workout-service/workouts")
+    return send(200, [{ workoutId: 9001, workoutName: "Easy 5k" }, { workoutId: 9002, workoutName: "Hill repeats" }], "application/json");
+  if (host === "connectapi.garmin.com" && p.startsWith("/workout-service/workout/") && method === "POST")
+    return send(200, { deleted: true }, "application/json");
+  if (host === "connectapi.garmin.com" && p.startsWith("/workout-service/workout/"))
+    return send(200, { workoutId: 9001, workoutName: "Easy 5k", sportType: { sportTypeKey: "running" } }, "application/json");
   // Fixtures for the activity reads and user settings (full-port step 02).
   if (host === "connectapi.garmin.com" && p === "/userprofile-service/userprofile/user-settings/")
     return send(200, { displayName: "test-display", activityClass: 4095, measurementSystem: "metric" }, "application/json");
@@ -409,6 +416,18 @@ await scenario("upload_invalid_format", () => loggedIn().uploadActivity(UPLOAD, 
 await scenario("upload_missing_file", () =>
   withTimeout(loggedIn().uploadActivity(path.join(OUT, "fixtures", "nope.fit"), "fit"), 1500),
 );
+
+// ---- workouts: read and delete (full-port step 06) ----------------------------
+await scenario("get_workouts", () => loggedIn().getWorkouts(0, 20));
+// start and limit are required in the signature but nothing checks them: undefined is dropped.
+await scenario("get_workouts_no_params", () => loggedIn().getWorkouts(undefined, undefined));
+await scenario("get_workout_detail", () => loggedIn().getWorkoutDetail({ workoutId: "9001" }));
+// The id is a string: "0" is truthy and goes through; "" is falsy and is rejected.
+await scenario("get_workout_detail_zero_string", () => loggedIn().getWorkoutDetail({ workoutId: "0" }));
+await scenario("get_workout_detail_missing", () => loggedIn().getWorkoutDetail({ workoutId: "" }));
+await scenario("delete_workout", () => loggedIn().deleteWorkout({ workoutId: "9001" }));
+// deleteWorkout's error text differs from getWorkoutDetail's.
+await scenario("delete_workout_missing", () => loggedIn().deleteWorkout({ workoutId: "" }));
 
 // The original's bug: a failed refresh leaves the module-global `isRefreshing`
 // set, so the next 401 waits forever. Recorded so the Rust port's intended

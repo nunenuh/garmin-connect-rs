@@ -88,3 +88,22 @@ fn golden_login_urls_use_these_strings() {
     assert_eq!(base(4), format!("{}/preauthorized", u.oauth_url()));
     assert_eq!(base(5), format!("{}/exchange/user/2.0", u.oauth_url()));
 }
+
+#[test]
+fn workout_urls_match_the_original() {
+    let u = Urls::default();
+    assert_eq!(
+        u.workouts(),
+        "https://connectapi.garmin.com/workout-service/workouts"
+    );
+    assert_eq!(
+        u.workout(Some("9001")),
+        "https://connectapi.garmin.com/workout-service/workout/9001"
+    );
+    // `WORKOUT(id)` is the collection URL for a falsy id.
+    assert_eq!(
+        u.workout(None),
+        "https://connectapi.garmin.com/workout-service/workout"
+    );
+    assert_eq!(u.workout(Some("")), u.workout(None));
+}

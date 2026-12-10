@@ -57,3 +57,8 @@ Re-run: `npm ci && node capture.mjs` from this folder (Node 22).
 24. The part's `Content-Type` comes from the bundled mime table by file name: `application/gpx+xml` for `.gpx`, but `application/octet-stream` for `.tcx` — the table does not know `tcx` (`upload_tcx`). The port maps `gpx` file names → `application/gpx+xml` and everything else → `application/octet-stream`; a name with some other mime-known extension (say `.xml`) is the one place the port would differ from the original.
 25. The format check fails before any request: `format=""` is falsy, so the detected format is the file extension **with its dot** and never matches (`upload_empty_format`: `uploadActivity - Invalid format: `); any other unknown format fails with the text as given (`upload_invalid_format`: `... : zip`).
 26. A missing file fails with Node's `ENOENT` text and no request (`upload_missing_file`). The port reads the file before the request instead of streaming it — which is also why its re-sent upload after a 401 works (fact 13).
+
+### Workouts: read and delete (full-port step 06, 2026-12-10)
+27. `getWorkouts(start, limit)` sends `workout-service/workouts?start=&limit=`; both are dropped when `undefined` (`get_workouts_no_params`).
+28. The workout id is a **string**: `"0"` is truthy and goes through (`get_workout_detail_zero_string`); `""` is rejected before any request. The two methods use different texts: `Missing workoutId` for `getWorkoutDetail`, `Missing workout` for `deleteWorkout`. `WORKOUT(id)` would give the collection URL for a falsy id, but both guards make that unreachable.
+29. `deleteWorkout` is the same POST with `X-Http-Method-Override: DELETE` as `deleteActivity` (`delete_workout`).

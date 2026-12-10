@@ -189,6 +189,9 @@ fn the_client_and_its_futures_can_cross_threads() {
     is_send(&gc.post("u", None));
     is_send(&gc.put("u", None));
     is_send(&gc.delete("u"));
+    is_send(&gc.get_workouts(None, None));
+    is_send(&gc.get_workout_detail("1"));
+    is_send(&gc.delete_workout("1"));
     is_send(&gc.get_with_query("u", &[("a", Some("1"))]));
     is_send(&gc.get_bytes("u"));
     let part = garmin_connect::http::FilePart {

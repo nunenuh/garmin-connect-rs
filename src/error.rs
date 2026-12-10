@@ -20,6 +20,13 @@ pub enum Error {
     /// before any request is sent.
     #[error("Missing activityId")]
     MissingActivityId,
+    /// `getWorkoutDetail` with an empty workout id.
+    #[error("Missing workoutId")]
+    MissingWorkoutId,
+    /// `deleteWorkout` with an empty workout id (the original's text differs from the
+    /// one `getWorkoutDetail` uses).
+    #[error("Missing workout")]
+    MissingWorkout,
     /// `downloadOriginalActivityData` with a type the original does not know.
     #[error("downloadOriginalActivityData - Invalid type: {0}")]
     InvalidDownloadType(String),
