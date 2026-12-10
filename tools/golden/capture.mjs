@@ -57,6 +57,8 @@ let log = [];
 let exchangeCalls = 0;
 let lastTokens;
 
+// Every byte value that breaks text decoding: NUL, invalid UTF-8, a zip header.
+const BINARY = Buffer.from([0x50, 0x4b, 0x03, 0x04, 0x00, 0xff, 0xfe, 0x80, 0xc3, 0x28, 0x0a, 0x0d, 0x7b, 0x22]);
 const consumer = { consumer_key: "CK", consumer_secret: "CS" };
 const tokensJson = (access) => ({
   scope: "x",
@@ -114,6 +116,18 @@ function respond(host, p, method, headers, res) {
     return send(200, { ok: true, method }, "application/json");
   }
   if (host === "connectapi.garmin.com" && p === "/test/fail") return send(500, { error: "boom" }, "application/json");
+  // Binary, XML and upload fixtures for the request-options captures (full-port step 01).
+  if (host === "connectapi.garmin.com" && (p === "/test/binary" || p.startsWith("/upload-service/upload/")) && headers.authorization === "Bearer AT_EXPIRED")
+    return send(401, { error: "expired" }, "application/json");
+  if (host === "connectapi.garmin.com" && p === "/test/binary" && mode === "get_bytes_500") return send(500, { error: "boom" }, "application/json");
+  if (host === "connectapi.garmin.com" && p === "/test/binary") {
+    res.writeHead(200, { "content-type": "application/zip" });
+    return res.end(BINARY);
+  }
+  if (host === "connectapi.garmin.com" && p === "/test/xml")
+    return send(200, '<?xml version="1.0" encoding="UTF-8"?><gpx><name>Café run</name></gpx>', "application/gpx+xml");
+  if (host === "connectapi.garmin.com" && p.startsWith("/upload-service/upload/"))
+    return send(200, { detailedImportResult: { uploadId: 1, successes: [], failures: [] } }, "application/json");
   if (host === "connectapi.garmin.com" && p === "/userprofile-service/socialProfile")
     return send(200, { displayName: "test-display", profileId: 42 }, "application/json");
   return send(404, { error: "no fixture", host, p }, "application/json");
@@ -250,6 +264,42 @@ await scenario("get_401_after_refresh", async () => {
     lastTokens = { oauth1: gc.client.oauth1Token ?? "undefined", oauth2: gc.client.oauth2Token ?? "undefined" };
   }
 });
+// ---- request options (full-port step 01) ---------------------------------------
+const bytesOut = (r) => ({ is_buffer: Buffer.isBuffer(r), base64: Buffer.from(r).toString("base64") });
+const PARAMS = {
+  start: 0,
+  limit: 20,
+  activityType: undefined,
+  subActivityType: null,
+  q: "a b&c+d/é~*'()!:@$,;=?[]#%",
+  flag: true,
+  ratio: 1.5,
+  empty: "",
+};
+await scenario("get_params", () => loggedIn().get(`${API}/test/resource`, { params: PARAMS }));
+await scenario("get_params_with_query", () => loggedIn().get(`${API}/test/resource?x=1&a=b c`, { params: { y: 2 } }));
+await scenario("get_params_401_then_refresh", async () => {
+  const gc = loggedIn("AT_EXPIRED");
+  const r = await gc.get(`${API}/test/resource`, { params: { start: 0, limit: 20 } });
+  return { response: r, exchange_calls: exchangeCalls };
+});
+await scenario("get_bytes", async () => bytesOut(await loggedIn().get(`${API}/test/binary`, { responseType: "arraybuffer" })));
+await scenario("get_bytes_401_then_refresh", async () => {
+  const gc = loggedIn("AT_EXPIRED");
+  const r = await gc.get(`${API}/test/binary`, { responseType: "arraybuffer" });
+  return { ...bytesOut(r), exchange_calls: exchangeCalls };
+});
+await scenario("get_bytes_500", () => loggedIn().get(`${API}/test/binary`, { responseType: "arraybuffer" }));
+await scenario("get_text_xml", () => loggedIn().get(`${API}/test/xml`));
+const UPLOAD = path.join(OUT, "fixtures", "upload_tiny.fit");
+await scenario("upload_fit", () => loggedIn().uploadActivity(UPLOAD, "fit"));
+// A 401 on an upload: the retry re-sends a file stream that is already consumed.
+await scenario("upload_401_then_refresh", async () => {
+  const gc = loggedIn("AT_EXPIRED");
+  const r = await withTimeout(gc.uploadActivity(UPLOAD, "fit"), 1500);
+  return { response: r, exchange_calls: exchangeCalls };
+});
+
 // The original's bug: a failed refresh leaves the module-global `isRefreshing`
 // set, so the next 401 waits forever. Recorded so the Rust port's intended
 // difference is documented by evidence. Must run LAST: it poisons the module.

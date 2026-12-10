@@ -47,11 +47,82 @@ pub(crate) fn http_error(status: reqwest::StatusCode, body: &str) -> Error {
         Ok(v) => v.to_string(),
         Err(_) => serde_json::Value::String(body.to_owned()).to_string(),
     };
+    http_error_raw(status, data)
+}
+
+/// `handleHttpError` with `data` already in its `JSON.stringify` form.
+fn http_error_raw(status: reqwest::StatusCode, data: String) -> Error {
     Error::Http(format!(
         "ERROR: ({}), {}, {data}",
         status.as_u16(),
         status.canonical_reason().unwrap_or_default()
     ))
+}
+
+/// `JSON.stringify(buffer)` of a Node `Buffer`: `{"type":"Buffer","data":[…]}`.
+fn buffer_json(bytes: &[u8]) -> String {
+    serde_json::json!({ "type": "Buffer", "data": bytes }).to_string()
+}
+
+/// What axios's `buildURL` encodes in param keys and values: `encodeURIComponent`, then
+/// `:`, `$` and `,` put back. (A space becomes `+` afterwards.) The URL parser then
+/// escapes `'` in the query, as `new URL` does in axios's Node adapter.
+const AXIOS_PARAM: &percent_encoding::AsciiSet = &percent_encoding::NON_ALPHANUMERIC
+    .remove(b'-')
+    .remove(b'_')
+    .remove(b'.')
+    .remove(b'!')
+    .remove(b'~')
+    .remove(b'*')
+    .remove(b'\'')
+    .remove(b'(')
+    .remove(b')')
+    .remove(b':')
+    .remove(b'$')
+    .remove(b',');
+
+fn axios_encode(s: &str) -> String {
+    percent_encoding::utf8_percent_encode(s, AXIOS_PARAM)
+        .to_string()
+        .replace("%20", "+")
+}
+
+/// axios `buildURL(url, params)`: drop `None`, join `k=v` with `&`, cut any `#fragment`,
+/// and append with `?` or `&`.
+pub(crate) fn with_query(url: &str, query: &[(&str, Option<&str>)]) -> String {
+    let serialized = query
+        .iter()
+        .filter_map(|(k, v)| v.map(|v| format!("{}={}", axios_encode(k), axios_encode(v))))
+        .collect::<Vec<_>>()
+        .join("&");
+    if serialized.is_empty() {
+        return url.to_owned();
+    }
+    let base = url.split_once('#').map_or(url, |(b, _)| b);
+    let sep = if base.contains('?') { '&' } else { '?' };
+    format!("{base}{sep}{serialized}")
+}
+
+/// form-data's boundary: 26 dashes and 24 random hex digits (`randomBytes(12)`).
+fn boundary() -> String {
+    use rand::RngExt;
+    let mut rng = rand::rng();
+    let hex: String = (0..12)
+        .map(|_| format!("{:02x}", rng.random::<u8>()))
+        .collect();
+    format!("{}{hex}", "-".repeat(26))
+}
+
+/// form-data's layout for one file part. Like form-data, the file name is not escaped.
+fn multipart_body(part: &FilePart<'_>, boundary: &str) -> (String, Vec<u8>) {
+    let mut body = format!(
+        "--{boundary}\r\nContent-Disposition: form-data; name=\"{}\"; filename=\"{}\"\r\nContent-Type: {}\r\n\r\n",
+        part.field, part.filename, part.content_type
+    )
+    .into_bytes();
+    body.extend_from_slice(part.bytes);
+    body.extend_from_slice(format!("\r\n--{boundary}--\r\n").as_bytes());
+    (format!("multipart/form-data; boundary={boundary}"), body)
 }
 
 use crate::auth::Auth;
@@ -90,6 +161,25 @@ enum Body<'a> {
     Empty,
     /// A JSON value: `Content-Type: application/json`.
     Json(&'a Value),
+    /// Ready-made bytes with their `Content-Type` (the multipart upload). Kept, so a retry
+    /// after a refresh sends them again.
+    Raw {
+        content_type: String,
+        bytes: Vec<u8>,
+    },
+}
+
+/// One file in a `multipart/form-data` upload, as `form-data`'s `append(field, stream)`.
+#[derive(Debug, Clone, Copy)]
+pub struct FilePart<'a> {
+    /// The form field name (`userfile` for activity uploads).
+    pub field: &'a str,
+    /// The file name sent in `Content-Disposition` (form-data sends the base name).
+    pub filename: &'a str,
+    /// The part's `Content-Type` (form-data looks it up from the file extension).
+    pub content_type: &'a str,
+    /// The file contents.
+    pub bytes: &'a [u8],
 }
 
 impl HttpClient {
@@ -144,22 +234,56 @@ impl HttpClient {
 
     /// `get(url)`: the response body, parsed as JSON when it is JSON, else a string.
     pub async fn get(&self, url: &str) -> Result<Value> {
-        self.request(Method::GET, url, Body::Empty, false).await
+        finish(self.request(Method::GET, url, Body::Empty, false).await?).await
+    }
+
+    /// `get(url, { params })`: `None` values are left out, the rest are encoded like
+    /// axios and appended to any query already in `url`.
+    pub async fn get_with_query(&self, url: &str, query: &[(&str, Option<&str>)]) -> Result<Value> {
+        self.get(&with_query(url, query)).await
+    }
+
+    /// `get(url, { responseType: 'arraybuffer' })`: the body as bytes. On an error status
+    /// the message shows the body as a Node `Buffer` in JSON, as the original's does.
+    pub async fn get_bytes(&self, url: &str) -> Result<Vec<u8>> {
+        let response = self.request(Method::GET, url, Body::Empty, false).await?;
+        let status = response.status();
+        let bytes = response.bytes().await.map_err(Error::transport)?;
+        if !status.is_success() {
+            return Err(http_error_raw(status, buffer_json(&bytes)));
+        }
+        Ok(bytes.to_vec())
+    }
+
+    /// `post(url, form)` with a `form-data` multipart body holding one file. The body has
+    /// form-data's layout and boundary shape, so only the random boundary token differs.
+    /// Unlike the original, a retry after a refresh sends the file again.
+    pub async fn post_multipart(&self, url: &str, part: &FilePart<'_>) -> Result<Value> {
+        let (content_type, bytes) = multipart_body(part, &boundary());
+        let body = Body::Raw {
+            content_type,
+            bytes,
+        };
+        finish(self.request(Method::POST, url, body, false).await?).await
     }
 
     /// `post(url, data)`.
     pub async fn post(&self, url: &str, data: Option<&Value>) -> Result<Value> {
-        self.request(Method::POST, url, body_of(data), false).await
+        finish(
+            self.request(Method::POST, url, body_of(data), false)
+                .await?,
+        )
+        .await
     }
 
     /// `put(url, data)`.
     pub async fn put(&self, url: &str, data: Option<&Value>) -> Result<Value> {
-        self.request(Method::PUT, url, body_of(data), false).await
+        finish(self.request(Method::PUT, url, body_of(data), false).await?).await
     }
 
     /// `delete(url)`: a POST with `X-Http-Method-Override: DELETE`, as the original sends it.
     pub async fn delete(&self, url: &str) -> Result<Value> {
-        self.request(Method::POST, url, Body::Empty, true).await
+        finish(self.request(Method::POST, url, Body::Empty, true).await?).await
     }
 
     async fn request(
@@ -168,7 +292,7 @@ impl HttpClient {
         url: &str,
         body: Body<'_>,
         delete: bool,
-    ) -> Result<Value> {
+    ) -> Result<reqwest::Response> {
         let (sent, epoch) = {
             let s = self.state.lock().await;
             (access_token(&s.auth), s.epoch)
@@ -177,13 +301,13 @@ impl HttpClient {
             .send(&method, url, &body, delete, sent.as_deref())
             .await?;
         if response.status() != StatusCode::UNAUTHORIZED {
-            return finish(response).await;
+            return Ok(response);
         }
         let Some(sent) = sent else {
             return Err(Error::NotLoggedIn);
         };
         let fresh = self.token_after_401(&sent, epoch).await?;
-        finish(self.send(&method, url, &body, delete, Some(&fresh)).await?).await
+        self.send(&method, url, &body, delete, Some(&fresh)).await
     }
 
     /// The token to retry with after a 401 on `sent`, refreshing only if nobody else has.
@@ -249,6 +373,12 @@ impl HttpClient {
             Body::Json(v) => request
                 .header(reqwest::header::CONTENT_TYPE, "application/json")
                 .body(v.to_string()),
+            Body::Raw {
+                content_type,
+                bytes,
+            } => request
+                .header(reqwest::header::CONTENT_TYPE, content_type.as_str())
+                .body(bytes.clone()),
         };
         request.send().await.map_err(Error::transport)
     }
@@ -277,4 +407,29 @@ async fn finish(response: reqwest::Response) -> Result<Value> {
         return Err(http_error(status, &text));
     }
     Ok(serde_json::from_str(&text).unwrap_or(Value::String(text)))
+}
+
+#[cfg(test)]
+mod query_tests {
+    use super::with_query;
+
+    #[test]
+    fn a_fragment_is_cut_before_the_params_like_axios() {
+        let out = with_query("http://x/a?b=1#frag", &[("c", Some("2"))]);
+        assert_eq!(out, "http://x/a?b=1&c=2");
+    }
+
+    #[test]
+    fn no_params_left_keeps_the_url_as_it_is() {
+        assert_eq!(with_query("http://x/a#f", &[]), "http://x/a#f");
+        assert_eq!(with_query("http://x/a#f", &[("k", None)]), "http://x/a#f");
+    }
+
+    #[test]
+    fn keys_are_encoded_too() {
+        assert_eq!(
+            with_query("http://x/a", &[("scorecard ids", Some("1"))]),
+            "http://x/a?scorecard+ids=1"
+        );
+    }
 }

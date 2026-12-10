@@ -2,7 +2,7 @@
 
 use crate::clock::{Clock, SystemClock};
 use crate::error::Result;
-use crate::http::{self, HttpClient};
+use crate::http::{self, FilePart, HttpClient};
 use crate::token::{OAuth1Token, OAuth2Token};
 use crate::urls::Urls;
 use serde_json::Value;
@@ -219,6 +219,23 @@ impl GarminConnect {
     /// `get(url)`: an authenticated GET; refreshes the token once on a 401.
     pub async fn get(&self, url: &str) -> Result<Value> {
         self.client.get(url).await
+    }
+
+    /// `get(url, { params })`: an authenticated GET with query parameters. `None` values
+    /// are left out; the rest are encoded like axios and added to any query in `url`.
+    pub async fn get_with_query(&self, url: &str, query: &[(&str, Option<&str>)]) -> Result<Value> {
+        self.client.get_with_query(url, query).await
+    }
+
+    /// `get(url, { responseType: 'arraybuffer' })`: an authenticated GET returning bytes.
+    pub async fn get_bytes(&self, url: &str) -> Result<Vec<u8>> {
+        self.client.get_bytes(url).await
+    }
+
+    /// An authenticated `multipart/form-data` POST with one file, as the original's
+    /// upload sends it.
+    pub async fn post_multipart(&self, url: &str, part: &FilePart<'_>) -> Result<Value> {
+        self.client.post_multipart(url, part).await
     }
 
     /// `post(url, data)`: an authenticated POST with a JSON body (or none).

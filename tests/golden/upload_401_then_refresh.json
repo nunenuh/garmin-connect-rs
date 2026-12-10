@@ -1,0 +1,158 @@
+{
+  "scenario": "upload_401_then_refresh",
+  "versions": {
+    "garmin-connect": "1.6.2",
+    "axios": "1.18.1",
+    "form-data": "4.0.6",
+    "oauth-1.0a": "2.2.6",
+    "qs": "6.15.3",
+    "luxon": "3.7.2"
+  },
+  "frozen_now_ms": 1765324800000,
+  "tz": "UTC",
+  "error": "no answer after 1500ms",
+  "requests": [
+    {
+      "method": "POST",
+      "url": "https://connectapi.garmin.com/upload-service/upload/.fit",
+      "host": "connectapi.garmin.com",
+      "path": "/upload-service/upload/.fit",
+      "query": [],
+      "headers": [
+        [
+          "Accept",
+          "application/json, text/plain, */*"
+        ],
+        [
+          "Content-Type",
+          "multipart/form-data; boundary=--------------------------5b1bacea1a4d06776e8c824e"
+        ],
+        [
+          "Authorization",
+          "Bearer AT_EXPIRED"
+        ],
+        [
+          "User-Agent",
+          "axios/1.18.1"
+        ],
+        [
+          "Content-Length",
+          "249"
+        ],
+        [
+          "Accept-Encoding",
+          "gzip, compress, deflate, br"
+        ],
+        [
+          "Host",
+          "connectapi.garmin.com"
+        ],
+        [
+          "Connection",
+          "keep-alive"
+        ]
+      ],
+      "body_utf8": "----------------------------5b1bacea1a4d06776e8c824e\r\nContent-Disposition: form-data; name=\"userfile\"; filename=\"upload_tiny.fit\"\r\nContent-Type: application/octet-stream\r\n\r\n\u000e\u0010�\u0007\u0000\u0000\u0000\u0000.FIT\u0000���\u0001\u0002\r\n----------------------------5b1bacea1a4d06776e8c824e--\r\n",
+      "body_base64": "LS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLTViMWJhY2VhMWE0ZDA2Nzc2ZThjODI0ZQ0KQ29udGVudC1EaXNwb3NpdGlvbjogZm9ybS1kYXRhOyBuYW1lPSJ1c2VyZmlsZSI7IGZpbGVuYW1lPSJ1cGxvYWRfdGlueS5maXQiDQpDb250ZW50LVR5cGU6IGFwcGxpY2F0aW9uL29jdGV0LXN0cmVhbQ0KDQoOENkHAAAAAC5GSVQA/4D+AQINCi0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS01YjFiYWNlYTFhNGQwNjc3NmU4YzgyNGUtLQ0K"
+    },
+    {
+      "method": "GET",
+      "url": "https://thegarth.s3.amazonaws.com/oauth_consumer.json",
+      "host": "thegarth.s3.amazonaws.com",
+      "path": "/oauth_consumer.json",
+      "query": [],
+      "headers": [
+        [
+          "Accept",
+          "application/json, text/plain, */*"
+        ],
+        [
+          "User-Agent",
+          "axios/1.18.1"
+        ],
+        [
+          "Accept-Encoding",
+          "gzip, compress, deflate, br"
+        ],
+        [
+          "Host",
+          "thegarth.s3.amazonaws.com"
+        ],
+        [
+          "Connection",
+          "keep-alive"
+        ]
+      ],
+      "body_utf8": "",
+      "body_base64": ""
+    },
+    {
+      "method": "POST",
+      "url": "https://connectapi.garmin.com/oauth-service/oauth/exchange/user/2.0?oauth_consumer_key=CK&oauth_nonce=3vgpq0lP7VY33Gpt8O0UEjUdvY8YeyqN&oauth_signature_method=HMAC-SHA1&oauth_timestamp=1765324800&oauth_version=1.0&oauth_token=OT1&oauth_signature=Ms%2B5H4%2BmE9DTx7KF%2BZF4ovDaJiU%3D",
+      "host": "connectapi.garmin.com",
+      "path": "/oauth-service/oauth/exchange/user/2.0",
+      "query": [
+        [
+          "oauth_consumer_key",
+          "CK"
+        ],
+        [
+          "oauth_nonce",
+          "3vgpq0lP7VY33Gpt8O0UEjUdvY8YeyqN"
+        ],
+        [
+          "oauth_signature_method",
+          "HMAC-SHA1"
+        ],
+        [
+          "oauth_timestamp",
+          "1765324800"
+        ],
+        [
+          "oauth_version",
+          "1.0"
+        ],
+        [
+          "oauth_token",
+          "OT1"
+        ],
+        [
+          "oauth_signature",
+          "Ms+5H4+mE9DTx7KF+ZF4ovDaJiU="
+        ]
+      ],
+      "headers": [
+        [
+          "Accept",
+          "application/json, text/plain, */*"
+        ],
+        [
+          "Content-Type",
+          "application/x-www-form-urlencoded"
+        ],
+        [
+          "User-Agent",
+          "com.garmin.android.apps.connectmobile"
+        ],
+        [
+          "Accept-Encoding",
+          "gzip, compress, deflate, br"
+        ],
+        [
+          "Host",
+          "connectapi.garmin.com"
+        ],
+        [
+          "Connection",
+          "keep-alive"
+        ],
+        [
+          "Content-Length",
+          "0"
+        ]
+      ],
+      "body_utf8": "",
+      "body_base64": ""
+    }
+  ]
+}

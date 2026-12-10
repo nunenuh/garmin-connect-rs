@@ -69,6 +69,8 @@ refresh deadline (default 90 s), other hosts, or a fixed clock for tests.
 - Token files are written with mode `0600`.
 - A 401 when no token is loaded is an error, not `undefined`.
 - `Accept-Encoding` leaves out the obsolete `compress`.
+- An upload that gets a 401 is sent again with the same file after the refresh. The
+  JavaScript library re-sends an already-read file stream and never gets an answer.
 
 ## How it is built
 
