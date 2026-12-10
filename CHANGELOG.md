@@ -1,5 +1,43 @@
 # Changelog
 
+## v0.10.0: writes (fake server only)
+
+- **60 writes, none in the JavaScript library, none run against a real account.** Each follows the
+  request python-garminconnect sends (source and paths in `docs/endpoints.md`) and is tested
+  against a fake server for its verb, path, query, body bytes (key order included), argument
+  checks, error wrapping (`Error in <method>: <message>`) and empty answer (the empty string).
+  Treat each as unverified until you have tried it on an account you can spare.
+  - Calendar: schedule, unschedule and move a workout or item; create, change and delete events
+    and notes.
+  - Activities: change fields (name, description, type, favourite), create a manual activity,
+    upload and delete a photo.
+  - Gear: create, change, retire or re-activate and delete gear; set a default; link and unlink
+    gear and an activity.
+  - Weigh-ins and blood pressure: add, change and delete.
+  - Sleep: notes, naps, and the sleep window of a night.
+  - Goals and zones: daily goals, the step goal, heart rate and power zones.
+  - Courses: create, change, delete, import a `.gpx`, `.tcx` or `.fit` file, and favourite.
+  - Nutrition: log, change, delete and quick-add foods; custom foods and custom meals.
+  - Devices: device settings, the primary training device, the primary wearable, and sending
+    scheduled workouts to the devices.
+- **Four reads they need**, confirmed against a real account: `get_gear_list_v2`,
+  `get_gear_details_v2`, `get_course_favorites` and `convert_activity_to_course`.
+- A time given to a write is an instant plus an IANA time zone; the body carries the local wall
+  clock, the GMT one and the local day. Nutrition writes always take the region, language and time
+  of day, where python-garminconnect fills them from the nutrition settings and the profile.
+- A `DELETE` is now sent as a real `DELETE` (no `X-Http-Method-Override`), with a JSON body for
+  the food-log delete. The original's own `delete` is unchanged.
+- Not added: replacing exercise sets, activity dogs, body composition upload, a weigh-in at a given
+  time, deleting every weigh-in of a day, and the nutrition calls that need reads Garmin refuses
+  (`log_custom_meal`, copy and move logs, favourites, recipes, images, nutrition settings,
+  recognize food image). `docs/endpoints.md` lists each.
+- The nutrition service answers 403 for the account the reads were checked against, so no nutrition
+  request, reads included, was confirmed.
+- Correction to v0.9.0: the typed `ActivityGear.date_end` became `Option<String>` (it was
+  `Option<Value>` in v0.8.0), a change to a public type that v0.9.0 did not list.
+- No change to the 33 ported methods. `GearEdit`, `GearStatus`, `NewGear`, `WeightUnit`,
+  `FoodLogEdit`, `FoodSource`, `Locale`, `MealFood`, `NewCustomFood` and `QuickAdd` are new.
+
 ## v0.9.0: account objects (reads)
 
 - 36 new reads, none in the JavaScript library (see the README table): gear (list, defaults,
