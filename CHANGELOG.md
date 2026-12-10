@@ -1,5 +1,22 @@
 # Changelog
 
+## v0.7.0: wellness summaries and ranges (reads)
+
+- 18 new reads, none in the JavaScript library (see the README table): the day's summary, floors
+  and movement; daily series (`DailyStat`), weekly series (`WeeklyStat`), weekly intensity minutes
+  and monthly steps; sleep stats, sleep scores and naps; weigh-ins, body composition, the latest
+  weight and blood pressure; lifetime totals, activity stats per period (`StatsAggregation`) and
+  the metrics that exist; and the resting heart rate per day. Paths confirmed against a real
+  account (`docs/endpoints.md`).
+- `*_typed` forms of 16 of them, from shapes recorded by the read-only probe. Naps and the list of
+  activity-stat metrics have none. The per-activity-type `stats` of `ActivityStatsEntry` is a
+  `Value`, because its keys are the account's activity types.
+- Not added, because Garmin has no path for them (404, 403 or 500): a heart rate series per day or
+  week, weekly and monthly stress variants, a separate sleep scores path and a separate averages
+  read. Sleep scores are taken from the sleep stats; lifetime totals and averages come from the
+  fitness stats service.
+- No change to the 33 ported methods.
+
 ## v0.6.1: README
 
 - The README's usage snippet said `garmin-connect = "0.4"`, which does not resolve to this
