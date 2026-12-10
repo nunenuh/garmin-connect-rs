@@ -566,6 +566,53 @@ impl GarminConnect {
             .map_err(wrap)
     }
 
+    /// `getDailyHydration(date)`: the day's `valueInML` in ounces (`ml * 0.033814`). A
+    /// missing, zero or otherwise falsy `valueInML` is
+    /// `Invalid or empty hydration data response.`; every error is wrapped as
+    /// `Error in getDailyHydration: <message>`.
+    pub async fn get_daily_hydration(&self, date: Option<DateTime<Utc>>) -> Result<f64> {
+        let wrap = |e: Error| Error::InMethod {
+            method: "getDailyHydration",
+            message: e.to_string(),
+        };
+        let day = self.date_string(date);
+        let url = format!("{}/{day}", self.urls.daily_hydration());
+        let data = self.client.get(&url).await.map_err(wrap)?;
+        match data.get("valueInML").filter(|v| !is_falsy(v)) {
+            Some(ml) => Ok(js_number(ml) * ML_TO_OUNCES),
+            None => Err(wrap(Error::EmptyHydrationData)),
+        }
+    }
+
+    /// `updateHydrationLogOunces(date, oz)`: read the profile for its `profileId`, then PUT
+    /// `{calendarDate, valueInML, userProfileId, timestampLocal}`. The key is left out
+    /// when the profile has no `profileId`, as `JSON.stringify` drops an undefined value.
+    /// Every error, the profile read's included, is wrapped as
+    /// `Error in updateHydrationLogOunces: <message>`.
+    pub async fn update_hydration_log_ounces(
+        &self,
+        date: Option<DateTime<Utc>>,
+        oz: f64,
+    ) -> Result<Value> {
+        let wrap = |e: Error| Error::InMethod {
+            method: "updateHydrationLogOunces",
+            message: e.to_string(),
+        };
+        let ms = date.map_or_else(|| self.clock.now_ms(), |d| d.timestamp_millis());
+        let profile = self.get_user_profile().await.map_err(wrap)?;
+        let mut body = serde_json::Map::new();
+        body.insert("calendarDate".into(), self.date_string(date).into());
+        body.insert("valueInML".into(), workout::number(oz * OUNCES_TO_ML));
+        if let Some(id) = profile.get("profileId") {
+            body.insert("userProfileId".into(), id.clone());
+        }
+        body.insert("timestampLocal".into(), iso_23(ms).into());
+        self.client
+            .put(&self.urls.hydration_log(), Some(&Value::Object(body)))
+            .await
+            .map_err(wrap)
+    }
+
     /// `addWorkout(workout)`: POST the workout. A `Running` goes out as its template
     /// (an invalid one, as the original sends it, wrapped under `data`); a detail loses
     /// the server-owned keys. A missing description gets
@@ -691,15 +738,31 @@ fn is_falsy(v: &Value) -> bool {
     }
 }
 
-/// A JSON value as an arithmetic operand: numbers as they are, `null` as 0, anything
-/// else as `NaN` (strings, which JavaScript would parse, do not occur in these answers).
+/// A JSON value as an arithmetic operand (`Number(v)`): numbers as they are, `null` and
+/// `false` as 0, `true` as 1, a numeric string as its number (blank as 0), anything else
+/// as `NaN`. Hex and the like, which JavaScript also reads, are not.
 fn js_number(v: &Value) -> f64 {
     match v {
         Value::Number(n) => n.as_f64().unwrap_or(f64::NAN),
-        Value::Null => 0.0,
+        Value::Null | Value::Bool(false) => 0.0,
+        Value::Bool(true) => 1.0,
+        Value::String(s) => {
+            let t = s.trim();
+            if t.is_empty() {
+                0.0
+            } else if t.chars().all(|c| c.is_ascii_digit() || "+-.eE".contains(c)) {
+                t.parse().unwrap_or(f64::NAN)
+            } else {
+                f64::NAN
+            }
+        }
         _ => f64::NAN,
     }
 }
+
+/// `HydrationUtils`' constants: millilitres to ounces, and ounces to millilitres.
+const ML_TO_OUNCES: f64 = 0.033814;
+const OUNCES_TO_ML: f64 = 29.5735;
 
 /// `WeightUtils.gramsToPounds`' constant.
 const GRAMS_PER_POUND: f64 = 453.592;

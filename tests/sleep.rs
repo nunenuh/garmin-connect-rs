@@ -205,3 +205,22 @@ async fn sleep_data_falsy_answers_are_empty() {
         assert_eq!(err.to_string(), golden("get_sleep_data_empty")["error"]);
     }
 }
+
+/// A string timestamp is a number to the subtraction: blank is 0, text is `NaN` (`null`).
+#[tokio::test]
+async fn sleep_duration_coerces_string_timestamps_like_javascript() {
+    for (start, scenario) in [
+        (" ", "get_sleep_duration_blank_start"),
+        ("abc", "get_sleep_duration_text_start"),
+    ] {
+        let (_, gc) = fake(json_ok(
+            json!({"dailySleepDTO": {"sleepStartTimestampGMT": start, "sleepEndTimestampGMT": 5400000}}),
+        ))
+        .await;
+        assert_eq!(
+            gc.get_sleep_duration(None).await.unwrap(),
+            golden(scenario)["result"],
+            "{scenario}"
+        );
+    }
+}

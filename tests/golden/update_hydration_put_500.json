@@ -1,0 +1,94 @@
+{
+  "scenario": "update_hydration_put_500",
+  "versions": {
+    "garmin-connect": "1.6.2",
+    "axios": "1.18.1",
+    "form-data": "4.0.6",
+    "oauth-1.0a": "2.2.6",
+    "qs": "6.15.3",
+    "luxon": "3.7.2"
+  },
+  "frozen_now_ms": 1765324800000,
+  "tz": "UTC",
+  "error": "Error in updateHydrationLogOunces: ERROR: (500), Internal Server Error, {\"error\":\"boom\"}",
+  "requests": [
+    {
+      "method": "GET",
+      "url": "https://connectapi.garmin.com/userprofile-service/socialProfile",
+      "host": "connectapi.garmin.com",
+      "path": "/userprofile-service/socialProfile",
+      "query": [],
+      "headers": [
+        [
+          "Accept",
+          "application/json, text/plain, */*"
+        ],
+        [
+          "Authorization",
+          "Bearer AT1"
+        ],
+        [
+          "User-Agent",
+          "axios/1.18.1"
+        ],
+        [
+          "Accept-Encoding",
+          "gzip, compress, deflate, br"
+        ],
+        [
+          "Host",
+          "connectapi.garmin.com"
+        ],
+        [
+          "Connection",
+          "keep-alive"
+        ]
+      ],
+      "body_utf8": "",
+      "body_base64": ""
+    },
+    {
+      "method": "PUT",
+      "url": "https://connectapi.garmin.com/usersummary-service/usersummary/hydration/log",
+      "host": "connectapi.garmin.com",
+      "path": "/usersummary-service/usersummary/hydration/log",
+      "query": [],
+      "headers": [
+        [
+          "Accept",
+          "application/json, text/plain, */*"
+        ],
+        [
+          "Content-Type",
+          "application/json"
+        ],
+        [
+          "Authorization",
+          "Bearer AT1"
+        ],
+        [
+          "User-Agent",
+          "axios/1.18.1"
+        ],
+        [
+          "Content-Length",
+          "111"
+        ],
+        [
+          "Accept-Encoding",
+          "gzip, compress, deflate, br"
+        ],
+        [
+          "Host",
+          "connectapi.garmin.com"
+        ],
+        [
+          "Connection",
+          "keep-alive"
+        ]
+      ],
+      "body_utf8": "{\"calendarDate\":\"2025-12-10\",\"valueInML\":473.176,\"userProfileId\":42,\"timestampLocal\":\"2025-12-10T04:05:06.789\"}",
+      "body_base64": "eyJjYWxlbmRhckRhdGUiOiIyMDI1LTEyLTEwIiwidmFsdWVJbk1MIjo0NzMuMTc2LCJ1c2VyUHJvZmlsZUlkIjo0MiwidGltZXN0YW1wTG9jYWwiOiIyMDI1LTEyLTEwVDA0OjA1OjA2Ljc4OSJ9"
+    }
+  ]
+}
