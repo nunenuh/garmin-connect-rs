@@ -252,4 +252,64 @@ impl GarminConnect {
         )
         .await
     }
+
+    /// `getWeighIns(start, end)`: the weigh-ins from `start` to `end` (no end means today) and
+    /// their average (`dateWeightList`, `totalAverage`).
+    pub async fn get_weigh_ins(
+        &self,
+        start: DateTime<Utc>,
+        end: Option<DateTime<Utc>>,
+    ) -> Result<Value> {
+        self.read_range(
+            "getWeighIns",
+            "/weight-service/weight/dateRange",
+            start,
+            end,
+        )
+        .await
+    }
+
+    /// `getBodyComposition(start, end)`: the daily weight summaries from `start` to `end` with
+    /// every measurement the scale took (body fat, water, bone and muscle mass, ..), `null`
+    /// where it took none.
+    pub async fn get_body_composition(
+        &self,
+        start: DateTime<Utc>,
+        end: Option<DateTime<Utc>>,
+    ) -> Result<Value> {
+        let (from, to) = (self.date_string(Some(start)), self.date_string(end));
+        self.read(
+            "getBodyComposition",
+            &format!("/weight-service/weight/range/{from}/{to}"),
+            &[("includeAll", Some("true"))],
+        )
+        .await
+    }
+
+    /// `getLatestWeight(date)`: the latest weight on or before the day (no date means today).
+    pub async fn get_latest_weight(&self, date: Option<DateTime<Utc>>) -> Result<Value> {
+        let day = self.date_string(date);
+        self.read(
+            "getLatestWeight",
+            "/weight-service/weight/latest",
+            &[("date", Some(day.as_str()))],
+        )
+        .await
+    }
+
+    /// `getBloodPressure(start, end)`: the blood pressure measurements from `start` to `end` (no
+    /// end means today), with the category statistics.
+    pub async fn get_blood_pressure(
+        &self,
+        start: DateTime<Utc>,
+        end: Option<DateTime<Utc>>,
+    ) -> Result<Value> {
+        let (from, to) = (self.date_string(Some(start)), self.date_string(end));
+        self.read(
+            "getBloodPressure",
+            &format!("/bloodpressure-service/bloodpressure/range/{from}/{to}"),
+            &[("includeAll", Some("true"))],
+        )
+        .await
+    }
 }

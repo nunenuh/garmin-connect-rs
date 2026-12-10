@@ -1,0 +1,16 @@
+{
+  "list": {
+    "object": {
+      "calendarDate": "string",
+      "values": {
+        "object": {
+          "highStressDuration": "number",
+          "lowStressDuration": "number",
+          "overallStressLevel": "number",
+          "restStressDuration": "number",
+          "mediumStressDuration": "number"
+        }
+      }
+    }
+  }
+}
