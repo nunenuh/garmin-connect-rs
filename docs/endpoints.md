@@ -49,4 +49,18 @@ Paths are relative to `https://connectapi.garmin.com`.
 | `/usersummary-service/usersummary/connectLifetimeTotals` | **404** | wrong path: find the right one |
 | `/goal-service/goal/goals` | **400** | needs query parameters: find them |
 
+## Activity paths (v0.6.0 probes, same account, reads only)
+
+| Path | Result | Notes |
+|---|---|---|
+| `/activitylist-service/activities/search/activities?start=&limit=` | 200 | filters that really filter: `activityType`, `startDate` (with or without `endDate`), `endDate` (only together with `startDate`: alone it fails to decode), `sortOrder=asc`, `search=` (name). `minDistance` and `excludeChildren` change nothing |
+| `/activity-service/activity/{id}/prev` · `/next` | 200 | `{"activityId": id-or-null}`; `prev` is the older activity, `next` the newer, `null` at the end of the list |
+| `/activity-service/activity/{id}/laps` | 200 | `activityId`, `eventDTOs`, `lapDTOs` |
+| `/activity-service/activity/eventTypes` | 200 | list of 9 |
+| `/personalrecord-service/personalrecord/prs/{displayName}?activityId=` | 200 | the `activityId` query changes nothing: the same list of records, each with its `activityId` |
+| `.../{id}/adjacent`, `/adjacentActivities`, `/previous`, `/relatedActivities`, `/nextPrev` | 404 | no such path; `prev` and `next` are the ones |
+| `.../{id}/polyline`, `/polyline/full`, `/map`, `/mapDetails` | 404 | no separate path: the polyline is `geoPolylineDTO` in `/details` |
+| `.../{id}/segments`, `/segmentEfforts`, `/records`, `/personalRecords`, `/workoutSteps`, `/relatedAnalysis` | 404 | not found |
+| `/segment-service/segment/activity/{id}` | 500 | not usable |
+
 The unconfirmed paths (lifetime totals, goals) are resolved in the step that adds them.

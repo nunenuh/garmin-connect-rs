@@ -13,6 +13,7 @@ pub use client::{
 pub mod clock;
 pub mod dates;
 mod error;
+mod ext_activities;
 mod extensions;
 pub mod http;
 pub mod oauth1;
@@ -24,6 +25,7 @@ mod urls;
 mod workout;
 
 pub use error::{Error, Result};
+pub use ext_activities::ActivityFilters;
 pub use http::FilePart;
 pub use urls::Urls;
 pub use workout::{Running, Workout};

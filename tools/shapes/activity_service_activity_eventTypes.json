@@ -1,0 +1,9 @@
+{
+  "list": {
+    "object": {
+      "typeId": "number",
+      "typeKey": "string",
+      "sortOrder": "number"
+    }
+  }
+}

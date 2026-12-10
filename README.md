@@ -118,6 +118,8 @@ extension in this release writes).
 | `get_fitness_age(date)` | fitness age and its components |
 | `get_heart_rate_zones()` / `get_power_zones()` | zones per sport |
 | `get_cycling_ftp()` / `get_lactate_threshold()` / `get_critical_swim_speed(date)` | latest FTP, lactate threshold and critical swim speed |
+| `search_activities(start, limit, filters)` | one page of the activity list, narrowed by type, dates, name and order (`ActivityFilters`) |
+| `get_adjacent_activities(id)` | the previous (older) and next (newer) activity |
 
 ## Typed responses
 

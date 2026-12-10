@@ -1,0 +1,17 @@
+{
+  "object": {
+    "issueDate": "null",
+    "temp": "null",
+    "apparentTemp": "null",
+    "dewPoint": "null",
+    "relativeHumidity": "null",
+    "windDirection": "null",
+    "windDirectionCompassPoint": "null",
+    "windSpeed": "null",
+    "windGust": "null",
+    "latitude": "number",
+    "longitude": "number",
+    "weatherStationDTO": "null",
+    "weatherTypeDTO": "null"
+  }
+}

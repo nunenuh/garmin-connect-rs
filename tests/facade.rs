@@ -226,6 +226,8 @@ fn the_client_and_its_futures_can_cross_threads() {
     is_send(&gc.get_cycling_ftp());
     is_send(&gc.get_lactate_threshold());
     is_send(&gc.get_critical_swim_speed(None));
+    is_send(&gc.search_activities(0, 1, &garmin_connect::ActivityFilters::default()));
+    is_send(&gc.get_adjacent_activities(1));
     is_send(&gc.get_body_battery_typed(None, None));
     is_send(&gc.get_hrv_data_typed(None));
     is_send(&gc.get_stress_data_typed(None));

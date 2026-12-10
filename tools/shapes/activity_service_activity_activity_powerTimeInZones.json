@@ -1,0 +1,9 @@
+{
+  "list": {
+    "object": {
+      "zoneNumber": "number",
+      "secsInZone": "number",
+      "zoneLowBoundary": "number"
+    }
+  }
+}

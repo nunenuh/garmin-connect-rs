@@ -1,0 +1,54 @@
+{
+  "object": {
+    "activityId": "number",
+    "lapDTOs": {
+      "list": {
+        "object": {
+          "startTimeGMT": "string",
+          "distance": "number",
+          "duration": "number",
+          "movingDuration": "number",
+          "elapsedDuration": "number",
+          "averageSpeed": "number",
+          "averageMovingSpeed": "number",
+          "maxSpeed": "number",
+          "calories": "number",
+          "bmrCalories": "number",
+          "averageHR": "number",
+          "maxHR": "number",
+          "averageRunCadence": "number",
+          "maxRunCadence": "number",
+          "averagePower": "number",
+          "maxPower": "number",
+          "minPower": "number",
+          "normalizedPower": "number",
+          "totalWork": "number",
+          "groundContactTime": "number",
+          "strideLength": "number",
+          "verticalOscillation": "number",
+          "verticalRatio": "number",
+          "lapIndex": "number",
+          "lengthDTOs": "emptylist",
+          "connectIQMeasurement": "emptylist",
+          "intensityType": "string",
+          "messageIndex": "number"
+        }
+      }
+    },
+    "eventDTOs": {
+      "list": {
+        "object": {
+          "startTimeGMT": "string",
+          "startTimeGMTDoubleValue": "number",
+          "sectionTypeDTO": {
+            "object": {
+              "id": "number",
+              "key": "string",
+              "sectionTypeKey": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

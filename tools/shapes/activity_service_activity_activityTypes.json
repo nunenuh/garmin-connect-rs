@@ -1,0 +1,13 @@
+{
+  "list": {
+    "object": {
+      "typeId": "number",
+      "typeKey": "string",
+      "parentTypeId": "number",
+      "isHidden": "bool",
+      "usesConnectedGps": "bool",
+      "restricted": "bool",
+      "trimmable": "bool"
+    }
+  }
+}
