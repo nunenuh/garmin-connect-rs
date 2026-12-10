@@ -9,7 +9,8 @@ repository = "https://github.com/nunenuh/garmin-connect-rs"
 readme = "README.md"
 keywords = ["garmin", "garmin-connect", "fitness", "oauth"]
 categories = ["api-bindings"]
-publish = false
+documentation = "https://docs.rs/garmin-connect"
+exclude = ["/tools", "/tests/golden", "/.github", "/tokens", "/downloads", ".env"]
 
 [lib]
 name = "garmin_connect"
