@@ -18,6 +18,7 @@ mod ext_account;
 mod ext_activities;
 mod ext_wellness;
 mod ext_write;
+mod ext_write_activity;
 mod extensions;
 pub mod http;
 pub mod oauth1;

@@ -211,3 +211,20 @@ POST with `X-Http-Method-Override: DELETE`) is not.
 | `create_calendar_note` | POST `/calendar-service/note` | `{"noteName", "content", "date"}` |
 | `update_calendar_note` | PUT `/calendar-service/note/<id>` | `{"id", "noteName", "content", "date"}` |
 | `delete_calendar_note` | DELETE `/calendar-service/note/<id>` | none |
+
+### Activities
+
+| Method | Verb and path | Body |
+|---|---|---|
+| `update_activity` | PUT `/activity-service/activity/<id>` | the fields, then `"activityId": "<id>"` |
+| `set_activity_name` | PUT the same path | `{"activityId", "activityName"}` |
+| `set_activity_description` | PUT the same path | `{"activityId", "description"}` |
+| `set_activity_type` | PUT the same path | `{"activityId", "activityTypeDTO": {"typeId", "typeKey", "parentTypeId"}}` |
+| `set_activity_favorite` | PUT the same path | `{"activityId", "metadataDTO": {"favorite"}}` |
+| `create_manual_activity_from_json` | POST `/activity-service/activity` | the payload |
+| `create_manual_activity` | POST the same path | `activityTypeDTO`, a private `accessControlRuleDTO`, `timeZoneUnitDTO`, `activityName`, `metadataDTO.autoCalcCalories`, `summaryDTO` (`startTimeLocal`, `distance` in metres, `duration` in seconds) |
+| `upload_activity_image` | POST `/activity-service/activity/<id>/image` | multipart, field `file` (`image/jpeg` or `image/png`) |
+| `delete_activity_image` | DELETE `/activity-service/activity/<id>/image/<imageId>` | none |
+
+Not added: the exercise-sets replace (`PUT .../exerciseSets`, which overwrites every set) and the
+activity dogs.

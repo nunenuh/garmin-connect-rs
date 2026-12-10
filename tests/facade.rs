@@ -408,6 +408,15 @@ fn the_client_and_its_futures_can_cross_threads() {
     is_send(&gc.create_calendar_note(note_day, "n", "c"));
     is_send(&gc.update_calendar_note(1, note_day, "n", "c"));
     is_send(&gc.delete_calendar_note(1));
+    is_send(&gc.update_activity(1, &serde_json::json!({"a": 1})));
+    is_send(&gc.set_activity_name(1, "n"));
+    is_send(&gc.set_activity_description(1, "d"));
+    is_send(&gc.set_activity_type(1, 1, "k", 1));
+    is_send(&gc.set_activity_favorite(1, true));
+    is_send(&gc.create_manual_activity_from_json(&serde_json::json!({"a": 1})));
+    is_send(&gc.create_manual_activity("s", "UTC", "running", 1.0, 1, "n"));
+    is_send(&gc.upload_activity_image(1, std::path::Path::new("p.jpg")));
+    is_send(&gc.delete_activity_image(1, "i"));
     is_send(&gc.start_login());
     is_send(&gc.resume_login(&mut challenge, "123456"));
     is_send(&gc.upload_activity(Path::new("u.fit"), Some("fit")));

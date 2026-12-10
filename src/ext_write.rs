@@ -17,7 +17,7 @@ pub(crate) enum Verb {
 }
 
 /// An id Garmin hands out is positive: `0` is the missing id.
-fn checked_id(method: &'static str, what: &'static str, id: u64) -> Result<()> {
+pub(crate) fn checked_id(method: &'static str, what: &'static str, id: u64) -> Result<()> {
     if id == 0 {
         return Err(Error::InMethod {
             method,
@@ -27,7 +27,7 @@ fn checked_id(method: &'static str, what: &'static str, id: u64) -> Result<()> {
     Ok(())
 }
 
-fn invalid(method: &'static str, message: &str) -> Error {
+pub(crate) fn invalid(method: &'static str, message: &str) -> Error {
     Error::InMethod {
         method,
         message: message.to_owned(),
@@ -49,7 +49,11 @@ fn checked_item_type(method: &'static str, item_type: &str) -> Result<()> {
     ))
 }
 
-fn checked_object(method: &'static str, what: &'static str, value: &Value) -> Result<()> {
+pub(crate) fn checked_object(
+    method: &'static str,
+    what: &'static str,
+    value: &Value,
+) -> Result<()> {
     match value {
         Value::Object(map) if !map.is_empty() => Ok(()),
         _ => Err(invalid(
@@ -59,7 +63,7 @@ fn checked_object(method: &'static str, what: &'static str, value: &Value) -> Re
     }
 }
 
-fn checked_name(method: &'static str, name: &str) -> Result<()> {
+pub(crate) fn checked_name(method: &'static str, name: &str) -> Result<()> {
     if name.trim().is_empty() {
         return Err(invalid(method, "name must be a non-empty string"));
     }
