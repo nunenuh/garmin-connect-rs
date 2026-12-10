@@ -131,6 +131,7 @@ extension in this release writes).
 | `get_user_summary(date)` / `get_floors(date)` / `get_daily_movement(date)` | the day's totals, floors climbed, and steps per interval (reads the profile once for its display name) |
 | `get_daily_stats(stat, start, end)` | one entry per day for a series (`DailyStat`: steps, stress, hydration, intensity minutes, calories, floors, Body Battery, respiration); no heart rate series, Garmin has none |
 | `get_weekly_stats(stat, end, weeks)` / `get_weekly_intensity_minutes(start, end)` / `get_monthly_steps(end, months)` | weekly series (`WeeklyStat`: steps, stress, floors, calories, hydration), weekly intensity minutes with the goal, and monthly steps; Garmin has no weekly heart rate |
+| `get_sleep_stats(start, end)` / `get_sleep_scores(start, end)` / `get_naps(date)` | sleep per night with averages, the score of each night (taken from the stats: Garmin has no scores path), and the day's naps |
 
 ## Typed responses
 

@@ -6,7 +6,7 @@
 use crate::client::GarminConnect;
 use crate::error::{Error, Result};
 use chrono::{DateTime, Utc};
-use serde_json::Value;
+use serde_json::{json, Value};
 
 /// A series [`GarminConnect::get_daily_stats`] reads, one value (or a few) per day.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -185,6 +185,69 @@ impl GarminConnect {
         self.read(
             "getMonthlySteps",
             &format!("/usersummary-service/stats/steps/monthly/{end}/{months}"),
+            &[],
+        )
+        .await
+    }
+
+    /// `getSleepStats(start, end)`: sleep per night from `start` to `end` (no end means today)
+    /// and the averages over them (`individualStats`, `overallStats`).
+    pub async fn get_sleep_stats(
+        &self,
+        start: DateTime<Utc>,
+        end: Option<DateTime<Utc>>,
+    ) -> Result<Value> {
+        self.sleep_stats("getSleepStats", start, end).await
+    }
+
+    /// `getSleepScores(start, end)`: the sleep score of each night from `start` to `end`, as a
+    /// list of `{calendarDate, sleepScore, sleepScoreQuality}` (`null` for a night without
+    /// one). Garmin has no path for it, so this takes them from the sleep stats.
+    pub async fn get_sleep_scores(
+        &self,
+        start: DateTime<Utc>,
+        end: Option<DateTime<Utc>>,
+    ) -> Result<Value> {
+        let stats = self.sleep_stats("getSleepScores", start, end).await?;
+        let Value::Object(stats) = stats else {
+            return Ok(stats);
+        };
+        let nights = stats
+            .get("individualStats")
+            .and_then(Value::as_array)
+            .map(Vec::as_slice)
+            .unwrap_or_default();
+        Ok(Value::Array(
+            nights
+                .iter()
+                .map(|night| {
+                    let values = &night["values"];
+                    json!({
+                        "calendarDate": night["calendarDate"],
+                        "sleepScore": values["sleepScore"],
+                        "sleepScoreQuality": values["sleepScoreQuality"],
+                    })
+                })
+                .collect(),
+        ))
+    }
+
+    /// `getNaps(date)`: the naps of the day (an empty list when there were none).
+    pub async fn get_naps(&self, date: Option<DateTime<Utc>>) -> Result<Value> {
+        self.read_day("getNaps", "/sleep-service/sleep/naps", date)
+            .await
+    }
+
+    async fn sleep_stats(
+        &self,
+        method: &'static str,
+        start: DateTime<Utc>,
+        end: Option<DateTime<Utc>>,
+    ) -> Result<Value> {
+        let (from, to) = (self.date_string(Some(start)), self.date_string(end));
+        self.read(
+            method,
+            &format!("/sleep-service/stats/sleep/daily/{from}/{to}"),
             &[],
         )
         .await
