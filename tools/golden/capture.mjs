@@ -132,6 +132,9 @@ function respond(host, p, method, headers, res) {
   }
   if (host === "connectapi.garmin.com" && p.startsWith("/upload-service/upload/"))
     return send(200, { detailedImportResult: { uploadId: 1, successes: [], failures: [] } }, "application/json");
+  // Fixture for adding a workout (full-port step 07).
+  if (host === "connectapi.garmin.com" && p === "/workout-service/workout" && method === "POST")
+    return send(200, { workoutId: 9003, workoutName: "created" }, "application/json");
   // Fixtures for the workout reads and delete (full-port step 06).
   if (host === "connectapi.garmin.com" && p === "/workout-service/workouts")
     return send(200, [{ workoutId: 9001, workoutName: "Easy 5k" }, { workoutId: 9002, workoutName: "Hill repeats" }], "application/json");
@@ -428,6 +431,48 @@ await scenario("get_workout_detail_missing", () => loggedIn().getWorkoutDetail({
 await scenario("delete_workout", () => loggedIn().deleteWorkout({ workoutId: "9001" }));
 // deleteWorkout's error text differs from getWorkoutDetail's.
 await scenario("delete_workout_missing", () => loggedIn().deleteWorkout({ workoutId: "" }));
+
+// ---- workouts: add (full-port step 07) ------------------------------------------
+const Running = require("garmin-connect/dist/garmin/workouts/Running").default;
+// distance is Math.round(meters): 10000.4 -> 10000, 42195.5 -> 42196, and ties go toward +Infinity.
+await scenario("add_running_workout", () => loggedIn().addRunningWorkout("Easy 10k", 10000.4, "Steady"));
+// An empty description is falsy: the default text is used. The key keeps its place (first).
+await scenario("add_running_workout_default_description", () => loggedIn().addRunningWorkout("Tempo", 42195.5, ""));
+await scenario("add_running_workout_negative_tie", () => loggedIn().addRunningWorkout("Back", -2.5, "x"));
+// A distance of 0 (or an empty name) makes the Running invalid: the original does not
+// reject it, it falls to the generic path and posts the instance's own enumerable keys.
+await scenario("add_running_workout_zero_distance", () => loggedIn().addRunningWorkout("Zero", 0, "none"));
+await scenario("add_workout_running_with_id", () => {
+  const r = new Running();
+  r.name = "With id";
+  r.distance = 5000;
+  r.workoutId = 77;
+  return loggedIn().addWorkout(r);
+});
+const detail = () => ({
+  workoutId: 5,
+  ownerId: 6,
+  updatedDate: "2026-01-01",
+  createdDate: "2026-01-01",
+  author: { userProfilePk: 1 },
+  workoutName: "Hills",
+  sportType: { sportTypeId: 1, sportTypeKey: "running" },
+  workoutSegments: [{ workoutSteps: [{ endConditionValue: 3.0, targetValueOne: 1.5, workoutId: 8 }] }],
+  description: "",
+});
+await scenario("add_workout_detail", () => loggedIn().addWorkout(detail()));
+// No description key: the default is appended at the end.
+await scenario("add_workout_detail_no_description", () => {
+  const d = detail();
+  delete d.description;
+  return loggedIn().addWorkout(d);
+});
+await scenario("add_workout_detail_null_description", () => loggedIn().addWorkout({ ...detail(), description: null }));
+await scenario("add_workout_detail_kept_description", () => loggedIn().addWorkout({ ...detail(), description: "mine" }));
+// A falsy description that is not last keeps its position when the default replaces it.
+await scenario("add_workout_detail_description_first", () => loggedIn().addWorkout({ description: "", workoutName: "First", workoutId: 1 }));
+await scenario("add_workout_missing", () => loggedIn().addWorkout(undefined));
+await scenario("add_workout_null", () => loggedIn().addWorkout(null));
 
 // The original's bug: a failed refresh leaves the module-global `isRefreshing`
 // set, so the next 401 waits forever. Recorded so the Rust port's intended

@@ -1,0 +1,62 @@
+{
+  "scenario": "add_running_workout_default_description",
+  "versions": {
+    "garmin-connect": "1.6.2",
+    "axios": "1.18.1",
+    "form-data": "4.0.6",
+    "oauth-1.0a": "2.2.6",
+    "qs": "6.15.3",
+    "luxon": "3.7.2"
+  },
+  "frozen_now_ms": 1765324800000,
+  "tz": "UTC",
+  "result": {
+    "workoutId": 9003,
+    "workoutName": "created"
+  },
+  "requests": [
+    {
+      "method": "POST",
+      "url": "https://connectapi.garmin.com/workout-service/workout",
+      "host": "connectapi.garmin.com",
+      "path": "/workout-service/workout",
+      "query": [],
+      "headers": [
+        [
+          "Accept",
+          "application/json, text/plain, */*"
+        ],
+        [
+          "Content-Type",
+          "application/json"
+        ],
+        [
+          "Authorization",
+          "Bearer AT1"
+        ],
+        [
+          "User-Agent",
+          "axios/1.18.1"
+        ],
+        [
+          "Content-Length",
+          "721"
+        ],
+        [
+          "Accept-Encoding",
+          "gzip, compress, deflate, br"
+        ],
+        [
+          "Host",
+          "connectapi.garmin.com"
+        ],
+        [
+          "Connection",
+          "keep-alive"
+        ]
+      ],
+      "body_utf8": "{\"description\":\"Added by garmin-connect for Node.js\",\"sportType\":{\"sportTypeId\":1,\"sportTypeKey\":\"running\"},\"workoutName\":\"Tempo\",\"workoutSegments\":[{\"segmentOrder\":1,\"sportType\":{\"sportTypeId\":1,\"sportTypeKey\":\"running\"},\"workoutSteps\":[{\"type\":\"ExecutableStepDTO\",\"stepId\":null,\"stepOrder\":1,\"childStepId\":null,\"description\":null,\"stepType\":{\"stepTypeId\":3,\"stepTypeKey\":\"interval\"},\"endCondition\":{\"conditionTypeKey\":\"distance\",\"conditionTypeId\":3},\"preferredEndConditionUnit\":{\"unitKey\":\"kilometer\"},\"endConditionValue\":42196,\"endConditionCompare\":null,\"endConditionZone\":null,\"targetType\":{\"workoutTargetTypeId\":1,\"workoutTargetTypeKey\":\"no.target\"},\"targetValueOne\":null,\"targetValueTwo\":null,\"zoneNumber\":null}]}]}",
+      "body_base64": "eyJkZXNjcmlwdGlvbiI6IkFkZGVkIGJ5IGdhcm1pbi1jb25uZWN0IGZvciBOb2RlLmpzIiwic3BvcnRUeXBlIjp7InNwb3J0VHlwZUlkIjoxLCJzcG9ydFR5cGVLZXkiOiJydW5uaW5nIn0sIndvcmtvdXROYW1lIjoiVGVtcG8iLCJ3b3Jrb3V0U2VnbWVudHMiOlt7InNlZ21lbnRPcmRlciI6MSwic3BvcnRUeXBlIjp7InNwb3J0VHlwZUlkIjoxLCJzcG9ydFR5cGVLZXkiOiJydW5uaW5nIn0sIndvcmtvdXRTdGVwcyI6W3sidHlwZSI6IkV4ZWN1dGFibGVTdGVwRFRPIiwic3RlcElkIjpudWxsLCJzdGVwT3JkZXIiOjEsImNoaWxkU3RlcElkIjpudWxsLCJkZXNjcmlwdGlvbiI6bnVsbCwic3RlcFR5cGUiOnsic3RlcFR5cGVJZCI6Mywic3RlcFR5cGVLZXkiOiJpbnRlcnZhbCJ9LCJlbmRDb25kaXRpb24iOnsiY29uZGl0aW9uVHlwZUtleSI6ImRpc3RhbmNlIiwiY29uZGl0aW9uVHlwZUlkIjozfSwicHJlZmVycmVkRW5kQ29uZGl0aW9uVW5pdCI6eyJ1bml0S2V5Ijoia2lsb21ldGVyIn0sImVuZENvbmRpdGlvblZhbHVlIjo0MjE5NiwiZW5kQ29uZGl0aW9uQ29tcGFyZSI6bnVsbCwiZW5kQ29uZGl0aW9uWm9uZSI6bnVsbCwidGFyZ2V0VHlwZSI6eyJ3b3Jrb3V0VGFyZ2V0VHlwZUlkIjoxLCJ3b3Jrb3V0VGFyZ2V0VHlwZUtleSI6Im5vLnRhcmdldCJ9LCJ0YXJnZXRWYWx1ZU9uZSI6bnVsbCwidGFyZ2V0VmFsdWVUd28iOm51bGwsInpvbmVOdW1iZXIiOm51bGx9XX1dfQ=="
+    }
+  ]
+}

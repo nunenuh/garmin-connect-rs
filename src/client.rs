@@ -5,6 +5,7 @@ use crate::error::{Error, Result};
 use crate::http::{self, FilePart, HttpClient};
 use crate::token::{OAuth1Token, OAuth2Token};
 use crate::urls::Urls;
+use crate::workout::{self, Running, Workout};
 use chrono::{DateTime, TimeZone};
 use serde_json::Value;
 use std::fmt;
@@ -417,6 +418,34 @@ impl GarminConnect {
         self.client
             .delete(&self.urls.workout(Some(workout_id)))
             .await
+    }
+
+    /// `addWorkout(workout)`: POST the workout. A `Running` goes out as its template
+    /// (an invalid one, as the original sends it, wrapped under `data`); a detail loses
+    /// the server-owned keys. A missing description gets
+    /// `Added by garmin-connect for Node.js`.
+    pub async fn add_workout(&self, workout: &Workout) -> Result<Value> {
+        let body = match workout {
+            Workout::Running(r) => r.body(),
+            Workout::Detail(d) => workout::detail_body(d),
+        };
+        self.client
+            .post(&self.urls.workout(None), Some(&body))
+            .await
+    }
+
+    /// `addRunningWorkout(name, meters, description)`: build a `Running` and add it.
+    pub async fn add_running_workout(
+        &self,
+        name: &str,
+        meters: f64,
+        description: &str,
+    ) -> Result<Value> {
+        let mut running = Running::new();
+        running.set_name(name);
+        running.set_distance(meters);
+        running.set_description(description);
+        self.add_workout(&Workout::Running(running)).await
     }
 
     /// `downloadOriginalActivityData({ activityId }, dir, type)`: fetch the activity's

@@ -62,3 +62,10 @@ Re-run: `npm ci && node capture.mjs` from this folder (Node 22).
 27. `getWorkouts(start, limit)` sends `workout-service/workouts?start=&limit=`; both are dropped when `undefined` (`get_workouts_no_params`).
 28. The workout id is a **string**: `"0"` is truthy and goes through (`get_workout_detail_zero_string`); `""` is rejected before any request. The two methods use different texts: `Missing workoutId` for `getWorkoutDetail`, `Missing workout` for `deleteWorkout`. `WORKOUT(id)` would give the collection URL for a falsy id, but both guards make that unreachable.
 29. `deleteWorkout` is the same POST with `X-Http-Method-Override: DELETE` as `deleteActivity` (`delete_workout`).
+
+### Workouts: add (full-port step 07, 2026-12-10)
+30. `addRunningWorkout` posts the Running template as JSON in this key order: `description` (when set), `workoutId` (when set), `sportType`, `workoutName`, `workoutSegments`. `description` and `workoutId` are `undefined` in the template, so they are left out until set (`add_running_workout`, `add_workout_running_with_id`). Distance is `Math.round(meters)`, ties toward +Infinity: `-2.5` gives `-2` (`add_running_workout_negative_tie`).
+31. A falsy description (`""`, `null`, missing) becomes `Added by garmin-connect for Node.js`: in place when the key exists, at the end when it does not (`add_workout_detail*`). For a Running it is the first key.
+32. **An invalid Running (no name, or distance 0) is not rejected.** It falls to the generic path, where `_.omit` copies the instance's own `data` key and its inherited methods; JSON drops the methods, so the body is `{"data": {…template…}, "description": "Added by…"}` (`add_running_workout_zero_distance`). The port copies this.
+33. A detail loses `workoutId`, `ownerId`, `updatedDate`, `createdDate` and `author` at the top level only; nested keys stay (`add_workout_detail`). `3.0` is written `3`.
+34. `addWorkout(undefined)` and `addWorkout(null)` throw `Missing workout` (`add_workout_missing`, `add_workout_null`). The port's types cannot hold a missing workout, so this cannot happen.
