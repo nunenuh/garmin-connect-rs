@@ -181,7 +181,8 @@ pub fn timestamp() -> u64 {
         .unwrap_or_default()
 }
 
-fn encode(s: &str) -> String {
+/// `encodeURIComponent` + `! * ' ( )`; also `qs`'s RFC 3986 encoder.
+pub(crate) fn encode(s: &str) -> String {
     utf8_percent_encode(s, ENCODE).to_string()
 }
 
