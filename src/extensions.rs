@@ -169,4 +169,97 @@ impl GarminConnect {
         )
         .await
     }
+
+    /// The profile's `displayName`, read once with `getUserProfile` and kept. Several reads
+    /// are keyed by it.
+    pub(crate) async fn display_name(&self) -> Result<&str> {
+        self.display_name
+            .get_or_try_init(|| async {
+                let profile = self.get_user_profile().await?;
+                profile
+                    .get("displayName")
+                    .and_then(Value::as_str)
+                    .filter(|n| !n.is_empty())
+                    .map(str::to_owned)
+                    .ok_or(Error::MissingDisplayName)
+            })
+            .await
+            .map(String::as_str)
+    }
+
+    /// `getMaxMetrics(start, end)`: the VO2 max entries from `start` to `end` (no end means
+    /// today). An empty list means no update in that span.
+    pub async fn get_max_metrics(
+        &self,
+        start: DateTime<Utc>,
+        end: Option<DateTime<Utc>>,
+    ) -> Result<Value> {
+        let (from, to) = (self.date_string(Some(start)), self.date_string(end));
+        self.read(
+            "getMaxMetrics",
+            &format!("/metrics-service/metrics/maxmet/daily/{from}/{to}"),
+            &[],
+        )
+        .await
+    }
+
+    /// `getMaxMetricsLatest(date)`: the latest VO2 max and heat/altitude acclimation.
+    pub async fn get_max_metrics_latest(&self, date: Option<DateTime<Utc>>) -> Result<Value> {
+        self.read_day(
+            "getMaxMetricsLatest",
+            "/metrics-service/metrics/maxmet/latest",
+            date,
+        )
+        .await
+    }
+
+    /// `getRacePredictions()`: the latest 5K, 10K, half marathon and marathon predictions.
+    pub async fn get_race_predictions(&self) -> Result<Value> {
+        let name = self.display_name().await.map_err(|e| Error::InMethod {
+            method: "getRacePredictions",
+            message: e.to_string(),
+        })?;
+        self.read(
+            "getRacePredictions",
+            &format!("/metrics-service/metrics/racepredictions/latest/{name}"),
+            &[],
+        )
+        .await
+    }
+
+    /// `getEnduranceScore(start, end)`: the Endurance Score over a span.
+    pub async fn get_endurance_score(
+        &self,
+        start: DateTime<Utc>,
+        end: Option<DateTime<Utc>>,
+    ) -> Result<Value> {
+        self.read_range(
+            "getEnduranceScore",
+            "/metrics-service/metrics/endurancescore",
+            start,
+            end,
+        )
+        .await
+    }
+
+    /// `getHillScore(start, end)`: the Hill Score over a span.
+    pub async fn get_hill_score(
+        &self,
+        start: DateTime<Utc>,
+        end: Option<DateTime<Utc>>,
+    ) -> Result<Value> {
+        self.read_range(
+            "getHillScore",
+            "/metrics-service/metrics/hillscore",
+            start,
+            end,
+        )
+        .await
+    }
+
+    /// `getFitnessAge(date)`: the fitness age and what drives it.
+    pub async fn get_fitness_age(&self, date: Option<DateTime<Utc>>) -> Result<Value> {
+        self.read_day("getFitnessAge", "/fitnessage-service/fitnessage/v2", date)
+            .await
+    }
 }

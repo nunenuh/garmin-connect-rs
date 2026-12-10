@@ -108,6 +108,10 @@ They return a `serde_json::Value`; errors read `Error in <method>: <message>`.
 | `get_respiration_data(date)` / `get_spo2_data(date)` | breathing rate and blood oxygen for the day |
 | `get_health_status(date)` | the Health Status summary |
 | `get_training_readiness(date)` / `get_training_status(date)` / `get_daily_training_status(date)` / `get_training_load_balance(date)` | Training Readiness, Training Status (aggregated and per device) and the four-week load balance |
+| `get_max_metrics(start, end)` / `get_max_metrics_latest(date)` | VO2 max entries over a span, and the latest VO2 max |
+| `get_race_predictions()` | 5K, 10K, half marathon and marathon predictions (reads the profile once for its display name) |
+| `get_endurance_score(start, end)` / `get_hill_score(start, end)` | Endurance Score and Hill Score over a span |
+| `get_fitness_age(date)` | fitness age and its components |
 
 ## Typed responses
 
