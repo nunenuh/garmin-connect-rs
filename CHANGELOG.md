@@ -1,5 +1,25 @@
 # Changelog
 
+## v0.9.0: account objects (reads)
+
+- 36 new reads, none in the JavaScript library (see the README table): gear (list, defaults,
+  details, stats, activities), devices (list, one device, settings, sync status, last used,
+  primary training device, solar), personal records, badges (earned and available) and badge,
+  virtual and ad hoc challenges, goals (`GoalStatus`) and the daily step goal, the calendar (year,
+  month, week), training plans and courses, menstrual and pregnancy data, and nutrition (food
+  logs, settings, meals). Paths confirmed against a real account (`docs/endpoints.md`, found with
+  `examples/probe.rs`); an empty answer is the empty string.
+- 23 `*_typed` forms, from shapes recorded by the read-only probe (key names and kinds only). Every
+  one was loaded from a real account with no unknown keys. No typed form for what the probe
+  account had nothing to record (goals, plans, in-progress and completed challenges, the ad hoc
+  history, the menstrual day, summary and pregnancy answers, the nutrition settings) or for
+  solar, the primary training device and one course. `tools/gen_shapes.mjs` lets a list and one
+  item share a type.
+- Not added, because Garmin has no path for them (404, 403 or 400): sensors, effective goals,
+  ad hoc challenges available, a plan by id, record types, a scheduled workout by id, food search,
+  and the recent, favorites, range and summary reads of nutrition.
+- No change to the 33 ported methods; no read writes anything.
+
 ## v0.8.0: MFA and robustness
 
 - **Multi-factor login (experimental, fake server only).** `sso::sign_in` tells an MFA page apart

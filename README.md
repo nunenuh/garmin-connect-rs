@@ -11,7 +11,7 @@ A Rust client for Garmin Connect, ported from the JavaScript library
 
 ## Status
 
-`v0.8.x` (on crates.io) is a **full port**: every member of the JavaScript
+`v0.9.x` (on crates.io) is a **full port**: every member of the JavaScript
 library's `GarminConnect` class has a Rust counterpart (33 of 33; a test reads the list from the
 pinned library and fails if one is missing). It covers:
 
@@ -28,9 +28,10 @@ pinned library and fails if one is missing). It covers:
 - request options: query parameters, raw bytes and multipart uploads
 - typed responses: `*_typed` methods that return structs generated from the original's
   TypeScript declarations (see "Typed responses")
-- extensions beyond the original: 56 reads (health and training metrics, activity search and
-  detail, daily and weekly statistics, sleep, weight and blood pressure, lifetime totals), 52 of
-  them with typed forms (see "Extensions")
+- extensions beyond the original: 92 reads (health and training metrics, activity search and
+  detail, daily and weekly statistics, sleep, weight and blood pressure, lifetime totals, gear,
+  devices, personal records, badges and challenges, goals, the calendar, training plans and
+  courses, menstrual data and nutrition), 75 of them with typed forms (see "Extensions")
 
 How far each part is checked: every request is compared with golden captures of the real
 JavaScript library (garmin-connect 1.6.2) against a fake server, and the reads were also run
@@ -48,7 +49,7 @@ China's servers. The 429/427 backoff is tested against a fake server too.
 
 ```toml
 [dependencies]
-garmin-connect = "0.8"
+garmin-connect = "0.9"
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 ```
 
@@ -207,8 +208,10 @@ Planned, in order (the issues and milestones are on GitHub; this is a plan, not 
 - **Done, v0.8.0**: multi-factor (MFA) login (experimental: fake server only), the OAuth1
   `mfa_token` carried into the exchange, a backoff for Garmin's rate limits, and a check of the
   `garmin.cn` URLs.
-- **v0.9.0**: gear, devices, personal records, badges and challenges, goals, the calendar, training
-  plans and courses, menstrual data and nutrition.
+- **Done, v0.9.0**: gear, devices, personal records, badges and challenges, goals, the calendar,
+  training plans and courses, menstrual data and nutrition (36 reads, 23 typed forms). Goals, plans
+  and the in-progress and completed challenge lists were empty on the account they were checked
+  against, so they have no typed form.
 - **v0.10.0**: writes (each one needs a real-account check before it is called done).
 - **v1.0.0**: an API review, a guide, and a semver and MSRV policy.
 
