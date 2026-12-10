@@ -146,6 +146,7 @@ extension in this release writes).
 | `get_personal_records()` | the personal records, each with the activity that set it (reads the profile once for its display name; `get_personal_records_for_activity` above picks one activity's) |
 | `get_earned_badges()` / `get_available_badges(include_exclusive)` | the badges earned, and every badge there is |
 | `get_available_badge_challenges(start, limit)` / `get_in_progress_badge_challenges(..)` / `get_completed_badge_challenges(..)` / `get_available_virtual_challenges(..)` / `get_in_progress_virtual_challenges(..)` / `get_ad_hoc_challenge_history()` | badge, virtual and ad hoc challenges (Garmin counts pages from `start = 1`; it answers 400 to the available ad hoc ones, so there is no read for them) |
+| `get_goals(status, start, limit)` / `get_steps_goal(date)` | your goals by status (`GoalStatus`: active, future, past; Garmin counts from `start = 1`), and the daily step goal in force on a day (taken from the steps series; Garmin has no effective-goals path) |
 | `start_login()` / `resume_login(&mut challenge, code)` | **experimental** two-step login for an account with MFA: `start_login` answers `LoginOutcome::MfaRequired(MfaChallenge)` (Garmin sends the code by email or SMS), `resume_login` checks the code (a wrong one is `Error::MfaCodeRejected` and the challenge can be used again) and finishes the login; the challenge is `serde`-savable, so the code can be entered in another process; `login()` on an MFA account is `Error::MfaRequired` |
 
 ## Typed responses

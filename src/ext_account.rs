@@ -21,6 +21,27 @@ fn checked_segment(method: &'static str, what: &'static str, value: &str) -> Res
     Err(Error::InMethod { method, message })
 }
 
+/// Which goals [`GarminConnect::get_goals`] lists.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum GoalStatus {
+    /// Goals running now.
+    Active,
+    /// Goals that have not started.
+    Future,
+    /// Goals that ended.
+    Past,
+}
+
+impl GoalStatus {
+    fn as_str(self) -> &'static str {
+        match self {
+            Self::Active => "active",
+            Self::Future => "future",
+            Self::Past => "past",
+        }
+    }
+}
+
 /// A device id of 0 is the one a missing id parses to; refuse it before a request.
 fn checked_device(method: &'static str, device_id: u64) -> Result<u64> {
     if device_id == 0 {
@@ -306,5 +327,43 @@ impl GarminConnect {
             &[],
         )
         .await
+    }
+
+    /// `getGoals(status, start, limit)`: your goals, one page, oldest first. Garmin counts from
+    /// `start = 1`. (Garmin answers 400 without a status.)
+    pub async fn get_goals(&self, status: GoalStatus, start: i64, limit: i64) -> Result<Value> {
+        let (start, limit) = (start.to_string(), limit.to_string());
+        self.read(
+            "getGoals",
+            "/goal-service/goal/goals",
+            &[
+                ("status", Some(status.as_str())),
+                ("start", Some(start.as_str())),
+                ("limit", Some(limit.as_str())),
+                ("sortOrder", Some("asc")),
+            ],
+        )
+        .await
+    }
+
+    /// `getStepsGoal(date)`: the daily step goal in force on `date` (no date means today), or
+    /// `null` when Garmin has no entry for that day. Garmin has no goals read for it; it is the
+    /// `stepGoal` of the day's steps entry.
+    pub async fn get_steps_goal(&self, date: Option<DateTime<Utc>>) -> Result<Value> {
+        let day = self.date_string(date);
+        let series = self
+            .read(
+                "getStepsGoal",
+                &format!("/usersummary-service/stats/steps/daily/{day}/{day}"),
+                &[],
+            )
+            .await?;
+        Ok(series
+            .as_array()
+            .and_then(|list| {
+                list.iter()
+                    .find(|entry| entry["calendarDate"].as_str() == Some(day.as_str()))
+            })
+            .map_or(Value::Null, |entry| entry["stepGoal"].clone()))
     }
 }

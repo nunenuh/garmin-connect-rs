@@ -307,6 +307,13 @@ const CANDIDATES: &[(&str, &str)] = &[
     ("goals", "/goal-service/goal/goals?status=active"),
     ("goals", "/goal-service/goal/goals?status=future"),
     ("goals", "/goal-service/goal/goals?status=past"),
+    ("goals", "/goal-service/goal/effective"),
+    ("goals", "/goal-service/goal/goals/effective"),
+    ("goals", "/goal-service/goal/effectivegoals"),
+    ("goals", "/goal-service/goal/goals?status=active&userProfilePk={profileId}"),
+    ("goals", "/usersummary-service/stats/steps/daily/{start}/{date}"),
+    ("goals", "/userprofile-service/userprofile/personal-information"),
+    ("goals", "/wellness-service/wellness/dailyStepGoal"),
     ("goals", "/goal-service/goal/goals?status=active&start=1&limit=30&sortOrder=asc"),
     // calendar, schedule, plans, courses
     ("calendar", "/calendar-service/year/2026"),
