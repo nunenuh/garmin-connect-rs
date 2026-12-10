@@ -11,7 +11,7 @@ A Rust client for Garmin Connect, ported from the JavaScript library
 
 ## Status
 
-`v0.6.x` (on crates.io) is a **full port**: every member of the JavaScript
+`v0.7.x` (on crates.io) is a **full port**: every member of the JavaScript
 library's `GarminConnect` class has a Rust counterpart (33 of 33; a test reads the list from the
 pinned library and fails if one is missing). It covers:
 
@@ -27,8 +27,9 @@ pinned library and fails if one is missing). It covers:
 - request options: query parameters, raw bytes and multipart uploads
 - typed responses: `*_typed` methods that return structs generated from the original's
   TypeScript declarations (see "Typed responses")
-- extensions beyond the original: 38 reads (health and training metrics, activity search and
-  detail), most with typed forms (see "Extensions")
+- extensions beyond the original: 56 reads (health and training metrics, activity search and
+  detail, daily and weekly statistics, sleep, weight and blood pressure, lifetime totals), 52 of
+  them with typed forms (see "Extensions")
 
 How far each part is checked: every request is compared with golden captures of the real
 JavaScript library (garmin-connect 1.6.2) against a fake server, and the reads were also run
@@ -42,7 +43,7 @@ typed form was loaded from a real account (nothing was written).
 
 ```toml
 [dependencies]
-garmin-connect = "0.6"
+garmin-connect = "0.7"
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 ```
 
@@ -175,8 +176,9 @@ per-activity-type `stats` map as a `Value`, because its keys are the account's a
 
 Planned, in order (the issues and milestones are on GitHub; this is a plan, not a promise):
 
-- **v0.7.0**: daily summaries and statistics (steps, stress and sleep series, weekly and monthly
-  stats, weight ranges, body composition, blood pressure, lifetime totals, resting heart rate).
+- **Done, v0.7.0**: daily summaries and statistics (steps, stress and sleep series, weekly and
+  monthly stats, weight ranges, body composition, blood pressure, lifetime totals, resting heart
+  rate).
 - **v0.8.0**: multi-factor (MFA) login and a backoff for Garmin's rate limits. MFA is written
   against a fake server only, so it will be marked experimental.
 - **v0.9.0**: gear, devices, personal records, badges and challenges, goals, the calendar, training
