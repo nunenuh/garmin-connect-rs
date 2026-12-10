@@ -132,6 +132,7 @@ extension in this release writes).
 | `get_daily_stats(stat, start, end)` | one entry per day for a series (`DailyStat`: steps, stress, hydration, intensity minutes, calories, floors, Body Battery, respiration); no heart rate series, Garmin has none |
 | `get_weekly_stats(stat, end, weeks)` / `get_weekly_intensity_minutes(start, end)` / `get_monthly_steps(end, months)` | weekly series (`WeeklyStat`: steps, stress, floors, calories, hydration), weekly intensity minutes with the goal, and monthly steps; Garmin has no weekly heart rate |
 | `get_sleep_stats(start, end)` / `get_sleep_scores(start, end)` / `get_naps(date)` | sleep per night with averages, the score of each night (taken from the stats: Garmin has no scores path), and the day's naps |
+| `get_weigh_ins(start, end)` / `get_body_composition(start, end)` / `get_latest_weight(date)` / `get_blood_pressure(start, end)` | weigh-ins over a range, the daily summaries with body fat, water, bone and muscle mass, the latest weight, and blood pressure measurements |
 
 ## Typed responses
 

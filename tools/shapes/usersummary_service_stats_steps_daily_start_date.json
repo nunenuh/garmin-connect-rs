@@ -1,0 +1,10 @@
+{
+  "list": {
+    "object": {
+      "calendarDate": "string",
+      "totalSteps": "number",
+      "totalDistance": "number",
+      "stepGoal": "number"
+    }
+  }
+}
