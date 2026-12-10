@@ -132,6 +132,46 @@ impl GarminConnect {
             other => other,
         })
     }
+
+    /// `GET /activity-service/activity/{id}/{part}`, with the id checked first.
+    async fn read_activity_part(
+        &self,
+        method: &'static str,
+        activity_id: u64,
+        part: &str,
+    ) -> Result<Value> {
+        let id = checked_id(method, activity_id)?;
+        self.read(
+            method,
+            &format!("/activity-service/activity/{id}/{part}"),
+            &[],
+        )
+        .await
+    }
+
+    /// `getActivitySplits(activityId)`: the activity's splits (`lapDTOs`, `eventDTOs`).
+    pub async fn get_activity_splits(&self, activity_id: u64) -> Result<Value> {
+        self.read_activity_part("getActivitySplits", activity_id, "splits")
+            .await
+    }
+
+    /// `getActivityTypedSplits(activityId)`: the splits with their kind (interval, run, rest..).
+    pub async fn get_activity_typed_splits(&self, activity_id: u64) -> Result<Value> {
+        self.read_activity_part("getActivityTypedSplits", activity_id, "typedsplits")
+            .await
+    }
+
+    /// `getActivityLaps(activityId)`: the laps (`lapDTOs`, `eventDTOs`).
+    pub async fn get_activity_laps(&self, activity_id: u64) -> Result<Value> {
+        self.read_activity_part("getActivityLaps", activity_id, "laps")
+            .await
+    }
+
+    /// `getActivitySplitSummaries(activityId)`: the splits summed by kind.
+    pub async fn get_activity_split_summaries(&self, activity_id: u64) -> Result<Value> {
+        self.read_activity_part("getActivitySplitSummaries", activity_id, "split_summaries")
+            .await
+    }
 }
 
 /// An activity id of `0` is rejected before any request, like `getActivity`.

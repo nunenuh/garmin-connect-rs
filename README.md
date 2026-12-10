@@ -121,6 +121,7 @@ extension in this release writes).
 | `search_activities(start, limit, filters)` | one page of the activity list, narrowed by type, dates, name and order (`ActivityFilters`) |
 | `get_adjacent_activities(id)` | the previous (older) and next (newer) activity |
 | `get_activity_details(id, max_chart, max_poly)` / `get_activity_polyline(id, max_points)` | the metric series, and the GPS track (`null` without GPS; read from the details, Garmin has no path for it) |
+| `get_activity_splits(id)` / `get_activity_typed_splits(id)` / `get_activity_laps(id)` / `get_activity_split_summaries(id)` | an activity's splits, splits by kind, laps, and the summary per kind |
 
 ## Typed responses
 
