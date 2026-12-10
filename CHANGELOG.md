@@ -1,5 +1,22 @@
 # Changelog
 
+## v0.5.0: health and training metrics (reads)
+
+- 22 new reads, none in the JavaScript library (see the README table): HRV, stress, Body Battery
+  and its events, respiration, SpO2, Health Status, Training Readiness, Training Status
+  (aggregated and daily), training load balance, VO2 max (span and latest), race predictions,
+  Endurance Score, Hill Score, fitness age, heart rate zones, power zones, cycling FTP, lactate
+  threshold and critical swim speed. Paths confirmed against a real account
+  (`docs/endpoints.md`).
+- 20 of them have a `*_typed` form returning structs (`HrvData`, `TrainingReadiness`,
+  `RacePredictions`, ...) generated from shapes recorded by a read-only probe (key names and
+  kinds only, `tools/shapes`, `tools/gen_shapes.mjs`). `get_max_metrics` and
+  `get_critical_swim_speed` have none.
+- `examples/probe.rs`: a read-only probe that prints the status and shape of candidate paths
+  and can write the shapes.
+- New error `MissingDisplayName`, for a profile without a display name.
+- No change to the 33 ported methods.
+
 ## v0.4.1: on crates.io
 
 - First crates.io release. Same code as v0.4.0; the package leaves out the capture tools and
