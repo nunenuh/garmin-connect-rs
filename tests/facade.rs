@@ -221,6 +221,11 @@ fn the_client_and_its_futures_can_cross_threads() {
     is_send(&gc.get_endurance_score(d, None));
     is_send(&gc.get_hill_score(d, None));
     is_send(&gc.get_fitness_age(None));
+    is_send(&gc.get_heart_rate_zones());
+    is_send(&gc.get_power_zones());
+    is_send(&gc.get_cycling_ftp());
+    is_send(&gc.get_lactate_threshold());
+    is_send(&gc.get_critical_swim_speed(None));
     is_send(&gc.add_running_workout("n", 1.0, "d"));
     is_send(&gc.add_workout(&garmin_connect::Workout::Detail(Default::default())));
     is_send(&gc.get_with_query("u", &[("a", Some("1"))]));

@@ -262,4 +262,55 @@ impl GarminConnect {
         self.read_day("getFitnessAge", "/fitnessage-service/fitnessage/v2", date)
             .await
     }
+
+    /// `getHeartRateZones()`: the heart-rate zones per sport.
+    pub async fn get_heart_rate_zones(&self) -> Result<Value> {
+        self.read(
+            "getHeartRateZones",
+            "/biometric-service/heartRateZones",
+            &[],
+        )
+        .await
+    }
+
+    /// `getPowerZones()`: the power zones per sport.
+    pub async fn get_power_zones(&self) -> Result<Value> {
+        self.read(
+            "getPowerZones",
+            "/biometric-service/powerZones/sports/all",
+            &[],
+        )
+        .await
+    }
+
+    /// `getCyclingFtp()`: the latest cycling functional threshold power.
+    pub async fn get_cycling_ftp(&self) -> Result<Value> {
+        self.read(
+            "getCyclingFtp",
+            "/biometric-service/biometric/latestFunctionalThresholdPower/CYCLING",
+            &[],
+        )
+        .await
+    }
+
+    /// `getLactateThreshold()`: the latest lactate threshold entries (heart rate and speed).
+    pub async fn get_lactate_threshold(&self) -> Result<Value> {
+        self.read(
+            "getLactateThreshold",
+            "/biometric-service/biometric/latestLactateThreshold",
+            &[],
+        )
+        .await
+    }
+
+    /// `getCriticalSwimSpeed(date)`: the latest critical swim speed (an empty answer when
+    /// there is no swim data).
+    pub async fn get_critical_swim_speed(&self, date: Option<DateTime<Utc>>) -> Result<Value> {
+        self.read_day(
+            "getCriticalSwimSpeed",
+            "/biometric-service/criticalSwimSpeed/latest",
+            date,
+        )
+        .await
+    }
 }

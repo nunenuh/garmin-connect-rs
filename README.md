@@ -112,6 +112,8 @@ They return a `serde_json::Value`; errors read `Error in <method>: <message>`.
 | `get_race_predictions()` | 5K, 10K, half marathon and marathon predictions (reads the profile once for its display name) |
 | `get_endurance_score(start, end)` / `get_hill_score(start, end)` | Endurance Score and Hill Score over a span |
 | `get_fitness_age(date)` | fitness age and its components |
+| `get_heart_rate_zones()` / `get_power_zones()` | zones per sport |
+| `get_cycling_ftp()` / `get_lactate_threshold()` / `get_critical_swim_speed(date)` | latest FTP, lactate threshold and critical swim speed |
 
 ## Typed responses
 
