@@ -312,3 +312,25 @@ against a real account.
 | `set_course_favorite` (true) | POST `/course-service/course/favorites` | `{"courseId"}` |
 | `set_course_favorite` (false) | DELETE `/course-service/course/favorites/course/<id>` | none |
 | `import_course` | POST `/course-service/course/import` | multipart field `file` (`.gpx`, `.tcx`, `.fit`) |
+
+### Nutrition
+
+The nutrition service answers 403 on the probe account for `customFood`, `customMeal` and `food/search` (read-only probe), so
+none of these requests, and none of the reads they depend on, could be confirmed. Shapes are from python-garminconnect
+`nutrition.py` (`logSource` is `GCW`, a timestamp is UTC with milliseconds and `Z`).
+
+| Method | Verb and path | Body |
+|---|---|---|
+| `log_food` | PUT `/nutrition-service/food/logs` | `{"mealDate", "foodLogItems": [{"logId": null, "logTimestamp", "logSource", "logCategory": "REGULAR_LOG", "mealTime", "action": "ADD", "mealId", "foodId", "servingId", "source", "regionCode", "languageCode", "servingQty", "customMealId": null}]}` |
+| `update_food_log` | GET `/nutrition-service/food/logs/<day>`, then PUT the same path as `log_food` | one item with `"action": "UPDATE"`, built from the logged item |
+| `delete_food_logs` | GET `/nutrition-service/food/logs/<day>`, then DELETE `/nutrition-service/food/logs/<day>` | `{"logIds": [...]}` |
+| `quick_add_food` | PUT `/nutrition-service/food/logs/quickAdd` | `{"mealDate", "quickAddItems": [{"name", "logId", "logTimestamp", "logSource", "logCategory": "QUICK_ADD", "mealTime", "mealId", "action", "calories", "carbs", "protein", "fat"}]}` |
+| `create_custom_food`, `update_custom_food` | PUT `/nutrition-service/customFood` | `{"foodMetaData": {...}, "nutritionContents": [...]}` (an update has the food's id in `foodMetaData.foodId`) |
+| `delete_custom_food` | DELETE `/nutrition-service/customFood/<id>` | none |
+| `create_custom_meal`, `update_custom_meal` | PUT `/nutrition-service/customMeal` | `{"customMeal": {...}}` |
+| `delete_custom_meal` | DELETE `/nutrition-service/customMeal/<id>` | none |
+
+Not added: `log_custom_meal`, `copy_food_logs`, `move_food_logs`, `recognize_food_image`, `update_nutrition_meals`,
+`update_nutrition_settings`, favourites, nutrition images, recipes (they need reads that cannot be confirmed here). Also left out:
+python-garminconnect's refusal of a second edit for five minutes after one that got no answer, and its check that a create's answer
+holds the new id.

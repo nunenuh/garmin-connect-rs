@@ -83,7 +83,10 @@ impl GarminConnect {
         let answer = match verb {
             Verb::Post => self.client.post(&url, body).await,
             Verb::Put => self.client.put(&url, body).await,
-            Verb::Delete => self.client.delete_verb(&url).await,
+            Verb::Delete => match body {
+                Some(data) => self.client.delete_json(&url, data).await,
+                None => self.client.delete_verb(&url).await,
+            },
         };
         answer.map_err(|e| Error::InMethod {
             method,
