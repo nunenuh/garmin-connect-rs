@@ -391,6 +391,16 @@ impl HttpClient {
         .await
     }
 
+    /// A real `DELETE` that carries a JSON body (no override header), as python-garminconnect
+    /// sends the nutrition food-log delete.
+    pub async fn delete_json(&self, url: &str, data: &Value) -> Result<Value> {
+        finish(
+            self.request(Method::DELETE, url, Body::Json(data), false)
+                .await?,
+        )
+        .await
+    }
+
     /// `delete(url)`: a POST with `X-Http-Method-Override: DELETE`, as the original sends it.
     pub async fn delete(&self, url: &str) -> Result<Value> {
         finish(self.request(Method::POST, url, Body::Empty, true).await?).await

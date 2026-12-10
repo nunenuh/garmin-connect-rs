@@ -61,7 +61,7 @@ fn in_range(method: &'static str, name: &str, value: u32, low: u32, high: u32) -
 }
 
 impl GarminConnect {
-    fn instant(&self, when: Option<DateTime<Utc>>) -> DateTime<Utc> {
+    pub(crate) fn instant(&self, when: Option<DateTime<Utc>>) -> DateTime<Utc> {
         when.unwrap_or_else(|| {
             DateTime::from_timestamp_millis(self.clock.now_ms()).unwrap_or_default()
         })

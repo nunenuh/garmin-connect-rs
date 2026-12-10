@@ -451,6 +451,38 @@ fn the_client_and_its_futures_can_cross_threads() {
     is_send(&gc.delete_course(1));
     is_send(&gc.set_course_favorite(1, true));
     is_send(&gc.import_course(Path::new("c.gpx")));
+    let loc = garmin_connect::Locale {
+        region_code: "US",
+        language_code: "en",
+    };
+    let noon = chrono::NaiveTime::from_hms_opt(12, 0, 0).unwrap();
+    is_send(&gc.log_food(
+        note_day,
+        1,
+        "F",
+        "S",
+        1.0,
+        garmin_connect::FoodSource::Garmin,
+        noon,
+        loc,
+    ));
+    is_send(&gc.update_food_log(note_day, "L", &garmin_connect::FoodLogEdit::default()));
+    is_send(&gc.delete_food_logs(note_day, &["L"]));
+    is_send(&gc.quick_add_food(note_day, 1, noon, &garmin_connect::QuickAdd::default()));
+    let food = garmin_connect::NewCustomFood {
+        name: "n",
+        brand_name: None,
+        serving_unit: "g",
+        number_of_units: 1.0,
+        calories: 1.0,
+        nutrients: &[],
+    };
+    is_send(&gc.create_custom_food(&food, loc));
+    is_send(&gc.update_custom_food(&serde_json::json!({})));
+    is_send(&gc.delete_custom_food("F"));
+    is_send(&gc.create_custom_meal("m", &[], loc));
+    is_send(&gc.update_custom_meal(&serde_json::json!({})));
+    is_send(&gc.delete_custom_meal(1));
     is_send(&gc.start_login());
     is_send(&gc.resume_login(&mut challenge, "123456"));
     is_send(&gc.upload_activity(Path::new("u.fit"), Some("fit")));
