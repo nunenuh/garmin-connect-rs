@@ -197,4 +197,114 @@ impl GarminConnect {
         )
         .await
     }
+
+    /// `getEarnedBadges()`: the badges earned, with their category, points and dates.
+    pub async fn get_earned_badges(&self) -> Result<Value> {
+        self.read("getEarnedBadges", "/badge-service/badge/earned", &[])
+            .await
+    }
+
+    /// `getAvailableBadges(include_exclusive)`: every badge there is, earned or not;
+    /// `include_exclusive` adds the exclusive ones.
+    pub async fn get_available_badges(&self, include_exclusive: bool) -> Result<Value> {
+        let flag = if include_exclusive { "true" } else { "false" };
+        self.read(
+            "getAvailableBadges",
+            "/badge-service/badge/available",
+            &[("showExclusiveBadge", Some(flag))],
+        )
+        .await
+    }
+
+    /// One page of a challenge list; Garmin counts pages from `start = 1`.
+    async fn challenge_page(
+        &self,
+        method: &'static str,
+        path: &str,
+        start: i64,
+        limit: i64,
+    ) -> Result<Value> {
+        let (start, limit) = (start.to_string(), limit.to_string());
+        self.read(
+            method,
+            path,
+            &[
+                ("start", Some(start.as_str())),
+                ("limit", Some(limit.as_str())),
+            ],
+        )
+        .await
+    }
+
+    /// `getAvailableBadgeChallenges(start, limit)`: the badge challenges you can join. Garmin
+    /// counts from `start = 1`.
+    pub async fn get_available_badge_challenges(&self, start: i64, limit: i64) -> Result<Value> {
+        self.challenge_page(
+            "getAvailableBadgeChallenges",
+            "/badgechallenge-service/badgeChallenge/available",
+            start,
+            limit,
+        )
+        .await
+    }
+
+    /// `getInProgressBadgeChallenges(start, limit)`: the badge challenges you joined and have
+    /// not finished.
+    pub async fn get_in_progress_badge_challenges(&self, start: i64, limit: i64) -> Result<Value> {
+        self.challenge_page(
+            "getInProgressBadgeChallenges",
+            "/badgechallenge-service/badgeChallenge/non-completed",
+            start,
+            limit,
+        )
+        .await
+    }
+
+    /// `getCompletedBadgeChallenges(start, limit)`: the badge challenges you finished.
+    pub async fn get_completed_badge_challenges(&self, start: i64, limit: i64) -> Result<Value> {
+        self.challenge_page(
+            "getCompletedBadgeChallenges",
+            "/badgechallenge-service/badgeChallenge/completed",
+            start,
+            limit,
+        )
+        .await
+    }
+
+    /// `getAvailableVirtualChallenges(start, limit)`: the virtual challenges you can join.
+    pub async fn get_available_virtual_challenges(&self, start: i64, limit: i64) -> Result<Value> {
+        self.challenge_page(
+            "getAvailableVirtualChallenges",
+            "/badgechallenge-service/virtualChallenge/available",
+            start,
+            limit,
+        )
+        .await
+    }
+
+    /// `getInProgressVirtualChallenges(start, limit)`: the virtual challenges you are in.
+    pub async fn get_in_progress_virtual_challenges(
+        &self,
+        start: i64,
+        limit: i64,
+    ) -> Result<Value> {
+        self.challenge_page(
+            "getInProgressVirtualChallenges",
+            "/badgechallenge-service/virtualChallenge/inProgress",
+            start,
+            limit,
+        )
+        .await
+    }
+
+    /// `getAdHocChallengeHistory()`: the ad hoc challenges you took part in. (Garmin answers 400
+    /// to the list of available ones, so there is no read for it.)
+    pub async fn get_ad_hoc_challenge_history(&self) -> Result<Value> {
+        self.read(
+            "getAdHocChallengeHistory",
+            "/adhocchallenge-service/adHocChallenge/historical",
+            &[],
+        )
+        .await
+    }
 }

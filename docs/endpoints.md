@@ -133,3 +133,19 @@ by hand and the challenge holds them.
 
 `/personalrecord-service/personalrecord/prs/<displayName>` answers 200 with the list of records.
 `?type=1` is accepted and answers the same list; no path for record types was found.
+
+## Badges and challenges (v0.9.0, confirmed against a real account)
+
+| Path | Result |
+|---|---|
+| `/badge-service/badge/earned` | 200, list |
+| `/badge-service/badge/available?showExclusiveBadge=true` | 200, list |
+| `/badgechallenge-service/badgeChallenge/available?start=1&limit=30` | 200, list |
+| `/badgechallenge-service/badgeChallenge/non-completed?start=1&limit=30` | 200 (empty list on the probe account) |
+| `/badgechallenge-service/badgeChallenge/completed?start=1&limit=30` | 200 (empty list on the probe account) |
+| `/badgechallenge-service/virtualChallenge/available?start=1&limit=30` | 200, list |
+| `/badgechallenge-service/virtualChallenge/inProgress?start=1&limit=30` | 200 (empty list on the probe account) |
+| `/adhocchallenge-service/adHocChallenge/historical` | 200 (empty list on the probe account) |
+| `/adhocchallenge-service/adHocChallenge/available` | 400 |
+
+The empty lists could not show their entry shape, so those reads have no typed form.
