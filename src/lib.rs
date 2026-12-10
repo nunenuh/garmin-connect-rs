@@ -19,6 +19,8 @@ mod ext_activities;
 mod ext_wellness;
 mod ext_write;
 mod ext_write_activity;
+mod ext_write_body;
+pub use ext_write_body::WeightUnit;
 mod ext_write_gear;
 pub use ext_write_gear::{GearEdit, GearStatus, NewGear};
 mod extensions;
