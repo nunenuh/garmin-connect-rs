@@ -1,12 +1,13 @@
 //! Public facade. Ports `dist/garmin/GarminConnect.js` (garmin-connect 1.6.2).
 
 use crate::clock::{Clock, SystemClock};
+use crate::dates;
 use crate::error::{Error, Result};
 use crate::http::{self, FilePart, HttpClient};
 use crate::token::{OAuth1Token, OAuth2Token};
 use crate::urls::Urls;
 use crate::workout::{self, Running, Workout};
-use chrono::{DateTime, TimeZone};
+use chrono::{DateTime, TimeZone, Utc};
 use serde_json::Value;
 use std::fmt;
 use std::path::Path;
@@ -418,6 +419,45 @@ impl GarminConnect {
         self.client
             .delete(&self.urls.workout(Some(workout_id)))
             .await
+    }
+
+    /// The calendar date (`YYYY-MM-DD`, local time) the original's date methods ask for;
+    /// no date means now.
+    fn date_string(&self, date: Option<DateTime<Utc>>) -> String {
+        let ms = date.map_or_else(|| self.clock.now_ms(), |d| d.timestamp_millis());
+        dates::to_date_string(self.clock.as_ref(), ms)
+    }
+
+    /// `getSteps(date)`: the day's `totalSteps` (as the answer has it; `null` if absent).
+    /// Errors are not wrapped: `Can't find daily steps for this date.` when the day is
+    /// missing, and the original's `TypeError` text when the answer is not a list.
+    pub async fn get_steps(&self, date: Option<DateTime<Utc>>) -> Result<Value> {
+        let day = self.date_string(date);
+        let url = format!("{}{day}/{day}", self.urls.daily_steps());
+        let days = self.client.get(&url).await?;
+        let Value::Array(days) = days else {
+            return Err(Error::StepsNotAList);
+        };
+        days.iter()
+            .find(|d| d["calendarDate"] == day)
+            .map(|d| d["totalSteps"].clone())
+            .ok_or(Error::StepsNotFound)
+    }
+
+    /// `getHeartRate(date)`: GET the day's heart rate. Any error is wrapped as
+    /// `Error in getHeartRate: <message>`.
+    pub async fn get_heart_rate(&self, date: Option<DateTime<Utc>>) -> Result<Value> {
+        let day = self.date_string(date);
+        self.client
+            .get_with_query(
+                &self.urls.daily_heart_rate(),
+                &[("date", Some(day.as_str()))],
+            )
+            .await
+            .map_err(|e| Error::InMethod {
+                method: "getHeartRate",
+                message: e.to_string(),
+            })
     }
 
     /// `addWorkout(workout)`: POST the workout. A `Running` goes out as its template

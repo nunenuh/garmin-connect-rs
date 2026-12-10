@@ -135,6 +135,16 @@ function respond(host, p, method, headers, res) {
   // Fixture for adding a workout (full-port step 07).
   if (host === "connectapi.garmin.com" && p === "/workout-service/workout" && method === "POST")
     return send(200, { workoutId: 9003, workoutName: "created" }, "application/json");
+  // Fixtures for steps and heart rate (full-port step 09).
+  if (host === "connectapi.garmin.com" && p.startsWith("/usersummary-service/stats/steps/daily/")) {
+    if (mode === "get_steps_500") return send(500, { error: "boom" }, "application/json");
+    if (mode === "get_steps_not_array") return send(200, { not: "a list" }, "application/json");
+    return send(200, [{ calendarDate: "2025-12-10", totalSteps: 8123 }, { calendarDate: "2025-12-09", totalSteps: 1 }], "application/json");
+  }
+  if (host === "connectapi.garmin.com" && p === "/wellness-service/wellness/dailyHeartRate") {
+    if (mode === "get_heart_rate_500") return send(500, { error: "boom" }, "application/json");
+    return send(200, { calendarDate: "2025-12-10", restingHeartRate: 48, maxHeartRate: 171 }, "application/json");
+  }
   // Fixtures for the workout reads and delete (full-port step 06).
   if (host === "connectapi.garmin.com" && p === "/workout-service/workouts")
     return send(200, [{ workoutId: 9001, workoutName: "Easy 5k" }, { workoutId: 9002, workoutName: "Hill repeats" }], "application/json");
@@ -474,6 +484,18 @@ await scenario("add_workout_detail_description_first", () => loggedIn().addWorko
 await scenario("add_workout_missing", () => loggedIn().addWorkout(undefined));
 await scenario("add_workout_null", () => loggedIn().addWorkout(null));
 
+// ---- steps and heart rate (full-port step 09) -----------------------------------
+// With no date the original uses `new Date()`, which is frozen at 2025-12-10T00:00:00Z here.
+await scenario("get_steps", () => loggedIn().getSteps());
+await scenario("get_steps_given_date", () => loggedIn().getSteps(new Date("2025-12-09T12:00:00Z")));
+await scenario("get_steps_not_found", () => loggedIn().getSteps(new Date("2025-12-08T12:00:00Z")));
+// A non-list answer is an engine TypeError in the original (`days.find is not a function`).
+await scenario("get_steps_not_array", () => loggedIn().getSteps());
+await scenario("get_steps_500", () => loggedIn().getSteps());
+await scenario("get_heart_rate", () => loggedIn().getHeartRate());
+await scenario("get_heart_rate_given_date", () => loggedIn().getHeartRate(new Date("2025-12-09T23:30:00Z")));
+await scenario("get_heart_rate_500", () => loggedIn().getHeartRate());
+
 // The original's bug: a failed refresh leaves the module-global `isRefreshing`
 // set, so the next 401 waits forever. Recorded so the Rust port's intended
 // difference is documented by evidence. Must run LAST: it poisons the module.
@@ -565,6 +587,18 @@ await scenario("get_401_refresh_fails", async () => {
   const sample = { nonce_length: real.nonce_length, nonce_example_shape: /^[A-Za-z0-9]+$/.test(real.getNonce()), timestamp_is_seconds: String(real.getTimeStamp()).length === 10 };
   fs.writeFileSync(path.join(OUT, "oauth1_vectors.json"), JSON.stringify({ versions: VERSIONS, nonce_rules: sample, vectors }, null, 2) + "\n");
   console.log(`oauth1_vectors: ${vectors.length} vectors`);
+}
+
+// ---- date helpers in other process time zones (full-port step 09) -----------------
+{
+  const { execFileSync } = await import("node:child_process");
+  const runs = [];
+  for (const tz of ["UTC", "Asia/Makassar", "America/New_York"]) {
+    const out = execFileSync(process.execPath, [path.join(HERE, "dates.cjs")], { env: { ...process.env, TZ: tz }, cwd: HERE });
+    runs.push(JSON.parse(out.toString()));
+  }
+  fs.writeFileSync(path.join(OUT, "dates.json"), JSON.stringify({ versions: VERSIONS, runs }, null, 2) + "\n");
+  console.log(`dates: ${runs.length} runs`);
 }
 
 // ---- OAuth2 expiry fields in other time zones ------------------------------------

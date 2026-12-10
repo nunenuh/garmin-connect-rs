@@ -12,6 +12,25 @@ pub trait Clock: Send + Sync {
     fn now_ms(&self) -> i64;
     /// The local UTC offset at `ms` (Luxon's `toLocal()`).
     fn offset_at(&self, ms: i64) -> FixedOffset;
+
+    /// JavaScript's reading of a local date-time (`new Date("2025-03-09T02:30:00")`):
+    /// `wall_ms` is the wall clock as if it were UTC, and the answer is the instant that
+    /// wall clock shows in the local zone. Like the ECMAScript rules, an ambiguous time
+    /// (clocks go back) takes the earlier instant, and a time that does not exist
+    /// (clocks go forward) is read with the offset from before the change.
+    fn local_to_ms(&self, wall_ms: i64) -> i64 {
+        const DAY_MS: i64 = 86_400_000;
+        let before = i64::from(self.offset_at(wall_ms - DAY_MS).local_minus_utc()) * 1000;
+        let after = i64::from(self.offset_at(wall_ms + DAY_MS).local_minus_utc()) * 1000;
+        let mut candidates = [before, after]
+            .into_iter()
+            .map(|off| (wall_ms - off, off))
+            .filter(|(t, off)| i64::from(self.offset_at(*t).local_minus_utc()) * 1000 == *off)
+            .map(|(t, _)| t)
+            .collect::<Vec<_>>();
+        candidates.sort_unstable();
+        candidates.first().copied().unwrap_or(wall_ms - before)
+    }
 }
 
 /// The real clock: system time, random nonces, the process's local time zone.

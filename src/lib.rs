@@ -11,6 +11,7 @@ pub use client::{
     DEFAULT_REQUEST_TIMEOUT,
 };
 pub mod clock;
+pub mod dates;
 mod error;
 pub mod http;
 pub mod oauth1;

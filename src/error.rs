@@ -20,6 +20,23 @@ pub enum Error {
     /// before any request is sent.
     #[error("Missing activityId")]
     MissingActivityId,
+    /// A method that wraps whatever went wrong as `Error in <method>: <message>`.
+    #[error("Error in {method}: {message}")]
+    InMethod {
+        /// The original method name, e.g. `getHeartRate`.
+        method: &'static str,
+        /// The wrapped error's text.
+        message: String,
+    },
+    /// A time zone name the platform does not know (`toLocaleString` throws a `RangeError`).
+    #[error("Invalid time zone specified: {0}")]
+    InvalidTimeZone(String),
+    /// `getSteps` when the answer is not a list (the original's engine `TypeError`).
+    #[error("days.find is not a function")]
+    StepsNotAList,
+    /// `getSteps` when the day is not in the answer.
+    #[error("Can't find daily steps for this date.")]
+    StepsNotFound,
     /// `getWorkoutDetail` with an empty workout id.
     #[error("Missing workoutId")]
     MissingWorkoutId,
