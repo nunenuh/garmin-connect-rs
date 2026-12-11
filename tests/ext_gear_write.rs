@@ -3,7 +3,6 @@
 //! come from python-garminconnect (`docs/endpoints.md`); nothing was sent to Garmin. Two reads
 //! came with them because an edit needs them: the v2 gear list and one v2 gear (confirmed
 //! against a real account; v2 takes the dashed uuid).
-#![cfg(feature = "unverified-writes")]
 
 mod common;
 
@@ -254,6 +253,7 @@ async fn status_delete_default_and_links() {
         None,
         ""
     );
+    #[cfg(feature = "unverified-writes")]
     wrote!(
         server,
         gc.set_gear_default("running", PLAIN, true),
@@ -262,6 +262,7 @@ async fn status_delete_default_and_links() {
         None,
         ""
     );
+    #[cfg(feature = "unverified-writes")]
     wrote!(
         server,
         gc.set_gear_default("trail_running", PLAIN, false),
@@ -394,18 +395,21 @@ async fn bad_arguments_are_rejected_before_any_request() {
         ),
         ("deleteGear", gc.delete_gear(nope).await.unwrap_err()),
         ("deleteGear", gc.delete_gear("../x").await.unwrap_err()),
+        #[cfg(feature = "unverified-writes")]
         (
             "setGearDefault",
             gc.set_gear_default("running", nope, true)
                 .await
                 .unwrap_err(),
         ),
+        #[cfg(feature = "unverified-writes")]
         (
             "setGearDefault",
             gc.set_gear_default("run ning", PLAIN, true)
                 .await
                 .unwrap_err(),
         ),
+        #[cfg(feature = "unverified-writes")]
         (
             "setGearDefault",
             gc.set_gear_default("", PLAIN, true).await.unwrap_err(),

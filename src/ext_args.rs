@@ -2,7 +2,6 @@
 //! raised before any request is sent.
 
 use crate::error::{Error, Result};
-#[cfg(feature = "unverified-writes")]
 use serde_json::Value;
 
 /// An id Garmin hands out is positive: `0` is the missing id.
@@ -17,7 +16,6 @@ pub(crate) fn invalid(method: &'static str, message: &str) -> Error {
     Error::in_method(method, message.to_owned())
 }
 
-#[cfg(feature = "unverified-writes")]
 pub(crate) fn checked_object(
     method: &'static str,
     what: &'static str,
@@ -32,7 +30,6 @@ pub(crate) fn checked_object(
     }
 }
 
-#[cfg(feature = "unverified-writes")]
 pub(crate) fn checked_name(method: &'static str, name: &str) -> Result<()> {
     if name.trim().is_empty() {
         return Err(invalid(method, "name must be a non-empty string"));

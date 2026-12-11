@@ -2,7 +2,6 @@
 //! two reads that go with them (favourites, and an activity's track as an unsaved course; both
 //! confirmed against a real account). **Fake server only** for the writes: the shapes come from
 //! python-garminconnect (`docs/endpoints.md`); nothing was sent to Garmin.
-#![cfg(feature = "unverified-writes")]
 
 mod common;
 

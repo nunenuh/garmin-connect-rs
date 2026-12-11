@@ -4,12 +4,11 @@
 //! (<https://github.com/Pythe1337N/garmin-connect>, MIT). Not affiliated with Garmin.
 //!
 //! The client is [`GarminConnect`]; the 33 members of the original are methods on it, and the
-//! extensions (reads, and with the `unverified-writes` feature, writes) sit beside them. The
+//! extensions (reads and writes) sit beside them. The
 //! modules `auth`, `dates`, `http`, `oauth1` and `sso` are public only so the tests and the
 //! examples can reach the sign-in and request internals: they are hidden from the docs and are
 //! not part of the stable API.
 #![doc = include_str!("../docs/guide.md")]
-#![cfg_attr(feature = "unverified-writes", doc = include_str!("../docs/guide_writes.md"))]
 
 #[doc(hidden)]
 pub mod auth;
@@ -27,27 +26,19 @@ mod ext_account;
 mod ext_activities;
 mod ext_args;
 mod ext_wellness;
-#[cfg(feature = "unverified-writes")]
 mod ext_write;
-#[cfg(feature = "unverified-writes")]
 mod ext_write_activity;
-#[cfg(feature = "unverified-writes")]
 mod ext_write_body;
-#[cfg(feature = "unverified-writes")]
 mod ext_write_course;
-#[cfg(feature = "unverified-writes")]
 mod ext_write_device;
-#[cfg(feature = "unverified-writes")]
 pub use ext_write_body::WeightUnit;
-#[cfg(feature = "unverified-writes")]
 mod ext_write_gear;
-#[cfg(feature = "unverified-writes")]
 mod ext_write_goal;
 #[cfg(feature = "unverified-writes")]
 mod ext_write_nutrition;
-#[cfg(feature = "unverified-writes")]
 mod ext_write_sleep;
 #[cfg(feature = "unverified-writes")]
+mod ext_write_unverified;
 pub use ext_write_gear::{GearEdit, GearStatus, NewGear};
 #[cfg(feature = "unverified-writes")]
 pub use ext_write_nutrition::{FoodLogEdit, FoodSource, Locale, MealFood, NewCustomFood, QuickAdd};

@@ -2,7 +2,6 @@
 //! come from python-garminconnect (`docs/endpoints.md`); nothing was sent to Garmin. Times are
 //! instants plus an IANA time zone, which must be the profile's: Garmin files a night under the
 //! day you woke up and a nap under its day in that zone, and the day is worked out from the end.
-#![cfg(feature = "unverified-writes")]
 
 mod common;
 
@@ -267,6 +266,7 @@ fn current_night() -> Value {
     })
 }
 
+#[cfg(feature = "unverified-writes")]
 #[tokio::test]
 async fn a_night_is_read_changed_and_sent_back_whole() {
     let (server, gc) = with_profile(current_night()).await;
@@ -303,6 +303,7 @@ async fn a_night_is_read_changed_and_sent_back_whole() {
     );
 }
 
+#[cfg(feature = "unverified-writes")]
 #[tokio::test]
 async fn a_day_without_a_night_cannot_be_changed() {
     for reads in [json!({}), json!({"id": null}), json!({"id": 0}), json!("")] {
@@ -319,6 +320,7 @@ async fn a_day_without_a_night_cannot_be_changed() {
     }
 }
 
+#[cfg(feature = "unverified-writes")]
 #[tokio::test]
 async fn a_night_is_created_only_on_a_day_without_one() {
     let (server, gc) = with_profile(json!({"id": null, "calendarDate": "2025-12-09"})).await;
@@ -416,28 +418,34 @@ async fn bad_arguments_are_rejected_before_any_request() {
                 .await
                 .unwrap_err(),
         ),
+        #[cfg(feature = "unverified-writes")]
         (
             "setSleepWindow",
             gc.set_sleep_window(b, a, "UTC").await.unwrap_err(),
         ),
+        #[cfg(feature = "unverified-writes")]
         (
             "setSleepWindow",
             gc.set_sleep_window(a, a, "UTC").await.unwrap_err(),
         ),
+        #[cfg(feature = "unverified-writes")]
         (
             "setSleepWindow",
             gc.set_sleep_window(a, t("2025-12-10T13:00:00Z"), "UTC")
                 .await
                 .unwrap_err(),
         ),
+        #[cfg(feature = "unverified-writes")]
         (
             "setSleepWindow",
             gc.set_sleep_window(a, b, "Nowhere/Land").await.unwrap_err(),
         ),
+        #[cfg(feature = "unverified-writes")]
         (
             "createSleepWindow",
             gc.create_sleep_window(b, a, "UTC").await.unwrap_err(),
         ),
+        #[cfg(feature = "unverified-writes")]
         (
             "createSleepWindow",
             gc.create_sleep_window(a, t("2025-12-10T13:00:01Z"), "UTC")
@@ -458,6 +466,7 @@ async fn bad_arguments_are_rejected_before_any_request() {
             .to_string(),
         "Error in addNap: a nap must last from 5 minutes to 3 hours"
     );
+    #[cfg(feature = "unverified-writes")]
     assert_eq!(
         gc.set_sleep_window(a, t("2025-12-10T13:00:00Z"), "UTC")
             .await
@@ -469,10 +478,13 @@ async fn bad_arguments_are_rejected_before_any_request() {
         seen(&server).await.is_empty(),
         "a bad argument sent a request"
     );
-    // 23 hours 59 minutes is a night
-    gc.set_sleep_window(a, t("2025-12-10T12:59:00Z"), "UTC")
-        .await
-        .unwrap();
+    #[cfg(feature = "unverified-writes")]
+    {
+        // 23 hours 59 minutes is a night
+        gc.set_sleep_window(a, t("2025-12-10T12:59:00Z"), "UTC")
+            .await
+            .unwrap();
+    }
 }
 
 #[tokio::test]
@@ -496,6 +508,7 @@ async fn errors_name_the_method_and_an_empty_answer_is_an_empty_string() {
                 .await
                 .unwrap_err(),
         ),
+        #[cfg(feature = "unverified-writes")]
         (
             "setSleepWindow",
             gc.set_sleep_window(t("2025-12-09T01:00:00Z"), t("2025-12-09T08:00:00Z"), "UTC")

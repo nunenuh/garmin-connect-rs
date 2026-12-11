@@ -2,7 +2,6 @@
 //! power zones. **Fake server only**: the shapes come from python-garminconnect
 //! (`docs/endpoints.md`); nothing was sent to Garmin. The step goal and the zones are replaced as
 //! whole objects, so the step goal is read first (that read was confirmed against a real account).
-#![cfg(feature = "unverified-writes")]
 
 mod common;
 
@@ -42,6 +41,7 @@ async fn seen(server: &MockServer) -> Vec<(String, String, String)> {
         .collect()
 }
 
+#[cfg(feature = "unverified-writes")]
 #[tokio::test]
 async fn a_daily_goal_is_put_under_its_dashed_name() {
     let (server, gc) = served(json!({"ok": 1})).await;
@@ -151,36 +151,43 @@ async fn zones_are_put_as_given() {
 async fn bad_arguments_are_rejected_before_any_request() {
     let (server, gc) = served(json!({"ok": 1})).await;
     let cases = vec![
+        #[cfg(feature = "unverified-writes")]
         (
             "setDailyGoal",
             gc.set_daily_goal("", 1.0, None).await.unwrap_err(),
         ),
+        #[cfg(feature = "unverified-writes")]
         (
             "setDailyGoal",
             gc.set_daily_goal("floors climbed", 1.0, None)
                 .await
                 .unwrap_err(),
         ),
+        #[cfg(feature = "unverified-writes")]
         (
             "setDailyGoal",
             gc.set_daily_goal("../x", 1.0, None).await.unwrap_err(),
         ),
+        #[cfg(feature = "unverified-writes")]
         (
             "setDailyGoal",
             gc.set_daily_goal("HYDRATION", 0.0, None).await.unwrap_err(),
         ),
+        #[cfg(feature = "unverified-writes")]
         (
             "setDailyGoal",
             gc.set_daily_goal("HYDRATION", -1.0, None)
                 .await
                 .unwrap_err(),
         ),
+        #[cfg(feature = "unverified-writes")]
         (
             "setDailyGoal",
             gc.set_daily_goal("HYDRATION", f64::NAN, None)
                 .await
                 .unwrap_err(),
         ),
+        #[cfg(feature = "unverified-writes")]
         (
             "setDailyGoal",
             gc.set_daily_goal("HYDRATION", f64::INFINITY, None)
@@ -225,6 +232,7 @@ async fn bad_arguments_are_rejected_before_any_request() {
 #[tokio::test]
 async fn errors_name_the_method_and_an_empty_answer_is_an_empty_string() {
     let (_server, gc) = served_status(500, json!({"error": "boom"})).await;
+    #[cfg(feature = "unverified-writes")]
     assert_eq!(
         gc.set_daily_goal("HYDRATION", 2000.0, None)
             .await
