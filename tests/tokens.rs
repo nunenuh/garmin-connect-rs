@@ -68,12 +68,12 @@ fn load_from_a_file_path_is_directory_not_found() {
 
 #[test]
 fn export_needs_both_tokens() {
-    let t = Tokens {
-        oauth1: Some(OAuth1Token::from_map(map(
+    let t = Tokens::new(
+        Some(OAuth1Token::from_map(map(
             serde_json::json!({"oauth_token": "OT1", "oauth_token_secret": "OS1"}),
         ))),
-        ..Default::default()
-    };
+        None,
+    );
     assert_eq!(
         t.export().unwrap_err().to_string(),
         "exportToken: Token not found"
@@ -82,12 +82,12 @@ fn export_needs_both_tokens() {
 
 #[test]
 fn export_to_dir_writes_only_the_tokens_present() {
-    let t = Tokens {
-        oauth2: Some(OAuth2Token::from_map(map(
+    let t = Tokens::new(
+        None,
+        Some(OAuth2Token::from_map(map(
             serde_json::json!({"access_token": "AT1"}),
         ))),
-        ..Default::default()
-    };
+    );
     let dir = tempfile::tempdir().unwrap();
     let out = dir.path().join("t");
     t.export_to_dir(&out).unwrap();
@@ -100,12 +100,12 @@ fn export_to_dir_writes_only_the_tokens_present() {
 
 #[test]
 fn export_to_dir_does_not_create_missing_parents_like_mkdir_sync() {
-    let t = Tokens {
-        oauth2: Some(OAuth2Token::from_map(map(
+    let t = Tokens::new(
+        None,
+        Some(OAuth2Token::from_map(map(
             serde_json::json!({"access_token": "AT1"}),
         ))),
-        ..Default::default()
-    };
+    );
     let dir = tempfile::tempdir().unwrap();
     assert!(t.export_to_dir(&dir.path().join("a/b")).is_err());
 }

@@ -245,6 +245,7 @@ for (const s of structs.sort((a, b) => a.name.localeCompare(b.name))) {
     out += `    #[serde(rename = ${JSON.stringify(f.key)}, default, skip_serializing_if = "Option::is_none")]\n    pub ${f.ident}: Option<${f.ty}>,\n`;
   }
   out += `    /// Keys the shape does not know.\n    #[serde(flatten)]\n    pub extra: Map<String, Value>,\n}\n\n`;
+  out += `impl super::sealed::Sealed for ${s.name} {}\n\n`;
   out += `impl UnknownFields for ${s.name} {\n    fn unknown_fields(&self) -> usize {\n        self.extra.len()${s.fields.map((f) => `\n            + self.${f.ident}.unknown_fields()`).join("")}\n    }\n}\n\n`;
 }
 writeFileSync(join(root, "src/types/metrics.rs"), out);

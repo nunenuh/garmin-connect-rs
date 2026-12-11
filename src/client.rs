@@ -67,7 +67,7 @@ pub enum ExportFileType {
 
 impl ExportFileType {
     /// The type string, as the file extension and in the error text.
-    pub fn as_str(&self) -> &'static str {
+    pub const fn as_str(self) -> &'static str {
         match self {
             Self::Tcx => "tcx",
             Self::Gpx => "gpx",
@@ -132,6 +132,7 @@ impl fmt::Debug for GarminConnect {
 }
 
 /// Options for [`GarminConnect`]. Start with [`GarminConnect::builder`].
+#[must_use = "a Builder does nothing until `build` is called"]
 pub struct Builder {
     credentials: Credentials,
     urls: Urls,

@@ -2,6 +2,12 @@
 
 ## Unreleased (toward v1.0.0)
 
+- **Breaking, before 1.0:** `NewGear`, `GearEdit`, `GearStatus`, `WeightUnit` and `Tokens` are
+  `#[non_exhaustive]`; build `GearEdit` with `GearEdit::new().name("x")...`, add options to
+  `NewGear::new(..)` with its methods (`.notes(..)`, `.usage_type(..)`, ...), and build `Tokens`
+  with `Tokens::new(oauth1, oauth2)`. `ExportFileType::as_str` takes `self` and is `const`.
+  `types::UnknownFields` is sealed. `chrono` and `serde_json` are re-exported. `Builder` is
+  `#[must_use]`.
 - The 1.x promise is written down in `docs/stability.md` (and summarised in the README): what
   semver covers, what it does not (the `unverified-writes` feature, hidden modules, the fields of
   typed response structs, what Garmin sends), and the MSRV rule (1.88, raised only in a minor
