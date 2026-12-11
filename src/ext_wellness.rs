@@ -117,7 +117,10 @@ impl GarminConnect {
         let day = self.date_string(date);
         self.read(
             METHOD,
-            &format!("/usersummary-service/usersummary/daily/{}", crate::oauth1::encode(name)),
+            &format!(
+                "/usersummary-service/usersummary/daily/{}",
+                crate::oauth1::encode(name)
+            ),
             &[("calendarDate", Some(day.as_str()))],
         )
         .await
@@ -141,7 +144,10 @@ impl GarminConnect {
         let day = self.date_string(date);
         self.read(
             METHOD,
-            &format!("/wellness-service/wellness/dailySummaryChart/{}", crate::oauth1::encode(name)),
+            &format!(
+                "/wellness-service/wellness/dailySummaryChart/{}",
+                crate::oauth1::encode(name)
+            ),
             &[("date", Some(day.as_str()))],
         )
         .await
@@ -412,7 +418,10 @@ impl GarminConnect {
         let (from, to) = (self.date_string(Some(start)), self.date_string(end));
         self.read(
             METHOD,
-            &format!("/userstats-service/wellness/daily/{}", crate::oauth1::encode(name)),
+            &format!(
+                "/userstats-service/wellness/daily/{}",
+                crate::oauth1::encode(name)
+            ),
             &[
                 ("fromDate", Some(from.as_str())),
                 ("untilDate", Some(to.as_str())),

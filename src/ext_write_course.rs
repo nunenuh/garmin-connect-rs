@@ -89,7 +89,8 @@ impl GarminConnect {
                 "file_path must be a .gpx, .tcx or .fit file",
             ));
         }
-        let bytes = std::fs::read(path)
+        let bytes = tokio::fs::read(path)
+            .await
             .map_err(|e| invalid(METHOD, &format!("Failed to read {}: {e}", path.display())))?;
         let filename = path.file_name().map_or_else(
             || path.display().to_string(),

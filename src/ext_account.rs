@@ -226,7 +226,10 @@ impl GarminConnect {
             .map_err(|e| Error::wrapped(METHOD, e))?;
         self.read(
             METHOD,
-            &format!("/personalrecord-service/personalrecord/prs/{}", crate::oauth1::encode(name)),
+            &format!(
+                "/personalrecord-service/personalrecord/prs/{}",
+                crate::oauth1::encode(name)
+            ),
             &[],
         )
         .await

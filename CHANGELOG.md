@@ -2,6 +2,15 @@
 
 ## Unreleased (toward v1.0.0)
 
+- **Extensions, from the pre-1.0 review:** a negative `start` or `limit` is refused before a
+  request is made (search, gear activities, goals, training plans, the challenge lists); a day
+  that is not in its month (`get_calendar_week(2026, 2, 31, ..)`) is refused; `create_manual_activity`
+  checks the time zone, the start time and a duration of at least one minute; the profile's
+  `displayName` is percent-encoded where it goes into a path; `Error::Typed::ty` is a `String` and
+  names a list as `Vec<ActivityType>` (it kept a stray `>`); gear sport keys are upper-cased as
+  ASCII only; the files of `upload_activity_image` and `import_course` are read with `tokio::fs`
+  (the `fs` feature of tokio is now on). Garmin accepts `search_activities` with only an end date
+  (checked on a real account), so that is documented, not changed.
 - **Hardening (from the pre-1.0 review):**
   - `OAuth1Token` and `OAuth2Token` print only their field names in `Debug`, so a logged
     `{:?}` of a client's tokens no longer shows a secret.
