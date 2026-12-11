@@ -2,6 +2,10 @@
 
 ## Unreleased (toward v1.0.0)
 
+- A guide on docs.rs (`docs/guide.md`, shown as the crate documentation): login and token reuse,
+  the two-step MFA login, reads and day arguments, typed responses, errors and `Error::cause`,
+  rate limits, testing against a fake server, and the writes. Its code is compiled by `cargo
+  test --doc`; the part about the writes is only there with `unverified-writes`.
 - The modules `auth`, `dates`, `http`, `oauth1` and `sso` are hidden from the docs: they stay
   `pub` so the tests and examples can reach the sign-in and request internals, but they are not
   part of the stable API. Everything a caller needs is at the crate root (`FilePart`,
