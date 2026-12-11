@@ -2,6 +2,12 @@
 
 ## Unreleased (toward v1.0.0)
 
+- The modules `auth`, `dates`, `http`, `oauth1` and `sso` are hidden from the docs: they stay
+  `pub` so the tests and examples can reach the sign-in and request internals, but they are not
+  part of the stable API. Everything a caller needs is at the crate root (`FilePart`,
+  `LoginOutcome`, `MfaChallenge`, `Urls`, ...), in `clock`, `token` and `types`.
+- README: a "Dates and time zones" section (the day is the local calendar day of the client's
+  clock zone; writes that send a time of day take an explicit IANA zone).
 - **The error behind `Error in <method>: ...` is kept.** `Error::InMethod` has a new field `source`
   (the variant is now `#[non_exhaustive]`), reachable through `std::error::Error::source` and the
   new `Error::cause()`, so a caller can tell `Error::RateLimited` or an HTTP failure from a bad

@@ -2,8 +2,14 @@
 //!
 //! Ported from the JavaScript library `garmin-connect` 1.6.2
 //! (<https://github.com/Pythe1337N/garmin-connect>, MIT). Not affiliated with Garmin.
-//! Work in progress.
+//!
+//! The client is [`GarminConnect`]; the 33 members of the original are methods on it, and the
+//! extensions (reads, and with the `unverified-writes` feature, writes) sit beside them. The
+//! modules `auth`, `dates`, `http`, `oauth1` and `sso` are public only so the tests and the
+//! examples can reach the sign-in and request internals: they are hidden from the docs and are
+//! not part of the stable API.
 
+#[doc(hidden)]
 pub mod auth;
 pub use auth::LoginOutcome;
 mod client;
@@ -12,6 +18,7 @@ pub use client::{
     DEFAULT_REQUEST_TIMEOUT,
 };
 pub mod clock;
+#[doc(hidden)]
 pub mod dates;
 mod error;
 mod ext_account;
@@ -43,8 +50,11 @@ pub use ext_write_gear::{GearEdit, GearStatus, NewGear};
 #[cfg(feature = "unverified-writes")]
 pub use ext_write_nutrition::{FoodLogEdit, FoodSource, Locale, MealFood, NewCustomFood, QuickAdd};
 mod extensions;
+#[doc(hidden)]
 pub mod http;
+#[doc(hidden)]
 pub mod oauth1;
+#[doc(hidden)]
 pub mod sso;
 pub mod token;
 mod typed_methods;

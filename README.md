@@ -162,6 +162,16 @@ are in their own section below).
 | `get_food_logs(date)` / `get_nutrition_settings(date)` / `get_meals(date)` | nutrition logs, settings and meals of a day (food search is 403 and the recent, favorites, range and summary paths are 404, so they are not wrapped; `get_food_logs_typed` and `get_meals_typed` are typed, the settings are not: the probe account's answer was empty) |
 | `start_login()` / `resume_login(&mut challenge, code)` | **experimental** two-step login for an account with MFA: `start_login` answers `LoginOutcome::MfaRequired(MfaChallenge)` (Garmin sends the code by email or SMS), `resume_login` checks the code (a wrong one is `Error::MfaCodeRejected` and the challenge can be used again) and finishes the login; the challenge is `serde`-savable, so the code can be entered in another process; `login()` on an MFA account is `Error::MfaRequired` |
 
+## Dates and time zones
+
+A day argument is an `Option<DateTime<Utc>>`, and `None` means now. The day it names is the
+**local calendar day** of the instant in the client's clock zone (the process's zone, unless
+`Builder::clock` sets another), as in the JavaScript original; the same rule holds for every read
+and for the writes that take a day (calendar, nutrition, goals, sleep notes). A write that sends a
+time of day (a weigh-in, a blood pressure reading, a nap or a night's sleep) takes an explicit IANA
+`time_zone` as well, because its body holds the local wall clock, the GMT one and the local day;
+`update_weight` requires the zone for the same reason.
+
 ## Typed responses
 
 Every method returns a `serde_json::Value`, so nothing is lost. The methods that have a
