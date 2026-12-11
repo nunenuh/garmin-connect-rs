@@ -8,6 +8,8 @@
 //! modules `auth`, `dates`, `http`, `oauth1` and `sso` are public only so the tests and the
 //! examples can reach the sign-in and request internals: they are hidden from the docs and are
 //! not part of the stable API.
+#![doc = include_str!("../docs/guide.md")]
+#![cfg_attr(feature = "unverified-writes", doc = include_str!("../docs/guide_writes.md"))]
 
 #[doc(hidden)]
 pub mod auth;
