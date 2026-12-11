@@ -5,6 +5,7 @@
 
 use crate::client::GarminConnect;
 use crate::error::{Error, Result};
+use crate::ext_args::{checked_id, checked_uuid, invalid};
 use chrono::{DateTime, Utc};
 use serde_json::Value;
 
@@ -531,5 +532,55 @@ impl GarminConnect {
     pub async fn get_meals(&self, date: Option<DateTime<Utc>>) -> Result<Value> {
         self.read_day("getMeals", "/nutrition-service/meals", date)
             .await
+    }
+
+    /// `getGearListV2(start, limit)`: the gear list the web app uses. Each entry has the dashed
+    /// `uuid` the v2 calls take.
+    pub async fn get_gear_list_v2(&self, start: i64, limit: i64) -> Result<Value> {
+        const METHOD: &str = "getGearListV2";
+        if start < 0 {
+            return Err(invalid(METHOD, "start must be non-negative"));
+        }
+        if limit <= 0 {
+            return Err(invalid(METHOD, "limit must be a positive integer"));
+        }
+        let (start, limit) = (start.to_string(), limit.to_string());
+        self.read(
+            METHOD,
+            "/gear-service/gear/v2/list",
+            &[("start", Some(&start)), ("limit", Some(&limit))],
+        )
+        .await
+    }
+
+    /// `getGearDetailsV2(uuid)`: one piece of gear, by the dashed uuid of `get_gear_list_v2`.
+    pub async fn get_gear_details_v2(&self, gear_uuid: &str) -> Result<Value> {
+        const METHOD: &str = "getGearDetailsV2";
+        checked_uuid(METHOD, "gearUuid", gear_uuid)?;
+        self.read(METHOD, &format!("/gear-service/gear/v2/{gear_uuid}"), &[])
+            .await
+    }
+
+    /// `getCourseFavorites()`: the courses marked as favourite.
+    pub async fn get_course_favorites(&self) -> Result<Value> {
+        self.read(
+            "getCourseFavorites",
+            "/course-service/course/favorites",
+            &[],
+        )
+        .await
+    }
+
+    /// `convertActivityToCourse(activityId)`: an activity's track as a course object that is not
+    /// saved yet; pass it to `create_course` to save it.
+    pub async fn convert_activity_to_course(&self, activity_id: u64) -> Result<Value> {
+        const METHOD: &str = "convertActivityToCourse";
+        checked_id(METHOD, "activityId", activity_id)?;
+        self.read(
+            METHOD,
+            &format!("/course-service/course/convert/activity/{activity_id}"),
+            &[],
+        )
+        .await
     }
 }

@@ -8,29 +8,10 @@
 
 use crate::client::GarminConnect;
 use crate::error::Result;
-use crate::ext_write::{checked_id, invalid, Verb};
+use crate::ext_args::{checked_id, checked_uuid, invalid};
+use crate::ext_write::Verb;
 use chrono::{DateTime, Utc};
 use serde_json::{json, Value};
-
-/// A uuid with or without dashes.
-fn checked_uuid(method: &'static str, what: &'static str, value: &str) -> Result<()> {
-    let bytes = value.as_bytes();
-    let valid = match bytes.len() {
-        32 => bytes.iter().all(u8::is_ascii_hexdigit),
-        36 => bytes.iter().enumerate().all(|(i, b)| {
-            if matches!(i, 8 | 13 | 18 | 23) {
-                *b == b'-'
-            } else {
-                b.is_ascii_hexdigit()
-            }
-        }),
-        _ => false,
-    };
-    if valid {
-        return Ok(());
-    }
-    Err(invalid(method, &format!("{what} must be a valid UUID")))
-}
 
 /// A sport or gear key: letters and underscores, upper-cased.
 pub(crate) fn sport_key(method: &'static str, what: &'static str, value: &str) -> Result<String> {
@@ -189,33 +170,6 @@ impl GearStatus {
 }
 
 impl GarminConnect {
-    /// `getGearListV2(start, limit)`: the gear list the web app uses. Each entry has the dashed
-    /// `uuid` the v2 calls take.
-    pub async fn get_gear_list_v2(&self, start: i64, limit: i64) -> Result<Value> {
-        const METHOD: &str = "getGearListV2";
-        if start < 0 {
-            return Err(invalid(METHOD, "start must be non-negative"));
-        }
-        if limit <= 0 {
-            return Err(invalid(METHOD, "limit must be a positive integer"));
-        }
-        let (start, limit) = (start.to_string(), limit.to_string());
-        self.read(
-            METHOD,
-            "/gear-service/gear/v2/list",
-            &[("start", Some(&start)), ("limit", Some(&limit))],
-        )
-        .await
-    }
-
-    /// `getGearDetailsV2(uuid)`: one piece of gear, by the dashed uuid of `get_gear_list_v2`.
-    pub async fn get_gear_details_v2(&self, gear_uuid: &str) -> Result<Value> {
-        const METHOD: &str = "getGearDetailsV2";
-        checked_uuid(METHOD, "gearUuid", gear_uuid)?;
-        self.read(METHOD, &format!("/gear-service/gear/v2/{gear_uuid}"), &[])
-            .await
-    }
-
     /// `createGear(gear)`: create a piece of gear; the answer is the new gear. **Not run against
     /// a real account.**
     pub async fn create_gear(&self, gear: &NewGear) -> Result<Value> {

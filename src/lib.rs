@@ -16,18 +16,31 @@ pub mod dates;
 mod error;
 mod ext_account;
 mod ext_activities;
+mod ext_args;
 mod ext_wellness;
+#[cfg(feature = "unverified-writes")]
 mod ext_write;
+#[cfg(feature = "unverified-writes")]
 mod ext_write_activity;
+#[cfg(feature = "unverified-writes")]
 mod ext_write_body;
+#[cfg(feature = "unverified-writes")]
 mod ext_write_course;
+#[cfg(feature = "unverified-writes")]
 mod ext_write_device;
+#[cfg(feature = "unverified-writes")]
 pub use ext_write_body::WeightUnit;
+#[cfg(feature = "unverified-writes")]
 mod ext_write_gear;
+#[cfg(feature = "unverified-writes")]
 mod ext_write_goal;
+#[cfg(feature = "unverified-writes")]
 mod ext_write_nutrition;
+#[cfg(feature = "unverified-writes")]
 mod ext_write_sleep;
+#[cfg(feature = "unverified-writes")]
 pub use ext_write_gear::{GearEdit, GearStatus, NewGear};
+#[cfg(feature = "unverified-writes")]
 pub use ext_write_nutrition::{FoodLogEdit, FoodSource, Locale, MealFood, NewCustomFood, QuickAdd};
 mod extensions;
 pub mod http;

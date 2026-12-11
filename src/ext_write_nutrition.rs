@@ -1,7 +1,8 @@
 //! Nutrition writes: log, change and delete foods on a day, and make custom foods and meals.
 //! **Not run against a real account**; the requests follow python-garminconnect (see
-//! `docs/endpoints.md`). The nutrition service answers 403 for the probe account, so no read it
-//! uses could be confirmed either.
+//! `docs/endpoints.md`). The nutrition service answers 403 for the probe account for custom foods,
+//! custom meals and food search, so those could not be confirmed; the day's food log, which the
+//! logged-food edit and delete read first, answered 200.
 //!
 //! Unlike python-garminconnect, a region and language are always passed in (it fills a missing
 //! one from the nutrition settings, an extra hidden read), and a time of day is always passed
@@ -9,7 +10,8 @@
 
 use crate::client::GarminConnect;
 use crate::error::Result;
-use crate::ext_write::{checked_id, checked_object, invalid, Verb};
+use crate::ext_args::{checked_id, checked_object, invalid};
+use crate::ext_write::Verb;
 use chrono::{DateTime, NaiveTime, Utc};
 use serde_json::{json, Map, Value};
 

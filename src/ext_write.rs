@@ -5,6 +5,7 @@
 
 use crate::client::GarminConnect;
 use crate::error::{Error, Result};
+use crate::ext_args::{checked_id, checked_name, checked_object, invalid};
 use chrono::{DateTime, Utc};
 use serde_json::{json, Map, Value};
 
@@ -14,24 +15,6 @@ pub(crate) enum Verb {
     Post,
     Put,
     Delete,
-}
-
-/// An id Garmin hands out is positive: `0` is the missing id.
-pub(crate) fn checked_id(method: &'static str, what: &'static str, id: u64) -> Result<()> {
-    if id == 0 {
-        return Err(Error::InMethod {
-            method,
-            message: format!("Missing {what}"),
-        });
-    }
-    Ok(())
-}
-
-pub(crate) fn invalid(method: &'static str, message: &str) -> Error {
-    Error::InMethod {
-        method,
-        message: message.to_owned(),
-    }
 }
 
 /// A calendar item type key such as `workout` or `note`.
@@ -47,27 +30,6 @@ fn checked_item_type(method: &'static str, item_type: &str) -> Result<()> {
         method,
         "itemType must be an item type key such as 'workout'",
     ))
-}
-
-pub(crate) fn checked_object(
-    method: &'static str,
-    what: &'static str,
-    value: &Value,
-) -> Result<()> {
-    match value {
-        Value::Object(map) if !map.is_empty() => Ok(()),
-        _ => Err(invalid(
-            method,
-            &format!("{what} must be a non-empty object"),
-        )),
-    }
-}
-
-pub(crate) fn checked_name(method: &'static str, name: &str) -> Result<()> {
-    if name.trim().is_empty() {
-        return Err(invalid(method, "name must be a non-empty string"));
-    }
-    Ok(())
 }
 
 impl GarminConnect {

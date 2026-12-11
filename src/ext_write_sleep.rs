@@ -7,7 +7,8 @@
 
 use crate::client::GarminConnect;
 use crate::error::{Error, Result};
-use crate::ext_write::{invalid, Verb};
+use crate::ext_args::invalid;
+use crate::ext_write::Verb;
 use chrono::{DateTime, Duration, NaiveDateTime, Offset, TimeZone, Utc};
 use chrono_tz::Tz;
 use serde_json::{json, Value};

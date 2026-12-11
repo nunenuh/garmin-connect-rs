@@ -4,7 +4,8 @@
 
 use crate::client::GarminConnect;
 use crate::error::Result;
-use crate::ext_write::{invalid, Verb};
+use crate::ext_args::invalid;
+use crate::ext_write::Verb;
 use crate::ext_write_gear::sport_key;
 use chrono::{DateTime, Utc};
 use serde_json::{json, Map, Value};

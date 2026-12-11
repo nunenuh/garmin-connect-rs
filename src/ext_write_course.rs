@@ -5,35 +5,13 @@
 
 use crate::client::GarminConnect;
 use crate::error::{Error, Result};
-use crate::ext_write::{checked_id, checked_object, invalid, Verb};
+use crate::ext_args::{checked_id, checked_object, invalid};
+use crate::ext_write::Verb;
 use crate::http::FilePart;
 use serde_json::{json, Value};
 use std::path::Path;
 
 impl GarminConnect {
-    /// `getCourseFavorites()`: the courses marked as favourite.
-    pub async fn get_course_favorites(&self) -> Result<Value> {
-        self.read(
-            "getCourseFavorites",
-            "/course-service/course/favorites",
-            &[],
-        )
-        .await
-    }
-
-    /// `convertActivityToCourse(activityId)`: an activity's track as a course object that is not
-    /// saved yet; pass it to `create_course` to save it.
-    pub async fn convert_activity_to_course(&self, activity_id: u64) -> Result<Value> {
-        const METHOD: &str = "convertActivityToCourse";
-        checked_id(METHOD, "activityId", activity_id)?;
-        self.read(
-            METHOD,
-            &format!("/course-service/course/convert/activity/{activity_id}"),
-            &[],
-        )
-        .await
-    }
-
     /// `createCourse(course)`: create a course from a full course object (shaped like
     /// `convert_activity_to_course` returns it). **Not run against a real account.**
     pub async fn create_course(&self, course: &Value) -> Result<Value> {

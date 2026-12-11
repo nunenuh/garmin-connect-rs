@@ -2,6 +2,7 @@
 //! python-garminconnect (`docs/endpoints.md`); nothing was sent to Garmin. A time is given as an
 //! instant plus an IANA time zone (`None` is now); the body carries the local wall clock, the GMT
 //! wall clock and, for a weigh-in, the local day. Body composition (a FIT file) is not added.
+#![cfg(feature = "unverified-writes")]
 
 mod common;
 

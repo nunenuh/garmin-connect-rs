@@ -15,6 +15,14 @@ exclude = ["/tools", "/tests/golden", "/.github", "/tokens", "/downloads", ".env
 [lib]
 name = "garmin_connect"
 
+[features]
+# The extension writes (calendar, activities, gear, weigh-ins, sleep, goals, courses, nutrition,
+# devices). None has run against a real account and they are outside the 1.x semver promise.
+unverified-writes = []
+
+[package.metadata.docs.rs]
+all-features = true
+
 [dependencies]
 reqwest = { version = "0.13", default-features = false, features = ["json", "rustls", "form", "query", "multipart", "gzip", "deflate", "brotli"] }
 tokio = { version = "1", features = ["sync", "time"] }

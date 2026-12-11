@@ -5,7 +5,8 @@
 
 use crate::client::GarminConnect;
 use crate::error::Result;
-use crate::ext_write::{checked_id, checked_object, Verb};
+use crate::ext_args::{checked_id, checked_object};
+use crate::ext_write::Verb;
 use serde_json::{json, Value};
 
 impl GarminConnect {

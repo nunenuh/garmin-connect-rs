@@ -33,7 +33,8 @@ pinned library and fails if one is missing). It covers:
   devices, personal records, badges and challenges, goals, the calendar, training plans and
   courses, menstrual data and nutrition), 75 of them with typed forms (see "Extensions"), and 60
   writes (the calendar, activities, gear, weigh-ins and blood pressure, sleep, goals and zones,
-  courses, nutrition and devices) that **have never run against a real account** (see "Writes")
+  courses, nutrition and devices) behind the `unverified-writes` cargo feature, because they
+  **have never run against a real account** (see "Writes")
 
 How far each part is checked: every request is compared with golden captures of the real
 JavaScript library (garmin-connect 1.6.2) against a fake server, and the reads were also run
@@ -207,6 +208,14 @@ the ad hoc history, the plans list) or for `get_device_solar`, `get_primary_trai
 
 ## Writes (beyond the JavaScript library; **never run against a real account**)
 
+Behind the cargo feature `unverified-writes`, which is **off by default** and outside the
+1.x semver promise (a write can change its arguments or its body in any release until a
+real-account run has confirmed it):
+
+```toml
+garmin-connect = { version = "0.10", features = ["unverified-writes"] }
+```
+
 60 methods. Each write follows the request python-garminconnect sends (`docs/endpoints.md` names the source
 and the path) and is checked **only against a fake server**: its verb, path, query and body bytes,
 its error and its empty answer. None has been sent to Garmin, and no example or probe calls one,
@@ -230,7 +239,7 @@ rejected before any request.
 | `update_heart_rate_zones(&zones)` / `update_power_zones(&zones)` | write the zones of one or more sports; each zone object is shaped like the read gives it, so read, change and pass the changed sports |
 | `create_course(&course)` / `update_course(id, &course)` / `delete_course(id)` / `set_course_favorite(id, bool)` / `import_course(path)` | create a course from a full course object (take one from `convert_activity_to_course(activity_id)`, which reads an activity's track as an unsaved course, and was confirmed against a real account, as was `get_course_favorites()`), replace or delete one, mark or unmark a favourite, create one from a `.gpx`, `.tcx` or `.fit` file |
 | `log_food(...)` / `update_food_log(date, log_id, &FoodLogEdit)` / `delete_food_logs(date, &[log_id])` / `quick_add_food(date, meal_id, time, &QuickAdd)` | log a food to a meal, change a logged food (reads the day's log and keeps what the edit leaves out), delete logged foods (reads the day's log and refuses an id that is not on it; a real `DELETE` with a JSON body), and log calories and macros without a food. The region and language (`Locale`) and the time of day are always passed in, where python-garminconnect fills them from the nutrition settings and the profile |
-| `create_custom_food(&NewCustomFood, Locale)` / `update_custom_food(&food)` / `delete_custom_food(id)` / `create_custom_meal(name, &[MealFood], Locale)` / `update_custom_meal(&meal)` / `delete_custom_meal(id)` | custom foods and meals. An update takes the full object (it must carry its id, or Garmin would create a new one). The nutrition service answers 403 for the probe account, so nothing here, reads included, could be confirmed |
+| `create_custom_food(&NewCustomFood, Locale)` / `update_custom_food(&food)` / `delete_custom_food(id)` / `create_custom_meal(name, &[MealFood], Locale)` / `update_custom_meal(&meal)` / `delete_custom_meal(id)` | custom foods and meals. An update takes the full object (it must carry its id, or Garmin would create a new one). Garmin answers 403 to the probe account for `customFood`, `customMeal` and food search, so those requests could not be confirmed; the day's food log that the logged-food edit and delete read first (`get_food_logs`) was |
 | `update_device_settings(id, &settings)` / `set_primary_training_device(id)` / `set_primary_activity_tracker(id)` / `send_scheduled_workouts_to_devices()` | write a partial device settings object (read it with `get_device_settings`, send only what changes), choose the primary training device and the primary wearable, and push the scheduled workouts to the devices |
 | `set_sleep_note(date, note)` / `delete_sleep_note(date)` | the note on a day's sleep |
 | `add_nap(start, end, time_zone)` / `set_nap_window(date, current_start, start, end, time_zone)` / `delete_nap(date, nap_start)` | naps (5 minutes to 3 hours, whole seconds; Garmin takes only a nap that ends today in the profile's zone and refuses overlaps) |
@@ -253,8 +262,8 @@ Planned, in order (the issues and milestones are on GitHub; this is a plan, not 
 - **Done, v0.10.0**: 60 writes (the calendar, activities, gear, weigh-ins and blood pressure,
   sleep, goals and zones, courses, nutrition and devices) and four reads they need. **Checked
   against a fake server only**: none has been sent to a real account, so each is unverified until
-  someone runs it on an account they can spare; the nutrition service answers 403 for the account
-  the reads were checked against.
+  someone runs it on an account they can spare. Garmin answers 403 to the account the reads were
+  checked against for custom foods, custom meals and food search.
 - **v1.0.0**: an API review (including what to do about the unverified writes), a guide, and a
   semver and MSRV policy.
 

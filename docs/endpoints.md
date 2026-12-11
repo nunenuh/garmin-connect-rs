@@ -316,7 +316,8 @@ against a real account.
 ### Nutrition
 
 The nutrition service answers 403 on the probe account for `customFood`, `customMeal` and `food/search` (read-only probe), so
-none of these requests, and none of the reads they depend on, could be confirmed. Shapes are from python-garminconnect
+the custom food and meal requests, and the reads they depend on, could not be confirmed. The day's food log
+(`GET /nutrition-service/food/logs/<day>`, which `update_food_log` and `delete_food_logs` read first) answered 200. Shapes are from python-garminconnect
 `nutrition.py` (`logSource` is `GCW`, a timestamp is UTC with milliseconds and `Z`).
 
 | Method | Verb and path | Body |

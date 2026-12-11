@@ -2,6 +2,7 @@
 //! come from python-garminconnect (`docs/endpoints.md`); nothing was sent to Garmin. Times are
 //! instants plus an IANA time zone, which must be the profile's: Garmin files a night under the
 //! day you woke up and a nap under its day in that zone, and the day is worked out from the end.
+#![cfg(feature = "unverified-writes")]
 
 mod common;
 

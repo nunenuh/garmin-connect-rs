@@ -2,6 +2,7 @@
 //! create, change and delete calendar events and notes. **Fake server only**: the request shapes
 //! come from python-garminconnect (`docs/endpoints.md`), and no test or example sends any of them
 //! to Garmin. An empty 2xx answer is the empty string.
+#![cfg(feature = "unverified-writes")]
 
 mod common;
 

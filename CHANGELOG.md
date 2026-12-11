@@ -1,5 +1,19 @@
 # Changelog
 
+## Unreleased (toward v1.0.0)
+
+- **The 60 extension writes are now behind the cargo feature `unverified-writes`, off by default,
+  and outside the 1.x semver promise.** None has run against a real account, so any of them may
+  change its arguments or its body in a release without a major bump, until a real-account run
+  has confirmed it. Turn them on with `features = ["unverified-writes"]`. The four capture-checked
+  writes of the JavaScript port (`update_weight`, `update_hydration_log_ounces`,
+  `upload_activity`, `delete_activity`) and every read stay on by default, including the four
+  reads the writes need (`get_gear_list_v2`, `get_gear_details_v2`, `get_course_favorites`,
+  `convert_activity_to_course`). docs.rs builds with all features.
+- Correction to the v0.10.0 notes: it said no nutrition request, reads included, was confirmed. The
+  day's food log (`get_food_logs`, which `update_food_log` and `delete_food_logs` read first)
+  answered 200; only custom foods, custom meals and food search answered 403.
+
 ## v0.10.0: writes (fake server only)
 
 - **60 writes, none in the JavaScript library, none run against a real account.** Each follows the
