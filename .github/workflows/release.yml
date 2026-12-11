@@ -1,0 +1,63 @@
+name: release
+
+# Builds the crate from a version tag, checks the tag against Cargo.toml, makes an SBOM, attests the
+# build provenance and publishes to crates.io through trusted publishing (OIDC, no stored token).
+# `workflow_dispatch` is a dry run: everything except the publish, the attestation and the release.
+on:
+  push:
+    tags: ["v[0-9]+.[0-9]+.[0-9]+"]
+  workflow_dispatch:
+
+permissions: read-all
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      contents: write      # create the GitHub release
+      id-token: write      # OIDC for crates.io and for the attestation
+      attestations: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
+      - name: Tag matches Cargo.toml
+        if: github.ref_type == 'tag'
+        run: |
+          v="$(cargo metadata --no-deps --format-version 1 | python3 -c 'import sys,json;print(json.load(sys.stdin)["packages"][0]["version"])')"
+          if [ "refs/tags/v$v" != "$GITHUB_REF" ]; then echo "tag $GITHUB_REF does not match version $v"; exit 1; fi
+      - run: cargo test --all-features --locked
+      - run: cargo package --locked
+      - uses: taiki-e/install-action@b1bff72f9b577aab3eca17ec2d85fb5926c2c457 # v2
+        with: { tool: cargo-cyclonedx }
+      - name: SBOM
+        run: cargo cyclonedx --format json --override-filename sbom
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: release-files
+          path: |
+            target/package/*.crate
+            sbom.json
+      - name: Attest build provenance
+        if: github.ref_type == 'tag'
+        uses: actions/attest-build-provenance@e8998f949152b193b063cb0ec769d69d929409be # v2
+        with:
+          subject-path: target/package/*.crate
+      - name: Publish to crates.io
+        if: github.ref_type == 'tag'
+        uses: rust-lang/crates-io-auth-action@3268eb413133e2960fa4ae0e963ca76380c54cd9 # v1
+        id: auth
+      - if: github.ref_type == 'tag'
+        run: cargo publish --locked
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}
+      - name: GitHub release
+        if: github.ref_type == 'tag'
+        uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2
+        with:
+          files: |
+            target/package/*.crate
+            sbom.json
+          generate_release_notes: true
