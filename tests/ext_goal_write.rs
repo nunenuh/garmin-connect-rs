@@ -2,6 +2,7 @@
 //! power zones. **Fake server only**: the shapes come from python-garminconnect
 //! (`docs/endpoints.md`); nothing was sent to Garmin. The step goal and the zones are replaced as
 //! whole objects, so the step goal is read first (that read was confirmed against a real account).
+#![cfg(feature = "unverified-writes")]
 
 mod common;
 

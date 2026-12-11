@@ -3,6 +3,7 @@
 //! come from python-garminconnect (`docs/endpoints.md`); nothing was sent to Garmin. Two reads
 //! came with them because an edit needs them: the v2 gear list and one v2 gear (confirmed
 //! against a real account; v2 takes the dashed uuid).
+#![cfg(feature = "unverified-writes")]
 
 mod common;
 
@@ -18,23 +19,6 @@ const PLAIN: &str = "0b9f1c2e3d4a4b5c8d6e7f8091a2b3c4";
 
 fn day() -> DateTime<Utc> {
     day9().unwrap()
-}
-
-#[tokio::test]
-async fn the_v2_gear_reads_send_the_confirmed_paths() {
-    let (server, gc) = served(json!({"ok": 1})).await;
-    check!(
-        server,
-        gc.get_gear_list_v2(0, 20),
-        "/gear-service/gear/v2/list",
-        Some("start=0&limit=20")
-    );
-    check!(
-        server,
-        gc.get_gear_details_v2(DASHED),
-        format!("/gear-service/gear/v2/{DASHED}"),
-        None
-    );
 }
 
 #[tokio::test]

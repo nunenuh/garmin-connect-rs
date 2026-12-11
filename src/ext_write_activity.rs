@@ -4,7 +4,8 @@
 
 use crate::client::GarminConnect;
 use crate::error::{Error, Result};
-use crate::ext_write::{checked_id, checked_object, invalid, Verb};
+use crate::ext_args::{checked_id, checked_object, invalid};
+use crate::ext_write::Verb;
 use crate::http::FilePart;
 use serde_json::{json, Map, Value};
 

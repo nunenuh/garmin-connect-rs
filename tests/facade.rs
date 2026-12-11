@@ -398,6 +398,25 @@ fn the_client_and_its_futures_can_cross_threads() {
     is_send(&gc.get_menstrual_calendar_typed(d, None));
     is_send(&gc.get_food_logs_typed(None));
     is_send(&gc.get_meals_typed(None));
+    is_send(&gc.get_gear_list_v2(0, 20));
+    is_send(&gc.get_gear_details_v2("u"));
+    is_send(&gc.get_course_favorites());
+    is_send(&gc.convert_activity_to_course(1));
+    is_send(&gc.start_login());
+    is_send(&gc.resume_login(&mut challenge, "123456"));
+    is_send(&gc.upload_activity(Path::new("u.fit"), Some("fit")));
+    is_send(&gc.upload_activity(Path::new("u.fit"), None));
+    is_send(&gc.load_token_by_file(dir));
+    is_send(&gc.export_token_to_file(dir));
+    is_send(&gc.export_token());
+}
+
+#[cfg(feature = "unverified-writes")]
+#[test]
+fn the_writes_and_their_futures_can_cross_threads() {
+    fn is_send<T: Send>(_: &T) {}
+    let gc = GarminConnect::new(Credentials::new("u", "p"), "garmin.com").unwrap();
+    let d = chrono::Utc::now();
     let note_day = d;
     is_send(&gc.schedule_workout(1, note_day));
     is_send(&gc.unschedule_workout(1));
@@ -417,8 +436,6 @@ fn the_client_and_its_futures_can_cross_threads() {
     is_send(&gc.create_manual_activity("s", "UTC", "running", 1.0, 1, "n"));
     is_send(&gc.upload_activity_image(1, std::path::Path::new("p.jpg")));
     is_send(&gc.delete_activity_image(1, "i"));
-    is_send(&gc.get_gear_list_v2(0, 20));
-    is_send(&gc.get_gear_details_v2("u"));
     is_send(&gc.create_gear(&garmin_connect::NewGear::new(
         "SHOES", "b", "m", "n", note_day,
     )));
@@ -444,8 +461,6 @@ fn the_client_and_its_futures_can_cross_threads() {
     is_send(&gc.set_steps_goal(Some(1), None));
     is_send(&gc.update_heart_rate_zones(&[]));
     is_send(&gc.update_power_zones(&[]));
-    is_send(&gc.get_course_favorites());
-    is_send(&gc.convert_activity_to_course(1));
     is_send(&gc.create_course(&serde_json::json!({})));
     is_send(&gc.update_course(1, &serde_json::json!({})));
     is_send(&gc.delete_course(1));
@@ -487,13 +502,6 @@ fn the_client_and_its_futures_can_cross_threads() {
     is_send(&gc.set_primary_training_device(1));
     is_send(&gc.set_primary_activity_tracker(1));
     is_send(&gc.send_scheduled_workouts_to_devices());
-    is_send(&gc.start_login());
-    is_send(&gc.resume_login(&mut challenge, "123456"));
-    is_send(&gc.upload_activity(Path::new("u.fit"), Some("fit")));
-    is_send(&gc.upload_activity(Path::new("u.fit"), None));
-    is_send(&gc.load_token_by_file(dir));
-    is_send(&gc.export_token_to_file(dir));
-    is_send(&gc.export_token());
 }
 
 #[test]

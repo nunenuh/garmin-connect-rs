@@ -1,6 +1,7 @@
 //! Nutrition writes (extensions): log, change and delete foods, custom foods and custom meals.
 //! **Fake server only**: the shapes come from python-garminconnect (`docs/endpoints.md`); the
 //! nutrition service answers 403 for the probe account, and nothing was sent to Garmin.
+#![cfg(feature = "unverified-writes")]
 
 mod common;
 

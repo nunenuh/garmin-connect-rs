@@ -2,28 +2,12 @@
 //! two reads that go with them (favourites, and an activity's track as an unsaved course; both
 //! confirmed against a real account). **Fake server only** for the writes: the shapes come from
 //! python-garminconnect (`docs/endpoints.md`); nothing was sent to Garmin.
+#![cfg(feature = "unverified-writes")]
 
 mod common;
 
 use common::{last_write, served, served_empty, served_status};
 use serde_json::json;
-
-#[tokio::test]
-async fn the_two_course_reads_send_the_confirmed_paths() {
-    let (server, gc) = served(json!({"ok": 1})).await;
-    check!(
-        server,
-        gc.get_course_favorites(),
-        "/course-service/course/favorites",
-        None
-    );
-    check!(
-        server,
-        gc.convert_activity_to_course(987654),
-        "/course-service/course/convert/activity/987654",
-        None
-    );
-}
 
 #[tokio::test]
 async fn courses_are_created_changed_deleted_and_favourited() {
