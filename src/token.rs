@@ -15,9 +15,18 @@ const OAUTH1_FILE: &str = "oauth1_token.json";
 const OAUTH2_FILE: &str = "oauth2_token.json";
 
 /// The OAuth1 token: the parsed body of the `preauthorized` response.
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, PartialEq, Serialize, Deserialize)]
 #[serde(transparent)]
 pub struct OAuth1Token(Map<String, Value>);
+
+impl std::fmt::Debug for OAuth1Token {
+    /// The field names only: the values are secrets and must not reach a log.
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("OAuth1Token")
+            .field("fields", &self.0.keys().collect::<Vec<_>>())
+            .finish_non_exhaustive()
+    }
+}
 
 impl OAuth1Token {
     /// Wrap a JSON object.
@@ -42,9 +51,18 @@ impl OAuth1Token {
 }
 
 /// The OAuth2 token: the `exchange` response plus four expiry fields.
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, PartialEq, Serialize, Deserialize)]
 #[serde(transparent)]
 pub struct OAuth2Token(Map<String, Value>);
+
+impl std::fmt::Debug for OAuth2Token {
+    /// The field names only: the values are secrets and must not reach a log.
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("OAuth2Token")
+            .field("fields", &self.0.keys().collect::<Vec<_>>())
+            .finish_non_exhaustive()
+    }
+}
 
 impl OAuth2Token {
     /// Wrap a JSON object as-is (for example one loaded from a file).
@@ -136,14 +154,17 @@ impl Tokens {
         Ok(())
     }
 
-    /// `loadTokenByFile(dir)`: read `oauth1_token.json`, then `oauth2_token.json`. Like the
-    /// original, the OAuth1 token is already replaced when reading the OAuth2 file fails.
+    /// `loadTokenByFile(dir)`: read `oauth1_token.json`, then `oauth2_token.json`. Unlike the
+    /// original, nothing is replaced unless both files are read: a failure leaves the tokens
+    /// as they were, never an OAuth1 token with the OAuth2 token of another login.
     pub fn load_from_dir(&mut self, dir: &Path) -> Result<()> {
         if !is_directory(dir) {
             return Err(Error::DirectoryNotFound(dir.display().to_string()));
         }
-        self.oauth1 = Some(read_json(&dir.join(OAUTH1_FILE))?);
-        self.oauth2 = Some(read_json(&dir.join(OAUTH2_FILE))?);
+        let oauth1 = read_json(&dir.join(OAUTH1_FILE))?;
+        let oauth2 = read_json(&dir.join(OAUTH2_FILE))?;
+        self.oauth1 = Some(oauth1);
+        self.oauth2 = Some(oauth2);
         Ok(())
     }
 
@@ -162,9 +183,10 @@ impl Tokens {
     }
 }
 
-/// `checkIsDirectory`: exists and `lstat` says directory (a symlink is not).
+/// `checkIsDirectory`: exists and is a directory. A symlink to a directory counts (the
+/// original rejects it, which breaks a token directory kept behind a link).
 fn is_directory(p: &Path) -> bool {
-    std::fs::symlink_metadata(p).is_ok_and(|m| m.is_dir())
+    std::fs::metadata(p).is_ok_and(|m| m.is_dir())
 }
 
 fn to_json<T: Serialize>(t: &T) -> Result<String> {
@@ -176,13 +198,30 @@ fn read_json<T: for<'de> Deserialize<'de>>(p: &Path) -> Result<T> {
     serde_json::from_str(&text).map_err(Error::Json)
 }
 
+/// Write the file so that no reader ever sees it half written or readable by others: the text
+/// goes to a new file next to it, created with mode `0600`, and is renamed over the old one.
 fn write_private(p: &Path, text: &str) -> Result<()> {
-    std::fs::write(p, text).map_err(|e| Error::io(p, e))?;
+    use std::io::Write;
+    let mut tmp = p.as_os_str().to_owned();
+    tmp.push(format!(".{}.tmp", std::process::id()));
+    let tmp = std::path::PathBuf::from(tmp);
+    let mut options = std::fs::OpenOptions::new();
+    options.write(true).create(true).truncate(true);
     #[cfg(unix)]
     {
-        use std::os::unix::fs::PermissionsExt;
-        std::fs::set_permissions(p, std::fs::Permissions::from_mode(0o600))
-            .map_err(|e| Error::io(p, e))?;
+        use std::os::unix::fs::OpenOptionsExt;
+        options.mode(0o600);
+    }
+    let written = options
+        .open(&tmp)
+        .and_then(|mut file| {
+            file.write_all(text.as_bytes())
+                .and_then(|()| file.sync_all())
+        })
+        .and_then(|()| std::fs::rename(&tmp, p));
+    if let Err(e) = written {
+        let _ = std::fs::remove_file(&tmp);
+        return Err(Error::io(p, e));
     }
     Ok(())
 }

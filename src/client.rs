@@ -92,10 +92,10 @@ impl std::str::FromStr for ExportFileType {
     }
 }
 
-/// `checkIsDirectory`: exists and is a directory, without following symlinks
+/// `checkIsDirectory`: exists and is a directory (a symlink to one counts)
 /// (the original uses `lstat`).
 fn is_directory(dir: &Path) -> bool {
-    dir.symlink_metadata().map(|m| m.is_dir()).unwrap_or(false)
+    dir.metadata().map(|m| m.is_dir()).unwrap_or(false)
 }
 
 /// The Garmin Connect client: `new GarminConnect(credentials, domain)`.
@@ -144,9 +144,11 @@ pub struct Builder {
 }
 
 impl Builder {
-    /// The Garmin domain: `garmin.com` (default) or `garmin.cn`.
+    /// The Garmin domain: `garmin.com` (default) or `garmin.cn`. It replaces the hosts set by
+    /// `base_urls`, and `base_urls` replaces it: the last call wins. The consumer URL is kept.
     pub fn domain(mut self, domain: &str) -> Self {
-        self.urls = Urls::new(domain);
+        let consumer = self.urls.oauth_consumer_url();
+        self.urls = Urls::new(domain).with_oauth_consumer_url(&consumer);
         self
     }
 
