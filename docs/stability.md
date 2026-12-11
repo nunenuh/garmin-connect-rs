@@ -27,10 +27,11 @@ functions and methods, not with a struct literal.
 
 ## What it does not cover
 
-- **The `unverified-writes` feature.** None of its 60 writes has run against a real account. Any of
-  them may change its arguments or its body in any release, and the feature may gain or lose
-  methods, until a real-account run has confirmed it. A write leaves the feature (and becomes
-  part of the promise) in a minor release, after such a run, with a CHANGELOG note.
+- **The `unverified-writes` feature.** 46 of its 60 writes ran against a real account on
+  2026-12-11 (`docs/real-account.md`); 14 did not. Any of them may change its arguments or its
+  body in any release, and the feature may gain or lose methods, until it has been confirmed. A
+  write leaves the feature (and becomes part of the promise) in a minor release, after a
+  real-account run, with a CHANGELOG note.
 - **The fields of the typed response structs.** They are inferred from the answers of one account
   (a read-only probe, key names and kinds). If a field turns out to have another type, it is
   corrected in a minor release and the CHANGELOG says so (v0.9.0 did this once, for

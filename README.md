@@ -33,8 +33,8 @@ pinned library and fails if one is missing). It covers:
   devices, personal records, badges and challenges, goals, the calendar, training plans and
   courses, menstrual data and nutrition), 75 of them with typed forms (see "Extensions"), and 60
   writes (the calendar, activities, gear, weigh-ins and blood pressure, sleep, goals and zones,
-  courses, nutrition and devices) behind the `unverified-writes` cargo feature, because they
-  **have never run against a real account** (see "Writes")
+  courses, nutrition and devices) behind the `unverified-writes` cargo feature (46 have run
+  against a real account, 14 have not; see "Writes")
 
 How far each part is checked: every request is compared with golden captures of the real
 JavaScript library (garmin-connect 1.6.2) against a fake server, and the reads were also run
@@ -42,10 +42,13 @@ against a real account. **The writes** (`update_weight`, `update_hydration_log_o
 `upload_activity`, `delete_activity`) have been checked against the captures only, not against a
 real account. The extension reads have no original to capture: each has a fake-server test for its
 request and answer, its path was confirmed with a read-only probe of a real account, and its
-typed form was loaded from a real account (nothing was written). **The 60 extension writes have
-only run against a fake server**: each follows the request python-garminconnect sends and is
-tested for its verb, path, query, body bytes, error and empty answer, and none has been sent to
-Garmin, so try one on an account you can spare before you rely on it. **The multi-factor login has
+typed form was loaded from a real account (nothing was written). **Of the 60 extension writes, 46 have
+run against a real account** (each written, read back, reverted and read back again, see
+`docs/real-account.md`) and **14 have only run against a fake server**: the ten nutrition writes
+(403 on the test account), `set_gear_default`, `set_daily_goal` and the two sleep-window writes.
+Each follows the request python-garminconnect sends and is also tested for its verb, path,
+query, body bytes, error and empty answer, so try one on an account you can spare before you
+rely on it. **The multi-factor login has
 only run against a fake server**: its requests follow garth 0.4.46's sign-in, and no account with
 MFA has tried it, so treat it as experimental. The `garmin.cn` domain is checked by how every
 request is built (each URL is the `garmin.com` one with the host swapped), not by an answer from
@@ -216,20 +219,23 @@ for what the probe account had nothing to record (goals, the in-progress and com
 the ad hoc history, the plans list) or for `get_device_solar`, `get_primary_training_device` and
 `get_course`.
 
-## Writes (beyond the JavaScript library; **never run against a real account**)
+## Writes (beyond the JavaScript library; **46 of 60 run against a real account**)
 
 Behind the cargo feature `unverified-writes`, which is **off by default** and outside the
 1.x semver promise (a write can change its arguments or its body in any release until a
-real-account run has confirmed it):
+real-account run has confirmed it, and until the feature is lifted):
 
 ```toml
 garmin-connect = { version = "0.10", features = ["unverified-writes"] }
 ```
 
 60 methods. Each write follows the request python-garminconnect sends (`docs/endpoints.md` names the source
-and the path) and is checked **only against a fake server**: its verb, path, query and body bytes,
-its error and its empty answer. None has been sent to Garmin, and no example or probe calls one,
-so treat each as unverified until you have tried it on an account you can spare. Errors read
+and the path) and is checked against a fake server: its verb, path, query and body bytes, its
+error and its empty answer. **46 have also run against a real account** (`examples/writes_check.rs`:
+write, read back, revert, read back; `docs/real-account.md` has the list and what it found).
+**14 have not**: the ten nutrition writes (403 on the test account), `set_gear_default` (404),
+`set_daily_goal` and the two sleep-window writes. Treat those as unverified, and try any write
+on an account you can spare. Errors read
 `Error in <method>: <message>`; an empty 2xx answer is the empty string. Ids are positive: `0` is
 rejected before any request.
 
@@ -270,10 +276,10 @@ Planned, in order (the issues and milestones are on GitHub; this is a plan, not 
   and the in-progress and completed challenge lists were empty on the account they were checked
   against, so they have no typed form.
 - **Done, v0.10.0**: 60 writes (the calendar, activities, gear, weigh-ins and blood pressure,
-  sleep, goals and zones, courses, nutrition and devices) and four reads they need. **Checked
-  against a fake server only**: none has been sent to a real account, so each is unverified until
-  someone runs it on an account they can spare. Garmin answers 403 to the account the reads were
-  checked against for custom foods, custom meals and food search.
+  sleep, goals and zones, courses, nutrition and devices) and four reads they need, checked
+  against a fake server. Since then 46 of the 60 have run against a real account
+  (`docs/real-account.md`); the other 14 are unverified. Garmin answers 403 to the test account
+  for every nutrition write.
 - **v1.0.0**: an API review (including what to do about the unverified writes), a guide, and a
   semver and MSRV policy.
 

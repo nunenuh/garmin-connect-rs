@@ -15,6 +15,10 @@ exclude = ["/tools", "/tests/golden", "/.github", "/tokens", "/downloads", ".env
 [lib]
 name = "garmin_connect"
 
+[[example]]
+name = "writes_check"
+required-features = ["unverified-writes"]
+
 [features]
 # The extension writes (calendar, activities, gear, weigh-ins, sleep, goals, courses, nutrition,
 # devices). None has run against a real account and they are outside the 1.x semver promise.

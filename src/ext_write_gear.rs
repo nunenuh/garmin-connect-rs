@@ -1,5 +1,6 @@
 //! Gear writes: create, edit, retire and delete gear, default gear per activity type, and the
-//! link between gear and an activity. **Not run against a real account**; the requests follow
+//! link between gear and an activity. **Checked against a real account**, with everything
+//! reverted, except the legacy `set_gear_default`, which answers 404 there. The requests follow
 //! python-garminconnect (see `docs/endpoints.md`). An edit needs the gear first, so the two v2
 //! reads it uses (the list and one gear; both confirmed against a real account) are here too.
 //!
@@ -68,7 +69,8 @@ fn activity_types(method: &'static str, keys: &[String]) -> Result<Value> {
     let mut out = Vec::with_capacity(keys.len());
     for key in keys {
         non_empty(method, "activity type keys", key)?;
-        out.push(json!({"activityTypeKey": key, "defaultGear": true, "preferredGear": false}));
+        // Garmin only knows the lower-case keys that `get_activity_types` lists
+        out.push(json!({"activityTypeKey": key.to_lowercase(), "defaultGear": true, "preferredGear": false}));
     }
     Ok(Value::Array(out))
 }
@@ -170,7 +172,7 @@ impl GearStatus {
 }
 
 impl GarminConnect {
-    /// `createGear(gear)`: create a piece of gear; the answer is the new gear. **Not run against
+    /// `createGear(gear)`: create a piece of gear; the answer is the new gear. **Checked against
     /// a real account.**
     pub async fn create_gear(&self, gear: &NewGear) -> Result<Value> {
         const METHOD: &str = "createGear";
@@ -200,7 +202,7 @@ impl GarminConnect {
             "maxUsageDistanceMeters": meters,
             "maxUsageDurationSeconds": seconds,
             "usageType": usage_type,
-            "notes": gear.notes,
+            "notes": if gear.notes.is_empty() { Value::Null } else { json!(gear.notes) },
             "associatedActivityTypes": activity_types(METHOD, &gear.activity_type_keys)?,
         });
         self.write(METHOD, Verb::Post, "/gear-service/gear/v2", Some(&body))
@@ -210,7 +212,7 @@ impl GarminConnect {
     /// `updateGear(uuid, edit)`: change fields of a piece of gear. Garmin rejects a partial body,
     /// so this reads the gear (`get_gear_details_v2`), replaces the fields in `edit`, sends the
     /// whole object back and returns the gear read again. Take the dashed uuid from
-    /// `get_gear_list_v2`. **Not run against a real account.**
+    /// `get_gear_list_v2`. **Checked against a real account.**
     pub async fn update_gear(&self, gear_uuid: &str, edit: &GearEdit) -> Result<Value> {
         const METHOD: &str = "updateGear";
         checked_uuid(METHOD, "gearUuid", gear_uuid)?;
@@ -252,7 +254,8 @@ impl GarminConnect {
             changes.push(("maxUsageDurationSeconds", json!(seconds)));
         }
         if let Some(v) = &edit.notes {
-            changes.push(("notes", json!(v)));
+            // Garmin refuses an empty string (1 to 2000 characters); null clears the notes.
+            changes.push(("notes", if v.is_empty() { Value::Null } else { json!(v) }));
         }
         if let Some(keys) = &edit.activity_type_keys {
             changes.push(("associatedActivityTypes", activity_types(METHOD, keys)?));
@@ -278,7 +281,7 @@ impl GarminConnect {
     }
 
     /// `setGearStatus(uuid, status)`: retire a piece of gear or make it active again (dashed
-    /// uuid). **Not run against a real account.**
+    /// uuid). **Checked against a real account.**
     pub async fn set_gear_status(&self, gear_uuid: &str, status: GearStatus) -> Result<Value> {
         const METHOD: &str = "setGearStatus";
         checked_uuid(METHOD, "gearUuid", gear_uuid)?;
@@ -291,7 +294,7 @@ impl GarminConnect {
         .await
     }
 
-    /// `deleteGear(uuid)` (dashed uuid). **Not run against a real account.**
+    /// `deleteGear(uuid)` (dashed uuid). **Checked against a real account.**
     pub async fn delete_gear(&self, gear_uuid: &str) -> Result<Value> {
         const METHOD: &str = "deleteGear";
         checked_uuid(METHOD, "gearUuid", gear_uuid)?;
@@ -307,7 +310,7 @@ impl GarminConnect {
     /// `setGearDefault(activityType, uuid, default)`: make gear the default for an activity type
     /// (an upper-case key such as `RUNNING`), or stop it being one. This is the legacy call and
     /// takes the undashed uuid; gear made through v2 is not found by it (404), so use
-    /// `activity_type_keys` of `update_gear` for that. **Not run against a real account.**
+    /// `activity_type_keys` of `update_gear` for that. **Answers 404 on a real account** (Garmin seems to have retired this legacy call): use `activity_type_keys` of `update_gear` instead.
     pub async fn set_gear_default(
         &self,
         activity_type: &str,
@@ -326,8 +329,7 @@ impl GarminConnect {
         }
     }
 
-    /// `addGearToActivity(uuid, activityId)`: link gear to an activity. **Not run against a real
-    /// account.**
+    /// `addGearToActivity(uuid, activityId)`: link gear to an activity. **Checked against a real account.**
     pub async fn add_gear_to_activity(&self, gear_uuid: &str, activity_id: u64) -> Result<Value> {
         const METHOD: &str = "addGearToActivity";
         checked_uuid(METHOD, "gearUuid", gear_uuid)?;

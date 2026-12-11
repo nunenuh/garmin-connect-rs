@@ -1,5 +1,5 @@
-//! Weigh-in and blood-pressure writes. **Not run against a real account**; the requests follow
-//! python-garminconnect (see `docs/endpoints.md`). A time is an instant and an IANA time zone:
+//! Weigh-in and blood-pressure writes. **Checked against a real account**, with everything
+//! deleted again; the requests follow python-garminconnect (see `docs/endpoints.md`). A time is an instant and an IANA time zone:
 //! the body carries the local wall clock, the GMT wall clock and, for a weigh-in, the local day.
 //! Body composition is a FIT file upload in python-garminconnect and is not added here.
 
@@ -69,7 +69,7 @@ impl GarminConnect {
     }
 
     /// `addWeighIn(weight, unit, when, timeZone)`: add a weigh-in (no `when` means now). The
-    /// weight must be positive. **Not run against a real account.**
+    /// weight must be positive. **Checked against a real account.**
     pub async fn add_weigh_in(
         &self,
         weight: f64,
@@ -100,7 +100,7 @@ impl GarminConnect {
     }
 
     /// `deleteWeighIn(weightPk, date)`: delete one weigh-in; `weight_pk` is the `samplePk` of
-    /// the weigh-in. **Not run against a real account.**
+    /// the weigh-in. **Checked against a real account.**
     pub async fn delete_weigh_in(&self, weight_pk: u64, date: DateTime<Utc>) -> Result<Value> {
         const METHOD: &str = "deleteWeighIn";
         checked_id(METHOD, "weightPk", weight_pk)?;
@@ -116,7 +116,7 @@ impl GarminConnect {
 
     /// `setBloodPressure(systolic, diastolic, pulse, when, timeZone, notes)`: add a reading
     /// (no `when` means now). The ranges are 70 to 260, 40 to 150 and, for a pulse, 20 to 250.
-    /// **Not run against a real account.**
+    /// **Checked against a real account.**
     pub async fn set_blood_pressure(
         &self,
         systolic: u32,
@@ -154,7 +154,7 @@ impl GarminConnect {
     /// `updateBloodPressure(measurement, notes)`: change the note of a reading. `measurement` is
     /// an entry of `get_blood_pressure`'s `measurements`, identified by its `version`. Garmin
     /// stores only the note (python-garminconnect: changed values are echoed but not kept), so
-    /// to fix a value delete the reading and add it again. **Not run against a real account.**
+    /// to fix a value delete the reading and add it again. **Checked against a real account.**
     pub async fn update_blood_pressure(&self, measurement: &Value, notes: &str) -> Result<Value> {
         const METHOD: &str = "updateBloodPressure";
         let Some(map) = measurement.as_object() else {

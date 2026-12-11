@@ -1,5 +1,6 @@
-//! Sleep writes: notes, naps and a night's window. **Not run against a real account**; the
-//! requests follow python-garminconnect (see `docs/endpoints.md`).
+//! Sleep writes: notes, naps and a night's window. Notes and naps were **checked against a real
+//! account**, with everything reverted; the two night-window writes were not run, because a
+//! night cannot be deleted. The requests follow python-garminconnect (see `docs/endpoints.md`).
 //!
 //! Times are instants plus an IANA time zone, which must be the profile's: Garmin files a night
 //! under the day you woke up and a nap under its day in that zone. The day is worked out from
@@ -127,7 +128,7 @@ impl GarminConnect {
 
     /// `addNap(start, end, timeZone)`: add a nap of 5 minutes to 3 hours, in whole seconds. Garmin
     /// only takes a nap that ends today in the profile's zone and refuses one that overlaps
-    /// another. **Not run against a real account.**
+    /// another. **Checked against a real account.**
     pub async fn add_nap(
         &self,
         start: DateTime<Utc>,
@@ -146,7 +147,7 @@ impl GarminConnect {
     }
 
     /// `deleteNap(date, napStart)`: delete the nap that starts at `nap_start` (whole seconds) on
-    /// a day. **Not run against a real account.**
+    /// a day. **Checked against a real account.**
     pub async fn delete_nap(&self, date: DateTime<Utc>, nap_start: DateTime<Utc>) -> Result<Value> {
         const METHOD: &str = "deleteNap";
         whole_seconds(METHOD, "nap_start", nap_start)?;
@@ -165,7 +166,7 @@ impl GarminConnect {
 
     /// `setNapWindow(date, currentStart, start, end, timeZone)`: move a nap. The nap that starts
     /// at `current_start` on `date` is read with `get_naps` for its end and device, and the new
-    /// times follow the rules of `add_nap`. **Not run against a real account.**
+    /// times follow the rules of `add_nap`. **Checked against a real account.**
     pub async fn set_nap_window(
         &self,
         date: DateTime<Utc>,
@@ -247,7 +248,7 @@ impl GarminConnect {
     /// (the end's day in the zone) started and ended. It reads the night, replaces its four
     /// timestamps, sends the whole record back and returns it read again; Garmin recalculates the
     /// stages. A day without a night is an error (use `create_sleep_window`). **Not run against a
-    /// real account.**
+    /// real account**: it rewrites a recorded night, which cannot be put back exactly.
     pub async fn set_sleep_window(
         &self,
         start: DateTime<Utc>,

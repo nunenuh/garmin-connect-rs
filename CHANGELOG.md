@@ -36,6 +36,15 @@
   `upload_activity`, `delete_activity`) and every read stay on by default, including the four
   reads the writes need (`get_gear_list_v2`, `get_gear_details_v2`, `get_course_favorites`,
   `convert_activity_to_course`). docs.rs builds with all features.
+- **46 of the 60 writes were run against a real account**, each with a write, read-back, revert
+  and read-back cycle, and the account was swept for leftovers afterwards (`docs/real-account.md`,
+  `examples/writes_check.rs`). It found and fixed what the fake server had hidden: Garmin answers
+  400 to empty gear notes (now sent as `null`), 415 to a PUT or POST with no body but a form
+  `Content-Type` (now sent without one), and refuses the 32-hex photo id as a "UUID" (both forms
+  are accepted now); gear activity type keys go out lower-case. 14 did not run: the ten nutrition
+  writes (403 on the test account), `set_gear_default` (404, use `activity_type_keys` of
+  `update_gear`), `set_daily_goal` (no read shows it) and the two sleep-window writes (a night
+  cannot be deleted).
 - Correction to the v0.10.0 notes: it said no nutrition request, reads included, was confirmed. The
   day's food log (`get_food_logs`, which `update_food_log` and `delete_food_logs` read first)
   answered 200; only custom foods, custom meals and food search answered 403.

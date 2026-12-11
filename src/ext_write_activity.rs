@@ -1,10 +1,10 @@
-//! Activity writes: edits, manual activities and photos. **Not run against a real account**; the
-//! requests follow python-garminconnect (see `docs/endpoints.md`). The activity id goes into the
+//! Activity writes: edits, manual activities and photos. **Checked against a real account**,
+//! with everything reverted; the requests follow python-garminconnect (see `docs/endpoints.md`). The activity id goes into the
 //! body as a string, as that library sends it.
 
 use crate::client::GarminConnect;
 use crate::error::{Error, Result};
-use crate::ext_args::{checked_id, checked_object, invalid};
+use crate::ext_args::{checked_id, checked_object, checked_uuid, invalid};
 use crate::ext_write::Verb;
 use crate::http::FilePart;
 use serde_json::{json, Map, Value};
@@ -31,19 +31,6 @@ fn image_type(path: &Path) -> Option<&'static str> {
     }
 }
 
-/// `8-4-4-4-12` hex digits: what Garmin calls an image id.
-fn is_uuid(value: &str) -> bool {
-    let bytes = value.as_bytes();
-    bytes.len() == 36
-        && bytes.iter().enumerate().all(|(i, b)| {
-            if matches!(i, 8 | 13 | 18 | 23) {
-                *b == b'-'
-            } else {
-                b.is_ascii_hexdigit()
-            }
-        })
-}
-
 impl GarminConnect {
     /// PUT a body to one activity.
     async fn put_activity(
@@ -64,7 +51,7 @@ impl GarminConnect {
     /// `updateActivity(activityId, fields)`: change one or more fields of an activity in one
     /// call (`activityName`, `description`, `activityTypeDTO`, `eventTypeDTO`, `metadataDTO`,
     /// `accessControlRuleDTO`, ...), with the value shapes `get_activity` shows.
-    /// **Not run against a real account.**
+    /// **Checked against a real account.**
     pub async fn update_activity(&self, activity_id: u64, fields: &Value) -> Result<Value> {
         const METHOD: &str = "updateActivity";
         checked_id(METHOD, "activityId", activity_id)?;
@@ -84,7 +71,7 @@ impl GarminConnect {
         self.put_activity(METHOD, activity_id, body).await
     }
 
-    /// `setActivityName(activityId, title)`. **Not run against a real account.**
+    /// `setActivityName(activityId, title)`. **Checked against a real account.**
     pub async fn set_activity_name(&self, activity_id: u64, title: &str) -> Result<Value> {
         const METHOD: &str = "setActivityName";
         checked_id(METHOD, "activityId", activity_id)?;
@@ -92,7 +79,7 @@ impl GarminConnect {
         self.put_activity(METHOD, activity_id, body).await
     }
 
-    /// `setActivityDescription(activityId, description)`. **Not run against a real account.**
+    /// `setActivityDescription(activityId, description)`. **Checked against a real account.**
     pub async fn set_activity_description(
         &self,
         activity_id: u64,
@@ -105,7 +92,7 @@ impl GarminConnect {
     }
 
     /// `setActivityType(activityId, typeId, typeKey, parentTypeId)`: the ids and keys are the
-    /// ones `get_activity_types` lists. **Not run against a real account.**
+    /// ones `get_activity_types` lists. **Checked against a real account.**
     pub async fn set_activity_type(
         &self,
         activity_id: u64,
@@ -123,7 +110,7 @@ impl GarminConnect {
         self.put_activity(METHOD, activity_id, body).await
     }
 
-    /// `setActivityFavorite(activityId, favorite)`. **Not run against a real account.**
+    /// `setActivityFavorite(activityId, favorite)`. **Checked against a real account.**
     pub async fn set_activity_favorite(&self, activity_id: u64, favorite: bool) -> Result<Value> {
         const METHOD: &str = "setActivityFavorite";
         checked_id(METHOD, "activityId", activity_id)?;
@@ -132,7 +119,7 @@ impl GarminConnect {
     }
 
     /// `createManualActivityFromJson(payload)`: create an activity from a full activity object.
-    /// **Not run against a real account.**
+    /// **Checked against a real account.**
     pub async fn create_manual_activity_from_json(&self, payload: &Value) -> Result<Value> {
         const METHOD: &str = "createManualActivityFromJson";
         checked_object(METHOD, "payload", payload)?;
@@ -148,7 +135,7 @@ impl GarminConnect {
     /// `createManualActivity(start, timeZone, typeKey, distanceKm, durationMin, name)`: create a
     /// private activity by hand. `start_datetime` is local time like `2023-12-02T10:00:00.000`,
     /// `time_zone` an IANA name such as `Europe/Paris`, `type_key` the activity type key
-    /// (`running`, `resort_skiing`, ...). **Not run against a real account.**
+    /// (`running`, `resort_skiing`, ...). **Checked against a real account.**
     pub async fn create_manual_activity(
         &self,
         start_datetime: &str,
@@ -199,8 +186,7 @@ impl GarminConnect {
     }
 
     /// `uploadActivityImage(activityId, path)`: add a photo (a `.jpg`, `.jpeg` or `.png` file)
-    /// to an activity. The answer is the new image with its `imageId`. **Not run against a real
-    /// account.**
+    /// to an activity. The answer is the new image with its `imageId`. **Checked against a real account.**
     pub async fn upload_activity_image(&self, activity_id: u64, path: &Path) -> Result<Value> {
         const METHOD: &str = "uploadActivityImage";
         checked_id(METHOD, "activityId", activity_id)?;
@@ -239,13 +225,11 @@ impl GarminConnect {
     }
 
     /// `deleteActivityImage(activityId, imageId)`: remove a photo; `image_id` is the `imageId`
-    /// of the image. **Not run against a real account.**
+    /// of the image. **Checked against a real account.**
     pub async fn delete_activity_image(&self, activity_id: u64, image_id: &str) -> Result<Value> {
         const METHOD: &str = "deleteActivityImage";
         checked_id(METHOD, "activityId", activity_id)?;
-        if !is_uuid(image_id) {
-            return Err(invalid(METHOD, "imageId must be a UUID"));
-        }
+        checked_uuid(METHOD, "imageId", image_id)?;
         self.write(
             METHOD,
             Verb::Delete,

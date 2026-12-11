@@ -34,7 +34,7 @@ async fn creating_gear_posts_the_full_object() {
         concat!(
             r#"{"uuid":null,"gearType":"SHOES","brand":"Anta","model":"A-Flash","name":"Test","#,
             r#""firstUseDate":"2025-12-09","maxUsageDate":null,"maxUsageDistanceMeters":0,"#,
-            r#""maxUsageDurationSeconds":0,"usageType":"DISTANCE","notes":"","#,
+            r#""maxUsageDurationSeconds":0,"usageType":"DISTANCE","notes":null,"#,
             r#""associatedActivityTypes":[]}"#
         )
     );
@@ -120,7 +120,7 @@ async fn editing_gear_reads_it_changes_the_given_fields_and_puts_the_whole_objec
         concat!(
             r#"{"uuid":"0b9f1c2e-3d4a-4b5c-8d6e-7f8091a2b3c4","gearType":"SHOES","brand":"Anta","model":"A","name":"New","#,
             r#""firstUseDate":"2024-01-02","usageType":"DISTANCE","maxUsageDistanceMeters":0,"#,
-            r#""maxUsageDurationSeconds":0,"notes":"","#,
+            r#""maxUsageDurationSeconds":0,"notes":null,"#,
             r#""associatedActivityTypes":[{"activityTypeKey":"running","defaultGear":true,"preferredGear":false}],"#,
             r#""images":[],"distanceUsedMeters":123}"#
         )
@@ -505,4 +505,48 @@ async fn errors_name_the_method_and_an_empty_answer_is_an_empty_string() {
             .unwrap(),
         json!("")
     );
+}
+
+/// Garmin answers 400 to an empty string for the notes and accepts `null`, so clearing them
+/// sends `null` (confirmed against a real account).
+#[tokio::test]
+async fn empty_notes_are_sent_as_null_never_as_an_empty_string() {
+    let (server, gc) = served(json!({"ok": 1})).await;
+    let gear = NewGear::new("shoes", "Anta", "A-Flash", "Test", day());
+    let _ = gc.create_gear(&gear).await.unwrap();
+    let body: Value = serde_json::from_str(&last_write(&server).await.body).unwrap();
+    assert_eq!(body["notes"], Value::Null);
+}
+
+/// Garmin only knows the lower-case activity type keys that `get_activity_types` lists
+/// (`YOGA` or `RUNNING` answer 400), so the keys are lower-cased on the way out.
+#[tokio::test]
+async fn gear_activity_type_keys_go_out_in_lower_case() {
+    let (server, gc) = served(json!({"ok": 1})).await;
+    let mut gear = NewGear::new("shoes", "Anta", "A-Flash", "Test", day());
+    gear.activity_type_keys = vec!["RUNNING".to_owned(), "Trail_Running".to_owned()];
+    let _ = gc.create_gear(&gear).await.unwrap();
+    let body: Value = serde_json::from_str(&last_write(&server).await.body).unwrap();
+    assert_eq!(
+        body["associatedActivityTypes"][0]["activityTypeKey"],
+        "running"
+    );
+    assert_eq!(
+        body["associatedActivityTypes"][1]["activityTypeKey"],
+        "trail_running"
+    );
+}
+
+/// A PUT with no body must not carry a `Content-Type`: Garmin answers 415 to a form type with
+/// nothing to decode (confirmed against a real account).
+#[tokio::test]
+async fn a_write_without_a_body_sends_no_content_type() {
+    let (server, gc) = served(json!({"ok": 1})).await;
+    gc.set_gear_status(DASHED, GearStatus::Retired)
+        .await
+        .unwrap();
+    let w = last_write(&server).await;
+    assert_eq!(w.method, "PUT");
+    assert_eq!(w.body, "");
+    assert_eq!(w.content_type, None);
 }

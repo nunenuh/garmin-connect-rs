@@ -158,6 +158,7 @@ with `wiremock`.
 The four writes of the original (`update_weight`, `update_hydration_log_ounces`,
 `upload_activity`, `delete_activity`) are always available. The 60 extension writes (calendar,
 activities, gear, weigh-ins and blood pressure, sleep, goals and zones, courses, nutrition and
-devices) are behind the cargo feature `unverified-writes`, off by default: **none has run against
-a real account**, so each is unverified and outside the 1.x semver promise. Enable it with
-`features = ["unverified-writes"]` and read the README's "Writes" section first.
+devices) are behind the cargo feature `unverified-writes`, off by default. 46 of them have run
+against a real account and 14 have not (`docs/real-account.md` says which and why), and none is
+inside the 1.x semver promise yet. Enable the feature with `features = ["unverified-writes"]` and
+read the README's "Writes" section first.
