@@ -1,0 +1,25 @@
+name: Feature or endpoint request
+description: A method, a field or a behaviour you would like.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: want
+    attributes:
+      label: What do you want to do
+      description: The goal first, then the method or endpoint you have in mind.
+    validations:
+      required: true
+  - type: textarea
+    id: endpoint
+    attributes:
+      label: The endpoint, if you know it
+      description: Method, path, and the key names (not values) of a real answer. Is it a read or a write?
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Checks
+      options:
+        - label: I looked in docs/reads.md, docs/writes.md and docs/endpoints.md and it is not there.
+          required: true
+        - label: I did not paste tokens, passwords or personal data.
+          required: true

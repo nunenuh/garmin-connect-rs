@@ -1,0 +1,48 @@
+name: Bug report
+description: Something does not work as documented, or a method started failing.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Do not paste tokens, passwords, display names, profile ids or health data.** Replace
+        them with made-up values. For a security problem use the private report instead (see SECURITY.md).
+  - type: input
+    id: version
+    attributes:
+      label: Crate version
+      description: From `Cargo.lock`, or `cargo tree -i garmin-connect`.
+    validations:
+      required: true
+  - type: input
+    id: rust
+    attributes:
+      label: Rust version and OS
+      placeholder: "rustc 1.88.0, Linux"
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: The method you called, with what arguments, and the full error text.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: dropdown
+    id: worked
+    attributes:
+      label: Did it work before?
+      options: ["Yes, with an earlier version", "Yes, it worked yesterday (Garmin may have changed)", "Never tried before", "Not sure"]
+    validations:
+      required: true
+  - type: textarea
+    id: more
+    attributes:
+      label: Anything else
+      description: Key names (not values) of what Garmin answered, the website's behaviour, a small program.
