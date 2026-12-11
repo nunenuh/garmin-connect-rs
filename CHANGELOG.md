@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `LICENSE` is the plain MIT text with both copyright lines, so GitHub recognises it as MIT; the prose about the original library moved to a new `NOTICE` file. No change to the licence terms or the API.
 - CI: a `semver` job runs `cargo semver-checks` against the latest release on crates.io, and an
   OpenSSF Scorecard workflow publishes the repository's score (4.6 of 10 at first run; the README
   says what lowers it). Dependabot watches cargo and Actions; `tools/golden` is left out on purpose.

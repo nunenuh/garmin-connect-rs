@@ -1,0 +1,8 @@
+garmin-connect (Rust)
+
+This crate is a port of the JavaScript library "garmin-connect" by Oskar Bernberg
+(https://github.com/Pythe1337N/garmin-connect), released under the MIT licence.
+The original copyright notice is kept in LICENSE, as the licence requires.
+
+"Garmin" and "Garmin Connect" are trademarks of Garmin Ltd. This crate is unofficial and
+not affiliated with Garmin.
