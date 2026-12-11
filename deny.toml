@@ -9,8 +9,8 @@ version = 2
 yanked = "deny"
 # `unmaintained` stays on for every other crate; only these two are accepted, by ID.
 ignore = [
-    { id = "RUSTSEC-2026-0543", reason = "chrono is wound down, not broken. Its dates are in this crate's public API, so 1.x stays on chrono 0.4 and a switch (to jiff) is a 2.0 change; see docs/stability.md." },
-    { id = "RUSTSEC-2026-0555", reason = "chrono-tz is internal (time zone names for the sleep and weigh-in writes) and can be replaced in a 1.x minor release." },
+    { id = "RUSTSEC-2026-0543", reason = "chrono is wound down, not broken. Its dates are in this crate's public API, so 1.x stays on chrono 0.4 and a switch (to jiff) is a 2.0 change; see docs/stability.md. Review by 2027-06-01." },
+    { id = "RUSTSEC-2026-0555", reason = "chrono-tz is internal (time zone names for the sleep and weigh-in writes) and can be replaced in a 1.x minor release. Review by 2027-06-01." },
 ]
 
 [licenses]
