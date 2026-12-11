@@ -2,6 +2,10 @@
 
 ## Unreleased (toward v1.0.0)
 
+- **Breaking, before 1.0:** `delete_weigh_in`, `delete_blood_pressure` and `delete_nap` take the
+  time zone of the entry (`delete_weigh_in(pk, instant, "Asia/Jakarta")`), and `set_nap_window`
+  reads its day in the zone it already took. They used the process's own zone, and on a server in
+  UTC a delete for an evening entry answered 2xx and removed nothing (found on a real account).
 - **Checks:** `unsafe` is forbidden (`#![forbid(unsafe_code)]` through `[lints]`), `missing_docs` is
   on, and clippy runs with `pedantic` (the few lints that are switched off say why in `Cargo.toml`).
   `KeySecret` and `SignIn::Ticket` no longer print their values in `Debug`. `deny.toml` checks

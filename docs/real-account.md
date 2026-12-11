@@ -59,12 +59,13 @@ A fake server only repeats what its author believed. These were wrong, and are f
   request carried a form `Content-Type`. A body-less POST or PUT now sends no `Content-Type`.
 - **Photo ids:** Garmin's `imageId` is 32 hex characters with no dashes. `delete_activity_image`
   refused it as "not a UUID"; it now takes either form.
-- **The day of a delete:** `delete_weigh_in`, `delete_blood_pressure`, `delete_nap` and
-  `set_nap_window` take an instant and use its calendar day in the process's local time zone. A
-  weigh-in deleted with a day two days off was answered 2xx and stayed; with the right day it
-  went. Garmin answers 2xx to a delete that removes nothing, so read the list back when the
-  day may be off. (Not a fix: the adds take a zone, the deletes do not; this stays as in the
-  JavaScript original and is documented on each method.)
+- **The day of a delete:** the adds take a time zone and file the entry under its day there;
+  the deletes took only an instant and read its day in the *process's* zone. With the process in
+  UTC, an entry made at 20:00 UTC on the 10th (the 11th in Jakarta) was not deleted by
+  `delete_weigh_in`, `delete_blood_pressure` or `delete_nap` called with that same instant: each
+  answered 2xx and removed nothing. With the account's day they deleted. The three deletes (and
+  `set_nap_window`, which reads the nap list for that day) now take the time zone, as the adds do,
+  and read the day in it.
 - **Gear activity types:** `activity_type_keys` must be lower-case (`hiking`, not `HIKING`); the
   keys are lower-cased on the way out.
 - **A calendar event** needs `eventName`, `date` (less than a year ahead), `eventType`,

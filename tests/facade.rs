@@ -440,15 +440,15 @@ fn the_writes_and_their_futures_can_cross_threads() {
     is_send(&gc.add_gear_to_activity("u", 1));
     is_send(&gc.remove_gear_from_activity("u", 1));
     is_send(&gc.add_weigh_in(70.0, garmin_connect::WeightUnit::Kilograms, None, "UTC"));
-    is_send(&gc.delete_weigh_in(1, note_day));
+    is_send(&gc.delete_weigh_in(1, note_day, "UTC"));
     is_send(&gc.set_blood_pressure(120, 80, None, None, "UTC", ""));
     is_send(&gc.update_blood_pressure(&serde_json::json!({"version": 1}), "n"));
-    is_send(&gc.delete_blood_pressure(1, note_day));
+    is_send(&gc.delete_blood_pressure(1, note_day, "UTC"));
     is_send(&gc.set_sleep_note(note_day, "n"));
     is_send(&gc.delete_sleep_note(note_day));
     is_send(&gc.add_nap(note_day, note_day, "UTC"));
     is_send(&gc.set_nap_window(note_day, note_day, note_day, note_day, "UTC"));
-    is_send(&gc.delete_nap(note_day, note_day));
+    is_send(&gc.delete_nap(note_day, note_day, "UTC"));
     is_send(&gc.set_steps_goal(Some(1), None));
     is_send(&gc.update_heart_rate_zones(&[]));
     is_send(&gc.update_power_zones(&[]));

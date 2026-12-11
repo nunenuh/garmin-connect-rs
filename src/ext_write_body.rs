@@ -102,12 +102,18 @@ impl GarminConnect {
 
     /// `deleteWeighIn(weightPk, date)`: delete one weigh-in; `weight_pk` is the `samplePk` of
     /// the weigh-in. **Checked against a real account.**
-    /// `date` is the day of the entry as the process's local time zone reads it; with a
-    /// different day Garmin answers 2xx and deletes nothing (checked on a real account).
-    pub async fn delete_weigh_in(&self, weight_pk: u64, date: DateTime<Utc>) -> Result<Value> {
+    /// `date` is any instant on the entry's day and `time_zone` the zone the entry was added
+    /// with (the account's): the day is read in that zone. With another day Garmin answers 2xx
+    /// and deletes nothing (checked on a real account, with the process in UTC).
+    pub async fn delete_weigh_in(
+        &self,
+        weight_pk: u64,
+        date: DateTime<Utc>,
+        time_zone: &str,
+    ) -> Result<Value> {
         const METHOD: &str = "deleteWeighIn";
         checked_id(METHOD, "weightPk", weight_pk)?;
-        let day = self.date_string(Some(date));
+        let day = crate::ext_write_sleep::day_in(METHOD, date, time_zone)?;
         self.write(
             METHOD,
             Verb::Delete,
@@ -185,12 +191,18 @@ impl GarminConnect {
 
     /// `deleteBloodPressure(version, date)`: delete one reading by its `version`. Checked
     /// against a real account.
-    /// `date` is the day of the entry as the process's local time zone reads it; with a
-    /// different day Garmin answers 2xx and deletes nothing (checked on a real account).
-    pub async fn delete_blood_pressure(&self, version: u64, date: DateTime<Utc>) -> Result<Value> {
+    /// `date` is any instant on the entry's day and `time_zone` the zone the entry was added
+    /// with (the account's): the day is read in that zone. With another day Garmin answers 2xx
+    /// and deletes nothing (checked on a real account, with the process in UTC).
+    pub async fn delete_blood_pressure(
+        &self,
+        version: u64,
+        date: DateTime<Utc>,
+        time_zone: &str,
+    ) -> Result<Value> {
         const METHOD: &str = "deleteBloodPressure";
         checked_id(METHOD, "version", version)?;
-        let day = self.date_string(Some(date));
+        let day = crate::ext_write_sleep::day_in(METHOD, date, time_zone)?;
         self.write(
             METHOD,
             Verb::Delete,

@@ -49,7 +49,7 @@ async fn a_weigh_in_posts_the_local_and_gmt_times() {
     );
     wrote!(
         server,
-        gc.delete_weigh_in(555, day9().unwrap()),
+        gc.delete_weigh_in(555, day9().unwrap(), "UTC"),
         "DELETE",
         "/weight-service/weight/2025-12-09/byversion/555",
         None,
@@ -95,7 +95,7 @@ async fn blood_pressure_is_posted_updated_and_deleted() {
     );
     wrote!(
         server,
-        gc.delete_blood_pressure(99, day9().unwrap()),
+        gc.delete_blood_pressure(99, day9().unwrap(), "UTC"),
         "DELETE",
         "/bloodpressure-service/bloodpressure/2025-12-09/99",
         None,
@@ -136,7 +136,9 @@ async fn bad_arguments_are_rejected_before_any_request() {
         ),
         (
             "deleteWeighIn",
-            gc.delete_weigh_in(0, day9().unwrap()).await.unwrap_err(),
+            gc.delete_weigh_in(0, day9().unwrap(), "UTC")
+                .await
+                .unwrap_err(),
         ),
         (
             "setBloodPressure",
@@ -204,7 +206,7 @@ async fn bad_arguments_are_rejected_before_any_request() {
         ),
         (
             "deleteBloodPressure",
-            gc.delete_blood_pressure(0, day9().unwrap())
+            gc.delete_blood_pressure(0, day9().unwrap(), "UTC")
                 .await
                 .unwrap_err(),
         ),
@@ -246,7 +248,7 @@ async fn bad_arguments_are_rejected_before_any_request() {
 async fn errors_name_the_method_and_an_empty_answer_is_an_empty_string() {
     let (_server, gc) = served_status(500, json!({"error": "boom"})).await;
     assert_eq!(
-        gc.delete_weigh_in(1, day9().unwrap())
+        gc.delete_weigh_in(1, day9().unwrap(), "UTC")
             .await
             .unwrap_err()
             .to_string(),
@@ -273,7 +275,7 @@ async fn errors_name_the_method_and_an_empty_answer_is_an_empty_string() {
         ),
         (
             "deleteBloodPressure",
-            gc.delete_blood_pressure(1, day9().unwrap())
+            gc.delete_blood_pressure(1, day9().unwrap(), "UTC")
                 .await
                 .unwrap_err(),
         ),
@@ -285,7 +287,9 @@ async fn errors_name_the_method_and_an_empty_answer_is_an_empty_string() {
     }
     let (_server, gc) = served_empty().await;
     assert_eq!(
-        gc.delete_blood_pressure(1, day9().unwrap()).await.unwrap(),
+        gc.delete_blood_pressure(1, day9().unwrap(), "UTC")
+            .await
+            .unwrap(),
         json!("")
     );
 }

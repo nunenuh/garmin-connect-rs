@@ -157,7 +157,7 @@ async fn a_nap_is_deleted_by_its_start() {
     let start = t("2025-12-09T13:00:00Z");
     wrote!(
         server,
-        gc.delete_nap(day9().unwrap(), start),
+        gc.delete_nap(day9().unwrap(), start, "UTC"),
         "DELETE",
         format!(
             "/sleep-service/sleep/nap/2025-12-09/{}",
@@ -410,7 +410,9 @@ async fn bad_arguments_are_rejected_before_any_request() {
         ),
         (
             "deleteNap",
-            gc.delete_nap(day9().unwrap(), frac).await.unwrap_err(),
+            gc.delete_nap(day9().unwrap(), frac, "UTC")
+                .await
+                .unwrap_err(),
         ),
         (
             "setNapWindow",
@@ -504,7 +506,7 @@ async fn errors_name_the_method_and_an_empty_answer_is_an_empty_string() {
         ),
         (
             "deleteNap",
-            gc.delete_nap(day9().unwrap(), t("2025-12-09T13:00:00Z"))
+            gc.delete_nap(day9().unwrap(), t("2025-12-09T13:00:00Z"), "UTC")
                 .await
                 .unwrap_err(),
         ),
@@ -527,7 +529,7 @@ async fn errors_name_the_method_and_an_empty_answer_is_an_empty_string() {
         json!("")
     );
     assert_eq!(
-        gc.delete_nap(day9().unwrap(), t("2025-12-09T13:00:00Z"))
+        gc.delete_nap(day9().unwrap(), t("2025-12-09T13:00:00Z"), "UTC")
             .await
             .unwrap(),
         json!("")

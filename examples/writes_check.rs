@@ -594,7 +594,7 @@ async fn body(gc: &GarminConnect, run: &mut Run) {
             );
             if let Some(pk) = pk {
                 ledger("weigh_in", &json!({ "id": pk }));
-                let del = gc.delete_weigh_in(pk, Utc::now()).await;
+                let del = gc.delete_weigh_in(pk, Utc::now(), ZONE).await;
                 run.result("delete_weigh_in", &del);
             }
         }
@@ -654,7 +654,7 @@ async fn body(gc: &GarminConnect, run: &mut Run) {
                         .and_then(|o| o["version"].as_u64())
                 })
                 .unwrap_or(version);
-            let del = gc.delete_blood_pressure(version, Utc::now()).await;
+            let del = gc.delete_blood_pressure(version, Utc::now(), ZONE).await;
             run.result("delete_blood_pressure", &del);
         }
         tokio::time::sleep(std::time::Duration::from_secs(3)).await;
@@ -728,7 +728,7 @@ async fn sleep(gc: &GarminConnect, run: &mut Run) {
             start
         };
         tokio::time::sleep(std::time::Duration::from_secs(2)).await;
-        let del = gc.delete_nap(now, new_start).await;
+        let del = gc.delete_nap(now, new_start, ZONE).await;
         run.result("delete_nap", &del);
         tokio::time::sleep(std::time::Duration::from_secs(2)).await;
         let after = gc.get_naps(Some(now)).await;
@@ -1267,7 +1267,7 @@ async fn deleteday(gc: &GarminConnect, run: &mut Run) {
     run.check("the weigh-in is there", pk.is_some());
     let Some(pk) = pk else { return };
     ledger("weigh_in", &json!({ "id": pk }));
-    let r = gc.delete_weigh_in(pk, wrong).await;
+    let r = gc.delete_weigh_in(pk, wrong, ZONE).await;
     println!(
         "     delete with the wrong day: {}",
         if r.is_ok() { "answered ok" } else { "refused" }
@@ -1278,7 +1278,7 @@ async fn deleteday(gc: &GarminConnect, run: &mut Run) {
         .await
         .is_ok_and(|v| !matching(&v, &is_w).is_empty());
     println!("     weigh-in still there after the wrong-day delete: {left}");
-    let r = gc.delete_weigh_in(pk, Utc::now()).await;
+    let r = gc.delete_weigh_in(pk, Utc::now(), ZONE).await;
     run.result("delete_weigh_in with the right day", &r);
     tokio::time::sleep(std::time::Duration::from_secs(3)).await;
     let gone = gc
@@ -1305,6 +1305,137 @@ fn collect_zone_keys(v: &Value, out: &mut Vec<String>) {
         }
         Value::Array(a) => a.iter().for_each(|x| collect_zone_keys(x, out)),
         _ => {}
+    }
+}
+
+/// The realistic wrong day: an entry made late in the evening UTC is already the next day in
+/// `ZONE`. Delete it with the same instant (so the day is read in the process zone, run this
+/// with `TZ=UTC`), read back, then with an instant whose process day is the account's day.
+async fn deletecross(gc: &GarminConnect, run: &mut Run) {
+    let base = Utc::now() - Duration::days(1);
+    let x = DateTime::from_timestamp(
+        base.date_naive()
+            .and_hms_opt(20, 0, 0)
+            .map_or(0, |t| t.and_utc().timestamp()),
+        0,
+    )
+    .unwrap_or(base);
+    let right = x + Duration::hours(7);
+    let from = x - Duration::days(2);
+    let to = x + Duration::days(3);
+    println!(
+        "     entry at {x} (UTC day {}), account-day instant {right}",
+        x.date_naive()
+    );
+    let pause = || tokio::time::sleep(std::time::Duration::from_secs(3));
+    // weigh-in
+    let is_w = |o: &Value| o["samplePk"].is_number() && o["weight"].as_f64() == Some(61370.0);
+    let add = gc
+        .add_weigh_in(61.37, garmin_connect::WeightUnit::Kilograms, Some(x), ZONE)
+        .await;
+    run.result("add_weigh_in at the evening instant", &add);
+    pause().await;
+    let pk = gc.get_weigh_ins(from, Some(to)).await.ok().and_then(|v| {
+        matching(&v, &is_w)
+            .first()
+            .and_then(|o| o["samplePk"].as_u64())
+    });
+    run.check("the weigh-in is there", pk.is_some());
+    if let Some(pk) = pk {
+        ledger("weigh_in", &json!({ "id": pk }));
+        let r = gc.delete_weigh_in(pk, x, ZONE).await;
+        println!(
+            "     delete_weigh_in(same instant): {}",
+            if r.is_ok() { "answered ok" } else { "refused" }
+        );
+        pause().await;
+        let left = gc
+            .get_weigh_ins(from, Some(to))
+            .await
+            .is_ok_and(|v| !matching(&v, &is_w).is_empty());
+        println!("     RESULT weigh-in still there after the same-instant delete: {left}");
+        if left {
+            let r = gc.delete_weigh_in(pk, right, ZONE).await;
+            run.result("delete_weigh_in with the account's day", &r);
+            pause().await;
+            let gone = gc
+                .get_weigh_ins(from, Some(to))
+                .await
+                .is_ok_and(|v| matching(&v, &is_w).is_empty());
+            run.check("the weigh-in is gone", gone);
+        }
+    }
+    // blood pressure
+    let is_b = |o: &Value| {
+        o["systolic"].as_u64() == Some(119)
+            && o["diastolic"].as_u64() == Some(79)
+            && o["version"].is_number()
+    };
+    let add = gc
+        .set_blood_pressure(119, 79, Some(61), Some(x), ZONE, MARKER)
+        .await;
+    run.result("set_blood_pressure at the evening instant", &add);
+    pause().await;
+    let version = gc
+        .get_blood_pressure(from, Some(to))
+        .await
+        .ok()
+        .and_then(|v| {
+            matching(&v, &is_b)
+                .first()
+                .and_then(|o| o["version"].as_u64())
+        });
+    run.check("the reading is there", version.is_some());
+    if let Some(version) = version {
+        ledger("blood_pressure", &json!({ "id": version }));
+        let r = gc.delete_blood_pressure(version, x, ZONE).await;
+        println!(
+            "     delete_blood_pressure(same instant): {}",
+            if r.is_ok() { "answered ok" } else { "refused" }
+        );
+        pause().await;
+        let left = gc
+            .get_blood_pressure(from, Some(to))
+            .await
+            .is_ok_and(|v| !matching(&v, &is_b).is_empty());
+        println!("     RESULT reading still there after the same-instant delete: {left}");
+        if left {
+            let r = gc.delete_blood_pressure(version, right, ZONE).await;
+            run.result("delete_blood_pressure with the account's day", &r);
+            pause().await;
+            let gone = gc
+                .get_blood_pressure(from, Some(to))
+                .await
+                .is_ok_and(|v| matching(&v, &is_b).is_empty());
+            run.check("the reading is gone", gone);
+        }
+    }
+    // nap
+    let (end, start) = (x + Duration::minutes(10), x);
+    let base_a = gc.get_naps(Some(x)).await.ok();
+    let base_b = gc.get_naps(Some(right)).await.ok();
+    let add = gc.add_nap(start, end, ZONE).await;
+    run.result("add_nap at the evening instant", &add);
+    if add.is_ok() {
+        ledger("nap", &json!({ "id": start.timestamp() }));
+        pause().await;
+        let r = gc.delete_nap(x, start, ZONE).await;
+        println!(
+            "     delete_nap(same instant): {}",
+            if r.is_ok() { "answered ok" } else { "refused" }
+        );
+        pause().await;
+        let same = gc.get_naps(Some(x)).await.ok() == base_a
+            && gc.get_naps(Some(right)).await.ok() == base_b;
+        println!("     RESULT naps back to baseline after the same-instant delete: {same}");
+        if !same {
+            let r = gc.delete_nap(right, start, ZONE).await;
+            run.result("delete_nap with the account's day", &r);
+            pause().await;
+            let ok = gc.get_naps(Some(x)).await.ok() == base_a
+                && gc.get_naps(Some(right)).await.ok() == base_b;
+            run.check("naps are back to baseline", ok);
+        }
     }
 }
 
@@ -1368,7 +1499,7 @@ async fn cleanup(gc: &GarminConnect, run: &mut Run) {
                 );
             }
             "weigh_in" => {
-                let r = gc.delete_weigh_in(id, Utc::now()).await;
+                let r = gc.delete_weigh_in(id, Utc::now(), ZONE).await;
                 println!(
                     "cleanup weigh-in: {}",
                     if r.is_ok() {
@@ -1379,7 +1510,7 @@ async fn cleanup(gc: &GarminConnect, run: &mut Run) {
                 );
             }
             "blood_pressure" => {
-                let r = gc.delete_blood_pressure(id, Utc::now()).await;
+                let r = gc.delete_blood_pressure(id, Utc::now(), ZONE).await;
                 println!(
                     "cleanup blood pressure: {}",
                     if r.is_ok() {
@@ -1408,9 +1539,9 @@ async fn cleanup(gc: &GarminConnect, run: &mut Run) {
             "nap" => {
                 let start = DateTime::from_timestamp(i64::try_from(id).unwrap_or_default(), 0)
                     .unwrap_or_else(Utc::now);
-                let a = gc.delete_nap(Utc::now(), start).await.is_ok();
+                let a = gc.delete_nap(Utc::now(), start, ZONE).await.is_ok();
                 let b = gc
-                    .delete_nap(Utc::now(), start - Duration::minutes(5))
+                    .delete_nap(Utc::now(), start - Duration::minutes(5), ZONE)
                     .await
                     .is_ok();
                 println!(
@@ -1512,6 +1643,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         "nutrition" => nutrition(&gc, &mut run).await,
         "misc" => misc(&gc, &mut run).await,
         "deleteday" => deleteday(&gc, &mut run).await,
+        "deletecross" => deletecross(&gc, &mut run).await,
         "goal" => goal(&gc, &mut run).await,
         "activity" => activity(&gc, &mut run).await,
         "sleep" => sleep(&gc, &mut run).await,
