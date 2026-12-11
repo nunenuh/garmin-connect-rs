@@ -106,7 +106,10 @@ string (`Value::String("")`) rather than an error.
 struct from [`types`]. Every field is optional, unknown keys are kept in `extra`, and a `null`
 reads as an absent field. The structs are `#[non_exhaustive]`, so a later release may add a
 field. A response that does not fit is an [`Error::Typed`] that names the type and the path of
-the mismatch.
+the mismatch. That includes the empty answer Garmin gives for a day without data (see "Reads"):
+the `Value` form returns the empty string, the typed form fails with `Error::Typed`, because an
+empty string is not a struct. Use the `Value` form, or treat that error as "no data", when a day
+may be empty.
 
 ```rust,no_run
 use garmin_connect::GarminConnect;

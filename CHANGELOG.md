@@ -58,8 +58,16 @@
   `pub` so the tests and examples can reach the sign-in and request internals, but they are not
   part of the stable API. Everything a caller needs is at the crate root (`FilePart`,
   `LoginOutcome`, `MfaChallenge`, `Urls`, ...), in `clock`, `token` and `types`.
-- README: a "Dates and time zones" section (the day is the local calendar day of the client's
-  clock zone; writes that send a time of day take an explicit IANA zone).
+- **Docs rewritten for 1.0.** The README is now a short front page (install, a first program,
+  what is covered, "How this is checked" with only checks that run, what is not checked, the
+  JavaScript name table). The rest moved: "Dates and time zones" into the guide, "Differences from
+  the JavaScript library" into `docs/from-javascript.md`, the table of reads into `docs/reads.md`.
+  New: `docs/writes.md` (both generated from the doc comments by `tools/gen_method_docs.py`),
+  `docs/architecture.md`, `docs/faq.md`, a docs index, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`,
+  `SECURITY.md`, `SUPPORT.md`, and issue and pull request templates. CI has a `coverage` job
+  (`cargo llvm-cov`, 98% of lines at the time of writing, failing under 95%).
+- A typed read of a day without data fails with `Error::Typed` (Garmin sends an empty body; the
+  `Value` form returns `""`). This was already so; it is now in the guide and under test.
 - **The error behind `Error in <method>: ...` is kept.** `Error::InMethod` has a new field `source`
   (the variant is now `#[non_exhaustive]`), reachable through `std::error::Error::source` and the
   new `Error::cause()`, so a caller can tell `Error::RateLimited` or an HTTP failure from a bad
