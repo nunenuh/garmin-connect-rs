@@ -12,6 +12,17 @@ pub(crate) fn checked_id(method: &'static str, what: &'static str, id: u64) -> R
     Ok(())
 }
 
+/// A page of a list starts at a position that is not negative and has a size that is not.
+pub(crate) fn checked_page(method: &'static str, start: i64, limit: i64) -> Result<()> {
+    if start < 0 || limit < 0 {
+        return Err(Error::in_method(
+            method,
+            format!("start and limit must not be negative (got {start} and {limit})"),
+        ));
+    }
+    Ok(())
+}
+
 pub(crate) fn invalid(method: &'static str, message: &str) -> Error {
     Error::in_method(method, message.to_owned())
 }

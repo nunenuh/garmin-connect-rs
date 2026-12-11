@@ -236,7 +236,10 @@ impl GarminConnect {
             .map_err(|e| Error::wrapped("getRacePredictions", e))?;
         self.read(
             "getRacePredictions",
-            &format!("/metrics-service/metrics/racepredictions/latest/{name}"),
+            &format!(
+                "/metrics-service/metrics/racepredictions/latest/{}",
+                crate::oauth1::encode(name)
+            ),
             &[],
         )
         .await

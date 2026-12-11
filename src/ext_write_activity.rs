@@ -164,6 +164,16 @@ impl GarminConnect {
                 "distance_km must be a number that is not negative",
             ));
         }
+        if duration_min == 0 {
+            return Err(invalid(METHOD, "duration_min must be at least 1"));
+        }
+        crate::ext_write_sleep::zone(METHOD, time_zone)?;
+        if chrono::NaiveDateTime::parse_from_str(start_datetime, "%Y-%m-%dT%H:%M:%S%.f").is_err() {
+            return Err(invalid(
+                METHOD,
+                "start_datetime must be local time like 2023-12-02T10:00:00.000",
+            ));
+        }
         let payload = json!({
             "activityTypeDTO": {"typeKey": type_key},
             "accessControlRuleDTO": {"typeId": 2, "typeKey": "private"},
@@ -199,7 +209,7 @@ impl GarminConnect {
                 &format!("Invalid image file type '{ext}'. Allowed: .jpeg, .jpg, .png"),
             ));
         };
-        let bytes = std::fs::read(path).map_err(|e| {
+        let bytes = tokio::fs::read(path).await.map_err(|e| {
             invalid(
                 METHOD,
                 &format!("Failed to read image file {}: {e}", path.display()),
