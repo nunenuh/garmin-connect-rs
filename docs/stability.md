@@ -40,7 +40,9 @@ September 2026). They still work, `chrono` 0.4.45 came out in June 2026, and the
 does not depend on anything that is broken. 1.x stays on `chrono` 0.4; moving the public API to
 another date library (`jiff` 1.x is the likely one) is a breaking change and waits for 2.0.0.
 `chrono-tz` is only used inside the crate and may be replaced in a 1.x minor release. `cargo deny`
-ignores these two advisories by ID, with this reason; any other advisory fails CI.
+ignores these two advisories by ID, with this reason; any other advisory fails CI. The CI workflow also runs every Monday, so a new advisory turns a build red without a push.
+
+**What replacing them would cost** (read from the source on 2026-12-11). `chrono-tz` is named in four files (`src/dates.rs`, `src/ext_write_sleep.rs`, `src/ext_write_body.rs`, `src/ext_write_unverified.rs`) and only parses a time zone name; it can go in a 1.x minor release with `jiff` or the `iana-time-zone` data and no public change. `chrono` itself appears in 26 lines across the crate and in every date argument and result of the public API (`DateTime<Utc>`), so replacing it changes the signature of most date methods: that is a 2.0.0 job, and the 1.x line keeps `chrono` 0.4 until then. Both advisories are reviewed again on 2027-06-01 (the date in `deny.toml`).
 
 ## Traits
 
