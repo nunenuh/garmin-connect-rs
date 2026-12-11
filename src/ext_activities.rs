@@ -11,6 +11,7 @@ use serde_json::{json, Value};
 /// What [`GarminConnect::search_activities`] narrows the list to. Everything left out is not
 /// sent. Garmin wants a `start_date` whenever it gets an `end_date`.
 #[derive(Debug, Clone, Default)]
+#[non_exhaustive]
 pub struct ActivityFilters {
     /// An activity type key such as `running` or `cycling`.
     pub activity_type: Option<String>,
@@ -24,6 +25,56 @@ pub struct ActivityFilters {
     pub ascending: bool,
     /// Text to find in the activity's name.
     pub search: Option<String>,
+}
+
+impl ActivityFilters {
+    /// No filter: every field left out.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+
+    /// Only this activity type, such as `running`.
+    #[must_use]
+    pub fn activity_type(mut self, key: &str) -> Self {
+        self.activity_type = Some(key.to_owned());
+        self
+    }
+
+    /// Only this sub-type, such as `trail_running`.
+    #[must_use]
+    pub fn sub_activity_type(mut self, key: &str) -> Self {
+        self.sub_activity_type = Some(key.to_owned());
+        self
+    }
+
+    /// From this day (inclusive).
+    #[must_use]
+    pub const fn start_date(mut self, day: DateTime<Utc>) -> Self {
+        self.start_date = Some(day);
+        self
+    }
+
+    /// Up to this day (inclusive); Garmin also wants a start date.
+    #[must_use]
+    pub const fn end_date(mut self, day: DateTime<Utc>) -> Self {
+        self.end_date = Some(day);
+        self
+    }
+
+    /// Oldest first.
+    #[must_use]
+    pub const fn ascending(mut self) -> Self {
+        self.ascending = true;
+        self
+    }
+
+    /// Only activities whose name holds this text.
+    #[must_use]
+    pub fn search(mut self, text: &str) -> Self {
+        self.search = Some(text.to_owned());
+        self
+    }
 }
 
 impl GarminConnect {
@@ -215,10 +266,10 @@ impl GarminConnect {
     pub async fn get_personal_records_for_activity(&self, activity_id: u64) -> Result<Value> {
         const METHOD: &str = "getPersonalRecordsForActivity";
         let id = checked_id(METHOD, activity_id)?;
-        let name = self.display_name().await.map_err(|e| Error::InMethod {
-            method: METHOD,
-            message: e.to_string(),
-        })?;
+        let name = self
+            .display_name()
+            .await
+            .map_err(|e| Error::wrapped(METHOD, e))?;
         let records = self
             .read(
                 METHOD,
@@ -260,10 +311,10 @@ impl GarminConnect {
 /// An activity id of `0` is rejected before any request, like `getActivity`.
 pub(crate) fn checked_id(method: &'static str, activity_id: u64) -> Result<u64> {
     if activity_id == 0 {
-        return Err(Error::InMethod {
+        return Err(Error::in_method(
             method,
-            message: Error::MissingActivityId.to_string(),
-        });
+            Error::MissingActivityId.to_string(),
+        ));
     }
     Ok(activity_id)
 }

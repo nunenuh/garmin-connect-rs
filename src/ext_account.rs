@@ -19,7 +19,7 @@ fn checked_segment(method: &'static str, what: &'static str, value: &str) -> Res
     } else {
         return Ok(());
     };
-    Err(Error::InMethod { method, message })
+    Err(Error::in_method(method, message))
 }
 
 /// A number that goes into a path must be in range: a month of 13 would otherwise reach Garmin.
@@ -33,14 +33,12 @@ fn checked_range(
     if (min..=max).contains(&value) {
         return Ok(());
     }
-    Err(Error::InMethod {
-        method,
-        message: format!("Invalid {what}"),
-    })
+    Err(Error::in_method(method, format!("Invalid {what}")))
 }
 
 /// Which goals [`GarminConnect::get_goals`] lists.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[non_exhaustive]
 pub enum GoalStatus {
     /// Goals running now.
     Active,
@@ -63,10 +61,7 @@ impl GoalStatus {
 /// A device id of 0 is the one a missing id parses to; refuse it before a request.
 fn checked_device(method: &'static str, device_id: u64) -> Result<u64> {
     if device_id == 0 {
-        return Err(Error::InMethod {
-            method,
-            message: "Missing deviceId".to_owned(),
-        });
+        return Err(Error::in_method(method, "Missing deviceId".to_owned()));
     }
     Ok(device_id)
 }
@@ -74,10 +69,9 @@ fn checked_device(method: &'static str, device_id: u64) -> Result<u64> {
 impl GarminConnect {
     /// The profile's `profileId`, read once with `getUserProfile` and kept. Gear is keyed by it.
     async fn profile_id_for(&self, method: &'static str) -> Result<&str> {
-        self.profile_id().await.map_err(|e| Error::InMethod {
-            method,
-            message: e.to_string(),
-        })
+        self.profile_id()
+            .await
+            .map_err(|e| Error::wrapped(method, e))
     }
 
     /// `getGearList()`: all gear (shoes, bikes and more) with its make, model, status and
@@ -225,10 +219,10 @@ impl GarminConnect {
     /// so on), each with the activity that set it (reads the profile once for its display name).
     pub async fn get_personal_records(&self) -> Result<Value> {
         const METHOD: &str = "getPersonalRecords";
-        let name = self.display_name().await.map_err(|e| Error::InMethod {
-            method: METHOD,
-            message: e.to_string(),
-        })?;
+        let name = self
+            .display_name()
+            .await
+            .map_err(|e| Error::wrapped(METHOD, e))?;
         self.read(
             METHOD,
             &format!("/personalrecord-service/personalrecord/prs/{name}"),
@@ -457,10 +451,7 @@ impl GarminConnect {
     pub async fn get_course(&self, course_id: u64) -> Result<Value> {
         const METHOD: &str = "getCourse";
         if course_id == 0 {
-            return Err(Error::InMethod {
-                method: METHOD,
-                message: "Missing courseId".to_owned(),
-            });
+            return Err(Error::in_method(METHOD, "Missing courseId".to_owned()));
         }
         self.read(METHOD, &format!("/course-service/course/{course_id}"), &[])
             .await

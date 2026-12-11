@@ -227,7 +227,7 @@ const names = [...reachable.keys()].sort();
 for (const name of names) {
   const fields = reachable.get(name);
   const used = new Set(["extra"]);
-  out += `#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]\npub struct ${name} {\n`;
+  out += `#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]\n#[non_exhaustive]\npub struct ${name} {\n`;
   const lines = [];
   const counts = [];
   for (const f of fields) {

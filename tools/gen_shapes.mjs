@@ -240,7 +240,7 @@ use serde_json::{Map, Number, Value};
 
 `;
 for (const s of structs.sort((a, b) => a.name.localeCompare(b.name))) {
-  out += `#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]\npub struct ${s.name} {\n`;
+  out += `#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]\n#[non_exhaustive]\npub struct ${s.name} {\n`;
   for (const f of s.fields) {
     out += `    #[serde(rename = ${JSON.stringify(f.key)}, default, skip_serializing_if = "Option::is_none")]\n    pub ${f.ident}: Option<${f.ty}>,\n`;
   }

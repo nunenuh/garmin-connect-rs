@@ -16,14 +16,13 @@ async fn search_sends_paging_and_only_the_filters_given() {
         "/activitylist-service/activities/search/activities",
         Some("start=0&limit=20")
     );
-    let filters = ActivityFilters {
-        activity_type: Some("running".into()),
-        sub_activity_type: Some("trail_running".into()),
-        start_date: day9(),
-        end_date: Some("2025-12-10T08:00:00Z".parse().unwrap()),
-        ascending: true,
-        search: Some("long run".into()),
-    };
+    let filters = ActivityFilters::new()
+        .activity_type("running")
+        .sub_activity_type("trail_running")
+        .start_date(day9().unwrap())
+        .end_date("2025-12-10T08:00:00Z".parse().unwrap())
+        .ascending()
+        .search("long run");
     check!(
         server,
         gc.search_activities(40, 10, &filters),

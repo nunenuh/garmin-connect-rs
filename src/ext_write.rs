@@ -50,10 +50,7 @@ impl GarminConnect {
                 None => self.client.delete_verb(&url).await,
             },
         };
-        answer.map_err(|e| Error::InMethod {
-            method,
-            message: e.to_string(),
-        })
+        answer.map_err(|e| Error::wrapped(method, e))
     }
 
     /// `scheduleWorkout(workoutId, date)`: put a workout on a day of the calendar. The answer

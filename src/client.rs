@@ -23,6 +23,7 @@ pub const DEFAULT_REFRESH_DEADLINE: Duration = Duration::from_secs(90);
 
 /// Username and password for the Garmin SSO login. `Debug` never shows the password.
 #[derive(Clone)]
+#[non_exhaustive]
 pub struct Credentials {
     /// The Garmin account e-mail.
     pub username: String,
@@ -52,6 +53,7 @@ impl fmt::Debug for Credentials {
 /// The file type `downloadOriginalActivityData` fetches. The original defaults to
 /// `zip` when no type is given.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[non_exhaustive]
 pub enum ExportFileType {
     /// `tcx`: the activity as TCX text.
     Tcx,
@@ -497,20 +499,14 @@ impl GarminConnect {
                 &[("date", Some(day.as_str()))],
             )
             .await
-            .map_err(|e| Error::InMethod {
-                method: "getHeartRate",
-                message: e.to_string(),
-            })
+            .map_err(|e| Error::wrapped("getHeartRate", e))
     }
 
     /// `getSleepData(date)`: GET the day's sleep. An empty (JavaScript-falsy) answer is
     /// `Invalid or empty sleep data response.`; every error is wrapped as
     /// `Error in getSleepData: <message>`.
     pub async fn get_sleep_data(&self, date: Option<DateTime<Utc>>) -> Result<Value> {
-        let wrap = |e: Error| Error::InMethod {
-            method: "getSleepData",
-            message: e.to_string(),
-        };
+        let wrap = |e: Error| Error::wrapped("getSleepData", e);
         let day = self.date_string(date);
         let data = self
             .client
@@ -528,10 +524,7 @@ impl GarminConnect {
     /// Errors are wrapped again, so a failed read is
     /// `Error in getSleepDuration: Error in getSleepData: <message>`.
     pub async fn get_sleep_duration(&self, date: Option<DateTime<Utc>>) -> Result<Value> {
-        let wrap = |e: Error| Error::InMethod {
-            method: "getSleepDuration",
-            message: e.to_string(),
-        };
+        let wrap = |e: Error| Error::wrapped("getSleepDuration", e);
         let data = self.get_sleep_data(date).await.map_err(wrap)?;
         let times = data
             .get("dailySleepDTO")
@@ -554,10 +547,7 @@ impl GarminConnect {
     /// `Invalid or empty weight data response.`; every error is wrapped as
     /// `Error in getDailyWeightData: <message>`.
     pub async fn get_daily_weight_data(&self, date: Option<DateTime<Utc>>) -> Result<Value> {
-        let wrap = |e: Error| Error::InMethod {
-            method: "getDailyWeightData",
-            message: e.to_string(),
-        };
+        let wrap = |e: Error| Error::wrapped("getDailyWeightData", e);
         let day = self.date_string(date);
         let url = format!("{}/{day}", self.urls.daily_weight());
         let data = self.client.get(&url).await.map_err(wrap)?;
@@ -591,10 +581,7 @@ impl GarminConnect {
         lbs: f64,
         timezone: &str,
     ) -> Result<Value> {
-        let wrap = |e: Error| Error::InMethod {
-            method: "updateWeight",
-            message: e.to_string(),
-        };
+        let wrap = |e: Error| Error::wrapped("updateWeight", e);
         let ms = date.map_or_else(|| self.clock.now_ms(), |d| d.timestamp_millis());
         let local = dates::get_local_timestamp(self.clock.as_ref(), ms, timezone).map_err(wrap)?;
         let body = serde_json::json!({
@@ -614,10 +601,7 @@ impl GarminConnect {
     /// `Invalid or empty hydration data response.`; every error is wrapped as
     /// `Error in getDailyHydration: <message>`.
     pub async fn get_daily_hydration(&self, date: Option<DateTime<Utc>>) -> Result<f64> {
-        let wrap = |e: Error| Error::InMethod {
-            method: "getDailyHydration",
-            message: e.to_string(),
-        };
+        let wrap = |e: Error| Error::wrapped("getDailyHydration", e);
         let day = self.date_string(date);
         let url = format!("{}/{day}", self.urls.daily_hydration());
         let data = self.client.get(&url).await.map_err(wrap)?;
@@ -637,10 +621,7 @@ impl GarminConnect {
         date: Option<DateTime<Utc>>,
         oz: f64,
     ) -> Result<Value> {
-        let wrap = |e: Error| Error::InMethod {
-            method: "updateHydrationLogOunces",
-            message: e.to_string(),
-        };
+        let wrap = |e: Error| Error::wrapped("updateHydrationLogOunces", e);
         let ms = date.map_or_else(|| self.clock.now_ms(), |d| d.timestamp_millis());
         let profile = self.get_user_profile().await.map_err(wrap)?;
         let mut body = serde_json::Map::new();
@@ -660,10 +641,7 @@ impl GarminConnect {
     /// `Invalid or empty golf summary data response.`; every error is wrapped as
     /// `Error in getGolfSummary: <message>`.
     pub async fn get_golf_summary(&self) -> Result<Value> {
-        let wrap = |e: Error| Error::InMethod {
-            method: "getGolfSummary",
-            message: e.to_string(),
-        };
+        let wrap = |e: Error| Error::wrapped("getGolfSummary", e);
         let data = self
             .client
             .get(&self.urls.golf_scorecard_summary())
@@ -679,10 +657,7 @@ impl GarminConnect {
     /// answer is `Invalid or empty golf scorecard data response.`; every error is
     /// wrapped as `Error in getGolfScorecard: <message>`.
     pub async fn get_golf_scorecard(&self, scorecard_id: i64) -> Result<Value> {
-        let wrap = |e: Error| Error::InMethod {
-            method: "getGolfScorecard",
-            message: e.to_string(),
-        };
+        let wrap = |e: Error| Error::wrapped("getGolfScorecard", e);
         let id = scorecard_id.to_string();
         let data = self
             .client

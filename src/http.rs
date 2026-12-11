@@ -218,6 +218,7 @@ enum Body<'a> {
 
 /// One file in a `multipart/form-data` upload, as `form-data`'s `append(field, stream)`.
 #[derive(Debug, Clone, Copy)]
+#[non_exhaustive]
 pub struct FilePart<'a> {
     /// The form field name (`userfile` for activity uploads).
     pub field: &'a str,
@@ -228,6 +229,24 @@ pub struct FilePart<'a> {
     pub content_type: &'a str,
     /// The file contents.
     pub bytes: &'a [u8],
+}
+
+impl<'a> FilePart<'a> {
+    /// A part for form field `field`, sent as file `filename` with the given `Content-Type`.
+    #[must_use]
+    pub const fn new(
+        field: &'a str,
+        filename: &'a str,
+        content_type: &'a str,
+        bytes: &'a [u8],
+    ) -> Self {
+        Self {
+            field,
+            filename,
+            content_type,
+            bytes,
+        }
+    }
 }
 
 impl HttpClient {
