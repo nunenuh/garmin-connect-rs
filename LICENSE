@@ -1,8 +1,7 @@
 MIT License
 
 Copyright (c) 2026 nunenuh
-Copyright (c) 2020 Oskar Bernberg (original JavaScript library "garmin-connect",
-https://github.com/Pythe1337N/garmin-connect, from which this crate is ported)
+Copyright (c) 2020 Oskar Bernberg
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

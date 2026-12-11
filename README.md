@@ -152,4 +152,4 @@ Security reports go through [SECURITY.md](SECURITY.md). Everyone taking part fol
 
 ## License
 
-MIT, see [LICENSE](LICENSE). Includes the original library's copyright notice.
+MIT, see [LICENSE](LICENSE). Includes the original library's copyright notice; see also [NOTICE](NOTICE).
