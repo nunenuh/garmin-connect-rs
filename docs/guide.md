@@ -75,7 +75,14 @@ statistics, body measurements, gear, devices, records, badges, goals, the calend
 courses, menstrual data and nutrition. The README lists each with what it returns.
 
 A day argument is an `Option<DateTime<Utc>>`; `None` is now. The day it names is the **local
-calendar day** of that instant in the client's clock zone, as in the original.
+calendar day** of that instant in the client's clock zone (the process's zone, unless
+`Builder::clock` sets another), as in the original. The same rule holds for every read and for the
+writes that take a day (calendar, nutrition, goals, sleep notes). A write that sends a time of day
+(a weigh-in, a blood pressure reading, a nap or a night's sleep) also takes an explicit IANA
+`time_zone`, because its body holds the local wall clock, the GMT one and the local day;
+`update_weight` requires the zone for the same reason. The deletes of a weigh-in, a blood pressure
+reading and a nap take the zone too: Garmin answers 2xx to a delete on the wrong day and removes
+nothing.
 
 ```rust,no_run
 use chrono::{DateTime, Utc};

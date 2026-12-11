@@ -1,0 +1,11 @@
+name: Question
+description: How do I use this?
+labels: [question]
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: Your question
+      description: What you tried, and what you read (guide, FAQ, examples). No tokens or personal data.
+    validations:
+      required: true
