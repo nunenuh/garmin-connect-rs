@@ -26,12 +26,19 @@ const NONCE_CHARS: &[u8] = b"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXY
 const NONCE_LENGTH: usize = 32;
 
 /// A key and its secret: the consumer, or an `OAuth1` token.
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Clone, PartialEq, Eq)]
 pub struct KeySecret {
     /// Public part.
     pub key: String,
     /// Secret part.
     pub secret: String,
+}
+
+impl std::fmt::Debug for KeySecret {
+    /// Neither part is shown: an OAuth token's key is a credential too.
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("KeySecret").finish_non_exhaustive()
+    }
 }
 
 impl KeySecret {

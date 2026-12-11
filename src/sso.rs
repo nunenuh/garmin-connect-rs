@@ -74,13 +74,22 @@ pub async fn login_ticket(
 }
 
 /// What the sign-in page answered.
-#[derive(Debug)]
 #[non_exhaustive]
 pub enum SignIn {
     /// Signed in: Garmin's service ticket.
     Ticket(String),
     /// Garmin wants a multi-factor code, which it has sent by email or SMS.
     MfaRequired(MfaChallenge),
+}
+
+impl std::fmt::Debug for SignIn {
+    /// The ticket is a one-time credential and is not shown.
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            Self::Ticket(_) => f.write_str("Ticket(<redacted>)"),
+            Self::MfaRequired(challenge) => f.debug_tuple("MfaRequired").field(challenge).finish(),
+        }
+    }
 }
 
 /// What the code's check needs from the sign-in so far: the MFA page's CSRF token, the
