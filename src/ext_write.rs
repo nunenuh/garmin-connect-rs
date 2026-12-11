@@ -43,8 +43,14 @@ impl GarminConnect {
     ) -> Result<Value> {
         let url = self.urls.api_path(path);
         let answer = match verb {
-            Verb::Post => self.client.post(&url, body).await,
-            Verb::Put => self.client.put(&url, body).await,
+            Verb::Post => match body {
+                Some(_) => self.client.post(&url, body).await,
+                None => self.client.post_bare(&url).await,
+            },
+            Verb::Put => match body {
+                Some(_) => self.client.put(&url, body).await,
+                None => self.client.put_bare(&url).await,
+            },
             Verb::Delete => match body {
                 Some(data) => self.client.delete_json(&url, data).await,
                 None => self.client.delete_verb(&url).await,
@@ -54,7 +60,7 @@ impl GarminConnect {
     }
 
     /// `scheduleWorkout(workoutId, date)`: put a workout on a day of the calendar. The answer
-    /// carries the id of the scheduled entry, which `unschedule_workout` takes. **Not run against
+    /// carries the id of the scheduled entry, which `unschedule_workout` takes. **Checked against
     /// a real account.**
     pub async fn schedule_workout(&self, workout_id: u64, date: DateTime<Utc>) -> Result<Value> {
         const METHOD: &str = "scheduleWorkout";
@@ -70,7 +76,7 @@ impl GarminConnect {
     }
 
     /// `unscheduleWorkout(scheduledWorkoutId)`: take a scheduled workout off the calendar,
-    /// keeping the workout itself. **Not run against a real account.**
+    /// keeping the workout itself. **Checked against a real account.**
     pub async fn unschedule_workout(&self, scheduled_workout_id: u64) -> Result<Value> {
         const METHOD: &str = "unscheduleWorkout";
         checked_id(METHOD, "scheduledWorkoutId", scheduled_workout_id)?;
@@ -85,7 +91,7 @@ impl GarminConnect {
 
     /// `moveCalendarItem(itemType, itemId, date, item)`: move a calendar item (an `itemType`
     /// such as `workout` or `note`) to another day. The item, if given, is sent back with its
-    /// new `date`. **Not run against a real account.**
+    /// new `date`. **Checked against a real account.**
     pub async fn move_calendar_item(
         &self,
         item_type: &str,
@@ -113,7 +119,10 @@ impl GarminConnect {
     }
 
     /// `createCalendarEvent(event)`: create a race or goal event from a full event object, shaped
-    /// like what the calendar returns for one. **Not run against a real account.**
+    /// like what the calendar returns for one. **Checked against a real account.** Garmin wants
+    /// `eventName`, `date` (less than a year ahead), `eventType` (`running`), `eventTimeLocal`
+    /// (`startTimeHhMm`, `timeZoneId`), `completionTarget` (`value`, `unit`, `unitType`),
+    /// `eventPrivacy` (`label` `PRIVATE`, `value` 2) and `race`; the answer holds the event's `id`.
     pub async fn create_calendar_event(&self, event: &Value) -> Result<Value> {
         const METHOD: &str = "createCalendarEvent";
         checked_object(METHOD, "event", event)?;
@@ -122,7 +131,7 @@ impl GarminConnect {
     }
 
     /// `updateCalendarEvent(eventId, event)`: replace an event with a full event object.
-    /// **Not run against a real account.**
+    /// **Checked against a real account.**
     pub async fn update_calendar_event(&self, event_id: u64, event: &Value) -> Result<Value> {
         const METHOD: &str = "updateCalendarEvent";
         checked_id(METHOD, "eventId", event_id)?;
@@ -136,7 +145,7 @@ impl GarminConnect {
         .await
     }
 
-    /// `deleteCalendarEvent(eventId)`. **Not run against a real account.**
+    /// `deleteCalendarEvent(eventId)`. **Checked against a real account.**
     pub async fn delete_calendar_event(&self, event_id: u64) -> Result<Value> {
         const METHOD: &str = "deleteCalendarEvent";
         checked_id(METHOD, "eventId", event_id)?;
@@ -150,7 +159,7 @@ impl GarminConnect {
     }
 
     /// `createCalendarNote(date, name, content)`: add a note to a day; the answer is the note
-    /// with its `id`. **Not run against a real account** (python-garminconnect says it ran this
+    /// with its `id`. **Checked against a real account.** (python-garminconnect says it ran this
     /// one live).
     pub async fn create_calendar_note(
         &self,
@@ -170,7 +179,7 @@ impl GarminConnect {
     }
 
     /// `updateCalendarNote(noteId, date, name, content)`: change a note's day, name or content.
-    /// **Not run against a real account.**
+    /// **Checked against a real account.**
     pub async fn update_calendar_note(
         &self,
         note_id: u64,
@@ -196,7 +205,7 @@ impl GarminConnect {
         .await
     }
 
-    /// `deleteCalendarNote(noteId)`. **Not run against a real account.**
+    /// `deleteCalendarNote(noteId)`. **Checked against a real account.**
     pub async fn delete_calendar_note(&self, note_id: u64) -> Result<Value> {
         const METHOD: &str = "deleteCalendarNote";
         checked_id(METHOD, "noteId", note_id)?;

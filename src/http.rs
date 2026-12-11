@@ -206,6 +206,9 @@ struct State {
 enum Body<'a> {
     /// No data: `Content-Type: application/x-www-form-urlencoded`, empty body (axios with `null`).
     Empty,
+    /// No data and no `Content-Type`, as `requests` sends a body-less call (the extension
+    /// writes: Garmin answers 415 to the form `Content-Type` of [`Body::Empty`]).
+    Bare,
     /// A JSON value: `Content-Type: application/json`.
     Json(&'a Value),
     /// Ready-made bytes with their `Content-Type` (the multipart upload). Kept, so a retry
@@ -386,6 +389,16 @@ impl HttpClient {
         finish(self.request(Method::POST, url, body, false).await?).await
     }
 
+    /// A `POST` with no body and no `Content-Type`, as python-garminconnect sends one.
+    pub async fn post_bare(&self, url: &str) -> Result<Value> {
+        finish(self.request(Method::POST, url, Body::Bare, false).await?).await
+    }
+
+    /// A `PUT` with no body and no `Content-Type`, as python-garminconnect sends one.
+    pub async fn put_bare(&self, url: &str) -> Result<Value> {
+        finish(self.request(Method::PUT, url, Body::Bare, false).await?).await
+    }
+
     /// `post(url, data)`.
     pub async fn post(&self, url: &str, data: Option<&Value>) -> Result<Value> {
         finish(
@@ -552,6 +565,7 @@ impl HttpClient {
                     "application/x-www-form-urlencoded",
                 )
                 .header(reqwest::header::CONTENT_LENGTH, "0"),
+            Body::Bare => request.header(reqwest::header::CONTENT_LENGTH, "0"),
             Body::Json(v) => request
                 .header(reqwest::header::CONTENT_TYPE, "application/json")
                 .body(v.to_string()),

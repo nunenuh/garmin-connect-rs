@@ -1,8 +1,8 @@
 //! Nutrition writes: log, change and delete foods on a day, and make custom foods and meals.
-//! **Not run against a real account**; the requests follow python-garminconnect (see
-//! `docs/endpoints.md`). The nutrition service answers 403 for the probe account for custom foods,
-//! custom meals and food search, so those could not be confirmed; the day's food log, which the
-//! logged-food edit and delete read first, answered 200.
+//! **Not confirmed against a real account**: the nutrition service answers 403 to every write on
+//! the probe account (it has no nutrition access), so the requests follow python-garminconnect
+//! (see `docs/endpoints.md`) and nothing more. The day's food log, which the logged-food edit
+//! and delete read first, answered 200.
 //!
 //! Unlike python-garminconnect, a region and language are always passed in (it fills a missing
 //! one from the nutrition settings, an extra hidden read), and a time of day is always passed
@@ -239,7 +239,7 @@ impl GarminConnect {
 
     /// `logFood(date, mealId, foodId, servingId, servings, source, mealTime, locale)`: log a
     /// food to a meal of a day. Take `meal_id` from `get_meals`, and the food, serving and
-    /// source from a food search. **Not run against a real account.**
+    /// source from a food search. **Answers 403 on the test account**, which has no nutrition access, so it could not be tried; the request follows python-garminconnect.
     #[expect(
         clippy::too_many_arguments,
         reason = "one argument per field of the app's request"
@@ -283,7 +283,7 @@ impl GarminConnect {
 
     /// `updateFoodLog(date, logId, edit)`: change the amount, serving, meal or time of a logged
     /// food. It reads the day's food log and sends an update that keeps every field the edit
-    /// leaves out. **Not run against a real account.**
+    /// leaves out. **Answers 403 on the test account**, which has no nutrition access, so it could not be tried; the request follows python-garminconnect.
     pub async fn update_food_log(
         &self,
         date: DateTime<Utc>,
@@ -392,7 +392,7 @@ impl GarminConnect {
     }
 
     /// `quickAddFood(date, mealId, mealTime, quickAdd)`: log calories (and optionally macros in
-    /// grams) without picking a food. **Not run against a real account.**
+    /// grams) without picking a food. **Answers 403 on the test account**, which has no nutrition access, so it could not be tried; the request follows python-garminconnect.
     pub async fn quick_add_food(
         &self,
         date: DateTime<Utc>,
@@ -464,7 +464,7 @@ impl GarminConnect {
     }
 
     /// `createCustomFood(food, locale)`: create a custom food with one serving. Log it with
-    /// `log_food` and `FoodSource::Garmin`. **Not run against a real account.**
+    /// `log_food` and `FoodSource::Garmin`. **Answers 403 on the test account**, which has no nutrition access, so it could not be tried; the request follows python-garminconnect.
     pub async fn create_custom_food(
         &self,
         food: &NewCustomFood<'_>,
@@ -518,8 +518,8 @@ impl GarminConnect {
     }
 
     /// `updateCustomFood(food)`: replace a custom food with a full food object that has its
-    /// `foodMetaData.foodId` (without the id Garmin would create a new food). **Not run against
-    /// a real account.**
+    /// `foodMetaData.foodId` (without the id Garmin would create a new food). **Answers 403 on the
+    /// test account**, which has no nutrition access, so it could not be tried.
     pub async fn update_custom_food(&self, food: &Value) -> Result<Value> {
         const METHOD: &str = "updateCustomFood";
         checked_object(METHOD, "food", food)?;
@@ -541,7 +541,7 @@ impl GarminConnect {
         .await
     }
 
-    /// `deleteCustomFood(foodId)`. **Not run against a real account.**
+    /// `deleteCustomFood(foodId)`. **Answers 403 on the test account**, which has no nutrition access, so it could not be tried; the request follows python-garminconnect.
     pub async fn delete_custom_food(&self, food_id: &str) -> Result<Value> {
         const METHOD: &str = "deleteCustomFood";
         let id = plain_id(METHOD, "custom_food_id", food_id)?;
@@ -555,7 +555,7 @@ impl GarminConnect {
     }
 
     /// `createCustomMeal(name, foods, locale)`: create a custom meal from foods in Garmin's
-    /// database. **Not run against a real account.**
+    /// database. **Answers 403 on the test account**, which has no nutrition access, so it could not be tried; the request follows python-garminconnect.
     pub async fn create_custom_meal(
         &self,
         name: &str,
@@ -594,7 +594,7 @@ impl GarminConnect {
     }
 
     /// `updateCustomMeal(meal)`: replace a custom meal with a full meal object that has its
-    /// `customMealId`. **Not run against a real account.**
+    /// `customMealId`. **Answers 403 on the test account**, which has no nutrition access, so it could not be tried; the request follows python-garminconnect.
     pub async fn update_custom_meal(&self, meal: &Value) -> Result<Value> {
         const METHOD: &str = "updateCustomMeal";
         checked_object(METHOD, "meal", meal)?;
@@ -614,7 +614,7 @@ impl GarminConnect {
         .await
     }
 
-    /// `deleteCustomMeal(customMealId)`. **Not run against a real account.**
+    /// `deleteCustomMeal(customMealId)`. **Answers 403 on the test account**, which has no nutrition access, so it could not be tried; the request follows python-garminconnect.
     pub async fn delete_custom_meal(&self, custom_meal_id: u64) -> Result<Value> {
         const METHOD: &str = "deleteCustomMeal";
         checked_id(METHOD, "customMealId", custom_meal_id)?;

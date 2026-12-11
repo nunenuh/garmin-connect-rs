@@ -1,5 +1,7 @@
-//! Goal and zone writes. **Not run against a real account**; the requests follow
-//! python-garminconnect (see `docs/endpoints.md`). The step goal and the zones are sent as whole
+//! Goal and zone writes. The step goal and the zones were **checked against a real account**
+//! (the zones rewritten with the values they already had); `set_daily_goal` was not run, as no
+//! read shows a daily goal. The requests follow python-garminconnect (see `docs/endpoints.md`).
+//! The step goal and the zones are sent as whole
 //! objects, so the step goal is read first.
 
 use crate::client::GarminConnect;
@@ -37,7 +39,7 @@ impl GarminConnect {
     /// `setDailyGoal(goalType, value, date)`: set a daily wellness goal for a day (no date means
     /// today): a key such as `INTENSITY_MINUTES`, `FLOORS_CLIMBED`, `HYDRATION` (millilitres) or
     /// `WEIGHT_GRAMS`, upper-cased. Use `set_steps_goal` for steps. **Not run against a real
-    /// account.**
+    /// account**: no read shows a daily goal, so a change could not be checked or put back.
     pub async fn set_daily_goal(
         &self,
         goal_type: &str,
@@ -68,8 +70,7 @@ impl GarminConnect {
 
     /// `setStepsGoal(steps, date)`: set a manual step goal for a day (no date means today), or
     /// with `None` or `0` go back to the device's automatic goal. It reads the day's goal, changes
-    /// `userGoal` and `userGoalCategory` and sends the whole object back. **Not run against a real
-    /// account.**
+    /// `userGoal` and `userGoalCategory` and sends the whole object back. **Checked against a real account.**
     pub async fn set_steps_goal(
         &self,
         steps: Option<u32>,
@@ -100,7 +101,7 @@ impl GarminConnect {
     /// `updateHeartRateZones(zones)`: write the heart rate zones of one or more sports. Each zone
     /// object is shaped like `get_heart_rate_zones` returns it (`sport`, `trainingMethod`,
     /// `maxHeartRateUsed`, `zone1Floor` to `zone5Floor`, ...): read them, change what you need and
-    /// pass the changed sports. **Not run against a real account.**
+    /// pass the changed sports. **Checked against a real account.**
     pub async fn update_heart_rate_zones(&self, zones: &[Value]) -> Result<Value> {
         const METHOD: &str = "updateHeartRateZones";
         let body = zone_list(METHOD, zones)?;
@@ -115,7 +116,7 @@ impl GarminConnect {
 
     /// `updatePowerZones(zones)`: write the power zones of one or more sports (`sport`,
     /// `functionalThresholdPower`, `zone1Floor` to `zone7Floor`), shaped like `get_power_zones`
-    /// returns them. **Not run against a real account.**
+    /// returns them. **Checked against a real account.**
     pub async fn update_power_zones(&self, zones: &[Value]) -> Result<Value> {
         const METHOD: &str = "updatePowerZones";
         let body = zone_list(METHOD, zones)?;

@@ -1,7 +1,7 @@
-//! Course writes: create, change, delete, import and favourite a course. **Not run against a
-//! real account**; the requests follow python-garminconnect (see `docs/endpoints.md`). The two
-//! reads that go with them (favourites, and an activity's track as an unsaved course) were
-//! confirmed against a real account.
+//! Course writes: create, change, delete, import and favourite a course. **Checked against a
+//! real account**, with everything deleted again; the requests follow python-garminconnect (see
+//! `docs/endpoints.md`). The two reads that go with them (favourites, and an activity's track as
+//! an unsaved course) were confirmed too.
 
 use crate::client::GarminConnect;
 use crate::error::{Error, Result};
@@ -13,7 +13,7 @@ use std::path::Path;
 
 impl GarminConnect {
     /// `createCourse(course)`: create a course from a full course object (shaped like
-    /// `convert_activity_to_course` returns it). **Not run against a real account.**
+    /// `convert_activity_to_course` returns it). **Checked against a real account.**
     pub async fn create_course(&self, course: &Value) -> Result<Value> {
         const METHOD: &str = "createCourse";
         checked_object(METHOD, "course", course)?;
@@ -36,7 +36,7 @@ impl GarminConnect {
         .await
     }
 
-    /// `deleteCourse(courseId)`. **Not run against a real account.**
+    /// `deleteCourse(courseId)`. **Checked against a real account.**
     pub async fn delete_course(&self, course_id: u64) -> Result<Value> {
         const METHOD: &str = "deleteCourse";
         checked_id(METHOD, "courseId", course_id)?;
@@ -73,8 +73,10 @@ impl GarminConnect {
         }
     }
 
-    /// `importCourse(path)`: create a course from a `.gpx`, `.tcx` or `.fit` file. **Not run
-    /// against a real account.**
+    /// `importCourse(path)`: read a `.gpx`, `.tcx` or `.fit` file into a course draft. **Checked
+    /// against a real account.** The answer is a draft that Garmin has not saved (its `courseId`
+    /// is `null`): set `courseName`, `rulePK` (2 is private), `activityTypePk`, `sourceTypeId` and
+    /// `startPoint` on it, then send it to `create_course` to keep it.
     pub async fn import_course(&self, path: &Path) -> Result<Value> {
         const METHOD: &str = "importCourse";
         let ext = path

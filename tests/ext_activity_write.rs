@@ -164,6 +164,15 @@ async fn photos_are_uploaded_as_the_file_field_and_removed_by_id() {
         None,
         ""
     );
+    // Garmin's own image ids are 32 hex characters with no dashes
+    wrote!(
+        server,
+        gc.delete_activity_image(ID, "0b9f1c2e3d4a4b5c8d6e7f8091a2b3c4"),
+        "DELETE",
+        "/activity-service/activity/987654/image/0b9f1c2e3d4a4b5c8d6e7f8091a2b3c4",
+        None,
+        ""
+    );
 }
 
 #[tokio::test]
