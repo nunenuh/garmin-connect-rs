@@ -14,7 +14,7 @@ use std::path::Path;
 const OAUTH1_FILE: &str = "oauth1_token.json";
 const OAUTH2_FILE: &str = "oauth2_token.json";
 
-/// The OAuth1 token: the parsed body of the `preauthorized` response.
+/// The `OAuth1` token: the parsed body of the `preauthorized` response.
 #[derive(Clone, PartialEq, Serialize, Deserialize)]
 #[serde(transparent)]
 pub struct OAuth1Token(Map<String, Value>);
@@ -30,6 +30,7 @@ impl std::fmt::Debug for OAuth1Token {
 
 impl OAuth1Token {
     /// Wrap a JSON object.
+    #[must_use]
     pub fn from_map(map: Map<String, Value>) -> Self {
         Self(map)
     }
@@ -45,12 +46,13 @@ impl OAuth1Token {
     }
 
     /// All fields.
+    #[must_use]
     pub fn as_map(&self) -> &Map<String, Value> {
         &self.0
     }
 }
 
-/// The OAuth2 token: the `exchange` response plus four expiry fields.
+/// The `OAuth2` token: the `exchange` response plus four expiry fields.
 #[derive(Clone, PartialEq, Serialize, Deserialize)]
 #[serde(transparent)]
 pub struct OAuth2Token(Map<String, Value>);
@@ -66,6 +68,7 @@ impl std::fmt::Debug for OAuth2Token {
 
 impl OAuth2Token {
     /// Wrap a JSON object as-is (for example one loaded from a file).
+    #[must_use]
     pub fn from_map(map: Map<String, Value>) -> Self {
         Self(map)
     }
@@ -74,6 +77,11 @@ impl OAuth2Token {
     /// strings), `expires_at` and `refresh_token_expires_at` (seconds, fractional) at
     /// `now_ms` in time zone `tz`. JavaScript's `+` coercion is kept: a missing
     /// `expires_in` gives `"Invalid DateTime"` and `null`; a string one is an error.
+    #[allow(
+        clippy::cast_possible_truncation,
+        clippy::cast_precision_loss,
+        reason = "milliseconds and seconds as JavaScript numbers; `as` saturates, never wraps"
+    )]
     pub fn from_exchange<Tz: TimeZone>(
         mut response: Map<String, Value>,
         now_ms: i64,
@@ -116,6 +124,7 @@ impl OAuth2Token {
     }
 
     /// All fields.
+    #[must_use]
     pub fn as_map(&self) -> &Map<String, Value> {
         &self.0
     }
@@ -125,9 +134,9 @@ impl OAuth2Token {
 #[derive(Debug, Clone, Default, PartialEq)]
 #[non_exhaustive]
 pub struct Tokens {
-    /// OAuth1 token, if logged in or loaded.
+    /// `OAuth1` token, if logged in or loaded.
     pub oauth1: Option<OAuth1Token>,
-    /// OAuth2 token, if logged in or loaded.
+    /// `OAuth2` token, if logged in or loaded.
     pub oauth2: Option<OAuth2Token>,
 }
 
@@ -156,7 +165,7 @@ impl Tokens {
 
     /// `loadTokenByFile(dir)`: read `oauth1_token.json`, then `oauth2_token.json`. Unlike the
     /// original, nothing is replaced unless both files are read: a failure leaves the tokens
-    /// as they were, never an OAuth1 token with the OAuth2 token of another login.
+    /// as they were, never an `OAuth1` token with the `OAuth2` token of another login.
     pub fn load_from_dir(&mut self, dir: &Path) -> Result<()> {
         if !is_directory(dir) {
             return Err(Error::DirectoryNotFound(dir.display().to_string()));
@@ -249,6 +258,10 @@ enum JsValue {
 impl JsValue {
     /// As `JSON.stringify` writes it: NaN and infinities become `null`, whole numbers
     /// have no `.0`.
+    #[allow(
+        clippy::cast_possible_truncation,
+        reason = "guarded: a whole number below 2^53 fits an i64"
+    )]
     fn into_json(self) -> Value {
         match self {
             JsValue::Str(s) => Value::String(s),
@@ -264,16 +277,19 @@ impl JsValue {
 /// `now + value` with JavaScript coercion for what JSON can hold.
 fn js_add(now: f64, value: Option<&Value>) -> JsValue {
     match value {
-        None => JsValue::Num(f64::NAN),
+        None | Some(Value::Array(_) | Value::Object(_)) => JsValue::Num(f64::NAN),
         Some(Value::Null) => JsValue::Num(now),
         Some(Value::Bool(b)) => JsValue::Num(now + f64::from(u8::from(*b))),
         Some(Value::Number(n)) => JsValue::Num(now + n.as_f64().unwrap_or(f64::NAN)),
         Some(Value::String(s)) => JsValue::Str(format!("{}{s}", js_number_string(now))),
-        Some(Value::Array(_) | Value::Object(_)) => JsValue::Num(f64::NAN),
     }
 }
 
 /// `String(n)` for a finite, non-huge number (Rust's shortest round-trip form matches).
+#[allow(
+    clippy::cast_possible_truncation,
+    reason = "a whole number written as an integer, as JavaScript does; `as` saturates"
+)]
 fn js_number_string(n: f64) -> String {
     if n.fract() == 0.0 {
         format!("{}", n as i64)

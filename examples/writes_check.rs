@@ -289,7 +289,7 @@ async fn gear(gc: &GarminConnect, run: &mut Run) {
     // a type nobody has a default for, so that no existing default is displaced
     let taken: String = defaults_before
         .as_ref()
-        .map(|d| d.to_string())
+        .map(std::string::ToString::to_string)
         .unwrap_or_default();
     let types = gc.get_activity_types().await.unwrap_or(Value::Null);
     let mut shown = false;
@@ -535,6 +535,10 @@ fn matching<'a>(v: &'a Value, want: &dyn Fn(&Value) -> bool) -> Vec<&'a Value> {
 }
 
 /// Paths (never values) where two documents differ.
+#[allow(
+    clippy::many_single_char_names,
+    reason = "two documents, a and b, and their members"
+)]
 fn diff_paths(a: &Value, b: &Value, at: &str, out: &mut Vec<String>) {
     match (a, b) {
         (Value::Object(x), Value::Object(y)) => {
@@ -649,8 +653,7 @@ async fn body(gc: &GarminConnect, run: &mut Run) {
             let again = gc.get_blood_pressure(from, Some(to)).await;
             let noted = again
                 .as_ref()
-                .map(|v| v.to_string().contains(&format!("{MARKER}-2")))
-                .unwrap_or(false);
+                .is_ok_and(|v| v.to_string().contains(&format!("{MARKER}-2")));
             run.check("the new note is in the read-back", noted);
             let version = again
                 .as_ref()
@@ -1413,7 +1416,8 @@ async fn cleanup(gc: &GarminConnect, run: &mut Run) {
                 }
             }
             "nap" => {
-                let start = DateTime::from_timestamp(id as i64, 0).unwrap_or_else(Utc::now);
+                let start = DateTime::from_timestamp(i64::try_from(id).unwrap_or_default(), 0)
+                    .unwrap_or_else(Utc::now);
                 let a = gc.delete_nap(Utc::now(), start).await.is_ok();
                 let b = gc
                     .delete_nap(Utc::now(), start - Duration::minutes(5))

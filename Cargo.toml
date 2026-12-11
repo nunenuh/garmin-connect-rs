@@ -10,7 +10,7 @@ readme = "README.md"
 keywords = ["garmin", "garmin-connect", "fitness", "oauth"]
 categories = ["api-bindings"]
 documentation = "https://docs.rs/garmin-connect"
-exclude = ["/tools", "/tests/golden", "/.github", "/tokens", "/downloads", ".env"]
+exclude = ["/tools", "/tests", "/.github", "/tokens", "/downloads", ".env"]
 
 [lib]
 name = "garmin_connect"
@@ -27,6 +27,35 @@ unverified-writes = []
 
 [package.metadata.docs.rs]
 all-features = true
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+# Every fallible method returns `Error`, and the guide ("Errors") says what it holds; repeating
+# `# Errors` on 580 methods would only be noise.
+missing_errors_doc = "allow"
+# `const` on a public function is a promise that it stays `const`; it is added by hand only
+# where that is meant.
+missing_const_for_fn = "allow"
+# The extensions share one signature shape (`-> Result<..>`) so a check can be added later
+# without changing a public type.
+unnecessary_wraps = "allow"
+# Conflicts with `unreachable_pub` style and is only about visibility spelling.
+redundant_pub_crate = "allow"
+# The generated declarations and the endpoint tables are long on purpose.
+too_many_lines = "allow"
+similar_names = "allow"
+# Timestamps and ids in the fixtures are copied from captures; underscores would make them
+# harder to compare with the capture.
+unreadable_literal = "allow"
+# Tests compare numbers that were recorded, not computed.
+float_cmp = "allow"
+# A key the server names with a leading underscore keeps its name in the generated structs.
+pub_underscore_fields = "allow"
+used_underscore_binding = "allow"
 
 [dependencies]
 reqwest = { version = "0.13", default-features = false, features = ["json", "rustls", "form", "query", "multipart", "gzip", "deflate", "brotli"] }

@@ -12,6 +12,7 @@ fn golden_path(rel: &str) -> PathBuf {
         .join(rel)
 }
 
+#[allow(clippy::needless_pass_by_value, reason = "callers hand over a literal")]
 fn map(v: Value) -> Map<String, Value> {
     v.as_object().unwrap().clone()
 }

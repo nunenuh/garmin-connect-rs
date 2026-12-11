@@ -97,11 +97,13 @@ pub struct MfaChallenge {
 
 impl MfaChallenge {
     /// The `_csrf` token of the MFA page.
+    #[must_use]
     pub fn csrf(&self) -> &str {
         &self.csrf
     }
 
     /// The value of a cookie the sign-in set (a later answer replaced an earlier one).
+    #[must_use]
     pub fn cookie(&self, name: &str) -> Option<&str> {
         self.cookies
             .iter()
@@ -110,6 +112,7 @@ impl MfaChallenge {
     }
 
     /// The URL the sign-in form was posted to.
+    #[must_use]
     pub fn referer(&self) -> &str {
         &self.referer
     }
@@ -287,7 +290,7 @@ pub async fn verify_mfa(
         // the code was not accepted: the page is the MFA page again, with a fresh token
         merge_cookies(&mut challenge.cookies, set);
         if let Some(csrf) = CSRF_RE.captures(&result).and_then(|c| c.get(1)) {
-            challenge.csrf = csrf.as_str().to_owned();
+            csrf.as_str().clone_into(&mut challenge.csrf);
         }
         return Err(Error::MfaCodeRejected);
     }

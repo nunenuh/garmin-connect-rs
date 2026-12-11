@@ -31,21 +31,24 @@ pub struct Running {
 
 impl Running {
     /// A fresh template: no name, no distance.
+    #[must_use]
     pub fn new() -> Self {
         Self::default()
     }
 
     /// The `name` getter: the workout name.
+    #[must_use]
     pub fn name(&self) -> &str {
         &self.name
     }
 
     /// The `name` setter.
     pub fn set_name(&mut self, name: &str) {
-        self.name = name.to_owned();
+        name.clone_into(&mut self.name);
     }
 
     /// The `distance` getter: meters, or `0` when none was set (`endConditionValue || 0`).
+    #[must_use]
     pub fn distance(&self) -> f64 {
         match self.distance {
             Some(d) if truthy(d) => d,
@@ -69,12 +72,14 @@ impl Running {
     }
 
     /// `isValid()`: a name and a non-zero distance.
+    #[must_use]
     pub fn is_valid(&self) -> bool {
         !self.name.is_empty() && self.distance() != 0.0
     }
 
     /// `toJson()`: the template's data, in its key order. `description` and `workoutId`
     /// are `undefined` in the template, so they are left out until set.
+    #[must_use]
     pub fn to_json(&self) -> Value {
         Value::Object(self.data())
     }
@@ -203,6 +208,10 @@ pub(crate) fn js_round(x: f64) -> f64 {
 
 /// A number as `JSON.stringify` writes it: whole numbers without `.0`, NaN and
 /// infinities as `null`.
+#[allow(
+    clippy::cast_possible_truncation,
+    reason = "guarded: a whole number below 2^53 fits an i64"
+)]
 pub(crate) fn number(x: f64) -> Value {
     if !x.is_finite() {
         Value::Null

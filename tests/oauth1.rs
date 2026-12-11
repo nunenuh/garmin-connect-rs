@@ -1,4 +1,4 @@
-//! OAuth1 signing must be byte-identical to `oauth-1.0a` 2.2.6 as garmin-connect 1.6.2 uses it.
+//! `OAuth1` signing must be byte-identical to `oauth-1.0a` 2.2.6 as garmin-connect 1.6.2 uses it.
 //! Every expected value comes from tests/golden (recorded from the JavaScript library).
 
 use garmin_connect::oauth1::{self, KeySecret, ParamValue};

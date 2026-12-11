@@ -1,4 +1,4 @@
-//! Full login (consumer → SSO ticket → OAuth1 → OAuth2), ported from `login`,
+//! Full login (consumer → SSO ticket → `OAuth1` → `OAuth2`), ported from `login`,
 //! `fetchOauthConsumer`, `getOauth1Token` and `exchange` in `dist/common/HttpClient.js`
 //! (garmin-connect 1.6.2), checked against the golden captures.
 

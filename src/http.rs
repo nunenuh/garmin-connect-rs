@@ -74,11 +74,11 @@ pub(crate) fn http_error(status: reqwest::StatusCode, body: &str) -> Error {
         Ok(v) => v.to_string(),
         Err(_) => serde_json::Value::String(body.to_owned()).to_string(),
     };
-    http_error_raw(status, data)
+    http_error_raw(status, &data)
 }
 
 /// `handleHttpError` with `data` already in its `JSON.stringify` form.
-fn http_error_raw(status: reqwest::StatusCode, data: String) -> Error {
+fn http_error_raw(status: reqwest::StatusCode, data: &str) -> Error {
     Error::Http(format!(
         "ERROR: ({}), {}, {data}",
         status.as_u16(),
@@ -134,9 +134,10 @@ pub(crate) fn with_query(url: &str, query: &[(&str, Option<&str>)]) -> String {
 fn boundary() -> String {
     use rand::RngExt;
     let mut rng = rand::rng();
-    let hex: String = (0..12)
-        .map(|_| format!("{:02x}", rng.random::<u8>()))
-        .collect();
+    let hex = (0..12).fold(String::new(), |mut hex, _| {
+        let _ = write!(hex, "{:02x}", rng.random::<u8>());
+        hex
+    });
     format!("{}{hex}", "-".repeat(26))
 }
 
@@ -168,6 +169,7 @@ use crate::token::{OAuth1Token, OAuth2Token, Tokens};
 use crate::urls::Urls;
 use reqwest::{Method, StatusCode};
 use serde_json::Value;
+use std::fmt::Write as _;
 use std::sync::Arc;
 
 /// The original `HttpClient`: holds the tokens, adds `Authorization: Bearer …`, and on a
@@ -278,6 +280,7 @@ impl HttpClient {
     /// Retry a 429 or 427 up to `retries` times, waiting `backoff`, then twice that, and so on
     /// (or what `Retry-After` says). Only API requests are retried, never the sign-in, the
     /// code check or the token refresh.
+    #[must_use]
     pub fn with_rate_limit(mut self, retries: u32, backoff: Duration) -> Self {
         self.rate_limit_retries = retries;
         self.rate_limit_backoff = backoff;
@@ -360,7 +363,7 @@ impl HttpClient {
         let status = response.status();
         let bytes = response.bytes().await.map_err(Error::transport)?;
         if !status.is_success() {
-            return Err(http_error_raw(status, buffer_json(&bytes)));
+            return Err(http_error_raw(status, &buffer_json(&bytes)));
         }
         Ok(bytes.to_vec())
     }

@@ -1,5 +1,5 @@
-//! The OAuth1 `mfa_token` Garmin sends (because the login asks `accepts-mfa-tokens=true`):
-//! it stays in the OAuth1 token (so in the token files), and every OAuth2 exchange sends it as
+//! The `OAuth1` `mfa_token` Garmin sends (because the login asks `accepts-mfa-tokens=true`):
+//! it stays in the `OAuth1` token (so in the token files), and every `OAuth2` exchange sends it as
 //! a form field, signed with the other OAuth parameters, as garth 0.4.46's `exchange` does. A
 //! token without one exchanges exactly as before. Fake server only.
 

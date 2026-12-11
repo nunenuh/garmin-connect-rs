@@ -7,7 +7,7 @@ use chrono::{FixedOffset, Offset, TimeZone};
 /// You may implement this (see `Builder::clock`). A method added to it in a later release has a
 /// default body, so an implementation written today keeps compiling.
 pub trait Clock: Send + Sync {
-    /// An OAuth1 nonce (`oauth-1.0a`'s `getNonce`).
+    /// An `OAuth1` nonce (`oauth-1.0a`'s `getNonce`).
     fn nonce(&self) -> String;
     /// Whole seconds since the Unix epoch (`getTimeStamp`).
     fn timestamp(&self) -> u64;

@@ -67,6 +67,7 @@ pub enum ExportFileType {
 
 impl ExportFileType {
     /// The type string, as the file extension and in the error text.
+    #[must_use]
     pub const fn as_str(self) -> &'static str {
         match self {
             Self::Tcx => "tcx",
@@ -95,7 +96,7 @@ impl std::str::FromStr for ExportFileType {
 /// `checkIsDirectory`: exists and is a directory (a symlink to one counts)
 /// (the original uses `lstat`).
 fn is_directory(dir: &Path) -> bool {
-    dir.metadata().map(|m| m.is_dir()).unwrap_or(false)
+    dir.metadata().is_ok_and(|m| m.is_dir())
 }
 
 /// The Garmin Connect client: `new GarminConnect(credentials, domain)`.
@@ -262,7 +263,7 @@ impl GarminConnect {
         self.refresh_deadline
     }
 
-    /// `login()`: SSO login with the stored credentials, then OAuth1 → OAuth2.
+    /// `login()`: SSO login with the stored credentials, then `OAuth1` → `OAuth2`.
     pub async fn login(&self) -> Result<()> {
         self.client
             .login(&self.credentials.username, &self.credentials.password)

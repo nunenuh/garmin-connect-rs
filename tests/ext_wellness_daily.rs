@@ -1,4 +1,4 @@
-//! Respiration, SpO2 and health status (extensions). Paths confirmed in `docs/endpoints.md`.
+//! Respiration, `SpO2` and health status (extensions). Paths confirmed in `docs/endpoints.md`.
 
 mod common;
 
