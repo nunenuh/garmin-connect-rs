@@ -164,15 +164,51 @@ pub enum Error {
     RefreshFailed(String),
     /// The request could not be sent or the answer not read (network, timeout, TLS).
     #[error("transport: {0}")]
-    Transport(reqwest::Error),
+    Transport(#[source] TransportError),
     /// A token file or response is not the JSON expected.
     #[error("JSON: {0}")]
-    Json(serde_json::Error),
+    Json(#[source] serde_json::Error),
+}
+
+/// Why a request could not be sent or its answer not read. The HTTP library behind it is not
+/// part of this crate's API, and the request URL is left out of every text (it can hold a
+/// sign-in ticket).
+#[derive(Debug)]
+pub struct TransportError {
+    source: reqwest::Error,
+}
+
+impl TransportError {
+    /// The request timed out.
+    #[must_use]
+    pub fn is_timeout(&self) -> bool {
+        self.source.is_timeout()
+    }
+
+    /// The connection could not be made.
+    #[must_use]
+    pub fn is_connect(&self) -> bool {
+        self.source.is_connect()
+    }
+}
+
+impl std::fmt::Display for TransportError {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        std::fmt::Display::fmt(&self.source, f)
+    }
+}
+
+impl std::error::Error for TransportError {
+    fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
+        self.source.source()
+    }
 }
 
 impl Error {
     pub(crate) fn transport(e: reqwest::Error) -> Self {
-        Self::Transport(e.without_url())
+        Self::Transport(TransportError {
+            source: e.without_url(),
+        })
     }
 
     pub(crate) fn io(path: &Path, source: std::io::Error) -> Self {

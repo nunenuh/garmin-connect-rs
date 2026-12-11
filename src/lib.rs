@@ -55,7 +55,7 @@ pub mod types;
 mod urls;
 mod workout;
 
-pub use error::{Error, Result};
+pub use error::{Error, Result, TransportError};
 
 /// Re-exported so the dates and JSON values in the public API name the same version of the
 /// crates this one was built with; see `docs/stability.md`.

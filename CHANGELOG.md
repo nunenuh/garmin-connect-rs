@@ -2,6 +2,19 @@
 
 ## Unreleased (toward v1.0.0)
 
+- **Hardening (from the pre-1.0 review):**
+  - `OAuth1Token` and `OAuth2Token` print only their field names in `Debug`, so a logged
+    `{:?}` of a client's tokens no longer shows a secret.
+  - `Error::Transport` holds a `TransportError` (not `reqwest::Error`), so the HTTP library is not
+    in the API; `Error::Transport` and `Error::Json` now have a `source()`. The request URL is
+    left out of every text, checked by a test.
+  - Token files are written to a new file with mode `0600` and renamed into place (before they
+    were written first and `chmod`ed after, and a crash could leave half a file).
+  - A token directory that is a symlink to a directory is accepted; a failed `load_from_dir`
+    leaves the tokens as they were (it used to leave a new OAuth1 token beside an old OAuth2 one).
+  - The `Authorization` header is marked sensitive; a `FilePart` content type cannot carry a line
+    break into the next header; an OAuth consumer without a key or secret is refused
+    (`No OAUTH_CONSUMER`); `Builder::domain` keeps the consumer URL set before it.
 - **Breaking, before 1.0:** `NewGear`, `GearEdit`, `GearStatus`, `WeightUnit` and `Tokens` are
   `#[non_exhaustive]`; build `GearEdit` with `GearEdit::new().name("x")...`, add options to
   `NewGear::new(..)` with its methods (`.notes(..)`, `.usage_type(..)`, ...), and build `Tokens`

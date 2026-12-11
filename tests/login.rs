@@ -437,3 +437,29 @@ async fn the_facade_sends_the_same_requests_as_the_original() {
     gc.login().await.unwrap();
     check_requests("login_ok", &server).await;
 }
+
+#[tokio::test]
+async fn a_consumer_without_a_key_is_refused_before_anything_is_signed() {
+    let server = common::fake_garmin().await;
+    Mock::given(method("GET"))
+        .and(path("/oauth_consumer.json"))
+        .respond_with(ResponseTemplate::new(200).set_body_json(json!({"consumer_key": ""})))
+        .mount(&server)
+        .await;
+    let urls = Urls::with_bases(
+        &server.uri(),
+        &server.uri(),
+        "https://connect.garmin.com/modern",
+    )
+    .with_oauth_consumer_url(&format!("{}/oauth_consumer.json", server.uri()));
+    let clock = Arc::new(FixedClock {
+        nonces: Mutex::new(Vec::new()),
+    });
+    let mut auth = Auth::new(
+        http::client(std::time::Duration::from_secs(5)).unwrap(),
+        urls,
+        clock,
+    );
+    let err = auth.fetch_oauth_consumer().await.unwrap_err();
+    assert_eq!(err.to_string(), "No OAUTH_CONSUMER");
+}

@@ -112,10 +112,12 @@ impl Auth {
             Some(other) => other.to_string(),
             None => String::new(),
         };
-        self.consumer = Some(KeySecret::new(
-            &field("consumer_key"),
-            &field("consumer_secret"),
-        ));
+        let (key, secret) = (field("consumer_key"), field("consumer_secret"));
+        if key.is_empty() || secret.is_empty() {
+            // an empty key would sign every request badly and fail later with a 401
+            return Err(Error::NoOauthConsumer);
+        }
+        self.consumer = Some(KeySecret::new(&key, &secret));
         Ok(())
     }
 

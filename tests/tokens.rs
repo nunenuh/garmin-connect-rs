@@ -197,3 +197,81 @@ fn expiry_fields_match_the_javascript_library() {
     }
     assert_eq!(checked, 20);
 }
+
+#[test]
+fn debug_shows_field_names_and_never_the_values() {
+    let o1 = OAuth1Token::from_map(map(
+        serde_json::json!({"oauth_token": "SECRET-TOKEN", "oauth_token_secret": "SECRET-SECRET"}),
+    ));
+    let o2 = OAuth2Token::from_map(map(
+        serde_json::json!({"access_token": "SECRET-ACCESS", "refresh_token": "SECRET-REFRESH"}),
+    ));
+    let t = Tokens::new(Some(o1.clone()), Some(o2.clone()));
+    for text in [
+        format!("{o1:?}"),
+        format!("{o2:?}"),
+        format!("{t:?}"),
+        format!("{t:#?}"),
+    ] {
+        assert!(
+            !text.contains("SECRET"),
+            "a token value was printed: {text}"
+        );
+    }
+    assert!(format!("{o1:?}").contains("oauth_token_secret"));
+}
+
+#[test]
+fn a_failed_load_leaves_the_tokens_as_they_were() {
+    let dir = tempfile::tempdir().unwrap();
+    // an OAuth1 file, but no OAuth2 file
+    std::fs::write(
+        dir.path().join("oauth1_token.json"),
+        r#"{"oauth_token":"NEW","oauth_token_secret":"NEW"}"#,
+    )
+    .unwrap();
+    let old1 = OAuth1Token::from_map(map(serde_json::json!({"oauth_token": "OLD"})));
+    let old2 = OAuth2Token::from_map(map(serde_json::json!({"access_token": "OLD"})));
+    let mut t = Tokens::new(Some(old1.clone()), Some(old2.clone()));
+    assert!(t.load_from_dir(dir.path()).is_err());
+    assert_eq!(t.oauth1, Some(old1));
+    assert_eq!(t.oauth2, Some(old2));
+}
+
+#[cfg(unix)]
+#[test]
+fn the_files_are_private_complete_and_leave_nothing_behind() {
+    use std::os::unix::fs::PermissionsExt;
+    let mut t = Tokens::default();
+    t.load_from_dir(&golden_path("export_token_files")).unwrap();
+    let dir = tempfile::tempdir().unwrap();
+    let out = dir.path().join("t");
+    t.export_to_dir(&out).unwrap();
+    t.export_to_dir(&out).unwrap(); // over the old files
+    let mut names: Vec<String> = std::fs::read_dir(&out)
+        .unwrap()
+        .map(|e| e.unwrap().file_name().to_string_lossy().into_owned())
+        .collect();
+    names.sort();
+    assert_eq!(names, ["oauth1_token.json", "oauth2_token.json"]);
+    for n in &names {
+        let mode = std::fs::metadata(out.join(n)).unwrap().permissions().mode();
+        assert_eq!(mode & 0o777, 0o600, "{n}");
+    }
+}
+
+#[cfg(unix)]
+#[test]
+fn a_token_directory_behind_a_symlink_works() {
+    let mut t = Tokens::default();
+    t.load_from_dir(&golden_path("export_token_files")).unwrap();
+    let dir = tempfile::tempdir().unwrap();
+    let real = dir.path().join("real");
+    let link = dir.path().join("link");
+    std::fs::create_dir(&real).unwrap();
+    std::os::unix::fs::symlink(&real, &link).unwrap();
+    t.export_to_dir(&link).unwrap();
+    let mut back = Tokens::default();
+    back.load_from_dir(&link).unwrap();
+    assert_eq!(back, t);
+}
