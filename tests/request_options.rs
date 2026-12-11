@@ -262,12 +262,12 @@ fn fixture() -> Vec<u8> {
 }
 
 fn part(bytes: &[u8]) -> FilePart<'_> {
-    FilePart {
-        field: "userfile",
-        filename: "upload_tiny.fit",
-        content_type: "application/octet-stream",
+    FilePart::new(
+        "userfile",
+        "upload_tiny.fit",
+        "application/octet-stream",
         bytes,
-    }
+    )
 }
 
 /// The boundary from a `multipart/form-data; boundary=…` header.
@@ -346,10 +346,12 @@ async fn a_file_name_is_escaped_like_form_data() {
     let (server, client) = setup("AT1").await;
     let bytes = fixture();
     let url = format!("{}/upload-service/upload/.fit", server.uri());
-    let p = FilePart {
-        filename: "run \"café\"\r\nx.fit",
-        ..part(&bytes)
-    };
+    let p = FilePart::new(
+        "userfile",
+        "run \"café\"\r\nx.fit",
+        "application/octet-stream",
+        &bytes,
+    );
     client.post_multipart(&url, &p).await.unwrap();
     let reqs = requests(&server, "/upload-service/upload/.fit").await;
     assert_same_upload(&reqs[0], &golden("upload_odd_name"), 0);

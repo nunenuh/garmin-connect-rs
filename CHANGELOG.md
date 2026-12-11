@@ -2,6 +2,16 @@
 
 ## Unreleased (toward v1.0.0)
 
+- **The error behind `Error in <method>: ...` is kept.** `Error::InMethod` has a new field `source`
+  (the variant is now `#[non_exhaustive]`), reachable through `std::error::Error::source` and the
+  new `Error::cause()`, so a caller can tell `Error::RateLimited` or an HTTP failure from a bad
+  argument. The message text is unchanged.
+- **`#[non_exhaustive]` on the public types that may grow**: `ExportFileType`, `GoalStatus`,
+  `DailyStat`, `WeeklyStat`, `StatsAggregation`, `Workout`, `Credentials` (use `Credentials::new`),
+  `ActivityFilters` (use `ActivityFilters::new()` and its `activity_type`, `sub_activity_type`,
+  `start_date`, `end_date`, `ascending` and `search` methods), `http::FilePart` (use
+  `FilePart::new`), and every generated response struct, because a regenerated shape can add a
+  field. A response struct can still be built with `Default` and field assignment.
 - **The 60 extension writes are now behind the cargo feature `unverified-writes`, off by default,
   and outside the 1.x semver promise.** None has run against a real account, so any of them may
   change its arguments or its body in a release without a major bump, until a real-account run

@@ -10,6 +10,7 @@ use serde_json::{json, Value};
 
 /// A series [`GarminConnect::get_daily_stats`] reads, one value (or a few) per day.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[non_exhaustive]
 pub enum DailyStat {
     /// Steps and the step goal.
     Steps,
@@ -46,6 +47,7 @@ impl DailyStat {
 
 /// A series [`GarminConnect::get_weekly_stats`] reads, one entry per week.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[non_exhaustive]
 pub enum WeeklyStat {
     /// Steps.
     Steps,
@@ -73,6 +75,7 @@ impl WeeklyStat {
 
 /// How [`GarminConnect::get_activity_stats`] groups activities in time.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[non_exhaustive]
 pub enum StatsAggregation {
     /// One entry per day.
     Daily,
@@ -101,10 +104,9 @@ impl StatsAggregation {
 impl GarminConnect {
     /// The profile's display name, with a failure named under `method`.
     async fn display_name_for(&self, method: &'static str) -> Result<&str> {
-        self.display_name().await.map_err(|e| Error::InMethod {
-            method,
-            message: e.to_string(),
-        })
+        self.display_name()
+            .await
+            .map_err(|e| Error::wrapped(method, e))
     }
 
     /// `getUserSummary(date)`: the day's totals (steps, distance, calories, floors, stress,
@@ -432,10 +434,7 @@ impl GarminConnect {
         group_by_activity_type: bool,
     ) -> Result<Value> {
         if metrics.is_empty() {
-            return Err(Error::InMethod {
-                method,
-                message: "Missing metric".into(),
-            });
+            return Err(Error::in_method(method, "Missing metric"));
         }
         let mut query = vec![
             ("aggregation", Some(aggregation.name())),

@@ -10,6 +10,7 @@ pub(crate) const DEFAULT_DESCRIPTION: &str = "Added by garmin-connect for Node.j
 
 /// What `addWorkout` takes: the original tells the two apart with `instanceof Running`.
 #[derive(Debug, Clone, PartialEq)]
+#[non_exhaustive]
 pub enum Workout {
     /// A `Running` built from the template.
     Running(Running),

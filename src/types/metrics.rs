@@ -12,6 +12,7 @@ use serde::{Deserialize, Serialize};
 use serde_json::{Map, Number, Value};
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct ActivityDetails {
     #[serde(
         rename = "activityId",
@@ -95,6 +96,7 @@ impl UnknownFields for ActivityDetails {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct ActivityDetailsActivityDetailMetrics {
     #[serde(rename = "metrics", default, skip_serializing_if = "Option::is_none")]
     pub metrics: Option<Vec<Option<Number>>>,
@@ -110,6 +112,7 @@ impl UnknownFields for ActivityDetailsActivityDetailMetrics {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct ActivityDetailsGeoPolylineDTO {
     #[serde(
         rename = "startPoint",
@@ -148,6 +151,7 @@ impl UnknownFields for ActivityDetailsGeoPolylineDTO {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct ActivityDetailsGeoPolylineDTOEndPoint {
     #[serde(rename = "lat", default, skip_serializing_if = "Option::is_none")]
     pub lat: Option<Number>,
@@ -224,6 +228,7 @@ impl UnknownFields for ActivityDetailsGeoPolylineDTOEndPoint {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct ActivityDetailsGeoPolylineDTOPolyline {
     #[serde(rename = "lat", default, skip_serializing_if = "Option::is_none")]
     pub lat: Option<Number>,
@@ -300,6 +305,7 @@ impl UnknownFields for ActivityDetailsGeoPolylineDTOPolyline {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct ActivityDetailsGeoPolylineDTOStartPoint {
     #[serde(rename = "lat", default, skip_serializing_if = "Option::is_none")]
     pub lat: Option<Number>,
@@ -376,6 +382,7 @@ impl UnknownFields for ActivityDetailsGeoPolylineDTOStartPoint {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct ActivityDetailsMetricDescriptors {
     #[serde(
         rename = "metricsIndex",
@@ -402,6 +409,7 @@ impl UnknownFields for ActivityDetailsMetricDescriptors {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct ActivityDetailsMetricDescriptorsUnit {
     #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
     pub id: Option<Number>,
@@ -424,6 +432,7 @@ impl UnknownFields for ActivityDetailsMetricDescriptorsUnit {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct ActivityEventType {
     #[serde(rename = "typeId", default, skip_serializing_if = "Option::is_none")]
     pub type_id: Option<Number>,
@@ -446,6 +455,7 @@ impl UnknownFields for ActivityEventType {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct ActivityExerciseSets {
     #[serde(
         rename = "activityId",
@@ -471,6 +481,7 @@ impl UnknownFields for ActivityExerciseSets {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct ActivityExerciseSetsExerciseSets {
     #[serde(rename = "exercises", default, skip_serializing_if = "Option::is_none")]
     pub exercises: Option<Vec<ActivityExerciseSetsExerciseSetsExercises>>,
@@ -667,6 +678,7 @@ impl UnknownFields for ActivityExerciseSetsExerciseSets {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct ActivityExerciseSetsExerciseSetsExercises {
     #[serde(rename = "category", default, skip_serializing_if = "Option::is_none")]
     pub category: Option<String>,
@@ -693,6 +705,7 @@ impl UnknownFields for ActivityExerciseSetsExerciseSetsExercises {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct ActivityGear {
     #[serde(rename = "gearPk", default, skip_serializing_if = "Option::is_none")]
     pub gear_pk: Option<Number>,
@@ -812,6 +825,7 @@ impl UnknownFields for ActivityGear {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct ActivityLaps {
     #[serde(
         rename = "activityId",
@@ -838,6 +852,7 @@ impl UnknownFields for ActivityLaps {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct ActivityLapsEventDTOs {
     #[serde(
         rename = "startTimeGMT",
@@ -872,6 +887,7 @@ impl UnknownFields for ActivityLapsEventDTOs {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct ActivityLapsEventDTOsSectionTypeDTO {
     #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
     pub id: Option<Number>,
@@ -898,6 +914,7 @@ impl UnknownFields for ActivityLapsEventDTOsSectionTypeDTO {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct ActivityLapsLapDTOs {
     #[serde(
         rename = "startTimeGMT",
@@ -1137,6 +1154,7 @@ impl UnknownFields for ActivityLapsLapDTOs {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct ActivitySplitSummaries {
     #[serde(
         rename = "activityId",
@@ -1171,6 +1189,7 @@ impl UnknownFields for ActivitySplitSummaries {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct ActivitySplitSummariesActivityUUID {
     #[serde(rename = "uuid", default, skip_serializing_if = "Option::is_none")]
     pub uuid: Option<String>,
@@ -1186,6 +1205,7 @@ impl UnknownFields for ActivitySplitSummariesActivityUUID {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct ActivitySplitSummariesSplitSummaries {
     #[serde(rename = "distance", default, skip_serializing_if = "Option::is_none")]
     pub distance: Option<Number>,
@@ -1391,6 +1411,7 @@ impl UnknownFields for ActivitySplitSummariesSplitSummaries {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct ActivityStatsEntry {
     #[serde(rename = "date", default, skip_serializing_if = "Option::is_none")]
     pub date: Option<String>,
@@ -1417,6 +1438,7 @@ impl UnknownFields for ActivityStatsEntry {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct ActivitySummary {
     #[serde(
         rename = "activityId",
@@ -2154,6 +2176,7 @@ impl UnknownFields for ActivitySummary {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct ActivitySummaryActivityType {
     #[serde(rename = "typeId", default, skip_serializing_if = "Option::is_none")]
     pub type_id: Option<Number>,
@@ -2200,6 +2223,7 @@ impl UnknownFields for ActivitySummaryActivityType {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct ActivitySummaryEventType {
     #[serde(rename = "typeId", default, skip_serializing_if = "Option::is_none")]
     pub type_id: Option<Number>,
@@ -2222,6 +2246,7 @@ impl UnknownFields for ActivitySummaryEventType {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct ActivitySummaryPrivacy {
     #[serde(rename = "typeId", default, skip_serializing_if = "Option::is_none")]
     pub type_id: Option<Number>,
@@ -2239,6 +2264,7 @@ impl UnknownFields for ActivitySummaryPrivacy {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct ActivitySummarySplitSummaries {
     #[serde(
         rename = "noOfSplits",
@@ -2379,6 +2405,7 @@ impl UnknownFields for ActivitySummarySplitSummaries {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct ActivitySummarySummarizedDiveInfo {
     #[serde(
         rename = "summarizedDiveGases",
@@ -2398,6 +2425,7 @@ impl UnknownFields for ActivitySummarySummarizedDiveInfo {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct ActivitySummarySummarizedExerciseSets {
     #[serde(rename = "category", default, skip_serializing_if = "Option::is_none")]
     pub category: Option<String>,
@@ -2439,6 +2467,7 @@ impl UnknownFields for ActivitySummarySummarizedExerciseSets {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct ActivityType {
     #[serde(rename = "typeId", default, skip_serializing_if = "Option::is_none")]
     pub type_id: Option<Number>,
@@ -2485,6 +2514,7 @@ impl UnknownFields for ActivityType {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct ActivityTypedSplits {
     #[serde(
         rename = "activityId",
@@ -2515,6 +2545,7 @@ impl UnknownFields for ActivityTypedSplits {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct ActivityTypedSplitsActivityUUID {
     #[serde(rename = "uuid", default, skip_serializing_if = "Option::is_none")]
     pub uuid: Option<String>,
@@ -2530,6 +2561,7 @@ impl UnknownFields for ActivityTypedSplitsActivityUUID {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct ActivityTypedSplitsSplits {
     #[serde(
         rename = "startTimeLocal",
@@ -2801,6 +2833,7 @@ impl UnknownFields for ActivityTypedSplitsSplits {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct ActivityWeather {
     #[serde(rename = "issueDate", default, skip_serializing_if = "Option::is_none")]
     pub issue_date: Option<String>,
@@ -2877,6 +2910,7 @@ impl UnknownFields for ActivityWeather {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct ActivityWeatherWeatherStationDTO {
     #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
     pub id: Option<String>,
@@ -2899,6 +2933,7 @@ impl UnknownFields for ActivityWeatherWeatherStationDTO {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct ActivityWeatherWeatherTypeDTO {
     #[serde(
         rename = "weatherTypePk",
@@ -2925,6 +2960,7 @@ impl UnknownFields for ActivityWeatherWeatherTypeDTO {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct ActivityZoneTime {
     #[serde(
         rename = "zoneNumber",
@@ -2959,6 +2995,7 @@ impl UnknownFields for ActivityZoneTime {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct AdjacentActivities {
     #[serde(rename = "previous", default, skip_serializing_if = "Option::is_none")]
     pub previous: Option<AdjacentActivitiesPrevious>,
@@ -2976,6 +3013,7 @@ impl UnknownFields for AdjacentActivities {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct AdjacentActivitiesNext {
     #[serde(
         rename = "activityId",
@@ -2995,6 +3033,7 @@ impl UnknownFields for AdjacentActivitiesNext {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct AdjacentActivitiesPrevious {
     #[serde(
         rename = "activityId",
@@ -3014,6 +3053,7 @@ impl UnknownFields for AdjacentActivitiesPrevious {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct Badge {
     #[serde(rename = "badgeId", default, skip_serializing_if = "Option::is_none")]
     pub badge_id: Option<Number>,
@@ -3248,6 +3288,7 @@ impl UnknownFields for Badge {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct BadgeChallenge {
     #[serde(rename = "uuid", default, skip_serializing_if = "Option::is_none")]
     pub uuid: Option<String>,
@@ -3460,6 +3501,7 @@ impl UnknownFields for BadgeChallenge {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct BloodPressure {
     #[serde(rename = "from", default, skip_serializing_if = "Option::is_none")]
     pub from: Option<String>,
@@ -3493,6 +3535,7 @@ impl UnknownFields for BloodPressure {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct BodyBatteryDay {
     #[serde(rename = "date", default, skip_serializing_if = "Option::is_none")]
     pub date: Option<String>,
@@ -3572,6 +3615,7 @@ impl UnknownFields for BodyBatteryDay {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct BodyBatteryDayBodyBatteryActivityEvent {
     #[serde(rename = "eventType", default, skip_serializing_if = "Option::is_none")]
     pub event_type: Option<String>,
@@ -3630,6 +3674,7 @@ impl UnknownFields for BodyBatteryDayBodyBatteryActivityEvent {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct BodyBatteryDayBodyBatteryDynamicFeedbackEvent {
     #[serde(
         rename = "eventTimestampGmt",
@@ -3671,6 +3716,7 @@ impl UnknownFields for BodyBatteryDayBodyBatteryDynamicFeedbackEvent {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct BodyBatteryDayBodyBatteryValueDescriptorDTOList {
     #[serde(
         rename = "bodyBatteryValueDescriptorIndex",
@@ -3698,6 +3744,7 @@ impl UnknownFields for BodyBatteryDayBodyBatteryValueDescriptorDTOList {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct BodyBatteryEvent {
     #[serde(rename = "event", default, skip_serializing_if = "Option::is_none")]
     pub event: Option<BodyBatteryEventEvent>,
@@ -3774,6 +3821,7 @@ impl UnknownFields for BodyBatteryEvent {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct BodyBatteryEventBodyBatteryValueDescriptorsDTOList {
     #[serde(
         rename = "bodyBatteryValueDescriptorIndex",
@@ -3801,6 +3849,7 @@ impl UnknownFields for BodyBatteryEventBodyBatteryValueDescriptorsDTOList {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct BodyBatteryEventEvent {
     #[serde(rename = "eventType", default, skip_serializing_if = "Option::is_none")]
     pub event_type: Option<String>,
@@ -3859,6 +3908,7 @@ impl UnknownFields for BodyBatteryEventEvent {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct BodyBatteryEventStressValueDescriptorsDTOList {
     #[serde(rename = "index", default, skip_serializing_if = "Option::is_none")]
     pub index: Option<Number>,
@@ -3876,6 +3926,7 @@ impl UnknownFields for BodyBatteryEventStressValueDescriptorsDTOList {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct BodyComposition {
     #[serde(
         rename = "dailyWeightSummaries",
@@ -3917,6 +3968,7 @@ impl UnknownFields for BodyComposition {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct BodyCompositionPreviousDateWeight {
     #[serde(rename = "samplePk", default, skip_serializing_if = "Option::is_none")]
     pub sample_pk: Option<Number>,
@@ -4007,6 +4059,7 @@ impl UnknownFields for BodyCompositionPreviousDateWeight {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct BodyCompositionTotalAverage {
     #[serde(rename = "from", default, skip_serializing_if = "Option::is_none")]
     pub from: Option<Number>,
@@ -4069,6 +4122,7 @@ impl UnknownFields for BodyCompositionTotalAverage {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct CalendarMonth {
     #[serde(
         rename = "startDayOfMonth",
@@ -4116,6 +4170,7 @@ impl UnknownFields for CalendarMonth {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct CalendarMonthCalendarItems {
     #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
     pub id: Option<Number>,
@@ -4525,6 +4580,7 @@ impl UnknownFields for CalendarMonthCalendarItems {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct CalendarWeek {
     #[serde(rename = "startDate", default, skip_serializing_if = "Option::is_none")]
     pub start_date: Option<String>,
@@ -4558,6 +4614,7 @@ impl UnknownFields for CalendarWeek {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct CalendarWeekCalendarItems {
     #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
     pub id: Option<Number>,
@@ -4967,6 +5024,7 @@ impl UnknownFields for CalendarWeekCalendarItems {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct CalendarYear {
     #[serde(
         rename = "startDayOfJanuary",
@@ -5000,6 +5058,7 @@ impl UnknownFields for CalendarYear {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct CalendarYearYearItems {
     #[serde(rename = "date", default, skip_serializing_if = "Option::is_none")]
     pub date: Option<String>,
@@ -5017,6 +5076,7 @@ impl UnknownFields for CalendarYearYearItems {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct CalendarYearYearSummaries {
     #[serde(
         rename = "activityTypeId",
@@ -5065,6 +5125,7 @@ impl UnknownFields for CalendarYearYearSummaries {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct Course {
     #[serde(rename = "courseId", default, skip_serializing_if = "Option::is_none")]
     pub course_id: Option<Number>,
@@ -5320,6 +5381,7 @@ impl UnknownFields for Course {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct CourseActivityType {
     #[serde(rename = "typeId", default, skip_serializing_if = "Option::is_none")]
     pub type_id: Option<Number>,
@@ -5359,6 +5421,7 @@ impl UnknownFields for CourseActivityType {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct CourseActivityTypeId {
     #[serde(rename = "typeId", default, skip_serializing_if = "Option::is_none")]
     pub type_id: Option<Number>,
@@ -5398,6 +5461,7 @@ impl UnknownFields for CourseActivityTypeId {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct CoursePrivacyRule {
     #[serde(rename = "typeId", default, skip_serializing_if = "Option::is_none")]
     pub type_id: Option<Number>,
@@ -5415,6 +5479,7 @@ impl UnknownFields for CoursePrivacyRule {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct CyclingFtp {
     #[serde(
         rename = "userProfilePK",
@@ -5468,6 +5533,7 @@ impl UnknownFields for CyclingFtp {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct DailyStatEntry {
     #[serde(
         rename = "calendarDate",
@@ -5543,6 +5609,7 @@ impl UnknownFields for DailyStatEntry {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct DailyStatEntryValues {
     #[serde(
         rename = "highStressDuration",
@@ -5647,6 +5714,7 @@ impl UnknownFields for DailyStatEntryValues {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct DailyTrainingStatus {
     #[serde(rename = "userId", default, skip_serializing_if = "Option::is_none")]
     pub user_id: Option<Number>,
@@ -5691,6 +5759,7 @@ impl UnknownFields for DailyTrainingStatus {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct DailyTrainingStatusLatestTrainingStatusData {
     #[serde(
         rename = "3479855686",
@@ -5710,6 +5779,7 @@ impl UnknownFields for DailyTrainingStatusLatestTrainingStatusData {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct DailyTrainingStatusLatestTrainingStatusData3479855686 {
     #[serde(
         rename = "calendarDate",
@@ -5823,6 +5893,7 @@ impl UnknownFields for DailyTrainingStatusLatestTrainingStatusData3479855686 {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct DailyTrainingStatusLatestTrainingStatusData3479855686AcuteTrainingLoadDTO {
     #[serde(
         rename = "acwrPercent",
@@ -5892,6 +5963,7 @@ impl UnknownFields for DailyTrainingStatusLatestTrainingStatusData3479855686Acut
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct DailyTrainingStatusRecordedDevices {
     #[serde(rename = "deviceId", default, skip_serializing_if = "Option::is_none")]
     pub device_id: Option<Number>,
@@ -5921,6 +5993,7 @@ impl UnknownFields for DailyTrainingStatusRecordedDevices {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct Device {
     #[serde(
         rename = "appSupport",
@@ -8162,6 +8235,7 @@ impl UnknownFields for Device {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct DeviceCapabilities {
     #[serde(
         rename = "capabilityId",
@@ -8183,6 +8257,7 @@ impl UnknownFields for DeviceCapabilities {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct DeviceSettings {
     #[serde(rename = "deviceId", default, skip_serializing_if = "Option::is_none")]
     pub device_id: Option<Number>,
@@ -9093,6 +9168,7 @@ impl UnknownFields for DeviceSettings {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct DeviceSettingsActivityTracking {
     #[serde(
         rename = "activityTrackingEnabled",
@@ -9199,6 +9275,7 @@ impl UnknownFields for DeviceSettingsActivityTracking {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct DeviceSettingsConnectIQ {
     #[serde(
         rename = "autoUpdate",
@@ -9218,6 +9295,7 @@ impl UnknownFields for DeviceSettingsConnectIQ {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct DeviceSettingsEnabledScreens {
     /// Keys the shape does not know.
     #[serde(flatten)]
@@ -9231,6 +9309,7 @@ impl UnknownFields for DeviceSettingsEnabledScreens {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct DeviceSettingsMultipleSupportedWatchFace {
     /// Keys the shape does not know.
     #[serde(flatten)]
@@ -9244,6 +9323,7 @@ impl UnknownFields for DeviceSettingsMultipleSupportedWatchFace {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct DeviceSettingsSupportedLanguages {
     #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
     pub id: Option<Number>,
@@ -9261,6 +9341,7 @@ impl UnknownFields for DeviceSettingsSupportedLanguages {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct DeviceSyncStatus {
     #[serde(rename = "deviceId", default, skip_serializing_if = "Option::is_none")]
     pub device_id: Option<Number>,
@@ -9315,6 +9396,7 @@ impl UnknownFields for DeviceSyncStatus {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct EnduranceScore {
     #[serde(
         rename = "userProfilePK",
@@ -9440,6 +9522,7 @@ impl UnknownFields for EnduranceScore {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct EnduranceScoreContributors {
     #[serde(
         rename = "activityTypeId",
@@ -9470,6 +9553,7 @@ impl UnknownFields for EnduranceScoreContributors {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct FitnessAge {
     #[serde(
         rename = "chronologicalAge",
@@ -9525,6 +9609,7 @@ impl UnknownFields for FitnessAge {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct FitnessAgeComponents {
     #[serde(
         rename = "vigorousDaysAvg",
@@ -9558,6 +9643,7 @@ impl UnknownFields for FitnessAgeComponents {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct FitnessAgeComponentsBmi {
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<Number>,
@@ -9608,6 +9694,7 @@ impl UnknownFields for FitnessAgeComponentsBmi {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct FitnessAgeComponentsRhr {
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<Number>,
@@ -9625,6 +9712,7 @@ impl UnknownFields for FitnessAgeComponentsRhr {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct FitnessAgeComponentsVigorousDaysAvg {
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<Number>,
@@ -9668,6 +9756,7 @@ impl UnknownFields for FitnessAgeComponentsVigorousDaysAvg {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct FitnessAgeComponentsVigorousMinutesAvg {
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<Number>,
@@ -9694,6 +9783,7 @@ impl UnknownFields for FitnessAgeComponentsVigorousMinutesAvg {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct FloorsData {
     #[serde(
         rename = "startTimestampGMT",
@@ -9749,6 +9839,7 @@ impl UnknownFields for FloorsData {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct FloorsDataFloorsValueDescriptorDTOList {
     #[serde(rename = "index", default, skip_serializing_if = "Option::is_none")]
     pub index: Option<Number>,
@@ -9766,6 +9857,7 @@ impl UnknownFields for FloorsDataFloorsValueDescriptorDTOList {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct FoodLogs {
     #[serde(rename = "mealDate", default, skip_serializing_if = "Option::is_none")]
     pub meal_date: Option<String>,
@@ -9817,6 +9909,7 @@ impl UnknownFields for FoodLogs {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct GearActivityType {
     #[serde(rename = "uuid", default, skip_serializing_if = "Option::is_none")]
     pub uuid: Option<String>,
@@ -9847,6 +9940,7 @@ impl UnknownFields for GearActivityType {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct GearStats {
     #[serde(rename = "gearPk", default, skip_serializing_if = "Option::is_none")]
     pub gear_pk: Option<Number>,
@@ -9908,6 +10002,7 @@ impl UnknownFields for GearStats {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct HealthStatus {
     #[serde(
         rename = "calendarDate",
@@ -9952,6 +10047,7 @@ impl UnknownFields for HealthStatus {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct HealthStatusMetrics {
     #[serde(rename = "type", default, skip_serializing_if = "Option::is_none")]
     pub r#type: Option<String>,
@@ -10002,6 +10098,7 @@ impl UnknownFields for HealthStatusMetrics {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct HeartRateZones {
     #[serde(
         rename = "trainingMethod",
@@ -10095,6 +10192,7 @@ impl UnknownFields for HeartRateZones {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct HillScore {
     #[serde(
         rename = "userProfilePK",
@@ -10177,6 +10275,7 @@ impl UnknownFields for HillScore {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct HrvData {
     #[serde(
         rename = "userProfilePk",
@@ -10267,6 +10366,7 @@ impl UnknownFields for HrvData {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct HrvDataHrvReadings {
     #[serde(rename = "hrvValue", default, skip_serializing_if = "Option::is_none")]
     pub hrv_value: Option<Number>,
@@ -10297,6 +10397,7 @@ impl UnknownFields for HrvDataHrvReadings {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct HrvDataHrvSummary {
     #[serde(
         rename = "calendarDate",
@@ -10354,6 +10455,7 @@ impl UnknownFields for HrvDataHrvSummary {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct HrvDataHrvSummaryBaseline {
     #[serde(rename = "lowUpper", default, skip_serializing_if = "Option::is_none")]
     pub low_upper: Option<Number>,
@@ -10391,6 +10493,7 @@ impl UnknownFields for HrvDataHrvSummaryBaseline {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct LactateThreshold {
     #[serde(
         rename = "userProfilePK",
@@ -10447,6 +10550,7 @@ impl UnknownFields for LactateThreshold {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct LastUsedDevice {
     #[serde(
         rename = "userDeviceId",
@@ -10508,6 +10612,7 @@ impl UnknownFields for LastUsedDevice {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct LatestWeight {
     #[serde(rename = "date", default, skip_serializing_if = "Option::is_none")]
     pub date: Option<Number>,
@@ -10591,6 +10696,7 @@ impl UnknownFields for LatestWeight {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct MaxMetricsLatest {
     #[serde(rename = "userId", default, skip_serializing_if = "Option::is_none")]
     pub user_id: Option<Number>,
@@ -10620,6 +10726,7 @@ impl UnknownFields for MaxMetricsLatest {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct MaxMetricsLatestGeneric {
     #[serde(
         rename = "calendarDate",
@@ -10681,6 +10788,7 @@ impl UnknownFields for MaxMetricsLatestGeneric {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct MaxMetricsLatestHeatAltitudeAcclimation {
     #[serde(
         rename = "calendarDate",
@@ -10802,6 +10910,7 @@ impl UnknownFields for MaxMetricsLatestHeatAltitudeAcclimation {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct Meals {
     #[serde(rename = "meals", default, skip_serializing_if = "Option::is_none")]
     pub meals: Option<Vec<Value>>,
@@ -10823,6 +10932,7 @@ impl UnknownFields for Meals {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct MenstrualCalendar {
     #[serde(
         rename = "cycleSummaries",
@@ -10864,6 +10974,7 @@ impl UnknownFields for MenstrualCalendar {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct MovementInterval {
     #[serde(rename = "startGMT", default, skip_serializing_if = "Option::is_none")]
     pub start_gmt: Option<String>,
@@ -10903,6 +11014,7 @@ impl UnknownFields for MovementInterval {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct PersonalRecord {
     #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
     pub id: Option<Number>,
@@ -11021,6 +11133,7 @@ impl UnknownFields for PersonalRecord {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct PowerZone {
     #[serde(rename = "sport", default, skip_serializing_if = "Option::is_none")]
     pub sport: Option<String>,
@@ -11100,6 +11213,7 @@ impl UnknownFields for PowerZone {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct RacePredictions {
     #[serde(rename = "userId", default, skip_serializing_if = "Option::is_none")]
     pub user_id: Option<Number>,
@@ -11157,6 +11271,7 @@ impl UnknownFields for RacePredictions {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct RespirationData {
     #[serde(
         rename = "userProfilePK",
@@ -11342,6 +11457,7 @@ impl UnknownFields for RespirationData {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct RespirationDataRespirationAveragesValueDescriptorDTOList {
     #[serde(
         rename = "respirationAveragesValueDescriptorIndex",
@@ -11373,6 +11489,7 @@ impl UnknownFields for RespirationDataRespirationAveragesValueDescriptorDTOList 
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct RespirationDataRespirationValueDescriptorsDTOList {
     #[serde(rename = "index", default, skip_serializing_if = "Option::is_none")]
     pub index: Option<Number>,
@@ -11390,6 +11507,7 @@ impl UnknownFields for RespirationDataRespirationValueDescriptorsDTOList {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct RhrDaily {
     #[serde(
         rename = "userProfileId",
@@ -11438,6 +11556,7 @@ impl UnknownFields for RhrDaily {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct RhrDailyAllMetrics {
     #[serde(
         rename = "metricsMap",
@@ -11457,6 +11576,7 @@ impl UnknownFields for RhrDailyAllMetrics {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct RhrDailyAllMetricsMetricsMap {
     #[serde(
         rename = "WELLNESS_RESTING_HEART_RATE",
@@ -11477,6 +11597,7 @@ impl UnknownFields for RhrDailyAllMetricsMetricsMap {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct RhrDailyAllMetricsMetricsMapWELLNESSRESTINGHEARTRATE {
     #[serde(rename = "value", default, skip_serializing_if = "Option::is_none")]
     pub value: Option<Number>,
@@ -11498,6 +11619,7 @@ impl UnknownFields for RhrDailyAllMetricsMetricsMapWELLNESSRESTINGHEARTRATE {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct SleepScore {
     #[serde(
         rename = "calendarDate",
@@ -11532,6 +11654,7 @@ impl UnknownFields for SleepScore {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct SleepStats {
     #[serde(
         rename = "overallStats",
@@ -11559,6 +11682,7 @@ impl UnknownFields for SleepStats {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct SleepStatsIndividualStats {
     #[serde(
         rename = "calendarDate",
@@ -11580,6 +11704,7 @@ impl UnknownFields for SleepStatsIndividualStats {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct SleepStatsIndividualStatsValues {
     #[serde(rename = "remTime", default, skip_serializing_if = "Option::is_none")]
     pub rem_time: Option<Number>,
@@ -11711,6 +11836,7 @@ impl UnknownFields for SleepStatsIndividualStatsValues {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct SleepStatsOverallStats {
     #[serde(
         rename = "averageSpO2",
@@ -11808,6 +11934,7 @@ impl UnknownFields for SleepStatsOverallStats {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct Spo2Data {
     #[serde(
         rename = "userProfilePK",
@@ -12003,6 +12130,7 @@ impl UnknownFields for Spo2Data {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct Spo2DataSpO2ValueDescriptorsDTOList {
     #[serde(
         rename = "spo2ValueDescriptorIndex",
@@ -12030,6 +12158,7 @@ impl UnknownFields for Spo2DataSpO2ValueDescriptorsDTOList {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct StressData {
     #[serde(
         rename = "userProfilePK",
@@ -12144,6 +12273,7 @@ impl UnknownFields for StressData {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct StressDataBodyBatteryValueDescriptorsDTOList {
     #[serde(
         rename = "bodyBatteryValueDescriptorIndex",
@@ -12171,6 +12301,7 @@ impl UnknownFields for StressDataBodyBatteryValueDescriptorsDTOList {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct StressDataStressValueDescriptorsDTOList {
     #[serde(rename = "index", default, skip_serializing_if = "Option::is_none")]
     pub index: Option<Number>,
@@ -12188,6 +12319,7 @@ impl UnknownFields for StressDataStressValueDescriptorsDTOList {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct TrainingLoadBalance {
     #[serde(rename = "userId", default, skip_serializing_if = "Option::is_none")]
     pub user_id: Option<Number>,
@@ -12219,6 +12351,7 @@ impl UnknownFields for TrainingLoadBalance {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct TrainingLoadBalanceMetricsTrainingLoadBalanceDTOMap {
     #[serde(
         rename = "3479855686",
@@ -12238,6 +12371,7 @@ impl UnknownFields for TrainingLoadBalanceMetricsTrainingLoadBalanceDTOMap {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct TrainingLoadBalanceMetricsTrainingLoadBalanceDTOMap3479855686 {
     #[serde(
         rename = "calendarDate",
@@ -12338,6 +12472,7 @@ impl UnknownFields for TrainingLoadBalanceMetricsTrainingLoadBalanceDTOMap347985
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct TrainingLoadBalanceRecordedDevices {
     #[serde(rename = "deviceId", default, skip_serializing_if = "Option::is_none")]
     pub device_id: Option<Number>,
@@ -12367,6 +12502,7 @@ impl UnknownFields for TrainingLoadBalanceRecordedDevices {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct TrainingPlans {
     #[serde(
         rename = "trainingPlanList",
@@ -12394,6 +12530,7 @@ impl UnknownFields for TrainingPlans {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct TrainingPlansSearchFilter {
     #[serde(rename = "ownerId", default, skip_serializing_if = "Option::is_none")]
     pub owner_id: Option<Number>,
@@ -12471,6 +12608,7 @@ impl UnknownFields for TrainingPlansSearchFilter {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct TrainingReadiness {
     #[serde(
         rename = "userProfilePK",
@@ -12667,6 +12805,7 @@ impl UnknownFields for TrainingReadiness {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct TrainingStatus {
     #[serde(rename = "userId", default, skip_serializing_if = "Option::is_none")]
     pub user_id: Option<Number>,
@@ -12711,6 +12850,7 @@ impl UnknownFields for TrainingStatus {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct TrainingStatusMostRecentTrainingLoadBalance {
     #[serde(rename = "userId", default, skip_serializing_if = "Option::is_none")]
     pub user_id: Option<Number>,
@@ -12742,6 +12882,7 @@ impl UnknownFields for TrainingStatusMostRecentTrainingLoadBalance {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct TrainingStatusMostRecentTrainingLoadBalanceMetricsTrainingLoadBalanceDTOMap {
     #[serde(
         rename = "3479855686",
@@ -12763,6 +12904,7 @@ impl UnknownFields for TrainingStatusMostRecentTrainingLoadBalanceMetricsTrainin
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct TrainingStatusMostRecentTrainingLoadBalanceMetricsTrainingLoadBalanceDTOMap3479855686 {
     #[serde(
         rename = "calendarDate",
@@ -12865,6 +13007,7 @@ impl UnknownFields
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct TrainingStatusMostRecentTrainingLoadBalanceRecordedDevices {
     #[serde(rename = "deviceId", default, skip_serializing_if = "Option::is_none")]
     pub device_id: Option<Number>,
@@ -12894,6 +13037,7 @@ impl UnknownFields for TrainingStatusMostRecentTrainingLoadBalanceRecordedDevice
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct TrainingStatusMostRecentTrainingStatus {
     #[serde(rename = "userId", default, skip_serializing_if = "Option::is_none")]
     pub user_id: Option<Number>,
@@ -12939,6 +13083,7 @@ impl UnknownFields for TrainingStatusMostRecentTrainingStatus {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct TrainingStatusMostRecentTrainingStatusLatestTrainingStatusData {
     #[serde(
         rename = "3479855686",
@@ -12959,6 +13104,7 @@ impl UnknownFields for TrainingStatusMostRecentTrainingStatusLatestTrainingStatu
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct TrainingStatusMostRecentTrainingStatusLatestTrainingStatusData3479855686 {
     #[serde(rename = "calendarDate", default, skip_serializing_if = "Option::is_none")]
     pub calendar_date: Option<String>,
@@ -13023,6 +13169,7 @@ impl UnknownFields for TrainingStatusMostRecentTrainingStatusLatestTrainingStatu
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct TrainingStatusMostRecentTrainingStatusLatestTrainingStatusData3479855686AcuteTrainingLoadDTO
 {
     #[serde(
@@ -13095,6 +13242,7 @@ impl UnknownFields
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct TrainingStatusMostRecentTrainingStatusRecordedDevices {
     #[serde(rename = "deviceId", default, skip_serializing_if = "Option::is_none")]
     pub device_id: Option<Number>,
@@ -13124,6 +13272,7 @@ impl UnknownFields for TrainingStatusMostRecentTrainingStatusRecordedDevices {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct TrainingStatusMostRecentVO2Max {
     #[serde(rename = "userId", default, skip_serializing_if = "Option::is_none")]
     pub user_id: Option<Number>,
@@ -13153,6 +13302,7 @@ impl UnknownFields for TrainingStatusMostRecentVO2Max {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct TrainingStatusMostRecentVO2MaxGeneric {
     #[serde(
         rename = "calendarDate",
@@ -13214,6 +13364,7 @@ impl UnknownFields for TrainingStatusMostRecentVO2MaxGeneric {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct TrainingStatusMostRecentVO2MaxHeatAltitudeAcclimation {
     #[serde(
         rename = "calendarDate",
@@ -13335,6 +13486,7 @@ impl UnknownFields for TrainingStatusMostRecentVO2MaxHeatAltitudeAcclimation {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct UserSummary {
     #[serde(
         rename = "userProfileId",
@@ -13989,6 +14141,7 @@ impl UnknownFields for UserSummary {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct UserSummaryBodyBatteryActivityEventList {
     #[serde(rename = "eventType", default, skip_serializing_if = "Option::is_none")]
     pub event_type: Option<String>,
@@ -14078,6 +14231,7 @@ impl UnknownFields for UserSummaryBodyBatteryActivityEventList {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct UserSummaryBodyBatteryDynamicFeedbackEvent {
     #[serde(
         rename = "eventTimestampGmt",
@@ -14119,6 +14273,7 @@ impl UnknownFields for UserSummaryBodyBatteryDynamicFeedbackEvent {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct UserSummaryRule {
     #[serde(rename = "typeId", default, skip_serializing_if = "Option::is_none")]
     pub type_id: Option<Number>,
@@ -14136,6 +14291,7 @@ impl UnknownFields for UserSummaryRule {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct WeeklyStatEntry {
     #[serde(
         rename = "calendarDate",
@@ -14183,6 +14339,7 @@ impl UnknownFields for WeeklyStatEntry {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct WeeklyStatEntryValues {
     #[serde(
         rename = "totalSteps",
@@ -14280,6 +14437,7 @@ impl UnknownFields for WeeklyStatEntryValues {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct WeighIns {
     #[serde(rename = "startDate", default, skip_serializing_if = "Option::is_none")]
     pub start_date: Option<String>,
@@ -14313,6 +14471,7 @@ impl UnknownFields for WeighIns {
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct WeighInsTotalAverage {
     #[serde(rename = "from", default, skip_serializing_if = "Option::is_none")]
     pub from: Option<Number>,

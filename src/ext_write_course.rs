@@ -107,9 +107,6 @@ impl GarminConnect {
         self.client
             .post_multipart(&url, &part)
             .await
-            .map_err(|e| Error::InMethod {
-                method: METHOD,
-                message: e.to_string(),
-            })
+            .map_err(|e| Error::wrapped(METHOD, e))
     }
 }

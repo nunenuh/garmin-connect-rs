@@ -23,10 +23,7 @@ impl GarminConnect {
         } else {
             self.client.get_with_query(&url, query).await
         };
-        answer.map_err(|e| Error::InMethod {
-            method,
-            message: e.to_string(),
-        })
+        answer.map_err(|e| Error::wrapped(method, e))
     }
 
     /// `/{prefix}/{date}`: a read keyed by one calendar day (no date means today).
@@ -233,10 +230,10 @@ impl GarminConnect {
 
     /// `getRacePredictions()`: the latest 5K, 10K, half marathon and marathon predictions.
     pub async fn get_race_predictions(&self) -> Result<Value> {
-        let name = self.display_name().await.map_err(|e| Error::InMethod {
-            method: "getRacePredictions",
-            message: e.to_string(),
-        })?;
+        let name = self
+            .display_name()
+            .await
+            .map_err(|e| Error::wrapped("getRacePredictions", e))?;
         self.read(
             "getRacePredictions",
             &format!("/metrics-service/metrics/racepredictions/latest/{name}"),

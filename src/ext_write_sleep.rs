@@ -61,10 +61,10 @@ fn offset_minutes(tz: Tz, at: DateTime<Utc>) -> i64 {
 impl GarminConnect {
     /// The profile id as the number Garmin uses (a string when it is not one).
     async fn profile_pk(&self, method: &'static str) -> Result<Value> {
-        let id = self.profile_id().await.map_err(|e| Error::InMethod {
-            method,
-            message: e.to_string(),
-        })?;
+        let id = self
+            .profile_id()
+            .await
+            .map_err(|e| Error::wrapped(method, e))?;
         Ok(id.parse::<u64>().map_or_else(|_| json!(id), |n| json!(n)))
     }
 

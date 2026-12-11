@@ -21,12 +21,20 @@ pub enum Error {
     #[error("Missing activityId")]
     MissingActivityId,
     /// A method that wraps whatever went wrong as `Error in <method>: <message>`.
+    ///
+    /// When the failure came from another [`Error`] (an HTTP error, [`Error::RateLimited`], ...),
+    /// it is kept as the [`source`](std::error::Error::source), so a caller can still tell what
+    /// happened; the text is the same either way.
     #[error("Error in {method}: {message}")]
+    #[non_exhaustive]
     InMethod {
         /// The original method name, e.g. `getHeartRate`.
         method: &'static str,
         /// The wrapped error's text.
         message: String,
+        /// The error that was wrapped, when there is one.
+        #[source]
+        source: Option<Box<Error>>,
     },
     /// A time zone name the platform does not know (`toLocaleString` throws a `RangeError`).
     #[error("Invalid time zone specified: {0}")]
@@ -177,3 +185,33 @@ impl Error {
 
 /// Result with this crate's [`Error`].
 pub type Result<T> = std::result::Result<T, Error>;
+
+impl Error {
+    /// The error that an `Error in <method>: ...` wraps, when there is one (for example
+    /// [`Error::RateLimited`] or [`Error::Http`]). `None` for any other error.
+    #[must_use]
+    pub fn cause(&self) -> Option<&Self> {
+        match self {
+            Self::InMethod { source, .. } => source.as_deref(),
+            _ => None,
+        }
+    }
+
+    /// Wrap `source` as `Error in <method>: <its text>`, keeping it as the source.
+    pub(crate) fn wrapped(method: &'static str, source: Self) -> Self {
+        Self::InMethod {
+            method,
+            message: source.to_string(),
+            source: Some(Box::new(source)),
+        }
+    }
+
+    /// `Error in <method>: <message>` for a failure that has no error behind it.
+    pub(crate) fn in_method(method: &'static str, message: impl Into<String>) -> Self {
+        Self::InMethod {
+            method,
+            message: message.into(),
+            source: None,
+        }
+    }
+}

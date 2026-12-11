@@ -332,12 +332,8 @@ fn the_client_and_its_futures_can_cross_threads() {
     is_send(&gc.add_workout(&garmin_connect::Workout::Detail(Default::default())));
     is_send(&gc.get_with_query("u", &[("a", Some("1"))]));
     is_send(&gc.get_bytes("u"));
-    let part = garmin_connect::http::FilePart {
-        field: "userfile",
-        filename: "a.fit",
-        content_type: "application/octet-stream",
-        bytes: b"x",
-    };
+    let part =
+        garmin_connect::http::FilePart::new("userfile", "a.fit", "application/octet-stream", b"x");
     is_send(&gc.post_multipart("u", &part));
     is_send(&gc.get_gear_list());
     is_send(&gc.get_gear_defaults());
@@ -546,12 +542,8 @@ async fn the_request_options_are_on_the_facade() {
         gc.get_bytes(&format!("{base}/bin")).await.unwrap(),
         vec![0u8, 255]
     );
-    let part = garmin_connect::http::FilePart {
-        field: "userfile",
-        filename: "a.fit",
-        content_type: "application/octet-stream",
-        bytes: b"x",
-    };
+    let part =
+        garmin_connect::http::FilePart::new("userfile", "a.fit", "application/octet-stream", b"x");
     assert_eq!(
         gc.post_multipart(&format!("{base}/up"), &part)
             .await

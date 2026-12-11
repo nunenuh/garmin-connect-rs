@@ -8,19 +8,13 @@ use serde_json::Value;
 /// An id Garmin hands out is positive: `0` is the missing id.
 pub(crate) fn checked_id(method: &'static str, what: &'static str, id: u64) -> Result<()> {
     if id == 0 {
-        return Err(Error::InMethod {
-            method,
-            message: format!("Missing {what}"),
-        });
+        return Err(Error::in_method(method, format!("Missing {what}")));
     }
     Ok(())
 }
 
 pub(crate) fn invalid(method: &'static str, message: &str) -> Error {
-    Error::InMethod {
-        method,
-        message: message.to_owned(),
-    }
+    Error::in_method(method, message.to_owned())
 }
 
 #[cfg(feature = "unverified-writes")]
