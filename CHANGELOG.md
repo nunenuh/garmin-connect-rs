@@ -1,6 +1,18 @@
 # Changelog
 
-## Unreleased (toward v1.0.0)
+## v1.0.0: stable API (2026-12-11)
+
+The first stable release. From here the ported methods, the 96 extension reads, the 46 verified
+writes and the main types follow semver (`docs/stability.md` says what that covers and what it does
+not), and the MSRV is 1.88, raised only in a minor release. If you are upgrading from 0.10.0, read
+the "Breaking" entries below: the changes are small and mostly make a type `#[non_exhaustive]` or
+name a time zone.
+
+What 1.0.0 is, in one line each: 33 of 33 methods of the JavaScript library, 96 extension reads
+(75 typed), 60 extension writes (46 run on a real account, reverted and swept for leftovers; 14
+behind `unverified-writes`), 98% line coverage, pedantic clippy, `unsafe` forbidden, `cargo deny`
+clean (two accepted advisories, both about chrono, see `docs/stability.md`).
+
 
 - **Breaking, before 1.0:** `delete_weigh_in`, `delete_blood_pressure` and `delete_nap` take the
   time zone of the entry (`delete_weigh_in(pk, instant, "Asia/Jakarta")`), and `set_nap_window`

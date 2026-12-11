@@ -1,14 +1,14 @@
 [package]
 name = "garmin-connect"
-version = "0.10.0"
+version = "1.0.0"
 edition = "2021"
 rust-version = "1.88"
 description = "Unofficial Rust client for Garmin Connect, ported from the garmin-connect JavaScript library (not affiliated with Garmin)"
 license = "MIT"
 repository = "https://github.com/nunenuh/garmin-connect-rs"
 readme = "README.md"
-keywords = ["garmin", "garmin-connect", "fitness", "oauth"]
-categories = ["api-bindings"]
+keywords = ["garmin", "garmin-connect", "fitness", "health", "api-client"]
+categories = ["api-bindings", "asynchronous"]
 documentation = "https://docs.rs/garmin-connect"
 exclude = ["/tools", "/tests", "/.github", "/tokens", "/downloads", ".env"]
 
