@@ -329,7 +329,7 @@ fn the_client_and_its_futures_can_cross_threads() {
     is_send(&gc.get_cycling_ftp_typed());
     is_send(&gc.get_lactate_threshold_typed());
     is_send(&gc.add_running_workout("n", 1.0, "d"));
-    is_send(&gc.add_workout(&garmin_connect::Workout::Detail(Default::default())));
+    is_send(&gc.add_workout(&garmin_connect::Workout::Detail(serde_json::Map::default())));
     is_send(&gc.get_with_query("u", &[("a", Some("1"))]));
     is_send(&gc.get_bytes("u"));
     let part =

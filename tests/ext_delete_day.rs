@@ -113,5 +113,5 @@ async fn an_unknown_zone_is_refused_before_a_request() {
         err.to_string().starts_with("Error in deleteWeighIn: "),
         "{err}"
     );
-    assert!(paths(&s).await.is_empty());
+    assert_eq!(paths(&s).await, Vec::<String>::new());
 }

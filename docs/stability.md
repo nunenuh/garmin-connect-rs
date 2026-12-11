@@ -34,6 +34,14 @@ of the API. This crate re-exports them (`garmin_connect::chrono`, `garmin_connec
 so you can name the exact version it uses. Moving to a new **major** version of either is a
 breaking change here and waits for 2.0.0; a minor or patch update of them is not.
 
+**`chrono` is being wound down.** Its maintainer soft-deprecated `chrono` and `chrono-tz` in
+January 2026, and RustSec lists both as unmaintained (RUSTSEC-2026-0543 and RUSTSEC-2026-0555,
+September 2026). They still work, `chrono` 0.4.45 came out in June 2026, and the API of this crate
+does not depend on anything that is broken. 1.x stays on `chrono` 0.4; moving the public API to
+another date library (`jiff` 1.x is the likely one) is a breaking change and waits for 2.0.0.
+`chrono-tz` is only used inside the crate and may be replaced in a 1.x minor release. `cargo deny`
+ignores these two advisories by ID, with this reason; any other advisory fails CI.
+
 ## Traits
 
 - `Clock` is for you to implement (`Builder::clock`). A method added to it later has a default

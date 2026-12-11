@@ -46,6 +46,7 @@ impl Auth {
     }
 
     /// The tokens held.
+    #[must_use]
     pub fn tokens(&self) -> &Tokens {
         &self.tokens
     }
@@ -55,7 +56,7 @@ impl Auth {
         &mut self.tokens
     }
 
-    /// `login`: always fetch the consumer, then ticket, OAuth1 token, OAuth2 exchange.
+    /// `login`: always fetch the consumer, then ticket, `OAuth1` token, `OAuth2` exchange.
     pub async fn login(&mut self, username: &str, password: &str) -> Result<()> {
         self.fetch_oauth_consumer().await?;
         let ticket = crate::sso::login_ticket(&self.http, &self.urls, username, password).await?;
@@ -87,7 +88,7 @@ impl Auth {
         self.finish_login(&ticket).await
     }
 
-    /// From the service ticket on: OAuth1 token, then the OAuth2 exchange.
+    /// From the service ticket on: `OAuth1` token, then the `OAuth2` exchange.
     async fn finish_login(&mut self, ticket: &str) -> Result<()> {
         let oauth1 = self.get_oauth1_token(ticket).await?;
         self.exchange(&oauth1).await
@@ -155,7 +156,7 @@ impl Auth {
         Ok(token)
     }
 
-    /// `exchange` as `login` uses it: the OAuth2 token is cleared first, so a failure
+    /// `exchange` as `login` uses it: the `OAuth2` token is cleared first, so a failure
     /// leaves none (pinned by the `login_exchange_500` capture).
     pub async fn exchange(&mut self, oauth1: &OAuth1Token) -> Result<()> {
         self.tokens.oauth2 = None;
@@ -165,7 +166,7 @@ impl Auth {
     }
 
     /// `refreshOauth2Token`: fetch the consumer if missing, then re-run the exchange with
-    /// the stored OAuth1 token. Intended difference: the OAuth2 token is replaced only on
+    /// the stored `OAuth1` token. Intended difference: the `OAuth2` token is replaced only on
     /// success (the original clears it first), so a failed or abandoned refresh leaves the
     /// client able to try again.
     pub async fn refresh_oauth2_token(&mut self) -> Result<()> {
@@ -231,6 +232,7 @@ impl Auth {
 /// `qs.parse` for the flat `a=b&c=d` bodies Garmin sends: `+` is a space, a bad `%`
 /// escape stays as text, a key without `=` gets `""`, an empty key is dropped and a
 /// repeated key becomes an array. (Bracket keys like `a[b]=c` are not nested.)
+#[must_use]
 pub fn parse_oauth1_body(body: &str) -> OAuth1Token {
     let decode = |s: &str| {
         let s = s.replace('+', " ");
@@ -239,7 +241,7 @@ pub fn parse_oauth1_body(body: &str) -> OAuth1Token {
         }
         percent_encoding::percent_decode_str(&s)
             .decode_utf8()
-            .map_or_else(|_| s.clone(), |d| d.into_owned())
+            .map_or_else(|_| s.clone(), std::borrow::Cow::into_owned)
     };
     let mut map: Map<String, Value> = Map::new();
     for part in body.split('&').filter(|p| !p.is_empty()) {

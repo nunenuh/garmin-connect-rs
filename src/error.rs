@@ -140,7 +140,7 @@ pub enum Error {
     /// `refreshOauth2Token` without both tokens.
     #[error("No Oauth2Token or Oauth1Token")]
     NoTokens,
-    /// A 401 while the client holds no OAuth2 token. (The original resolves such a call
+    /// A 401 while the client holds no `OAuth2` token. (The original resolves such a call
     /// with `undefined`; this port reports it.)
     #[error("Garmin answered 401 and the client holds no OAuth2 token: log in first")]
     NotLoggedIn,

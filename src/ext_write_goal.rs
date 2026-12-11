@@ -34,13 +34,12 @@ impl GarminConnect {
         let day = self.date_string(date);
         let path = format!("/wellness-service/wellness/wellness-goals/consolidated/steps/{day}");
         let current = self.read(METHOD, &path, &[]).await?;
-        let mut goal = match current {
-            Value::Object(map) => map,
-            _ => {
-                let mut map = Map::new();
-                map.insert("goalType".to_owned(), json!("STEPS"));
-                map
-            }
+        let mut goal = if let Value::Object(map) = current {
+            map
+        } else {
+            let mut map = Map::new();
+            map.insert("goalType".to_owned(), json!("STEPS"));
+            map
         };
         let (user_goal, category) = match steps {
             Some(n) if n > 0 => (n, "manual"),

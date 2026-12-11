@@ -12,6 +12,7 @@ use hmac::{Hmac, KeyInit, Mac};
 use percent_encoding::{percent_decode_str, utf8_percent_encode, AsciiSet, NON_ALPHANUMERIC};
 use rand::RngExt as _;
 use sha1::Sha1;
+use std::fmt::Write as _;
 
 /// `encodeURIComponent` plus `oauth-1.0a`'s extra escapes for `! * ' ( )`:
 /// everything except `A-Z a-z 0-9 - _ . ~`. `qs` (RFC 3986 format) uses the same set.
@@ -24,8 +25,8 @@ const ENCODE: &AsciiSet = &NON_ALPHANUMERIC
 const NONCE_CHARS: &[u8] = b"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
 const NONCE_LENGTH: usize = 32;
 
-/// A key and its secret: the consumer, or an OAuth1 token.
-#[derive(Debug, Clone, PartialEq, Eq)]
+/// A key and its secret: the consumer, or an `OAuth1` token.
+#[derive(Clone, PartialEq, Eq)]
 pub struct KeySecret {
     /// Public part.
     pub key: String,
@@ -33,8 +34,16 @@ pub struct KeySecret {
     pub secret: String,
 }
 
+impl std::fmt::Debug for KeySecret {
+    /// Neither part is shown: an OAuth token's key is a credential too.
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("KeySecret").finish_non_exhaustive()
+    }
+}
+
 impl KeySecret {
     /// Build from string slices.
+    #[must_use]
     pub fn new(key: &str, secret: &str) -> Self {
         Self {
             key: key.to_owned(),
@@ -58,21 +67,25 @@ pub struct OAuthParams(Vec<(String, ParamValue)>);
 
 impl OAuthParams {
     /// Number of parameters.
+    #[must_use]
     pub fn len(&self) -> usize {
         self.0.len()
     }
 
     /// True when there are no parameters.
+    #[must_use]
     pub fn is_empty(&self) -> bool {
         self.0.is_empty()
     }
 
     /// The value for `key`.
+    #[must_use]
     pub fn get(&self, key: &str) -> Option<&ParamValue> {
         self.0.iter().find(|(k, _)| k == key).map(|(_, v)| v)
     }
 
     /// `oauth.toHeader(params).Authorization`: `oauth_*` keys sorted, values encoded.
+    #[must_use]
     pub fn to_header(&self) -> String {
         let fields: Vec<String> = sorted(&self.0)
             .into_iter()
@@ -91,6 +104,7 @@ impl OAuthParams {
 
     /// `to_query` of the `oauth_*` parameters only: the signed request fields that travel in
     /// the body (see [`sign`]'s `data`) stay out of the query.
+    #[must_use]
     pub fn to_oauth_query(&self) -> String {
         Self(
             self.0
@@ -103,6 +117,7 @@ impl OAuthParams {
     }
 
     /// `qs.stringify(params)`: insertion order, arrays as `key[0]=…&key[1]=…`.
+    #[must_use]
     pub fn to_query(&self) -> String {
         let mut parts = Vec::new();
         for (k, v) in &self.0 {
@@ -179,6 +194,7 @@ pub fn sign(
 }
 
 /// A 32-character nonce from `[a-zA-Z0-9]`, like `OAuth.prototype.getNonce`.
+#[must_use]
 pub fn nonce() -> String {
     let mut rng = rand::rng();
     (0..NONCE_LENGTH)
@@ -187,6 +203,7 @@ pub fn nonce() -> String {
 }
 
 /// Seconds since the Unix epoch, like `OAuth.prototype.getTimeStamp`.
+#[must_use]
 pub fn timestamp() -> u64 {
     std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)
@@ -289,12 +306,14 @@ fn parameter_string(params: &[(String, ParamValue)]) -> String {
     let mut out = String::new();
     for (k, v) in sorted(&encoded) {
         match v {
-            ParamValue::One(s) => out.push_str(&format!("{k}={s}&")),
+            ParamValue::One(s) => {
+                let _ = write!(out, "{k}={s}&");
+            }
             ParamValue::Many(list) => {
                 let mut list = list.clone();
                 list.sort();
                 for s in list {
-                    out.push_str(&format!("{k}={s}&"));
+                    let _ = write!(out, "{k}={s}&");
                 }
             }
         }

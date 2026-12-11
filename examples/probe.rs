@@ -395,6 +395,10 @@ fn infer(v: &Value) -> Value {
 
 /// Merge two shapes of the same position (items of a list): `null` gives way to anything,
 /// two different kinds become `mixed`, objects take the union of their keys.
+#[allow(
+    clippy::many_single_char_names,
+    reason = "two documents, a and b, and their members"
+)]
 fn merge(a: &Value, b: &Value) -> Value {
     use serde_json::json;
     match (a, b) {
@@ -517,11 +521,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         v.ok()
             .and_then(|l| l.as_array().and_then(|a| a.first().cloned()))
             .and_then(|o| keys.iter().find_map(|k| o.get(*k).cloned()))
-            .map(|x| {
-                x.as_str()
-                    .map(str::to_owned)
-                    .unwrap_or_else(|| x.to_string())
-            })
+            .map(|x| x.as_str().map_or_else(|| x.to_string(), str::to_owned))
             .unwrap_or_default()
     };
     let gear_uuid = first(
