@@ -277,6 +277,14 @@ Planned, in order (the issues and milestones are on GitHub; this is a plan, not 
 - **v1.0.0**: an API review (including what to do about the unverified writes), a guide, and a
   semver and MSRV policy.
 
+## Stability
+
+From 1.0.0 the ported methods, the extension reads and the main types follow semver; the
+`unverified-writes` feature, the hidden internal modules and the fields of the typed response
+structs do not (a field's type may be corrected in a minor release). The minimum Rust version is
+1.88 and is raised only in a minor release. The full policy is in
+[docs/stability.md](docs/stability.md).
+
 ## Rate limits and blocking
 
 An API request that Garmin answers with 429 (or 427) is retried up to three times (change it with

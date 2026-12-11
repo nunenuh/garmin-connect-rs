@@ -2,6 +2,12 @@
 
 ## Unreleased (toward v1.0.0)
 
+- The 1.x promise is written down in `docs/stability.md` (and summarised in the README): what
+  semver covers, what it does not (the `unverified-writes` feature, hidden modules, the fields of
+  typed response structs, what Garmin sends), and the MSRV rule (1.88, raised only in a minor
+  release). `cargo semver-checks` against 0.10.0 reports 8 breaking changes, all of them from the
+  items in this section (the gate, the hidden modules, `non_exhaustive`, the `InMethod` field); it
+  becomes a release check from 1.0.1 on, with 1.0.0 as its baseline.
 - A guide on docs.rs (`docs/guide.md`, shown as the crate documentation): login and token reuse,
   the two-step MFA login, reads and day arguments, typed responses, errors and `Error::cause`,
   rate limits, testing against a fake server, and the writes. Its code is compiled by `cargo
