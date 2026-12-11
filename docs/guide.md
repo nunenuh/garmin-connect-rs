@@ -156,9 +156,24 @@ with `wiremock`.
 ## Writes
 
 The four writes of the original (`update_weight`, `update_hydration_log_ounces`,
-`upload_activity`, `delete_activity`) are always available. The 60 extension writes (calendar,
-activities, gear, weigh-ins and blood pressure, sleep, goals and zones, courses, nutrition and
-devices) are behind the cargo feature `unverified-writes`, off by default. 46 of them have run
-against a real account and 14 have not (`docs/real-account.md` says which and why), and none is
-inside the 1.x semver promise yet. Enable the feature with `features = ["unverified-writes"]` and
-read the README's "Writes" section first.
+`upload_activity`, `delete_activity`) and 46 of the extension writes (the calendar, activities,
+gear, weigh-ins and blood pressure, sleep notes and naps, the step goal and the zones, courses
+and devices) are always available. Each of the 46 ran against a real account, written, read back,
+reverted and read back again. A time of day needs an IANA zone because the body holds the local
+wall clock, the GMT one and the local day.
+
+```rust,no_run
+use garmin_connect::{GarminConnect, WeightUnit};
+
+# async fn run(gc: GarminConnect) -> garmin_connect::Result<()> {
+gc.set_activity_name(123_456, "Morning run").await?;
+gc.add_weigh_in(70.5, WeightUnit::Kilograms, None, "Europe/Berlin").await?;
+# Ok(())
+# }
+```
+
+The other 14 are behind the cargo feature `unverified-writes`, off by default, and outside the
+1.x semver promise: the ten nutrition writes (Garmin answers 403 to the test account),
+`set_gear_default` (404), `set_daily_goal` (no read shows it) and the two sleep-window writes (a
+night cannot be deleted). Enable them with `features = ["unverified-writes"]` and read the
+README's "Writes" section first.

@@ -307,28 +307,6 @@ impl GarminConnect {
         .await
     }
 
-    /// `setGearDefault(activityType, uuid, default)`: make gear the default for an activity type
-    /// (an upper-case key such as `RUNNING`), or stop it being one. This is the legacy call and
-    /// takes the undashed uuid; gear made through v2 is not found by it (404), so use
-    /// `activity_type_keys` of `update_gear` for that. **Answers 404 on a real account** (Garmin seems to have retired this legacy call): use `activity_type_keys` of `update_gear` instead.
-    pub async fn set_gear_default(
-        &self,
-        activity_type: &str,
-        gear_uuid: &str,
-        default_gear: bool,
-    ) -> Result<Value> {
-        const METHOD: &str = "setGearDefault";
-        let activity_type = sport_key(METHOD, "activityType", activity_type)?;
-        checked_uuid(METHOD, "gearUuid", gear_uuid)?;
-        let base = format!("/gear-service/gear/{gear_uuid}/activityType/{activity_type}");
-        if default_gear {
-            self.write(METHOD, Verb::Put, &format!("{base}/default/true"), None)
-                .await
-        } else {
-            self.write(METHOD, Verb::Delete, &base, None).await
-        }
-    }
-
     /// `addGearToActivity(uuid, activityId)`: link gear to an activity. **Checked against a real account.**
     pub async fn add_gear_to_activity(&self, gear_uuid: &str, activity_id: u64) -> Result<Value> {
         const METHOD: &str = "addGearToActivity";

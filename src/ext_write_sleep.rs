@@ -16,7 +16,7 @@ use serde_json::{json, Value};
 
 const NAP_STAMP: &str = "%Y-%m-%dT%H:%M:%S";
 
-fn zone(method: &'static str, time_zone: &str) -> Result<Tz> {
+pub(crate) fn zone(method: &'static str, time_zone: &str) -> Result<Tz> {
     time_zone.parse().map_err(|_| {
         invalid(
             method,
@@ -35,7 +35,11 @@ fn whole_seconds(method: &'static str, name: &str, at: DateTime<Utc>) -> Result<
     Ok(())
 }
 
-fn ordered(method: &'static str, start: DateTime<Utc>, end: DateTime<Utc>) -> Result<()> {
+pub(crate) fn ordered(
+    method: &'static str,
+    start: DateTime<Utc>,
+    end: DateTime<Utc>,
+) -> Result<()> {
     if end <= start {
         return Err(invalid(method, "the end must be after the start"));
     }
@@ -51,7 +55,7 @@ fn nap_ms(text: &str) -> Option<i64> {
 }
 
 /// Minutes from GMT to the zone's local time at an instant.
-fn offset_minutes(tz: Tz, at: DateTime<Utc>) -> i64 {
+pub(crate) fn offset_minutes(tz: Tz, at: DateTime<Utc>) -> i64 {
     i64::from(
         tz.offset_from_utc_datetime(&at.naive_utc())
             .fix()
@@ -61,7 +65,7 @@ fn offset_minutes(tz: Tz, at: DateTime<Utc>) -> i64 {
 
 impl GarminConnect {
     /// The profile id as the number Garmin uses (a string when it is not one).
-    async fn profile_pk(&self, method: &'static str) -> Result<Value> {
+    pub(crate) async fn profile_pk(&self, method: &'static str) -> Result<Value> {
         let id = self
             .profile_id()
             .await
@@ -223,127 +227,5 @@ impl GarminConnect {
             Some(&Value::Object(body)),
         )
         .await
-    }
-
-    /// A night's window, checked: end after start, shorter than 24 hours. Returns the day you
-    /// woke up (the end's day in the zone) and the zone.
-    fn night(
-        method: &'static str,
-        start: DateTime<Utc>,
-        end: DateTime<Utc>,
-        time_zone: &str,
-    ) -> Result<(String, Tz)> {
-        let tz = zone(method, time_zone)?;
-        ordered(method, start, end)?;
-        if end - start >= Duration::hours(24) {
-            return Err(invalid(
-                method,
-                "a sleep window must be shorter than 24 hours",
-            ));
-        }
-        Ok((end.with_timezone(&tz).format("%Y-%m-%d").to_string(), tz))
-    }
-
-    /// `setSleepWindow(start, end, timeZone)`: change when the night of the day you woke up
-    /// (the end's day in the zone) started and ended. It reads the night, replaces its four
-    /// timestamps, sends the whole record back and returns it read again; Garmin recalculates the
-    /// stages. A day without a night is an error (use `create_sleep_window`). **Not run against a
-    /// real account**: it rewrites a recorded night, which cannot be put back exactly.
-    pub async fn set_sleep_window(
-        &self,
-        start: DateTime<Utc>,
-        end: DateTime<Utc>,
-        time_zone: &str,
-    ) -> Result<Value> {
-        const METHOD: &str = "setSleepWindow";
-        let (day, tz) = Self::night(METHOD, start, end, time_zone)?;
-        let query = [("date", Some(day.as_str()))];
-        let current = self
-            .read(METHOD, "/sleep-service/sleep/dailySleep", &query)
-            .await?;
-        let id = current
-            .get("id")
-            .and_then(Value::as_u64)
-            .filter(|id| *id > 0);
-        let (Value::Object(mut night), Some(id)) = (current, id) else {
-            return Err(invalid(
-                METHOD,
-                &format!("no sleep record found for {day}; use create_sleep_window()"),
-            ));
-        };
-        let local = |at: DateTime<Utc>| at.timestamp_millis() + offset_minutes(tz, at) * 60_000;
-        night.insert(
-            "sleepStartTimestampGMT".to_owned(),
-            json!(start.timestamp_millis()),
-        );
-        night.insert(
-            "sleepEndTimestampGMT".to_owned(),
-            json!(end.timestamp_millis()),
-        );
-        night.insert("sleepStartTimestampLocal".to_owned(), json!(local(start)));
-        night.insert("sleepEndTimestampLocal".to_owned(), json!(local(end)));
-        self.write(
-            METHOD,
-            Verb::Put,
-            &format!("/sleep-service/sleep/dailySleep/{id}"),
-            Some(&Value::Object(night)),
-        )
-        .await?;
-        self.read(METHOD, "/sleep-service/sleep/dailySleep", &query)
-            .await
-    }
-
-    /// `createSleepWindow(start, end, timeZone)`: add a night to a day that has none. Garmin
-    /// would silently replace an existing one (a watch's, say), so the day is read first and a
-    /// night that is there is an error; so is an answer that is not a record, and nothing is sent.
-    /// The read and the write are two requests: a night a watch syncs between them is still
-    /// replaced. A night cannot be deleted afterwards. Returns the night read again. **Not run
-    /// against a real account.**
-    pub async fn create_sleep_window(
-        &self,
-        start: DateTime<Utc>,
-        end: DateTime<Utc>,
-        time_zone: &str,
-    ) -> Result<Value> {
-        const METHOD: &str = "createSleepWindow";
-        let (day, _) = Self::night(METHOD, start, end, time_zone)?;
-        let query = [("date", Some(day.as_str()))];
-        let current = self
-            .read(METHOD, "/sleep-service/sleep/dailySleep", &query)
-            .await?;
-        let Value::Object(map) = &current else {
-            return Err(invalid(
-                METHOD,
-                &format!("Unexpected answer reading the sleep of {day}; nothing was sent"),
-            ));
-        };
-        if map
-            .get("id")
-            .is_some_and(|id| !id.is_null() && *id != json!(0))
-        {
-            return Err(invalid(
-                METHOD,
-                &format!("{day} already has sleep; use set_sleep_window() to change it"),
-            ));
-        }
-        let body = json!({
-            "calendarDate": day,
-            "sleepStartTimestampGMT": start.timestamp_millis(),
-            "sleepEndTimestampGMT": end.timestamp_millis(),
-            "sleepTimeSeconds": (end - start).num_seconds(),
-            "napTimeSeconds": 0,
-            "sleepWindowConfirmed": true,
-            "userProfilePK": self.profile_pk(METHOD).await?,
-            "sleepWindowConfirmationType": "manually_confirmed",
-        });
-        self.write(
-            METHOD,
-            Verb::Post,
-            "/sleep-service/sleep/dailySleep",
-            Some(&body),
-        )
-        .await?;
-        self.read(METHOD, "/sleep-service/sleep/dailySleep", &query)
-            .await
     }
 }

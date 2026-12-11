@@ -1,7 +1,6 @@
 //! Device writes (extensions): device settings, the primary training device, the primary
 //! wearable, and sending scheduled workouts to the devices. **Fake server only**: the shapes come
 //! from python-garminconnect (`docs/endpoints.md`); nothing was sent to Garmin.
-#![cfg(feature = "unverified-writes")]
 
 mod common;
 

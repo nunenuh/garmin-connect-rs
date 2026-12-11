@@ -28,15 +28,17 @@
   `start_date`, `end_date`, `ascending` and `search` methods), `http::FilePart` (use
   `FilePart::new`), and every generated response struct, because a regenerated shape can add a
   field. A response struct can still be built with `Default` and field assignment.
-- **The 60 extension writes are now behind the cargo feature `unverified-writes`, off by default,
-  and outside the 1.x semver promise.** None has run against a real account, so any of them may
-  change its arguments or its body in a release without a major bump, until a real-account run
-  has confirmed it. Turn them on with `features = ["unverified-writes"]`. The four capture-checked
+- **14 of the 60 extension writes are behind the cargo feature `unverified-writes`, off by
+  default, and outside the 1.x semver promise** (the other 46 are always available, see the next
+  entry): `set_gear_default`, `set_daily_goal`, `set_sleep_window`, `create_sleep_window` and the
+  ten nutrition writes. None of the 14 has run against a real account, so any of them may change
+  its arguments or its body in a release without a major bump, until a real-account run has
+  confirmed it. Turn them on with `features = ["unverified-writes"]`. The four capture-checked
   writes of the JavaScript port (`update_weight`, `update_hydration_log_ounces`,
   `upload_activity`, `delete_activity`) and every read stay on by default, including the four
   reads the writes need (`get_gear_list_v2`, `get_gear_details_v2`, `get_course_favorites`,
   `convert_activity_to_course`). docs.rs builds with all features.
-- **46 of the 60 writes were run against a real account**, each with a write, read-back, revert
+- **46 of the 60 writes were run against a real account and need no feature**, each with a write, read-back, revert
   and read-back cycle, and the account was swept for leftovers afterwards (`docs/real-account.md`,
   `examples/writes_check.rs`). It found and fixed what the fake server had hidden: Garmin answers
   400 to empty gear notes (now sent as `null`), 415 to a PUT or POST with no body but a form

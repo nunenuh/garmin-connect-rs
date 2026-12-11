@@ -20,8 +20,9 @@ name = "writes_check"
 required-features = ["unverified-writes"]
 
 [features]
-# The extension writes (calendar, activities, gear, weigh-ins, sleep, goals, courses, nutrition,
-# devices). None has run against a real account and they are outside the 1.x semver promise.
+# The 14 extension writes that have not run against a real account (the nutrition writes,
+# set_gear_default, set_daily_goal and the two sleep-window writes; see docs/real-account.md).
+# They are outside the 1.x semver promise. The other 46 writes need no feature.
 unverified-writes = []
 
 [package.metadata.docs.rs]

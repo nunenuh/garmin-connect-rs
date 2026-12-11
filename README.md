@@ -33,8 +33,8 @@ pinned library and fails if one is missing). It covers:
   devices, personal records, badges and challenges, goals, the calendar, training plans and
   courses, menstrual data and nutrition), 75 of them with typed forms (see "Extensions"), and 60
   writes (the calendar, activities, gear, weigh-ins and blood pressure, sleep, goals and zones,
-  courses, nutrition and devices) behind the `unverified-writes` cargo feature (46 have run
-  against a real account, 14 have not; see "Writes")
+  courses, nutrition and devices) (46 always available, having run against a real
+  account; 14 behind the `unverified-writes` cargo feature because they have not; see "Writes")
 
 How far each part is checked: every request is compared with golden captures of the real
 JavaScript library (garmin-connect 1.6.2) against a fake server, and the reads were also run
@@ -219,23 +219,25 @@ for what the probe account had nothing to record (goals, the in-progress and com
 the ad hoc history, the plans list) or for `get_device_solar`, `get_primary_training_device` and
 `get_course`.
 
-## Writes (beyond the JavaScript library; **46 of 60 run against a real account**)
+## Writes (beyond the JavaScript library)
 
-Behind the cargo feature `unverified-writes`, which is **off by default** and outside the
-1.x semver promise (a write can change its arguments or its body in any release until a
-real-account run has confirmed it, and until the feature is lifted):
+60 methods. **46 are always available** and inside the 1.x semver promise: each ran against a
+real account. **14 are behind the cargo feature `unverified-writes`**, which is **off by default**
+and outside the promise (a write can change its arguments or its body in any release until a
+real-account run has confirmed it):
 
 ```toml
-garmin-connect = { version = "0.10", features = ["unverified-writes"] }
+garmin-connect = { version = "1", features = ["unverified-writes"] }
 ```
 
-60 methods. Each write follows the request python-garminconnect sends (`docs/endpoints.md` names the source
+The 14 are `set_gear_default`, `set_daily_goal`, `set_sleep_window`, `create_sleep_window` and
+every nutrition write (`log_food` down to `delete_custom_meal`). Each write follows the request python-garminconnect sends (`docs/endpoints.md` names the source
 and the path) and is checked against a fake server: its verb, path, query and body bytes, its
-error and its empty answer. **46 have also run against a real account** (`examples/writes_check.rs`:
-write, read back, revert, read back; `docs/real-account.md` has the list and what it found).
-**14 have not**: the ten nutrition writes (403 on the test account), `set_gear_default` (404),
-`set_daily_goal` and the two sleep-window writes. Treat those as unverified, and try any write
-on an account you can spare. Errors read
+error and its empty answer. The 46 also ran against a real account (`examples/writes_check.rs`: write, read
+back, revert, read back; `docs/real-account.md` has the list and what it found). The 14 did not:
+the ten nutrition writes (403 on the test account), `set_gear_default` (404), `set_daily_goal`
+and the two sleep-window writes. Treat those as unverified, and try any write on an account you
+can spare. Errors read
 `Error in <method>: <message>`; an empty 2xx answer is the empty string. Ids are positive: `0` is
 rejected before any request.
 

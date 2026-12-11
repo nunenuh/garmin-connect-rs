@@ -2,7 +2,6 @@
 //! several fields at once, create a manual activity, and add or remove a photo. **Fake server
 //! only**: the shapes come from python-garminconnect (`docs/endpoints.md`); nothing was sent to
 //! Garmin. The activity id is sent as a string, as python-garminconnect sends it.
-#![cfg(feature = "unverified-writes")]
 
 mod common;
 

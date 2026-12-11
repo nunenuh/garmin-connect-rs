@@ -407,7 +407,6 @@ fn the_client_and_its_futures_can_cross_threads() {
     is_send(&gc.export_token());
 }
 
-#[cfg(feature = "unverified-writes")]
 #[test]
 fn the_writes_and_their_futures_can_cross_threads() {
     fn is_send<T: Send>(_: &T) {}
@@ -438,7 +437,6 @@ fn the_writes_and_their_futures_can_cross_threads() {
     is_send(&gc.update_gear("u", &garmin_connect::GearEdit::default()));
     is_send(&gc.set_gear_status("u", garmin_connect::GearStatus::Active));
     is_send(&gc.delete_gear("u"));
-    is_send(&gc.set_gear_default("RUNNING", "u", true));
     is_send(&gc.add_gear_to_activity("u", 1));
     is_send(&gc.remove_gear_from_activity("u", 1));
     is_send(&gc.add_weigh_in(70.0, garmin_connect::WeightUnit::Kilograms, None, "UTC"));
@@ -451,9 +449,6 @@ fn the_writes_and_their_futures_can_cross_threads() {
     is_send(&gc.add_nap(note_day, note_day, "UTC"));
     is_send(&gc.set_nap_window(note_day, note_day, note_day, note_day, "UTC"));
     is_send(&gc.delete_nap(note_day, note_day));
-    is_send(&gc.set_sleep_window(note_day, note_day, "UTC"));
-    is_send(&gc.create_sleep_window(note_day, note_day, "UTC"));
-    is_send(&gc.set_daily_goal("HYDRATION", 1.0, None));
     is_send(&gc.set_steps_goal(Some(1), None));
     is_send(&gc.update_heart_rate_zones(&[]));
     is_send(&gc.update_power_zones(&[]));
@@ -462,6 +457,23 @@ fn the_writes_and_their_futures_can_cross_threads() {
     is_send(&gc.delete_course(1));
     is_send(&gc.set_course_favorite(1, true));
     is_send(&gc.import_course(Path::new("c.gpx")));
+    is_send(&gc.update_device_settings(1, &serde_json::json!({})));
+    is_send(&gc.set_primary_training_device(1));
+    is_send(&gc.set_primary_activity_tracker(1));
+    is_send(&gc.send_scheduled_workouts_to_devices());
+}
+
+/// The writes that have not been confirmed against a real account (behind the feature).
+#[cfg(feature = "unverified-writes")]
+#[test]
+fn the_unverified_writes_and_their_futures_can_cross_threads() {
+    fn is_send<T: Send>(_: &T) {}
+    let gc = GarminConnect::new(Credentials::new("u", "p"), "garmin.com").unwrap();
+    let note_day = chrono::Utc::now();
+    is_send(&gc.set_gear_default("RUNNING", "u", true));
+    is_send(&gc.set_sleep_window(note_day, note_day, "UTC"));
+    is_send(&gc.create_sleep_window(note_day, note_day, "UTC"));
+    is_send(&gc.set_daily_goal("HYDRATION", 1.0, None));
     let loc = garmin_connect::Locale {
         region_code: "US",
         language_code: "en",
@@ -494,10 +506,6 @@ fn the_writes_and_their_futures_can_cross_threads() {
     is_send(&gc.create_custom_meal("m", &[], loc));
     is_send(&gc.update_custom_meal(&serde_json::json!({})));
     is_send(&gc.delete_custom_meal(1));
-    is_send(&gc.update_device_settings(1, &serde_json::json!({})));
-    is_send(&gc.set_primary_training_device(1));
-    is_send(&gc.set_primary_activity_tracker(1));
-    is_send(&gc.send_scheduled_workouts_to_devices());
 }
 
 #[test]
