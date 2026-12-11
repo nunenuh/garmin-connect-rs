@@ -25,6 +25,14 @@ pub(crate) fn zone(method: &'static str, time_zone: &str) -> Result<Tz> {
     })
 }
 
+/// The calendar day (`YYYY-MM-DD`) of an instant in the account's time zone: the day Garmin
+/// files an entry under. The adds work it out this way, so the deletes must too; the process's
+/// own zone is not the account's.
+pub(crate) fn day_in(method: &'static str, at: DateTime<Utc>, time_zone: &str) -> Result<String> {
+    let tz = zone(method, time_zone)?;
+    Ok(at.with_timezone(&tz).format("%Y-%m-%d").to_string())
+}
+
 fn whole_seconds(method: &'static str, name: &str, at: DateTime<Utc>) -> Result<()> {
     if at.timestamp_subsec_nanos() != 0 {
         return Err(invalid(
@@ -152,12 +160,18 @@ impl GarminConnect {
 
     /// `deleteNap(date, napStart)`: delete the nap that starts at `nap_start` (whole seconds) on
     /// a day. **Checked against a real account.**
-    /// `date` is the day of the entry as the process's local time zone reads it; with a
-    /// different day Garmin answers 2xx and deletes nothing (checked on a real account).
-    pub async fn delete_nap(&self, date: DateTime<Utc>, nap_start: DateTime<Utc>) -> Result<Value> {
+    /// `date` is any instant on the entry's day and `time_zone` the zone the entry was added
+    /// with (the account's): the day is read in that zone. With another day Garmin answers 2xx
+    /// and deletes nothing (checked on a real account, with the process in UTC).
+    pub async fn delete_nap(
+        &self,
+        date: DateTime<Utc>,
+        nap_start: DateTime<Utc>,
+        time_zone: &str,
+    ) -> Result<Value> {
         const METHOD: &str = "deleteNap";
         whole_seconds(METHOD, "nap_start", nap_start)?;
-        let day = self.date_string(Some(date));
+        let day = day_in(METHOD, date, time_zone)?;
         self.write(
             METHOD,
             Verb::Delete,
@@ -173,8 +187,9 @@ impl GarminConnect {
     /// `setNapWindow(date, currentStart, start, end, timeZone)`: move a nap. The nap that starts
     /// at `current_start` on `date` is read with `get_naps` for its end and device, and the new
     /// times follow the rules of `add_nap`. **Checked against a real account.**
-    /// `date` is the day of the entry as the process's local time zone reads it; with a
-    /// different day Garmin answers 2xx and deletes nothing (checked on a real account).
+    /// `date` is any instant on the entry's day and `time_zone` the zone the entry was added
+    /// with (the account's): the day is read in that zone. With another day Garmin answers 2xx
+    /// and deletes nothing (checked on a real account, with the process in UTC).
     pub async fn set_nap_window(
         &self,
         date: DateTime<Utc>,
@@ -186,7 +201,7 @@ impl GarminConnect {
         const METHOD: &str = "setNapWindow";
         whole_seconds(METHOD, "current_start", current_start)?;
         let mut body = self.nap_body(METHOD, start, end, time_zone).await?;
-        let day = self.date_string(Some(date));
+        let day = day_in(METHOD, date, time_zone)?;
         let naps = self
             .read(
                 METHOD,

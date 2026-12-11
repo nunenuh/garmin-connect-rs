@@ -2,6 +2,10 @@
 
 ## Unreleased (toward v1.0.0)
 
+- **Breaking, before 1.0:** `delete_weigh_in`, `delete_blood_pressure` and `delete_nap` take the
+  time zone of the entry (`delete_weigh_in(pk, instant, "Asia/Jakarta")`), and `set_nap_window`
+  reads its day in the zone it already took. They used the process's own zone, and on a server in
+  UTC a delete for an evening entry answered 2xx and removed nothing (found on a real account).
 - **Extensions, from the pre-1.0 review:** a negative `start` or `limit` is refused before a
   request is made (search, gear activities, goals, training plans, the challenge lists); a day
   that is not in its month (`get_calendar_week(2026, 2, 31, ..)`) is refused; `create_manual_activity`
