@@ -5,6 +5,7 @@
 
 use crate::client::GarminConnect;
 use crate::error::{Error, Result};
+use crate::ext_args::checked_page;
 use chrono::{DateTime, Utc};
 use serde_json::{json, Value};
 
@@ -86,6 +87,7 @@ impl GarminConnect {
         limit: i64,
         filters: &ActivityFilters,
     ) -> Result<Value> {
+        checked_page("searchActivities", start, limit)?;
         let (start, limit) = (start.to_string(), limit.to_string());
         let from = filters.start_date.map(|d| self.date_string(Some(d)));
         let to = filters.end_date.map(|d| self.date_string(Some(d)));
@@ -273,7 +275,7 @@ impl GarminConnect {
         let records = self
             .read(
                 METHOD,
-                &format!("/personalrecord-service/personalrecord/prs/{name}"),
+                &format!("/personalrecord-service/personalrecord/prs/{}", crate::oauth1::encode(name)),
                 &[],
             )
             .await?;

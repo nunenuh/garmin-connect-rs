@@ -30,13 +30,31 @@ use chrono::{DateTime, Utc};
 use serde::de::DeserializeOwned;
 use serde_json::Value;
 
+/// `alloc::vec::Vec<garmin_connect::types::ActivityGear>` as `Vec<ActivityGear>`: every path
+/// in a type name is cut to its last part.
+fn short_type_name(full: &str) -> String {
+    let mut out = String::new();
+    let mut word = String::new();
+    let flush = |word: &mut String, out: &mut String| {
+        out.push_str(word.rsplit("::").next().unwrap_or_default());
+        word.clear();
+    };
+    for c in full.chars() {
+        if c.is_alphanumeric() || c == '_' || c == ':' {
+            word.push(c);
+        } else {
+            flush(&mut word, &mut out);
+            out.push(c);
+        }
+    }
+    flush(&mut word, &mut out);
+    out
+}
+
 /// Read `value` as `T`, naming the type and the path on a mismatch.
 fn typed<T: DeserializeOwned>(value: Value) -> Result<T> {
     serde_path_to_error::deserialize(value).map_err(|e| Error::Typed {
-        ty: std::any::type_name::<T>()
-            .rsplit("::")
-            .next()
-            .unwrap_or_default(),
+        ty: short_type_name(std::any::type_name::<T>()),
         path: e.path().to_string(),
         message: e.inner().to_string(),
     })
@@ -566,27 +584,27 @@ impl GarminConnect {
         typed(self.get_rhr_daily(start, end).await?)
     }
 
-    /// `get_gear_list()` as a list of [`ActivityGear`]: the gear on the account.`
+    /// `get_gear_list()` as a list of [`ActivityGear`]: the gear on the account.
     pub async fn get_gear_list_typed(&self) -> Result<Vec<ActivityGear>> {
         typed(self.get_gear_list().await?)
     }
 
-    /// `get_gear_details(..)` as an [`ActivityGear`]: one piece of gear.`
+    /// `get_gear_details(..)` as an [`ActivityGear`]: one piece of gear.
     pub async fn get_gear_details_typed(&self, uuid: &str) -> Result<ActivityGear> {
         typed(self.get_gear_details(uuid).await?)
     }
 
-    /// `get_gear_stats(..)` as [`GearStats`]: the totals of one piece of gear.`
+    /// `get_gear_stats(..)` as [`GearStats`]: the totals of one piece of gear.
     pub async fn get_gear_stats_typed(&self, uuid: &str) -> Result<GearStats> {
         typed(self.get_gear_stats(uuid).await?)
     }
 
-    /// `get_gear_defaults()` as a list of [`GearActivityType`]: the default gear per activity type.`
+    /// `get_gear_defaults()` as a list of [`GearActivityType`]: the default gear per activity type.
     pub async fn get_gear_defaults_typed(&self) -> Result<Vec<GearActivityType>> {
         typed(self.get_gear_defaults().await?)
     }
 
-    /// `get_gear_activities(..)` as a list of [`ActivitySummary`]: the activities that used a piece of gear.`
+    /// `get_gear_activities(..)` as a list of [`ActivitySummary`]: the activities that used a piece of gear.
     pub async fn get_gear_activities_typed(
         &self,
         uuid: &str,
@@ -596,47 +614,47 @@ impl GarminConnect {
         typed(self.get_gear_activities(uuid, start, limit).await?)
     }
 
-    /// `get_devices()` as a list of [`Device`]: the registered devices.`
+    /// `get_devices()` as a list of [`Device`]: the registered devices.
     pub async fn get_devices_typed(&self) -> Result<Vec<Device>> {
         typed(self.get_devices().await?)
     }
 
-    /// `get_device(..)` as a [`Device`]: one registered device.`
+    /// `get_device(..)` as a [`Device`]: one registered device.
     pub async fn get_device_typed(&self, device_id: u64) -> Result<Device> {
         typed(self.get_device(device_id).await?)
     }
 
-    /// `get_device_settings(..)` as [`DeviceSettings`]: the settings of a device.`
+    /// `get_device_settings(..)` as [`DeviceSettings`]: the settings of a device.
     pub async fn get_device_settings_typed(&self, device_id: u64) -> Result<DeviceSettings> {
         typed(self.get_device_settings(device_id).await?)
     }
 
-    /// `get_device_sync_status(..)` as [`DeviceSyncStatus`]: the last download and upload of a device.`
+    /// `get_device_sync_status(..)` as [`DeviceSyncStatus`]: the last download and upload of a device.
     pub async fn get_device_sync_status_typed(&self, device_id: u64) -> Result<DeviceSyncStatus> {
         typed(self.get_device_sync_status(device_id).await?)
     }
 
-    /// `get_last_used_device()` as [`LastUsedDevice`]: the device used last.`
+    /// `get_last_used_device()` as [`LastUsedDevice`]: the device used last.
     pub async fn get_last_used_device_typed(&self) -> Result<LastUsedDevice> {
         typed(self.get_last_used_device().await?)
     }
 
-    /// `get_personal_records()` as a list of [`PersonalRecord`]: the account's records.`
+    /// `get_personal_records()` as a list of [`PersonalRecord`]: the account's records.
     pub async fn get_personal_records_typed(&self) -> Result<Vec<PersonalRecord>> {
         typed(self.get_personal_records().await?)
     }
 
-    /// `get_earned_badges()` as a list of [`Badge`]: the badges earned.`
+    /// `get_earned_badges()` as a list of [`Badge`]: the badges earned.
     pub async fn get_earned_badges_typed(&self) -> Result<Vec<Badge>> {
         typed(self.get_earned_badges().await?)
     }
 
-    /// `get_available_badges(..)` as a list of [`Badge`]: the badges that can be earned.`
+    /// `get_available_badges(..)` as a list of [`Badge`]: the badges that can be earned.
     pub async fn get_available_badges_typed(&self, include_exclusive: bool) -> Result<Vec<Badge>> {
         typed(self.get_available_badges(include_exclusive).await?)
     }
 
-    /// `get_available_badge_challenges(..)` as a list of [`BadgeChallenge`].`
+    /// `get_available_badge_challenges(..)` as a list of [`BadgeChallenge`].
     pub async fn get_available_badge_challenges_typed(
         &self,
         start: i64,
@@ -645,7 +663,7 @@ impl GarminConnect {
         typed(self.get_available_badge_challenges(start, limit).await?)
     }
 
-    /// `get_available_virtual_challenges(..)` as a list of [`BadgeChallenge`].`
+    /// `get_available_virtual_challenges(..)` as a list of [`BadgeChallenge`].
     pub async fn get_available_virtual_challenges_typed(
         &self,
         start: i64,
@@ -654,17 +672,17 @@ impl GarminConnect {
         typed(self.get_available_virtual_challenges(start, limit).await?)
     }
 
-    /// `get_calendar_year(..)` as a [`CalendarYear`].`
+    /// `get_calendar_year(..)` as a [`CalendarYear`].
     pub async fn get_calendar_year_typed(&self, year: i32) -> Result<CalendarYear> {
         typed(self.get_calendar_year(year).await?)
     }
 
-    /// `get_calendar_month(..)` as a [`CalendarMonth`].`
+    /// `get_calendar_month(..)` as a [`CalendarMonth`].
     pub async fn get_calendar_month_typed(&self, year: i32, month: u32) -> Result<CalendarMonth> {
         typed(self.get_calendar_month(year, month).await?)
     }
 
-    /// `get_calendar_week(..)` as a [`CalendarWeek`].`
+    /// `get_calendar_week(..)` as a [`CalendarWeek`].
     pub async fn get_calendar_week_typed(
         &self,
         year: i32,
@@ -678,17 +696,17 @@ impl GarminConnect {
         )
     }
 
-    /// `get_training_plans(..)` as [`TrainingPlans`].`
+    /// `get_training_plans(..)` as [`TrainingPlans`].
     pub async fn get_training_plans_typed(&self, start: i64, limit: i64) -> Result<TrainingPlans> {
         typed(self.get_training_plans(start, limit).await?)
     }
 
-    /// `get_courses()` as a list of [`Course`]: the account's courses.`
+    /// `get_courses()` as a list of [`Course`]: the account's courses.
     pub async fn get_courses_typed(&self) -> Result<Vec<Course>> {
         typed(self.get_courses().await?)
     }
 
-    /// `get_menstrual_calendar(..)` as a [`MenstrualCalendar`].`
+    /// `get_menstrual_calendar(..)` as a [`MenstrualCalendar`].
     pub async fn get_menstrual_calendar_typed(
         &self,
         start: DateTime<Utc>,
@@ -697,12 +715,12 @@ impl GarminConnect {
         typed(self.get_menstrual_calendar(start, end).await?)
     }
 
-    /// `get_food_logs(..)` as [`FoodLogs`]: the foods logged on a day.`
+    /// `get_food_logs(..)` as [`FoodLogs`]: the foods logged on a day.
     pub async fn get_food_logs_typed(&self, date: Option<DateTime<Utc>>) -> Result<FoodLogs> {
         typed(self.get_food_logs(date).await?)
     }
 
-    /// `get_meals(..)` as [`Meals`]: the meals of a day.`
+    /// `get_meals(..)` as [`Meals`]: the meals of a day.
     pub async fn get_meals_typed(&self, date: Option<DateTime<Utc>>) -> Result<Meals> {
         typed(self.get_meals(date).await?)
     }

@@ -69,8 +69,8 @@ pub enum Error {
     /// A `*_typed` method got a response that does not fit the declared type.
     #[error("The response is not a {ty}: {path}: {message}")]
     Typed {
-        /// The declared type's name.
-        ty: &'static str,
+        /// The declared type's name, such as `Meals` or `Vec<ActivityGear>`.
+        ty: String,
         /// Where in the response the mismatch is, such as `heartRateValues[0][0].heartrate`.
         path: String,
         /// What serde reports.

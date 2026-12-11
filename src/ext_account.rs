@@ -5,7 +5,7 @@
 
 use crate::client::GarminConnect;
 use crate::error::{Error, Result};
-use crate::ext_args::{checked_id, checked_uuid, invalid};
+use crate::ext_args::{checked_id, checked_page, checked_uuid, invalid};
 use chrono::{DateTime, Utc};
 use serde_json::Value;
 
@@ -120,6 +120,7 @@ impl GarminConnect {
     pub async fn get_gear_activities(&self, uuid: &str, start: i64, limit: i64) -> Result<Value> {
         const METHOD: &str = "getGearActivities";
         checked_segment(METHOD, "gearUuid", uuid)?;
+        checked_page(METHOD, start, limit)?;
         let (start, limit) = (start.to_string(), limit.to_string());
         self.read(
             METHOD,
@@ -225,7 +226,7 @@ impl GarminConnect {
             .map_err(|e| Error::wrapped(METHOD, e))?;
         self.read(
             METHOD,
-            &format!("/personalrecord-service/personalrecord/prs/{name}"),
+            &format!("/personalrecord-service/personalrecord/prs/{}", crate::oauth1::encode(name)),
             &[],
         )
         .await
@@ -257,6 +258,7 @@ impl GarminConnect {
         start: i64,
         limit: i64,
     ) -> Result<Value> {
+        checked_page(method, start, limit)?;
         let (start, limit) = (start.to_string(), limit.to_string());
         self.read(
             method,
@@ -344,6 +346,7 @@ impl GarminConnect {
     /// `getGoals(status, start, limit)`: your goals, one page, oldest first. Garmin counts from
     /// `start = 1`. (Garmin answers 400 without a status.)
     pub async fn get_goals(&self, status: GoalStatus, start: i64, limit: i64) -> Result<Value> {
+        checked_page("getGoals", start, limit)?;
         let (start, limit) = (start.to_string(), limit.to_string());
         self.read(
             "getGoals",
@@ -415,6 +418,9 @@ impl GarminConnect {
         checked_range(METHOD, "year", i64::from(year), 1, 9999)?;
         checked_range(METHOD, "month", i64::from(month), 1, 12)?;
         checked_range(METHOD, "day", i64::from(day), 1, 31)?;
+        if chrono::NaiveDate::from_ymd_opt(year, month, day).is_none() {
+            return Err(invalid(METHOD, "year, month and day are not a date"));
+        }
         self.read(
             METHOD,
             &format!(
@@ -430,6 +436,7 @@ impl GarminConnect {
     /// `getTrainingPlans(start, limit)`: your training plans (`trainingPlanList`) and the
     /// filter the list was made with. Garmin counts from `start = 1`.
     pub async fn get_training_plans(&self, start: i64, limit: i64) -> Result<Value> {
+        checked_page("getTrainingPlans", start, limit)?;
         let (start, limit) = (start.to_string(), limit.to_string());
         self.read(
             "getTrainingPlans",
@@ -535,6 +542,7 @@ impl GarminConnect {
         if limit <= 0 {
             return Err(invalid(METHOD, "limit must be a positive integer"));
         }
+        checked_page(METHOD, start, limit)?;
         let (start, limit) = (start.to_string(), limit.to_string());
         self.read(
             METHOD,
