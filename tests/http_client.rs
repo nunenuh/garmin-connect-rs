@@ -477,6 +477,35 @@ async fn a_request_that_never_answers_times_out() {
 }
 
 #[tokio::test]
+async fn a_transport_error_carries_a_source_and_never_the_url() {
+    use std::error::Error as _;
+    let s = Setup::new(Duration::from_secs(2), Duration::from_secs(5)).await;
+    let (o1, o2) = tokens("AT1");
+    s.client.load_tokens(o1, o2).await;
+    // nothing listens on port 1; the query stands for a sign-in ticket
+    let err = s
+        .client
+        .get("http://127.0.0.1:1/x?ticket=SECRET-TICKET")
+        .await
+        .unwrap_err();
+    let garmin_connect::Error::Transport(inner) = &err else {
+        panic!("expected a transport error, got {err}");
+    };
+    assert!(inner.is_connect());
+    let mut chain = vec![format!("{err}"), format!("{err:?}")];
+    let mut cause: Option<&(dyn std::error::Error + 'static)> = err.source();
+    while let Some(c) = cause {
+        chain.push(format!("{c}"));
+        chain.push(format!("{c:?}"));
+        cause = c.source();
+    }
+    assert!(err.source().is_some(), "Error::Transport has no source");
+    for text in chain {
+        assert!(!text.contains("SECRET-TICKET"), "the URL leaked: {text}");
+    }
+}
+
+#[tokio::test]
 async fn a_refresh_past_its_deadline_fails_and_the_next_call_recovers() {
     let s = Setup::new(Duration::from_secs(5), Duration::from_millis(300)).await;
     s.resource("AT2").await;

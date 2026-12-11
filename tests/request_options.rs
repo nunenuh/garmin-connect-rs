@@ -358,6 +358,26 @@ async fn a_file_name_is_escaped_like_form_data() {
 }
 
 #[tokio::test]
+async fn a_line_break_in_the_content_type_cannot_start_another_header() {
+    let (server, client) = setup("AT1").await;
+    let url = format!("{}/upload-service/upload/.fit", server.uri());
+    let p = FilePart::new(
+        "userfile",
+        "a.fit",
+        "application/octet-stream\r\nX-Injected: yes",
+        b"x",
+    );
+    client.post_multipart(&url, &p).await.unwrap();
+    let reqs = requests(&server, "/upload-service/upload/.fit").await;
+    let body = String::from_utf8_lossy(&reqs[0].body).into_owned();
+    assert!(
+        !body.contains("\r\nX-Injected: yes"),
+        "the header was injected: {body}"
+    );
+    assert!(body.contains("Content-Type: application/octet-streamX-Injected: yes\r\n\r\n"));
+}
+
+#[tokio::test]
 async fn a_utf8_bom_is_dropped_from_text_like_axios() {
     let (server, client) = setup("AT1").await;
     let mut body = vec![0xef, 0xbb, 0xbf];

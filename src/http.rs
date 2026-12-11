@@ -1,6 +1,6 @@
 //! The HTTP client and the error format of `handleHttpError` (`dist/common/HttpClient.js:235`,
-//! garmin-connect 1.6.2). The authenticated layer (Bearer header, refresh-on-401) comes
-//! in step 08.
+//! garmin-connect 1.6.2), and the authenticated layer above it: the Bearer header,
+//! refresh-on-401 and the retry after a 429. Hidden from the docs; not part of the stable API.
 
 use crate::error::{Error, Result};
 use reqwest::header::{HeaderMap, HeaderValue, ACCEPT, USER_AGENT};
@@ -153,7 +153,8 @@ fn multipart_body(part: &FilePart<'_>, boundary: &str) -> (String, Vec<u8>) {
         "--{boundary}\r\nContent-Disposition: form-data; name=\"{}\"; filename=\"{}\"\r\nContent-Type: {}\r\n\r\n",
         escape_header_param(part.field),
         escape_header_param(part.filename),
-        part.content_type
+        // a CR or LF here would end the header and let the caller start another one
+        part.content_type.replace(['\r', '\n'], "")
     )
     .into_bytes();
     body.extend_from_slice(part.bytes);
@@ -552,7 +553,16 @@ impl HttpClient {
     ) -> Result<reqwest::Response> {
         let mut request = self.http.request(method.clone(), url);
         if let Some(t) = token {
-            request = request.header(reqwest::header::AUTHORIZATION, format!("Bearer {t}"));
+            let bearer = format!("Bearer {t}");
+            request = match HeaderValue::from_str(&bearer) {
+                Ok(mut value) => {
+                    // kept out of Debug output and marked secret for HTTP/2 header compression
+                    value.set_sensitive(true);
+                    request.header(reqwest::header::AUTHORIZATION, value)
+                }
+                // not a legal header value: let the request builder report it
+                Err(_) => request.header(reqwest::header::AUTHORIZATION, bearer),
+            };
         }
         if delete {
             request = request.header("X-Http-Method-Override", "DELETE");
