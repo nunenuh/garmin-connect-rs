@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- CI: a `semver` job runs `cargo semver-checks` against the latest release on crates.io, and an
+  OpenSSF Scorecard workflow publishes the repository's score.
+
 ## v1.0.0: stable API (2026-12-11)
 
 The first stable release. From here the ported methods, the 96 extension reads, the 46 verified
