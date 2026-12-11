@@ -1,6 +1,6 @@
-//! Writes that go beyond the JavaScript original. **None of them has been run against a real
-//! account**: each request follows python-garminconnect (see `docs/endpoints.md`) and is tested
-//! against a fake server only. They wrap every error as `Error in <method>: <message>`, and an
+//! Writes that go beyond the JavaScript original. Each request follows python-garminconnect
+//! (see `docs/endpoints.md`); all but the 14 behind the `unverified-writes` feature were also
+//! **checked against a real account** and reverted (see `docs/real-account.md`). They wrap every error as `Error in <method>: <message>`, and an
 //! empty 2xx answer is the empty string, as for the reads.
 
 use crate::client::GarminConnect;

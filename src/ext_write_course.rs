@@ -21,8 +21,8 @@ impl GarminConnect {
             .await
     }
 
-    /// `updateCourse(courseId, course)`: replace a course with a full course object. **Not run
-    /// against a real account.**
+    /// `updateCourse(courseId, course)`: replace a course with a full course object. Checked
+    /// against a real account.
     pub async fn update_course(&self, course_id: u64, course: &Value) -> Result<Value> {
         const METHOD: &str = "updateCourse";
         checked_id(METHOD, "courseId", course_id)?;
@@ -49,8 +49,8 @@ impl GarminConnect {
         .await
     }
 
-    /// `setCourseFavorite(courseId, favorite)`: mark a course as favourite, or unmark it. **Not
-    /// run against a real account.**
+    /// `setCourseFavorite(courseId, favorite)`: mark a course as favourite, or unmark it. Checked
+    /// against a real account.
     pub async fn set_course_favorite(&self, course_id: u64, favorite: bool) -> Result<Value> {
         const METHOD: &str = "setCourseFavorite";
         checked_id(METHOD, "courseId", course_id)?;

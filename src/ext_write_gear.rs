@@ -321,8 +321,8 @@ impl GarminConnect {
         .await
     }
 
-    /// `removeGearFromActivity(uuid, activityId)`: unlink gear from an activity. **Not run
-    /// against a real account.**
+    /// `removeGearFromActivity(uuid, activityId)`: unlink gear from an activity. Checked
+    /// against a real account.
     pub async fn remove_gear_from_activity(
         &self,
         gear_uuid: &str,

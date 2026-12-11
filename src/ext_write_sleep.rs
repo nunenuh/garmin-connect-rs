@@ -1,5 +1,5 @@
 //! Sleep writes: notes, naps and a night's window. Notes and naps were **checked against a real
-//! account**, with everything reverted; the two night-window writes were not run, because a
+//! account**, with everything reverted; the two night-window writes are behind the `unverified-writes` feature, because a
 //! night cannot be deleted. The requests follow python-garminconnect (see `docs/endpoints.md`).
 //!
 //! Times are instants plus an IANA time zone, which must be the profile's: Garmin files a night
@@ -104,8 +104,8 @@ impl GarminConnect {
         Ok(body)
     }
 
-    /// `setSleepNote(date, note)`: the note on a day's sleep (`""` sets an empty one). **Not run
-    /// against a real account.**
+    /// `setSleepNote(date, note)`: the note on a day's sleep (`""` sets an empty one). Checked
+    /// against a real account.
     pub async fn set_sleep_note(&self, date: DateTime<Utc>, note: &str) -> Result<Value> {
         let day = self.date_string(Some(date));
         self.write(
@@ -117,8 +117,8 @@ impl GarminConnect {
         .await
     }
 
-    /// `deleteSleepNote(date)`: remove the note (the night itself cannot be deleted). **Not run
-    /// against a real account.**
+    /// `deleteSleepNote(date)`: remove the note (the night itself cannot be deleted). Checked
+    /// against a real account.
     pub async fn delete_sleep_note(&self, date: DateTime<Utc>) -> Result<Value> {
         let day = self.date_string(Some(date));
         self.write(
@@ -152,6 +152,8 @@ impl GarminConnect {
 
     /// `deleteNap(date, napStart)`: delete the nap that starts at `nap_start` (whole seconds) on
     /// a day. **Checked against a real account.**
+    /// `date` is the day of the entry as the process's local time zone reads it; with a
+    /// different day Garmin answers 2xx and deletes nothing (checked on a real account).
     pub async fn delete_nap(&self, date: DateTime<Utc>, nap_start: DateTime<Utc>) -> Result<Value> {
         const METHOD: &str = "deleteNap";
         whole_seconds(METHOD, "nap_start", nap_start)?;
@@ -171,6 +173,8 @@ impl GarminConnect {
     /// `setNapWindow(date, currentStart, start, end, timeZone)`: move a nap. The nap that starts
     /// at `current_start` on `date` is read with `get_naps` for its end and device, and the new
     /// times follow the rules of `add_nap`. **Checked against a real account.**
+    /// `date` is the day of the entry as the process's local time zone reads it; with a
+    /// different day Garmin answers 2xx and deletes nothing (checked on a real account).
     pub async fn set_nap_window(
         &self,
         date: DateTime<Utc>,

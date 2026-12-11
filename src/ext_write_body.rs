@@ -101,6 +101,8 @@ impl GarminConnect {
 
     /// `deleteWeighIn(weightPk, date)`: delete one weigh-in; `weight_pk` is the `samplePk` of
     /// the weigh-in. **Checked against a real account.**
+    /// `date` is the day of the entry as the process's local time zone reads it; with a
+    /// different day Garmin answers 2xx and deletes nothing (checked on a real account).
     pub async fn delete_weigh_in(&self, weight_pk: u64, date: DateTime<Utc>) -> Result<Value> {
         const METHOD: &str = "deleteWeighIn";
         checked_id(METHOD, "weightPk", weight_pk)?;
@@ -180,8 +182,10 @@ impl GarminConnect {
         .await
     }
 
-    /// `deleteBloodPressure(version, date)`: delete one reading by its `version`. **Not run
-    /// against a real account.**
+    /// `deleteBloodPressure(version, date)`: delete one reading by its `version`. Checked
+    /// against a real account.
+    /// `date` is the day of the entry as the process's local time zone reads it; with a
+    /// different day Garmin answers 2xx and deletes nothing (checked on a real account).
     pub async fn delete_blood_pressure(&self, version: u64, date: DateTime<Utc>) -> Result<Value> {
         const METHOD: &str = "deleteBloodPressure";
         checked_id(METHOD, "version", version)?;
