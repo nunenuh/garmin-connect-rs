@@ -59,6 +59,12 @@ A fake server only repeats what its author believed. These were wrong, and are f
   request carried a form `Content-Type`. A body-less POST or PUT now sends no `Content-Type`.
 - **Photo ids:** Garmin's `imageId` is 32 hex characters with no dashes. `delete_activity_image`
   refused it as "not a UUID"; it now takes either form.
+- **The day of a delete:** `delete_weigh_in`, `delete_blood_pressure`, `delete_nap` and
+  `set_nap_window` take an instant and use its calendar day in the process's local time zone. A
+  weigh-in deleted with a day two days off was answered 2xx and stayed; with the right day it
+  went. Garmin answers 2xx to a delete that removes nothing, so read the list back when the
+  day may be off. (Not a fix: the adds take a zone, the deletes do not; this stays as in the
+  JavaScript original and is documented on each method.)
 - **Gear activity types:** `activity_type_keys` must be lower-case (`hiking`, not `HIKING`); the
   keys are lower-cased on the way out.
 - **A calendar event** needs `eventName`, `date` (less than a year ahead), `eventType`,
@@ -76,8 +82,9 @@ Three behaviours of the reads, worth knowing when you compare before and after:
 
 ## Limits of this run
 
-One account, in one time zone (`Asia/Jakarta`), with one device, no nutrition access, and one
-run. A write that passed here may still behave differently on an account with other devices or
+One account, with one device, no nutrition access, and one
+run. Writes that take a time zone were given `Asia/Jakarta`; the profile does not expose the account's own zone, so
+no other zone was tried. A write that passed here may still behave differently on an account with other devices or
 settings, and Garmin can change an endpoint at any time. A same-value rewrite (settings, zones,
 the primary device) shows the call is accepted and changes nothing; it does not show that a
 different value is accepted.

@@ -1067,51 +1067,6 @@ async fn misc(gc: &GarminConnect, run: &mut Run) {
             );
         }
     }
-    // a gear default that already exists: set it again (no change), remove it, put it back
-    let defaults = gc.get_gear_defaults().await;
-    run.result("get_gear_defaults (before)", &defaults);
-    let types = gc.get_activity_types().await.unwrap_or(Value::Null);
-    let existing = defaults.as_ref().ok().and_then(|d| {
-        matching(d, &|o| {
-            o["defaultGear"] == json!(true) && o["uuid"].is_string()
-        })
-        .first()
-        .and_then(|o| {
-            Some((
-                o["uuid"].as_str()?.to_owned(),
-                o["activityTypePk"].as_i64()?,
-            ))
-        })
-    });
-    let key = existing.as_ref().and_then(|(_, pk)| {
-        matching(&types, &|o| {
-            o["typeId"].as_i64() == Some(*pk) && o["typeKey"].is_string()
-        })
-        .first()
-        .and_then(|o| o["typeKey"].as_str().map(str::to_uppercase))
-    });
-    if let (Some((uuid, _)), Some(key)) = (existing, key) {
-        let plain = uuid.replace('-', "");
-        ledger("gear_default", &json!({ "uuid": plain, "type": key }));
-        let r = gc.set_gear_default(&key, &plain, true).await;
-        run.result("set_gear_default true (already the default)", &r);
-        let r = gc.set_gear_default(&key, &plain, false).await;
-        run.result("set_gear_default false", &r);
-        let mid = gc.get_gear_defaults().await;
-        run.check(
-            "the default is gone from get_gear_defaults",
-            mid.is_ok_and(|m| m != *defaults.as_ref().unwrap_or(&Value::Null)),
-        );
-        let r = gc.set_gear_default(&key, &plain, true).await;
-        run.result("set_gear_default true (restore)", &r);
-        let after = gc.get_gear_defaults().await;
-        run.check(
-            "gear defaults are as before",
-            after.is_ok_and(|a| canon(&a) == canon(defaults.as_ref().unwrap_or(&Value::Null))),
-        );
-    } else {
-        println!("SKIP set_gear_default: the account has no default gear to set again");
-    }
 }
 
 async fn nutrition(gc: &GarminConnect, run: &mut Run) {
@@ -1313,6 +1268,67 @@ async fn event(gc: &GarminConnect, run: &mut Run) {
     );
 }
 
+/// Which day does a delete need? The adds take a time zone; the deletes take only a date.
+/// Delete with a day that is certainly wrong, read back, then with the right one.
+async fn deleteday(gc: &GarminConnect, run: &mut Run) {
+    let from = Utc::now() - Duration::days(1);
+    let to = Utc::now() + Duration::days(1);
+    let wrong = Utc::now() - Duration::days(2);
+    let is_w = |o: &Value| o["samplePk"].is_number() && o["weight"].as_f64() == Some(61370.0);
+    let added = gc
+        .add_weigh_in(61.37, garmin_connect::WeightUnit::Kilograms, None, ZONE)
+        .await;
+    run.result("add_weigh_in", &added);
+    tokio::time::sleep(std::time::Duration::from_secs(3)).await;
+    let pk = gc.get_weigh_ins(from, Some(to)).await.ok().and_then(|v| {
+        matching(&v, &is_w)
+            .first()
+            .and_then(|o| o["samplePk"].as_u64())
+    });
+    run.check("the weigh-in is there", pk.is_some());
+    let Some(pk) = pk else { return };
+    ledger("weigh_in", &json!({ "id": pk }));
+    let r = gc.delete_weigh_in(pk, wrong).await;
+    println!(
+        "     delete with the wrong day: {}",
+        if r.is_ok() { "answered ok" } else { "refused" }
+    );
+    tokio::time::sleep(std::time::Duration::from_secs(3)).await;
+    let left = gc
+        .get_weigh_ins(from, Some(to))
+        .await
+        .is_ok_and(|v| !matching(&v, &is_w).is_empty());
+    println!("     weigh-in still there after the wrong-day delete: {left}");
+    let r = gc.delete_weigh_in(pk, Utc::now()).await;
+    run.result("delete_weigh_in with the right day", &r);
+    tokio::time::sleep(std::time::Duration::from_secs(3)).await;
+    let gone = gc
+        .get_weigh_ins(from, Some(to))
+        .await
+        .is_ok_and(|v| matching(&v, &is_w).is_empty());
+    run.check("the weigh-in is gone after the right-day delete", gone);
+    if let Ok(settings) = gc.get_user_settings().await {
+        let mut zones = Vec::new();
+        collect_zone_keys(&settings, &mut zones);
+        println!("     profile time zone keys: {}", zones.join(" | "));
+    }
+}
+
+fn collect_zone_keys(v: &Value, out: &mut Vec<String>) {
+    match v {
+        Value::Object(m) => {
+            for (k, x) in m {
+                if k.to_lowercase().contains("timezone") && !x.is_object() && !x.is_array() {
+                    out.push(format!("{k}={x}"));
+                }
+                collect_zone_keys(x, out);
+            }
+        }
+        Value::Array(a) => a.iter().for_each(|x| collect_zone_keys(x, out)),
+        _ => {}
+    }
+}
+
 async fn cleanup(gc: &GarminConnect, run: &mut Run) {
     let Ok(text) = std::fs::read_to_string(ledger_path()) else {
         println!("no ledger, nothing to clean");
@@ -1437,17 +1453,6 @@ async fn cleanup(gc: &GarminConnect, run: &mut Run) {
                     }
                 );
             }
-            "gear_default" => {
-                let (u, t) = (
-                    data["uuid"].as_str().unwrap_or(""),
-                    data["type"].as_str().unwrap_or(""),
-                );
-                let r = gc.set_gear_default(t, u, true).await;
-                println!(
-                    "cleanup gear default: {}",
-                    if r.is_ok() { "restored" } else { "refused" }
-                );
-            }
             "food_log" => {
                 if let (Some(d), Some(l)) = (
                     data["day"]
@@ -1526,6 +1531,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         "leftovers" => leftovers(&gc, &mut run).await,
         "nutrition" => nutrition(&gc, &mut run).await,
         "misc" => misc(&gc, &mut run).await,
+        "deleteday" => deleteday(&gc, &mut run).await,
         "goal" => goal(&gc, &mut run).await,
         "activity" => activity(&gc, &mut run).await,
         "sleep" => sleep(&gc, &mut run).await,

@@ -28,10 +28,9 @@ fn number(value: f64) -> Value {
 impl GarminConnect {
     /// `setGearDefault(activityType, uuid, default)`: make gear the default for an activity type
     /// (an upper-case key such as `RUNNING`), or stop it being one. This is the legacy call and
-    /// takes the undashed uuid; gear made through v2 is not found by it (404), so use
-    /// `activity_type_keys` of `update_gear` for that. **Answers 404 on a real account**
-    /// (Garmin seems to have retired this legacy call): use `activity_type_keys` of `update_gear`
-    /// instead.
+    /// takes the undashed uuid. **Answers 404 on a real account**, for every gear and type tried,
+    /// including gear that is already a default; the cause is not known. Use
+    /// `activity_type_keys` of `update_gear`, which was checked.
     pub async fn set_gear_default(
         &self,
         activity_type: &str,

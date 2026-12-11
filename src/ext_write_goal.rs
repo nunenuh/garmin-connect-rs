@@ -1,8 +1,8 @@
 //! Goal and zone writes. The step goal and the zones were **checked against a real account**
-//! (the zones rewritten with the values they already had); `set_daily_goal` was not run, as no
-//! read shows a daily goal. The requests follow python-garminconnect (see `docs/endpoints.md`).
-//! The step goal and the zones are sent as whole
-//! objects, so the step goal is read first.
+//! (the zones rewritten with the values they already had); `set_daily_goal` is behind the
+//! `unverified-writes` feature, as no read shows a daily goal. The requests follow python-garminconnect (see
+//! `docs/endpoints.md`). The step goal and the zones are sent as whole objects, so the step
+//! goal is read first.
 
 use crate::client::GarminConnect;
 use crate::error::Result;
