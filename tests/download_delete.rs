@@ -236,7 +236,7 @@ async fn delete_activity_sends_the_captured_request() {
         .as_str()
         .unwrap();
     assert_eq!(req.headers.get("content-type").unwrap(), golden_type);
-    assert!(req.body.is_empty());
+    assert_eq!(req.body, Vec::<u8>::new());
 }
 
 /// Falsy ids and unknown type strings give the original's error texts, and a

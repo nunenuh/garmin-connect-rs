@@ -491,7 +491,8 @@ async fn a_transport_error_carries_a_source_and_never_the_url() {
     let garmin_connect::Error::Transport(inner) = &err else {
         panic!("expected a transport error, got {err}");
     };
-    assert!(inner.is_connect());
+    // Windows retries a refused connection until the timeout, so it may be either
+    assert!(inner.is_connect() || inner.is_timeout());
     let mut chain = vec![format!("{err}"), format!("{err:?}")];
     let mut cause: Option<&(dyn std::error::Error + 'static)> = err.source();
     while let Some(c) = cause {
