@@ -1,0 +1,11 @@
+version: 2
+updates:
+  - package-ecosystem: cargo
+    directory: /
+    schedule: { interval: weekly }
+    open-pull-requests-limit: 5
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly }
+  # tools/golden is deliberately not listed: its npm versions are pinned to what the original
+  # library resolves, so the captures stay what the original really sends (see its README).

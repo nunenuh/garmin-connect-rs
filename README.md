@@ -5,6 +5,7 @@
 [![CI](https://github.com/nunenuh/garmin-connect-rs/actions/workflows/ci.yml/badge.svg)](https://github.com/nunenuh/garmin-connect-rs/actions/workflows/ci.yml)
 [![MSRV](https://img.shields.io/badge/MSRV-1.88-blue)](docs/stability.md)
 [![License: MIT](https://img.shields.io/crates/l/garmin-connect.svg)](LICENSE)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/nunenuh/garmin-connect-rs/badge)](https://scorecard.dev/viewer/?uri=github.com/nunenuh/garmin-connect-rs)
 [![dependency status](https://deps.rs/crate/garmin-connect/latest/status.svg)](https://deps.rs/crate/garmin-connect/latest)
 
 A Rust client for [Garmin Connect](https://connect.garmin.com): log in, reuse the tokens, and read
@@ -78,9 +79,11 @@ Only checks that exist and run are listed here.
 | A real account | Every read was run against a real account. **46 of the 60 extension writes** were run there too: written, read back, reverted, read back again (`examples/writes_check.rs`). That run found a delete that silently did nothing on the wrong day, now fixed | [docs/real-account.md](docs/real-account.md) |
 | Coverage | `cargo llvm-cov` over the whole suite: 98% of lines, 96% of functions, 95% of regions (measured on 2026-12-11, `--all-features`). CI fails below 95% of lines | CI job `coverage` |
 | Lints | `cargo fmt`, `clippy` with `pedantic` and warnings as errors, `rustdoc` warnings as errors, `unsafe_code = "forbid"`, `missing_docs` | [CI](https://github.com/nunenuh/garmin-connect-rs/actions/workflows/ci.yml), `[lints]` in `Cargo.toml` |
-| Dependencies | `cargo deny`: advisories, licences, bans and sources; `cargo machete` for unused ones. Two advisories are accepted by ID, with the reason written next to them (chrono is unmaintained, see [stability](docs/stability.md)) | [`deny.toml`](deny.toml) |
+| Dependencies | `cargo deny`: advisories, licences, bans and sources; `cargo machete` for unused ones; Dependabot for cargo and Actions. Two advisories are accepted by ID, with the reason written next to them (chrono is unmaintained, see [stability](docs/stability.md)) | [`deny.toml`](deny.toml) |
+| API compatibility | `cargo semver-checks` against the latest crates.io release on every change | CI job `semver` |
 | MSRV | Builds on Rust 1.88 with the committed `Cargo.lock` and with a freshly resolved one, which is what a user gets | CI |
 | Packaging | `cargo package --locked` on every change; a weekly run catches a dependency that breaks without a commit | CI |
+| OpenSSF Scorecard | An outside scorer of supply-chain practice, run weekly and on every push to `main`. 4.6 of 10 on 2026-12-11. Full marks for pinned dependencies, token permissions, dangerous workflows, security policy and CI tests; zero for code review (one maintainer), branch protection, a SAST tool and "maintained" (the repository is under 90 days old). The "vulnerabilities" check also counts the two chrono advisories and the npm packages of the golden-capture tool, which is development-only and pinned on purpose (see `tools/golden/README.md`) | [scorecard.dev](https://scorecard.dev/viewer/?uri=github.com/nunenuh/garmin-connect-rs) |
 | Supply chain | GitHub Actions pinned by commit SHA, read-only workflow permissions, private vulnerability reporting | [SECURITY.md](SECURITY.md) |
 
 What is **not** checked, said plainly:

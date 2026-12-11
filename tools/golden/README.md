@@ -17,6 +17,13 @@ form-data, oauth-1.0a, qs and luxon versions vert resolves: see `package.json`
 
 Re-run: `npm ci && node capture.mjs` from this folder (Node 22).
 
+**Why these versions are old.** `npm audit` reports advisories for the pinned `axios` and `qs`.
+They are pinned on purpose: the captures must show what the original library sends with the
+versions an application resolves (the `User-Agent: axios/1.18.1` is part of what the Rust port
+copies). This folder is development tooling only: it is not in the published crate, runs only
+against a local fake server on `127.0.0.1`, never reads untrusted input and never contacts Garmin.
+Moving the pins means re-capturing, and re-checking every golden file that changes.
+
 ## Files
 - `<scenario>.json`: `requests` (method, url, query, headers in wire order, body as UTF-8 and base64) plus the call's `result` or `error` text.
 - `export_token_files/`: the two files `exportTokenToFile` writes after `login_ok`.
