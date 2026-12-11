@@ -2,6 +2,16 @@
 
 ## Unreleased (toward v1.0.0)
 
+- **Checks:** `unsafe` is forbidden (`#![forbid(unsafe_code)]` through `[lints]`), `missing_docs` is
+  on, and clippy runs with `pedantic` (the few lints that are switched off say why in `Cargo.toml`).
+  `KeySecret` and `SignIn::Ticket` no longer print their values in `Debug`. `deny.toml` checks
+  advisories, licences, duplicate versions and sources; CI also builds the docs with warnings as
+  errors, runs the tests on Linux, macOS and Windows, checks the MSRV with the committed lock file
+  and with a fresh one, looks for unused dependencies, dry-runs `cargo package`, and runs weekly.
+  Actions are pinned by commit. The package no longer contains `tests/` (they need the golden
+  captures, which were never in it).
+- **`chrono` is being wound down** (RUSTSEC-2026-0543, RUSTSEC-2026-0555). 1.x stays on `chrono`
+  0.4; a change of date library is a 2.0 matter. See `docs/stability.md`.
 - **Extensions, from the pre-1.0 review:** a negative `start` or `limit` is refused before a
   request is made (search, gear activities, goals, training plans, the challenge lists); a day
   that is not in its month (`get_calendar_week(2026, 2, 31, ..)`) is refused; `create_manual_activity`

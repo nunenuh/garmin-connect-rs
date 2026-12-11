@@ -52,7 +52,7 @@ async fn a_negative_page_is_refused_before_a_request_is_made() {
     ] {
         assert!(err.to_string().contains("must not be negative"), "{err}");
     }
-    assert!(paths(&server).await.is_empty());
+    assert_eq!(paths(&server).await, Vec::<String>::new());
     gc.search_activities(0, 10, &none).await.unwrap();
 }
 
@@ -87,7 +87,7 @@ async fn a_manual_activity_needs_a_real_zone_start_and_duration() {
             "{word}: {err}"
         );
     }
-    assert!(paths(&server).await.is_empty());
+    assert_eq!(paths(&server).await, Vec::<String>::new());
     gc.create_manual_activity(
         "2026-12-01T10:00:00.000",
         "Europe/Paris",

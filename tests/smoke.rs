@@ -1,3 +1,5 @@
+//! The fake Garmin server answers, and the client reaches it.
+
 mod common;
 
 #[tokio::test]

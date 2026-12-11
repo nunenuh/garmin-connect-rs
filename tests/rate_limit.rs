@@ -4,6 +4,7 @@
 
 mod common;
 
+use garmin_connect::token::{OAuth1Token, OAuth2Token};
 use garmin_connect::{Credentials, Error, GarminConnect};
 use serde_json::json;
 use std::sync::atomic::{AtomicUsize, Ordering};
@@ -16,26 +17,26 @@ use wiremock::{Mock, MockServer, Request, Respond, ResponseTemplate};
 struct Limited {
     n: usize,
     seen: AtomicUsize,
-    limited: ResponseTemplate,
+    answer: ResponseTemplate,
 }
 
 impl Respond for Limited {
     fn respond(&self, _: &Request) -> ResponseTemplate {
         if self.seen.fetch_add(1, Ordering::SeqCst) < self.n {
-            self.limited.clone()
+            self.answer.clone()
         } else {
             ResponseTemplate::new(200).set_body_json(json!({"ok": 1}))
         }
     }
 }
 
-async fn serve(n: usize, limited: ResponseTemplate) -> MockServer {
+async fn serve(n: usize, answer: ResponseTemplate) -> MockServer {
     let server = common::fake_garmin().await;
     Mock::given(path("/x"))
         .respond_with(Limited {
             n,
             seen: AtomicUsize::new(0),
-            limited,
+            answer,
         })
         .mount(&server)
         .await;
@@ -56,7 +57,6 @@ fn builder(server: &MockServer) -> garmin_connect::Builder {
 
 async fn loaded(b: garmin_connect::Builder) -> GarminConnect {
     let gc = b.build().unwrap();
-    use garmin_connect::token::{OAuth1Token, OAuth2Token};
     let o1 = json!({"oauth_token": "OT1", "oauth_token_secret": "OS1"});
     let o2 = json!({"access_token": "AT1", "refresh_token": "RT1", "expires_in": 3600});
     gc.load_token(
@@ -175,7 +175,7 @@ async fn a_retry_sends_the_same_request_again() {
         .respond_with(Limited {
             n: 1,
             seen: AtomicUsize::new(0),
-            limited: ResponseTemplate::new(429),
+            answer: ResponseTemplate::new(429),
         })
         .mount(&server)
         .await;
@@ -230,7 +230,7 @@ async fn a_429_after_a_refresh_is_retried_too() {
         .respond_with(Limited {
             n: 1,
             seen: AtomicUsize::new(0),
-            limited: ResponseTemplate::new(429),
+            answer: ResponseTemplate::new(429),
         })
         .mount(&server)
         .await;

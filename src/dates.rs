@@ -16,6 +16,7 @@ pub fn to_date_string(clock: &dyn Clock, ms: i64) -> String {
 
 /// `calculateTimeDifference(start, end)`: whole hours and minutes between two times in
 /// milliseconds, floored like `Math.floor` (so negative spans floor downward).
+#[must_use]
 pub fn calculate_time_difference(start_ms: f64, end_ms: f64) -> (f64, f64) {
     let seconds = (end_ms - start_ms) / 1000.0;
     (

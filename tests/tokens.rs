@@ -12,6 +12,7 @@ fn golden_path(rel: &str) -> PathBuf {
         .join(rel)
 }
 
+#[allow(clippy::needless_pass_by_value, reason = "callers hand over a literal")]
 fn map(v: Value) -> Map<String, Value> {
     v.as_object().unwrap().clone()
 }
@@ -274,4 +275,16 @@ fn a_token_directory_behind_a_symlink_works() {
     let mut back = Tokens::default();
     back.load_from_dir(&link).unwrap();
     assert_eq!(back, t);
+}
+
+#[test]
+fn no_debug_output_shows_a_key_a_secret_or_a_ticket() {
+    use garmin_connect::oauth1::KeySecret;
+    use garmin_connect::sso::SignIn;
+    let k = KeySecret::new("CONSUMER-KEY-VALUE", "CONSUMER-SECRET-VALUE");
+    assert!(!format!("{k:?}").contains("VALUE"));
+    let t = SignIn::Ticket("ST-TICKET-VALUE".to_owned());
+    assert!(!format!("{t:?}").contains("VALUE"));
+    let c = garmin_connect::Credentials::new("user@example.com", "PASSWORD-VALUE");
+    assert!(!format!("{c:?}").contains("VALUE"));
 }

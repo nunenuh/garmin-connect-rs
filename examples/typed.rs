@@ -82,7 +82,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         .ok()
         .and_then(|l| l.first())
         .and_then(|a| a.activity_id.as_ref())
-        .and_then(|n| n.as_u64());
+        .and_then(serde_json::Number::as_u64);
     report("get_activities(0, 5)", list, |l| {
         l.iter().flat_map(|a| keys(&a.extra)).collect()
     });
@@ -404,7 +404,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         .ok()
         .and_then(|l| l.first())
         .and_then(|d| d.device_id.as_ref())
-        .and_then(|n| n.as_u64());
+        .and_then(serde_json::Number::as_u64);
     report("get_devices", devices, none);
     if let Some(id) = device_id {
         report("get_device", gc.get_device_typed(id).await, none);

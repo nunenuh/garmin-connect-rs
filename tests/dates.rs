@@ -69,7 +69,7 @@ fn get_local_timestamp_matches_node_for_every_process_and_target_zone() {
                 match (&got, want.get("ok"), want.get("error")) {
                     (Ok(g), Some(w), _) => assert_eq!(g, w.as_str().unwrap(), "{ctx}"),
                     (Err(g), _, Some(w)) => {
-                        assert_eq!(format!("RangeError: {g}"), w.as_str().unwrap(), "{ctx}")
+                        assert_eq!(format!("RangeError: {g}"), w.as_str().unwrap(), "{ctx}");
                     }
                     _ => panic!("{ctx}: got {got:?}, want {want}"),
                 }

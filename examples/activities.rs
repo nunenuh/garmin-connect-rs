@@ -32,7 +32,9 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let settings = gc.get_user_settings().await?;
     println!(
         "get_user_settings: {} top-level fields",
-        settings.as_object().map_or(0, |o| o.len())
+        settings
+            .as_object()
+            .map_or(0, garmin_connect::serde_json::Map::len)
     );
 
     let count = gc.count_activities().await?;
@@ -53,7 +55,8 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let one = gc.get_activity(id).await?;
     println!(
         "get_activity: {} top-level fields",
-        one.as_object().map_or(0, |o| o.len())
+        one.as_object()
+            .map_or(0, garmin_connect::serde_json::Map::len)
     );
 
     gc.download_original_activity_data(id, &downloads, ExportFileType::Zip)

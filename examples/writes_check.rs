@@ -133,8 +133,7 @@ async fn calendar_note(gc: &GarminConnect, run: &mut Run) {
     let gone = gc
         .get_calendar_month(year, mon)
         .await
-        .ok()
-        .is_some_and(|m| find(&m, "id", &id).is_none());
+        .is_ok_and(|m| find(&m, "id", &id).is_none());
     run.check("note is gone after delete", gone);
     let after = gc.get_calendar_month(year, mon).await;
     run.check(
@@ -147,7 +146,7 @@ async fn workout(gc: &GarminConnect, run: &mut Run) {
     let day: DateTime<Utc> = Utc::now() + Duration::days(400);
     let next = day + Duration::days(1);
     let in_calendar = |m: &garmin_connect::Result<Value>, id: &Value| {
-        m.as_ref().ok().is_some_and(|m| find(m, "id", id).is_some())
+        m.as_ref().is_ok_and(|m| find(m, "id", id).is_some())
     };
     let before = gc.get_calendar_month(day.year(), day.month()).await;
     let before_next = gc.get_calendar_month(next.year(), next.month()).await;
@@ -208,8 +207,7 @@ async fn workout(gc: &GarminConnect, run: &mut Run) {
     let list = gc.get_workouts(Some(0), Some(100)).await;
     let listed = list
         .as_ref()
-        .ok()
-        .is_some_and(|l| find(l, "workoutId", &workout_id).is_some());
+        .is_ok_and(|l| find(l, "workoutId", &workout_id).is_some());
     run.check("workout is gone from the workout list", !listed);
     let after = gc.get_calendar_month(day.year(), day.month()).await;
     let after_next = gc.get_calendar_month(next.year(), next.month()).await;
@@ -244,8 +242,7 @@ async fn gear(gc: &GarminConnect, run: &mut Run) {
     let seen = gc
         .get_gear_list_v2(0, 200)
         .await
-        .ok()
-        .is_some_and(|l| find(&l, "uuid", &id).is_some());
+        .is_ok_and(|l| find(&l, "uuid", &id).is_some());
     run.check("gear is in the v2 list after create", seen);
     let details = gc.get_gear_details_v2(&uuid).await;
     run.result("get_gear_details_v2", &details);
@@ -289,7 +286,7 @@ async fn gear(gc: &GarminConnect, run: &mut Run) {
     // a type nobody has a default for, so that no existing default is displaced
     let taken: String = defaults_before
         .as_ref()
-        .map(|d| d.to_string())
+        .map(std::string::ToString::to_string)
         .unwrap_or_default();
     let types = gc.get_activity_types().await.unwrap_or(Value::Null);
     let mut shown = false;
@@ -370,10 +367,7 @@ async fn gear(gc: &GarminConnect, run: &mut Run) {
     let deleted = gc.delete_gear(&uuid).await;
     run.result("delete_gear", &deleted);
     let after = gc.get_gear_list_v2(0, 200).await;
-    let gone = after
-        .as_ref()
-        .ok()
-        .is_some_and(|l| find(l, "uuid", &id).is_none());
+    let gone = after.as_ref().is_ok_and(|l| find(l, "uuid", &id).is_none());
     run.check("gear is gone from the v2 list after delete", gone);
     run.check(
         "gear list is as before",
@@ -423,8 +417,7 @@ async fn course(gc: &GarminConnect, run: &mut Run) {
     let listed = gc
         .get_courses()
         .await
-        .ok()
-        .is_some_and(|l| find(&l, "courseId", &course_id).is_some());
+        .is_ok_and(|l| find(&l, "courseId", &course_id).is_some());
     run.check("course is in the course list after create", listed);
     let mut changed = created.clone();
     changed["courseName"] = json!(format!("{MARKER}-2"));
@@ -444,24 +437,21 @@ async fn course(gc: &GarminConnect, run: &mut Run) {
     let is_fav = gc
         .get_course_favorites()
         .await
-        .ok()
-        .is_some_and(|l| find(&l, "courseId", &course_id).is_some());
+        .is_ok_and(|l| find(&l, "courseId", &course_id).is_some());
     run.check("course is among the favourites", is_fav);
     let unfav = gc.set_course_favorite(cid, false).await;
     run.result("set_course_favorite false", &unfav);
     let is_fav = gc
         .get_course_favorites()
         .await
-        .ok()
-        .is_some_and(|l| find(&l, "courseId", &course_id).is_some());
+        .is_ok_and(|l| find(&l, "courseId", &course_id).is_some());
     run.check("course is no longer a favourite", !is_fav);
     let del = gc.delete_course(cid).await;
     run.result("delete_course", &del);
     let listed = gc
         .get_courses()
         .await
-        .ok()
-        .is_some_and(|l| find(&l, "courseId", &course_id).is_some());
+        .is_ok_and(|l| find(&l, "courseId", &course_id).is_some());
     run.check("course is gone after delete", !listed);
     // a GPX import
     let path = std::env::temp_dir().join("zz-gcrs-test.gpx");
@@ -535,6 +525,10 @@ fn matching<'a>(v: &'a Value, want: &dyn Fn(&Value) -> bool) -> Vec<&'a Value> {
 }
 
 /// Paths (never values) where two documents differ.
+#[allow(
+    clippy::many_single_char_names,
+    reason = "two documents, a and b, and their members"
+)]
 fn diff_paths(a: &Value, b: &Value, at: &str, out: &mut Vec<String>) {
     match (a, b) {
         (Value::Object(x), Value::Object(y)) => {
@@ -649,8 +643,7 @@ async fn body(gc: &GarminConnect, run: &mut Run) {
             let again = gc.get_blood_pressure(from, Some(to)).await;
             let noted = again
                 .as_ref()
-                .map(|v| v.to_string().contains(&format!("{MARKER}-2")))
-                .unwrap_or(false);
+                .is_ok_and(|v| v.to_string().contains(&format!("{MARKER}-2")));
             run.check("the new note is in the read-back", noted);
             let version = again
                 .as_ref()
@@ -1413,7 +1406,8 @@ async fn cleanup(gc: &GarminConnect, run: &mut Run) {
                 }
             }
             "nap" => {
-                let start = DateTime::from_timestamp(id as i64, 0).unwrap_or_else(Utc::now);
+                let start = DateTime::from_timestamp(i64::try_from(id).unwrap_or_default(), 0)
+                    .unwrap_or_else(Utc::now);
                 let a = gc.delete_nap(Utc::now(), start).await.is_ok();
                 let b = gc
                     .delete_nap(Utc::now(), start - Duration::minutes(5))

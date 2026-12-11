@@ -37,10 +37,10 @@ const NUTRIENTS: [&str; 18] = [
     "iron",
 ];
 
-/// Where a logged food comes from: Garmin's own database (custom foods) or FatSecret's.
+/// Where a logged food comes from: Garmin's own database (custom foods) or `FatSecret`'s.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum FoodSource {
-    /// A food in FatSecret's database (the default of the app's search).
+    /// A food in `FatSecret`'s database (the default of the app's search).
     FatSecret,
     /// A food in Garmin's own database, such as a custom food.
     Garmin,

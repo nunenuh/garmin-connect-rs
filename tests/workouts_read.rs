@@ -132,7 +132,7 @@ async fn delete_workout_is_the_captured_post_with_the_override() {
         r.headers.get("content-type").unwrap(),
         header_of(&g, "content-type")
     );
-    assert!(r.body.is_empty());
+    assert_eq!(r.body, Vec::<u8>::new());
 }
 
 /// Empty ids give the original's two different texts and send nothing.
