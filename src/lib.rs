@@ -56,10 +56,15 @@ mod urls;
 mod workout;
 
 pub use error::{Error, Result};
+
+/// Re-exported so the dates and JSON values in the public API name the same version of the
+/// crates this one was built with; see `docs/stability.md`.
+pub use chrono;
 pub use ext_account::GoalStatus;
 pub use ext_activities::ActivityFilters;
 pub use ext_wellness::{DailyStat, StatsAggregation, WeeklyStat};
 pub use http::FilePart;
+pub use serde_json;
 pub use sso::MfaChallenge;
 pub use urls::Urls;
 pub use workout::{Running, Workout};

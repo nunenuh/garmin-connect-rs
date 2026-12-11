@@ -78,6 +78,7 @@ fn activity_types(method: &'static str, keys: &[String]) -> Result<Value> {
 /// A new piece of gear. Only `SHOES` with `DISTANCE` tracking was confirmed by
 /// python-garminconnect against a real account; other keys are upper-cased and sent as given.
 #[derive(Debug, Clone, PartialEq)]
+#[non_exhaustive]
 pub struct NewGear {
     /// The category, such as `SHOES` (letters and underscores; sent upper-case).
     pub gear_type: String,
@@ -124,12 +125,52 @@ impl NewGear {
             activity_type_keys: Vec::new(),
         }
     }
+
+    /// Track usage by `DISTANCE` or `TIME` (sent upper-case).
+    #[must_use]
+    pub fn usage_type(mut self, usage_type: impl Into<String>) -> Self {
+        self.usage_type = usage_type.into();
+        self
+    }
+
+    /// Retire the gear after this many kilometres (must be positive).
+    #[must_use]
+    pub const fn max_usage_distance_km(mut self, km: f64) -> Self {
+        self.max_usage_distance_km = Some(km);
+        self
+    }
+
+    /// Retire the gear after this many minutes (must be positive).
+    #[must_use]
+    pub const fn max_usage_duration_min(mut self, minutes: f64) -> Self {
+        self.max_usage_duration_min = Some(minutes);
+        self
+    }
+
+    /// Free-text notes.
+    #[must_use]
+    pub fn notes(mut self, notes: impl Into<String>) -> Self {
+        self.notes = notes.into();
+        self
+    }
+
+    /// The lowercase activity type keys (such as `running`) the gear is the default for.
+    #[must_use]
+    pub fn activity_type_keys<I, S>(mut self, keys: I) -> Self
+    where
+        I: IntoIterator<Item = S>,
+        S: Into<String>,
+    {
+        self.activity_type_keys = keys.into_iter().map(Into::into).collect();
+        self
+    }
 }
 
 /// The fields of a piece of gear to change; `None` leaves a field as it is.
 /// `max_usage_distance_km` and `max_usage_duration_min` of `0.0` remove a threshold, and `notes`
 /// of `""` clears the notes.
 #[derive(Debug, Clone, PartialEq, Default)]
+#[non_exhaustive]
 pub struct GearEdit {
     /// A new nickname.
     pub name: Option<String>,
@@ -153,8 +194,91 @@ pub struct GearEdit {
     pub activity_type_keys: Option<Vec<String>>,
 }
 
+impl GearEdit {
+    /// An edit that changes nothing; add fields with the methods below.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+
+    /// A new nickname.
+    #[must_use]
+    pub fn name(mut self, name: impl Into<String>) -> Self {
+        self.name = Some(name.into());
+        self
+    }
+
+    /// A new make.
+    #[must_use]
+    pub fn brand(mut self, brand: impl Into<String>) -> Self {
+        self.brand = Some(brand.into());
+        self
+    }
+
+    /// A new model.
+    #[must_use]
+    pub fn model(mut self, model: impl Into<String>) -> Self {
+        self.model = Some(model.into());
+        self
+    }
+
+    /// A new category.
+    #[must_use]
+    pub fn gear_type(mut self, gear_type: impl Into<String>) -> Self {
+        self.gear_type = Some(gear_type.into());
+        self
+    }
+
+    /// A new first-use day.
+    #[must_use]
+    pub const fn first_use_date(mut self, day: DateTime<Utc>) -> Self {
+        self.first_use_date = Some(day);
+        self
+    }
+
+    /// A new way to track usage, `DISTANCE` or `TIME`.
+    #[must_use]
+    pub fn usage_type(mut self, usage_type: impl Into<String>) -> Self {
+        self.usage_type = Some(usage_type.into());
+        self
+    }
+
+    /// A new distance threshold in kilometres; `0.0` removes it.
+    #[must_use]
+    pub const fn max_usage_distance_km(mut self, km: f64) -> Self {
+        self.max_usage_distance_km = Some(km);
+        self
+    }
+
+    /// A new duration threshold in minutes; `0.0` removes it.
+    #[must_use]
+    pub const fn max_usage_duration_min(mut self, minutes: f64) -> Self {
+        self.max_usage_duration_min = Some(minutes);
+        self
+    }
+
+    /// New notes; `""` clears them.
+    #[must_use]
+    pub fn notes(mut self, notes: impl Into<String>) -> Self {
+        self.notes = Some(notes.into());
+        self
+    }
+
+    /// The activity types the gear is the default for; replaces the current list.
+    #[must_use]
+    pub fn activity_type_keys<I, S>(mut self, keys: I) -> Self
+    where
+        I: IntoIterator<Item = S>,
+        S: Into<String>,
+    {
+        self.activity_type_keys = Some(keys.into_iter().map(Into::into).collect());
+        self
+    }
+}
+
 /// Whether gear is in use or retired.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[non_exhaustive]
 pub enum GearStatus {
     /// In use.
     Active,

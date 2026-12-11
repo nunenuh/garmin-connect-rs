@@ -249,11 +249,9 @@ async fn gear(gc: &GarminConnect, run: &mut Run) {
     run.check("gear is in the v2 list after create", seen);
     let details = gc.get_gear_details_v2(&uuid).await;
     run.result("get_gear_details_v2", &details);
-    let edit = garmin_connect::GearEdit {
-        name: Some(format!("{MARKER}-2")),
-        notes: Some("changed".into()),
-        ..Default::default()
-    };
+    let edit = garmin_connect::GearEdit::new()
+        .name(format!("{MARKER}-2"))
+        .notes("changed");
     let edited = gc.update_gear(&uuid, &edit).await;
     run.result("update_gear", &edited);
     let d = gc
@@ -266,13 +264,7 @@ async fn gear(gc: &GarminConnect, run: &mut Run) {
         d.contains(&format!("{MARKER}-2")) && d.contains("changed"),
     );
     let cleared = gc
-        .update_gear(
-            &uuid,
-            &garmin_connect::GearEdit {
-                notes: Some(String::new()),
-                ..Default::default()
-            },
-        )
+        .update_gear(&uuid, &garmin_connect::GearEdit::new().notes(""))
         .await;
     run.result("update_gear with empty notes (clears them)", &cleared);
     let d = gc
@@ -320,10 +312,7 @@ async fn gear(gc: &GarminConnect, run: &mut Run) {
             println!("     {key} already has a default: skipped");
             continue;
         }
-        let edit = garmin_connect::GearEdit {
-            activity_type_keys: Some(vec![key.to_lowercase()]),
-            ..Default::default()
-        };
+        let edit = garmin_connect::GearEdit::new().activity_type_keys([key.to_lowercase()]);
         let r = gc.update_gear(&uuid, &edit).await;
         if let Err(e) = &r {
             println!(
@@ -345,10 +334,7 @@ async fn gear(gc: &GarminConnect, run: &mut Run) {
         tokio::time::sleep(std::time::Duration::from_secs(2)).await;
     }
     run.check("the gear is a default in get_gear_defaults", shown);
-    let edit = garmin_connect::GearEdit {
-        activity_type_keys: Some(Vec::new()),
-        ..Default::default()
-    };
+    let edit = garmin_connect::GearEdit::new().activity_type_keys(Vec::<String>::new());
     let r = gc.update_gear(&uuid, &edit).await;
     run.result("update_gear with no activity types", &r);
     let mut gone = false;

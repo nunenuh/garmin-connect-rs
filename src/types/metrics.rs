@@ -79,6 +79,8 @@ pub struct ActivityDetails {
     pub extra: Map<String, Value>,
 }
 
+impl super::sealed::Sealed for ActivityDetails {}
+
 impl UnknownFields for ActivityDetails {
     fn unknown_fields(&self) -> usize {
         self.extra.len()
@@ -104,6 +106,8 @@ pub struct ActivityDetailsActivityDetailMetrics {
     #[serde(flatten)]
     pub extra: Map<String, Value>,
 }
+
+impl super::sealed::Sealed for ActivityDetailsActivityDetailMetrics {}
 
 impl UnknownFields for ActivityDetailsActivityDetailMetrics {
     fn unknown_fields(&self) -> usize {
@@ -136,6 +140,8 @@ pub struct ActivityDetailsGeoPolylineDTO {
     #[serde(flatten)]
     pub extra: Map<String, Value>,
 }
+
+impl super::sealed::Sealed for ActivityDetailsGeoPolylineDTO {}
 
 impl UnknownFields for ActivityDetailsGeoPolylineDTO {
     fn unknown_fields(&self) -> usize {
@@ -207,6 +213,8 @@ pub struct ActivityDetailsGeoPolylineDTOEndPoint {
     #[serde(flatten)]
     pub extra: Map<String, Value>,
 }
+
+impl super::sealed::Sealed for ActivityDetailsGeoPolylineDTOEndPoint {}
 
 impl UnknownFields for ActivityDetailsGeoPolylineDTOEndPoint {
     fn unknown_fields(&self) -> usize {
@@ -285,6 +293,8 @@ pub struct ActivityDetailsGeoPolylineDTOPolyline {
     pub extra: Map<String, Value>,
 }
 
+impl super::sealed::Sealed for ActivityDetailsGeoPolylineDTOPolyline {}
+
 impl UnknownFields for ActivityDetailsGeoPolylineDTOPolyline {
     fn unknown_fields(&self) -> usize {
         self.extra.len()
@@ -362,6 +372,8 @@ pub struct ActivityDetailsGeoPolylineDTOStartPoint {
     pub extra: Map<String, Value>,
 }
 
+impl super::sealed::Sealed for ActivityDetailsGeoPolylineDTOStartPoint {}
+
 impl UnknownFields for ActivityDetailsGeoPolylineDTOStartPoint {
     fn unknown_fields(&self) -> usize {
         self.extra.len()
@@ -399,6 +411,8 @@ pub struct ActivityDetailsMetricDescriptors {
     pub extra: Map<String, Value>,
 }
 
+impl super::sealed::Sealed for ActivityDetailsMetricDescriptors {}
+
 impl UnknownFields for ActivityDetailsMetricDescriptors {
     fn unknown_fields(&self) -> usize {
         self.extra.len()
@@ -422,6 +436,8 @@ pub struct ActivityDetailsMetricDescriptorsUnit {
     pub extra: Map<String, Value>,
 }
 
+impl super::sealed::Sealed for ActivityDetailsMetricDescriptorsUnit {}
+
 impl UnknownFields for ActivityDetailsMetricDescriptorsUnit {
     fn unknown_fields(&self) -> usize {
         self.extra.len()
@@ -444,6 +460,8 @@ pub struct ActivityEventType {
     #[serde(flatten)]
     pub extra: Map<String, Value>,
 }
+
+impl super::sealed::Sealed for ActivityEventType {}
 
 impl UnknownFields for ActivityEventType {
     fn unknown_fields(&self) -> usize {
@@ -473,6 +491,8 @@ pub struct ActivityExerciseSets {
     #[serde(flatten)]
     pub extra: Map<String, Value>,
 }
+
+impl super::sealed::Sealed for ActivityExerciseSets {}
 
 impl UnknownFields for ActivityExerciseSets {
     fn unknown_fields(&self) -> usize {
@@ -642,6 +662,8 @@ pub struct ActivityExerciseSetsExerciseSets {
     pub extra: Map<String, Value>,
 }
 
+impl super::sealed::Sealed for ActivityExerciseSetsExerciseSets {}
+
 impl UnknownFields for ActivityExerciseSetsExerciseSets {
     fn unknown_fields(&self) -> usize {
         self.extra.len()
@@ -694,6 +716,8 @@ pub struct ActivityExerciseSetsExerciseSetsExercises {
     #[serde(flatten)]
     pub extra: Map<String, Value>,
 }
+
+impl super::sealed::Sealed for ActivityExerciseSetsExerciseSetsExercises {}
 
 impl UnknownFields for ActivityExerciseSetsExerciseSetsExercises {
     fn unknown_fields(&self) -> usize {
@@ -800,6 +824,8 @@ pub struct ActivityGear {
     pub extra: Map<String, Value>,
 }
 
+impl super::sealed::Sealed for ActivityGear {}
+
 impl UnknownFields for ActivityGear {
     fn unknown_fields(&self) -> usize {
         self.extra.len()
@@ -842,6 +868,8 @@ pub struct ActivityLaps {
     pub extra: Map<String, Value>,
 }
 
+impl super::sealed::Sealed for ActivityLaps {}
+
 impl UnknownFields for ActivityLaps {
     fn unknown_fields(&self) -> usize {
         self.extra.len()
@@ -877,6 +905,8 @@ pub struct ActivityLapsEventDTOs {
     pub extra: Map<String, Value>,
 }
 
+impl super::sealed::Sealed for ActivityLapsEventDTOs {}
+
 impl UnknownFields for ActivityLapsEventDTOs {
     fn unknown_fields(&self) -> usize {
         self.extra.len()
@@ -903,6 +933,8 @@ pub struct ActivityLapsEventDTOsSectionTypeDTO {
     #[serde(flatten)]
     pub extra: Map<String, Value>,
 }
+
+impl super::sealed::Sealed for ActivityLapsEventDTOsSectionTypeDTO {}
 
 impl UnknownFields for ActivityLapsEventDTOsSectionTypeDTO {
     fn unknown_fields(&self) -> usize {
@@ -1109,6 +1141,8 @@ pub struct ActivityLapsLapDTOs {
     pub extra: Map<String, Value>,
 }
 
+impl super::sealed::Sealed for ActivityLapsLapDTOs {}
+
 impl UnknownFields for ActivityLapsLapDTOs {
     fn unknown_fields(&self) -> usize {
         self.extra.len()
@@ -1179,6 +1213,8 @@ pub struct ActivitySplitSummaries {
     pub extra: Map<String, Value>,
 }
 
+impl super::sealed::Sealed for ActivitySplitSummaries {}
+
 impl UnknownFields for ActivitySplitSummaries {
     fn unknown_fields(&self) -> usize {
         self.extra.len()
@@ -1197,6 +1233,8 @@ pub struct ActivitySplitSummariesActivityUUID {
     #[serde(flatten)]
     pub extra: Map<String, Value>,
 }
+
+impl super::sealed::Sealed for ActivitySplitSummariesActivityUUID {}
 
 impl UnknownFields for ActivitySplitSummariesActivityUUID {
     fn unknown_fields(&self) -> usize {
@@ -1372,6 +1410,8 @@ pub struct ActivitySplitSummariesSplitSummaries {
     pub extra: Map<String, Value>,
 }
 
+impl super::sealed::Sealed for ActivitySplitSummariesSplitSummaries {}
+
 impl UnknownFields for ActivitySplitSummariesSplitSummaries {
     fn unknown_fields(&self) -> usize {
         self.extra.len()
@@ -1427,6 +1467,8 @@ pub struct ActivityStatsEntry {
     #[serde(flatten)]
     pub extra: Map<String, Value>,
 }
+
+impl super::sealed::Sealed for ActivityStatsEntry {}
 
 impl UnknownFields for ActivityStatsEntry {
     fn unknown_fields(&self) -> usize {
@@ -2045,6 +2087,8 @@ pub struct ActivitySummary {
     pub extra: Map<String, Value>,
 }
 
+impl super::sealed::Sealed for ActivitySummary {}
+
 impl UnknownFields for ActivitySummary {
     fn unknown_fields(&self) -> usize {
         self.extra.len()
@@ -2209,6 +2253,8 @@ pub struct ActivitySummaryActivityType {
     pub extra: Map<String, Value>,
 }
 
+impl super::sealed::Sealed for ActivitySummaryActivityType {}
+
 impl UnknownFields for ActivitySummaryActivityType {
     fn unknown_fields(&self) -> usize {
         self.extra.len()
@@ -2236,6 +2282,8 @@ pub struct ActivitySummaryEventType {
     pub extra: Map<String, Value>,
 }
 
+impl super::sealed::Sealed for ActivitySummaryEventType {}
+
 impl UnknownFields for ActivitySummaryEventType {
     fn unknown_fields(&self) -> usize {
         self.extra.len()
@@ -2256,6 +2304,8 @@ pub struct ActivitySummaryPrivacy {
     #[serde(flatten)]
     pub extra: Map<String, Value>,
 }
+
+impl super::sealed::Sealed for ActivitySummaryPrivacy {}
 
 impl UnknownFields for ActivitySummaryPrivacy {
     fn unknown_fields(&self) -> usize {
@@ -2377,6 +2427,8 @@ pub struct ActivitySummarySplitSummaries {
     pub extra: Map<String, Value>,
 }
 
+impl super::sealed::Sealed for ActivitySummarySplitSummaries {}
+
 impl UnknownFields for ActivitySummarySplitSummaries {
     fn unknown_fields(&self) -> usize {
         self.extra.len()
@@ -2418,6 +2470,8 @@ pub struct ActivitySummarySummarizedDiveInfo {
     pub extra: Map<String, Value>,
 }
 
+impl super::sealed::Sealed for ActivitySummarySummarizedDiveInfo {}
+
 impl UnknownFields for ActivitySummarySummarizedDiveInfo {
     fn unknown_fields(&self) -> usize {
         self.extra.len() + self.summarized_dive_gases.unknown_fields()
@@ -2451,6 +2505,8 @@ pub struct ActivitySummarySummarizedExerciseSets {
     #[serde(flatten)]
     pub extra: Map<String, Value>,
 }
+
+impl super::sealed::Sealed for ActivitySummarySummarizedExerciseSets {}
 
 impl UnknownFields for ActivitySummarySummarizedExerciseSets {
     fn unknown_fields(&self) -> usize {
@@ -2500,6 +2556,8 @@ pub struct ActivityType {
     pub extra: Map<String, Value>,
 }
 
+impl super::sealed::Sealed for ActivityType {}
+
 impl UnknownFields for ActivityType {
     fn unknown_fields(&self) -> usize {
         self.extra.len()
@@ -2535,6 +2593,8 @@ pub struct ActivityTypedSplits {
     pub extra: Map<String, Value>,
 }
 
+impl super::sealed::Sealed for ActivityTypedSplits {}
+
 impl UnknownFields for ActivityTypedSplits {
     fn unknown_fields(&self) -> usize {
         self.extra.len()
@@ -2553,6 +2613,8 @@ pub struct ActivityTypedSplitsActivityUUID {
     #[serde(flatten)]
     pub extra: Map<String, Value>,
 }
+
+impl super::sealed::Sealed for ActivityTypedSplitsActivityUUID {}
 
 impl UnknownFields for ActivityTypedSplitsActivityUUID {
     fn unknown_fields(&self) -> usize {
@@ -2784,6 +2846,8 @@ pub struct ActivityTypedSplitsSplits {
     pub extra: Map<String, Value>,
 }
 
+impl super::sealed::Sealed for ActivityTypedSplitsSplits {}
+
 impl UnknownFields for ActivityTypedSplitsSplits {
     fn unknown_fields(&self) -> usize {
         self.extra.len()
@@ -2890,6 +2954,8 @@ pub struct ActivityWeather {
     pub extra: Map<String, Value>,
 }
 
+impl super::sealed::Sealed for ActivityWeather {}
+
 impl UnknownFields for ActivityWeather {
     fn unknown_fields(&self) -> usize {
         self.extra.len()
@@ -2923,6 +2989,8 @@ pub struct ActivityWeatherWeatherStationDTO {
     pub extra: Map<String, Value>,
 }
 
+impl super::sealed::Sealed for ActivityWeatherWeatherStationDTO {}
+
 impl UnknownFields for ActivityWeatherWeatherStationDTO {
     fn unknown_fields(&self) -> usize {
         self.extra.len()
@@ -2949,6 +3017,8 @@ pub struct ActivityWeatherWeatherTypeDTO {
     #[serde(flatten)]
     pub extra: Map<String, Value>,
 }
+
+impl super::sealed::Sealed for ActivityWeatherWeatherTypeDTO {}
 
 impl UnknownFields for ActivityWeatherWeatherTypeDTO {
     fn unknown_fields(&self) -> usize {
@@ -2985,6 +3055,8 @@ pub struct ActivityZoneTime {
     pub extra: Map<String, Value>,
 }
 
+impl super::sealed::Sealed for ActivityZoneTime {}
+
 impl UnknownFields for ActivityZoneTime {
     fn unknown_fields(&self) -> usize {
         self.extra.len()
@@ -3006,6 +3078,8 @@ pub struct AdjacentActivities {
     pub extra: Map<String, Value>,
 }
 
+impl super::sealed::Sealed for AdjacentActivities {}
+
 impl UnknownFields for AdjacentActivities {
     fn unknown_fields(&self) -> usize {
         self.extra.len() + self.previous.unknown_fields() + self.next.unknown_fields()
@@ -3026,6 +3100,8 @@ pub struct AdjacentActivitiesNext {
     pub extra: Map<String, Value>,
 }
 
+impl super::sealed::Sealed for AdjacentActivitiesNext {}
+
 impl UnknownFields for AdjacentActivitiesNext {
     fn unknown_fields(&self) -> usize {
         self.extra.len() + self.activity_id.unknown_fields()
@@ -3045,6 +3121,8 @@ pub struct AdjacentActivitiesPrevious {
     #[serde(flatten)]
     pub extra: Map<String, Value>,
 }
+
+impl super::sealed::Sealed for AdjacentActivitiesPrevious {}
 
 impl UnknownFields for AdjacentActivitiesPrevious {
     fn unknown_fields(&self) -> usize {
@@ -3245,6 +3323,8 @@ pub struct Badge {
     #[serde(flatten)]
     pub extra: Map<String, Value>,
 }
+
+impl super::sealed::Sealed for Badge {}
 
 impl UnknownFields for Badge {
     fn unknown_fields(&self) -> usize {
@@ -3461,6 +3541,8 @@ pub struct BadgeChallenge {
     pub extra: Map<String, Value>,
 }
 
+impl super::sealed::Sealed for BadgeChallenge {}
+
 impl UnknownFields for BadgeChallenge {
     fn unknown_fields(&self) -> usize {
         self.extra.len()
@@ -3523,6 +3605,8 @@ pub struct BloodPressure {
     #[serde(flatten)]
     pub extra: Map<String, Value>,
 }
+
+impl super::sealed::Sealed for BloodPressure {}
 
 impl UnknownFields for BloodPressure {
     fn unknown_fields(&self) -> usize {
@@ -3597,6 +3681,8 @@ pub struct BodyBatteryDay {
     pub extra: Map<String, Value>,
 }
 
+impl super::sealed::Sealed for BodyBatteryDay {}
+
 impl UnknownFields for BodyBatteryDay {
     fn unknown_fields(&self) -> usize {
         self.extra.len()
@@ -3660,6 +3746,8 @@ pub struct BodyBatteryDayBodyBatteryActivityEvent {
     pub extra: Map<String, Value>,
 }
 
+impl super::sealed::Sealed for BodyBatteryDayBodyBatteryActivityEvent {}
+
 impl UnknownFields for BodyBatteryDayBodyBatteryActivityEvent {
     fn unknown_fields(&self) -> usize {
         self.extra.len()
@@ -3705,6 +3793,8 @@ pub struct BodyBatteryDayBodyBatteryDynamicFeedbackEvent {
     pub extra: Map<String, Value>,
 }
 
+impl super::sealed::Sealed for BodyBatteryDayBodyBatteryDynamicFeedbackEvent {}
+
 impl UnknownFields for BodyBatteryDayBodyBatteryDynamicFeedbackEvent {
     fn unknown_fields(&self) -> usize {
         self.extra.len()
@@ -3734,6 +3824,8 @@ pub struct BodyBatteryDayBodyBatteryValueDescriptorDTOList {
     #[serde(flatten)]
     pub extra: Map<String, Value>,
 }
+
+impl super::sealed::Sealed for BodyBatteryDayBodyBatteryValueDescriptorDTOList {}
 
 impl UnknownFields for BodyBatteryDayBodyBatteryValueDescriptorDTOList {
     fn unknown_fields(&self) -> usize {
@@ -3803,6 +3895,8 @@ pub struct BodyBatteryEvent {
     pub extra: Map<String, Value>,
 }
 
+impl super::sealed::Sealed for BodyBatteryEvent {}
+
 impl UnknownFields for BodyBatteryEvent {
     fn unknown_fields(&self) -> usize {
         self.extra.len()
@@ -3839,6 +3933,8 @@ pub struct BodyBatteryEventBodyBatteryValueDescriptorsDTOList {
     #[serde(flatten)]
     pub extra: Map<String, Value>,
 }
+
+impl super::sealed::Sealed for BodyBatteryEventBodyBatteryValueDescriptorsDTOList {}
 
 impl UnknownFields for BodyBatteryEventBodyBatteryValueDescriptorsDTOList {
     fn unknown_fields(&self) -> usize {
@@ -3894,6 +3990,8 @@ pub struct BodyBatteryEventEvent {
     pub extra: Map<String, Value>,
 }
 
+impl super::sealed::Sealed for BodyBatteryEventEvent {}
+
 impl UnknownFields for BodyBatteryEventEvent {
     fn unknown_fields(&self) -> usize {
         self.extra.len()
@@ -3918,6 +4016,8 @@ pub struct BodyBatteryEventStressValueDescriptorsDTOList {
     #[serde(flatten)]
     pub extra: Map<String, Value>,
 }
+
+impl super::sealed::Sealed for BodyBatteryEventStressValueDescriptorsDTOList {}
 
 impl UnknownFields for BodyBatteryEventStressValueDescriptorsDTOList {
     fn unknown_fields(&self) -> usize {
@@ -3956,6 +4056,8 @@ pub struct BodyComposition {
     #[serde(flatten)]
     pub extra: Map<String, Value>,
 }
+
+impl super::sealed::Sealed for BodyComposition {}
 
 impl UnknownFields for BodyComposition {
     fn unknown_fields(&self) -> usize {
@@ -4037,6 +4139,8 @@ pub struct BodyCompositionPreviousDateWeight {
     pub extra: Map<String, Value>,
 }
 
+impl super::sealed::Sealed for BodyCompositionPreviousDateWeight {}
+
 impl UnknownFields for BodyCompositionPreviousDateWeight {
     fn unknown_fields(&self) -> usize {
         self.extra.len()
@@ -4104,6 +4208,8 @@ pub struct BodyCompositionTotalAverage {
     pub extra: Map<String, Value>,
 }
 
+impl super::sealed::Sealed for BodyCompositionTotalAverage {}
+
 impl UnknownFields for BodyCompositionTotalAverage {
     fn unknown_fields(&self) -> usize {
         self.extra.len()
@@ -4156,6 +4262,8 @@ pub struct CalendarMonth {
     #[serde(flatten)]
     pub extra: Map<String, Value>,
 }
+
+impl super::sealed::Sealed for CalendarMonth {}
 
 impl UnknownFields for CalendarMonth {
     fn unknown_fields(&self) -> usize {
@@ -4501,6 +4609,8 @@ pub struct CalendarMonthCalendarItems {
     pub extra: Map<String, Value>,
 }
 
+impl super::sealed::Sealed for CalendarMonthCalendarItems {}
+
 impl UnknownFields for CalendarMonthCalendarItems {
     fn unknown_fields(&self) -> usize {
         self.extra.len()
@@ -4602,6 +4712,8 @@ pub struct CalendarWeek {
     #[serde(flatten)]
     pub extra: Map<String, Value>,
 }
+
+impl super::sealed::Sealed for CalendarWeek {}
 
 impl UnknownFields for CalendarWeek {
     fn unknown_fields(&self) -> usize {
@@ -4945,6 +5057,8 @@ pub struct CalendarWeekCalendarItems {
     pub extra: Map<String, Value>,
 }
 
+impl super::sealed::Sealed for CalendarWeekCalendarItems {}
+
 impl UnknownFields for CalendarWeekCalendarItems {
     fn unknown_fields(&self) -> usize {
         self.extra.len()
@@ -5047,6 +5161,8 @@ pub struct CalendarYear {
     pub extra: Map<String, Value>,
 }
 
+impl super::sealed::Sealed for CalendarYear {}
+
 impl UnknownFields for CalendarYear {
     fn unknown_fields(&self) -> usize {
         self.extra.len()
@@ -5068,6 +5184,8 @@ pub struct CalendarYearYearItems {
     #[serde(flatten)]
     pub extra: Map<String, Value>,
 }
+
+impl super::sealed::Sealed for CalendarYearYearItems {}
 
 impl UnknownFields for CalendarYearYearItems {
     fn unknown_fields(&self) -> usize {
@@ -5112,6 +5230,8 @@ pub struct CalendarYearYearSummaries {
     #[serde(flatten)]
     pub extra: Map<String, Value>,
 }
+
+impl super::sealed::Sealed for CalendarYearYearSummaries {}
 
 impl UnknownFields for CalendarYearYearSummaries {
     fn unknown_fields(&self) -> usize {
@@ -5336,6 +5456,8 @@ pub struct Course {
     pub extra: Map<String, Value>,
 }
 
+impl super::sealed::Sealed for Course {}
+
 impl UnknownFields for Course {
     fn unknown_fields(&self) -> usize {
         self.extra.len()
@@ -5408,6 +5530,8 @@ pub struct CourseActivityType {
     pub extra: Map<String, Value>,
 }
 
+impl super::sealed::Sealed for CourseActivityType {}
+
 impl UnknownFields for CourseActivityType {
     fn unknown_fields(&self) -> usize {
         self.extra.len()
@@ -5448,6 +5572,8 @@ pub struct CourseActivityTypeId {
     pub extra: Map<String, Value>,
 }
 
+impl super::sealed::Sealed for CourseActivityTypeId {}
+
 impl UnknownFields for CourseActivityTypeId {
     fn unknown_fields(&self) -> usize {
         self.extra.len()
@@ -5471,6 +5597,8 @@ pub struct CoursePrivacyRule {
     #[serde(flatten)]
     pub extra: Map<String, Value>,
 }
+
+impl super::sealed::Sealed for CoursePrivacyRule {}
 
 impl UnknownFields for CoursePrivacyRule {
     fn unknown_fields(&self) -> usize {
@@ -5517,6 +5645,8 @@ pub struct CyclingFtp {
     #[serde(flatten)]
     pub extra: Map<String, Value>,
 }
+
+impl super::sealed::Sealed for CyclingFtp {}
 
 impl UnknownFields for CyclingFtp {
     fn unknown_fields(&self) -> usize {
@@ -5591,6 +5721,8 @@ pub struct DailyStatEntry {
     #[serde(flatten)]
     pub extra: Map<String, Value>,
 }
+
+impl super::sealed::Sealed for DailyStatEntry {}
 
 impl UnknownFields for DailyStatEntry {
     fn unknown_fields(&self) -> usize {
@@ -5694,6 +5826,8 @@ pub struct DailyStatEntryValues {
     pub extra: Map<String, Value>,
 }
 
+impl super::sealed::Sealed for DailyStatEntryValues {}
+
 impl UnknownFields for DailyStatEntryValues {
     fn unknown_fields(&self) -> usize {
         self.extra.len()
@@ -5747,6 +5881,8 @@ pub struct DailyTrainingStatus {
     pub extra: Map<String, Value>,
 }
 
+impl super::sealed::Sealed for DailyTrainingStatus {}
+
 impl UnknownFields for DailyTrainingStatus {
     fn unknown_fields(&self) -> usize {
         self.extra.len()
@@ -5771,6 +5907,8 @@ pub struct DailyTrainingStatusLatestTrainingStatusData {
     #[serde(flatten)]
     pub extra: Map<String, Value>,
 }
+
+impl super::sealed::Sealed for DailyTrainingStatusLatestTrainingStatusData {}
 
 impl UnknownFields for DailyTrainingStatusLatestTrainingStatusData {
     fn unknown_fields(&self) -> usize {
@@ -5869,6 +6007,8 @@ pub struct DailyTrainingStatusLatestTrainingStatusData3479855686 {
     pub extra: Map<String, Value>,
 }
 
+impl super::sealed::Sealed for DailyTrainingStatusLatestTrainingStatusData3479855686 {}
+
 impl UnknownFields for DailyTrainingStatusLatestTrainingStatusData3479855686 {
     fn unknown_fields(&self) -> usize {
         self.extra.len()
@@ -5948,6 +6088,11 @@ pub struct DailyTrainingStatusLatestTrainingStatusData3479855686AcuteTrainingLoa
     pub extra: Map<String, Value>,
 }
 
+impl super::sealed::Sealed
+    for DailyTrainingStatusLatestTrainingStatusData3479855686AcuteTrainingLoadDTO
+{
+}
+
 impl UnknownFields for DailyTrainingStatusLatestTrainingStatusData3479855686AcuteTrainingLoadDTO {
     fn unknown_fields(&self) -> usize {
         self.extra.len()
@@ -5981,6 +6126,8 @@ pub struct DailyTrainingStatusRecordedDevices {
     #[serde(flatten)]
     pub extra: Map<String, Value>,
 }
+
+impl super::sealed::Sealed for DailyTrainingStatusRecordedDevices {}
 
 impl UnknownFields for DailyTrainingStatusRecordedDevices {
     fn unknown_fields(&self) -> usize {
@@ -7880,6 +8027,8 @@ pub struct Device {
     pub extra: Map<String, Value>,
 }
 
+impl super::sealed::Sealed for Device {}
+
 impl UnknownFields for Device {
     fn unknown_fields(&self) -> usize {
         self.extra.len()
@@ -8249,6 +8398,8 @@ pub struct DeviceCapabilities {
     #[serde(flatten)]
     pub extra: Map<String, Value>,
 }
+
+impl super::sealed::Sealed for DeviceCapabilities {}
 
 impl UnknownFields for DeviceCapabilities {
     fn unknown_fields(&self) -> usize {
@@ -9026,6 +9177,8 @@ pub struct DeviceSettings {
     pub extra: Map<String, Value>,
 }
 
+impl super::sealed::Sealed for DeviceSettings {}
+
 impl UnknownFields for DeviceSettings {
     fn unknown_fields(&self) -> usize {
         self.extra.len()
@@ -9253,6 +9406,8 @@ pub struct DeviceSettingsActivityTracking {
     pub extra: Map<String, Value>,
 }
 
+impl super::sealed::Sealed for DeviceSettingsActivityTracking {}
+
 impl UnknownFields for DeviceSettingsActivityTracking {
     fn unknown_fields(&self) -> usize {
         self.extra.len()
@@ -9288,6 +9443,8 @@ pub struct DeviceSettingsConnectIQ {
     pub extra: Map<String, Value>,
 }
 
+impl super::sealed::Sealed for DeviceSettingsConnectIQ {}
+
 impl UnknownFields for DeviceSettingsConnectIQ {
     fn unknown_fields(&self) -> usize {
         self.extra.len() + self.auto_update.unknown_fields()
@@ -9302,6 +9459,8 @@ pub struct DeviceSettingsEnabledScreens {
     pub extra: Map<String, Value>,
 }
 
+impl super::sealed::Sealed for DeviceSettingsEnabledScreens {}
+
 impl UnknownFields for DeviceSettingsEnabledScreens {
     fn unknown_fields(&self) -> usize {
         self.extra.len()
@@ -9315,6 +9474,8 @@ pub struct DeviceSettingsMultipleSupportedWatchFace {
     #[serde(flatten)]
     pub extra: Map<String, Value>,
 }
+
+impl super::sealed::Sealed for DeviceSettingsMultipleSupportedWatchFace {}
 
 impl UnknownFields for DeviceSettingsMultipleSupportedWatchFace {
     fn unknown_fields(&self) -> usize {
@@ -9333,6 +9494,8 @@ pub struct DeviceSettingsSupportedLanguages {
     #[serde(flatten)]
     pub extra: Map<String, Value>,
 }
+
+impl super::sealed::Sealed for DeviceSettingsSupportedLanguages {}
 
 impl UnknownFields for DeviceSettingsSupportedLanguages {
     fn unknown_fields(&self) -> usize {
@@ -9381,6 +9544,8 @@ pub struct DeviceSyncStatus {
     #[serde(flatten)]
     pub extra: Map<String, Value>,
 }
+
+impl super::sealed::Sealed for DeviceSyncStatus {}
 
 impl UnknownFields for DeviceSyncStatus {
     fn unknown_fields(&self) -> usize {
@@ -9495,6 +9660,8 @@ pub struct EnduranceScore {
     pub extra: Map<String, Value>,
 }
 
+impl super::sealed::Sealed for EnduranceScore {}
+
 impl UnknownFields for EnduranceScore {
     fn unknown_fields(&self) -> usize {
         self.extra.len()
@@ -9542,6 +9709,8 @@ pub struct EnduranceScoreContributors {
     #[serde(flatten)]
     pub extra: Map<String, Value>,
 }
+
+impl super::sealed::Sealed for EnduranceScoreContributors {}
 
 impl UnknownFields for EnduranceScoreContributors {
     fn unknown_fields(&self) -> usize {
@@ -9596,6 +9765,8 @@ pub struct FitnessAge {
     pub extra: Map<String, Value>,
 }
 
+impl super::sealed::Sealed for FitnessAge {}
+
 impl UnknownFields for FitnessAge {
     fn unknown_fields(&self) -> usize {
         self.extra.len()
@@ -9631,6 +9802,8 @@ pub struct FitnessAgeComponents {
     #[serde(flatten)]
     pub extra: Map<String, Value>,
 }
+
+impl super::sealed::Sealed for FitnessAgeComponents {}
 
 impl UnknownFields for FitnessAgeComponents {
     fn unknown_fields(&self) -> usize {
@@ -9680,6 +9853,8 @@ pub struct FitnessAgeComponentsBmi {
     pub extra: Map<String, Value>,
 }
 
+impl super::sealed::Sealed for FitnessAgeComponentsBmi {}
+
 impl UnknownFields for FitnessAgeComponentsBmi {
     fn unknown_fields(&self) -> usize {
         self.extra.len()
@@ -9704,6 +9879,8 @@ pub struct FitnessAgeComponentsRhr {
     #[serde(flatten)]
     pub extra: Map<String, Value>,
 }
+
+impl super::sealed::Sealed for FitnessAgeComponentsRhr {}
 
 impl UnknownFields for FitnessAgeComponentsRhr {
     fn unknown_fields(&self) -> usize {
@@ -9743,6 +9920,8 @@ pub struct FitnessAgeComponentsVigorousDaysAvg {
     pub extra: Map<String, Value>,
 }
 
+impl super::sealed::Sealed for FitnessAgeComponentsVigorousDaysAvg {}
+
 impl UnknownFields for FitnessAgeComponentsVigorousDaysAvg {
     fn unknown_fields(&self) -> usize {
         self.extra.len()
@@ -9772,6 +9951,8 @@ pub struct FitnessAgeComponentsVigorousMinutesAvg {
     #[serde(flatten)]
     pub extra: Map<String, Value>,
 }
+
+impl super::sealed::Sealed for FitnessAgeComponentsVigorousMinutesAvg {}
 
 impl UnknownFields for FitnessAgeComponentsVigorousMinutesAvg {
     fn unknown_fields(&self) -> usize {
@@ -9826,6 +10007,8 @@ pub struct FloorsData {
     pub extra: Map<String, Value>,
 }
 
+impl super::sealed::Sealed for FloorsData {}
+
 impl UnknownFields for FloorsData {
     fn unknown_fields(&self) -> usize {
         self.extra.len()
@@ -9849,6 +10032,8 @@ pub struct FloorsDataFloorsValueDescriptorDTOList {
     #[serde(flatten)]
     pub extra: Map<String, Value>,
 }
+
+impl super::sealed::Sealed for FloorsDataFloorsValueDescriptorDTOList {}
 
 impl UnknownFields for FloorsDataFloorsValueDescriptorDTOList {
     fn unknown_fields(&self) -> usize {
@@ -9896,6 +10081,8 @@ pub struct FoodLogs {
     pub extra: Map<String, Value>,
 }
 
+impl super::sealed::Sealed for FoodLogs {}
+
 impl UnknownFields for FoodLogs {
     fn unknown_fields(&self) -> usize {
         self.extra.len()
@@ -9929,6 +10116,8 @@ pub struct GearActivityType {
     #[serde(flatten)]
     pub extra: Map<String, Value>,
 }
+
+impl super::sealed::Sealed for GearActivityType {}
 
 impl UnknownFields for GearActivityType {
     fn unknown_fields(&self) -> usize {
@@ -9987,6 +10176,8 @@ pub struct GearStats {
     pub extra: Map<String, Value>,
 }
 
+impl super::sealed::Sealed for GearStats {}
+
 impl UnknownFields for GearStats {
     fn unknown_fields(&self) -> usize {
         self.extra.len()
@@ -10034,6 +10225,8 @@ pub struct HealthStatus {
     #[serde(flatten)]
     pub extra: Map<String, Value>,
 }
+
+impl super::sealed::Sealed for HealthStatus {}
 
 impl UnknownFields for HealthStatus {
     fn unknown_fields(&self) -> usize {
@@ -10083,6 +10276,8 @@ pub struct HealthStatusMetrics {
     #[serde(flatten)]
     pub extra: Map<String, Value>,
 }
+
+impl super::sealed::Sealed for HealthStatusMetrics {}
 
 impl UnknownFields for HealthStatusMetrics {
     fn unknown_fields(&self) -> usize {
@@ -10173,6 +10368,8 @@ pub struct HeartRateZones {
     pub extra: Map<String, Value>,
 }
 
+impl super::sealed::Sealed for HeartRateZones {}
+
 impl UnknownFields for HeartRateZones {
     fn unknown_fields(&self) -> usize {
         self.extra.len()
@@ -10256,6 +10453,8 @@ pub struct HillScore {
     #[serde(flatten)]
     pub extra: Map<String, Value>,
 }
+
+impl super::sealed::Sealed for HillScore {}
 
 impl UnknownFields for HillScore {
     fn unknown_fields(&self) -> usize {
@@ -10348,6 +10547,8 @@ pub struct HrvData {
     pub extra: Map<String, Value>,
 }
 
+impl super::sealed::Sealed for HrvData {}
+
 impl UnknownFields for HrvData {
     fn unknown_fields(&self) -> usize {
         self.extra.len()
@@ -10386,6 +10587,8 @@ pub struct HrvDataHrvReadings {
     #[serde(flatten)]
     pub extra: Map<String, Value>,
 }
+
+impl super::sealed::Sealed for HrvDataHrvReadings {}
 
 impl UnknownFields for HrvDataHrvReadings {
     fn unknown_fields(&self) -> usize {
@@ -10440,6 +10643,8 @@ pub struct HrvDataHrvSummary {
     pub extra: Map<String, Value>,
 }
 
+impl super::sealed::Sealed for HrvDataHrvSummary {}
+
 impl UnknownFields for HrvDataHrvSummary {
     fn unknown_fields(&self) -> usize {
         self.extra.len()
@@ -10481,6 +10686,8 @@ pub struct HrvDataHrvSummaryBaseline {
     #[serde(flatten)]
     pub extra: Map<String, Value>,
 }
+
+impl super::sealed::Sealed for HrvDataHrvSummaryBaseline {}
 
 impl UnknownFields for HrvDataHrvSummaryBaseline {
     fn unknown_fields(&self) -> usize {
@@ -10533,6 +10740,8 @@ pub struct LactateThreshold {
     #[serde(flatten)]
     pub extra: Map<String, Value>,
 }
+
+impl super::sealed::Sealed for LactateThreshold {}
 
 impl UnknownFields for LactateThreshold {
     fn unknown_fields(&self) -> usize {
@@ -10596,6 +10805,8 @@ pub struct LastUsedDevice {
     #[serde(flatten)]
     pub extra: Map<String, Value>,
 }
+
+impl super::sealed::Sealed for LastUsedDevice {}
 
 impl UnknownFields for LastUsedDevice {
     fn unknown_fields(&self) -> usize {
@@ -10675,6 +10886,8 @@ pub struct LatestWeight {
     pub extra: Map<String, Value>,
 }
 
+impl super::sealed::Sealed for LatestWeight {}
+
 impl UnknownFields for LatestWeight {
     fn unknown_fields(&self) -> usize {
         self.extra.len()
@@ -10714,6 +10927,8 @@ pub struct MaxMetricsLatest {
     #[serde(flatten)]
     pub extra: Map<String, Value>,
 }
+
+impl super::sealed::Sealed for MaxMetricsLatest {}
 
 impl UnknownFields for MaxMetricsLatest {
     fn unknown_fields(&self) -> usize {
@@ -10772,6 +10987,8 @@ pub struct MaxMetricsLatestGeneric {
     #[serde(flatten)]
     pub extra: Map<String, Value>,
 }
+
+impl super::sealed::Sealed for MaxMetricsLatestGeneric {}
 
 impl UnknownFields for MaxMetricsLatestGeneric {
     fn unknown_fields(&self) -> usize {
@@ -10887,6 +11104,8 @@ pub struct MaxMetricsLatestHeatAltitudeAcclimation {
     pub extra: Map<String, Value>,
 }
 
+impl super::sealed::Sealed for MaxMetricsLatestHeatAltitudeAcclimation {}
+
 impl UnknownFields for MaxMetricsLatestHeatAltitudeAcclimation {
     fn unknown_fields(&self) -> usize {
         self.extra.len()
@@ -10924,6 +11143,8 @@ pub struct Meals {
     #[serde(flatten)]
     pub extra: Map<String, Value>,
 }
+
+impl super::sealed::Sealed for Meals {}
 
 impl UnknownFields for Meals {
     fn unknown_fields(&self) -> usize {
@@ -10963,6 +11184,8 @@ pub struct MenstrualCalendar {
     pub extra: Map<String, Value>,
 }
 
+impl super::sealed::Sealed for MenstrualCalendar {}
+
 impl UnknownFields for MenstrualCalendar {
     fn unknown_fields(&self) -> usize {
         self.extra.len()
@@ -11000,6 +11223,8 @@ pub struct MovementInterval {
     #[serde(flatten)]
     pub extra: Map<String, Value>,
 }
+
+impl super::sealed::Sealed for MovementInterval {}
 
 impl UnknownFields for MovementInterval {
     fn unknown_fields(&self) -> usize {
@@ -11107,6 +11332,8 @@ pub struct PersonalRecord {
     pub extra: Map<String, Value>,
 }
 
+impl super::sealed::Sealed for PersonalRecord {}
+
 impl UnknownFields for PersonalRecord {
     fn unknown_fields(&self) -> usize {
         self.extra.len()
@@ -11196,6 +11423,8 @@ pub struct PowerZone {
     pub extra: Map<String, Value>,
 }
 
+impl super::sealed::Sealed for PowerZone {}
+
 impl UnknownFields for PowerZone {
     fn unknown_fields(&self) -> usize {
         self.extra.len()
@@ -11255,6 +11484,8 @@ pub struct RacePredictions {
     #[serde(flatten)]
     pub extra: Map<String, Value>,
 }
+
+impl super::sealed::Sealed for RacePredictions {}
 
 impl UnknownFields for RacePredictions {
     fn unknown_fields(&self) -> usize {
@@ -11424,6 +11655,8 @@ pub struct RespirationData {
     pub extra: Map<String, Value>,
 }
 
+impl super::sealed::Sealed for RespirationData {}
+
 impl UnknownFields for RespirationData {
     fn unknown_fields(&self) -> usize {
         self.extra.len()
@@ -11476,6 +11709,8 @@ pub struct RespirationDataRespirationAveragesValueDescriptorDTOList {
     pub extra: Map<String, Value>,
 }
 
+impl super::sealed::Sealed for RespirationDataRespirationAveragesValueDescriptorDTOList {}
+
 impl UnknownFields for RespirationDataRespirationAveragesValueDescriptorDTOList {
     fn unknown_fields(&self) -> usize {
         self.extra.len()
@@ -11499,6 +11734,8 @@ pub struct RespirationDataRespirationValueDescriptorsDTOList {
     #[serde(flatten)]
     pub extra: Map<String, Value>,
 }
+
+impl super::sealed::Sealed for RespirationDataRespirationValueDescriptorsDTOList {}
 
 impl UnknownFields for RespirationDataRespirationValueDescriptorsDTOList {
     fn unknown_fields(&self) -> usize {
@@ -11544,6 +11781,8 @@ pub struct RhrDaily {
     pub extra: Map<String, Value>,
 }
 
+impl super::sealed::Sealed for RhrDaily {}
+
 impl UnknownFields for RhrDaily {
     fn unknown_fields(&self) -> usize {
         self.extra.len()
@@ -11569,6 +11808,8 @@ pub struct RhrDailyAllMetrics {
     pub extra: Map<String, Value>,
 }
 
+impl super::sealed::Sealed for RhrDailyAllMetrics {}
+
 impl UnknownFields for RhrDailyAllMetrics {
     fn unknown_fields(&self) -> usize {
         self.extra.len() + self.metrics_map.unknown_fields()
@@ -11589,6 +11830,8 @@ pub struct RhrDailyAllMetricsMetricsMap {
     #[serde(flatten)]
     pub extra: Map<String, Value>,
 }
+
+impl super::sealed::Sealed for RhrDailyAllMetricsMetricsMap {}
 
 impl UnknownFields for RhrDailyAllMetricsMetricsMap {
     fn unknown_fields(&self) -> usize {
@@ -11611,6 +11854,8 @@ pub struct RhrDailyAllMetricsMetricsMapWELLNESSRESTINGHEARTRATE {
     #[serde(flatten)]
     pub extra: Map<String, Value>,
 }
+
+impl super::sealed::Sealed for RhrDailyAllMetricsMetricsMapWELLNESSRESTINGHEARTRATE {}
 
 impl UnknownFields for RhrDailyAllMetricsMetricsMapWELLNESSRESTINGHEARTRATE {
     fn unknown_fields(&self) -> usize {
@@ -11644,6 +11889,8 @@ pub struct SleepScore {
     pub extra: Map<String, Value>,
 }
 
+impl super::sealed::Sealed for SleepScore {}
+
 impl UnknownFields for SleepScore {
     fn unknown_fields(&self) -> usize {
         self.extra.len()
@@ -11673,6 +11920,8 @@ pub struct SleepStats {
     pub extra: Map<String, Value>,
 }
 
+impl super::sealed::Sealed for SleepStats {}
+
 impl UnknownFields for SleepStats {
     fn unknown_fields(&self) -> usize {
         self.extra.len()
@@ -11696,6 +11945,8 @@ pub struct SleepStatsIndividualStats {
     #[serde(flatten)]
     pub extra: Map<String, Value>,
 }
+
+impl super::sealed::Sealed for SleepStatsIndividualStats {}
 
 impl UnknownFields for SleepStatsIndividualStats {
     fn unknown_fields(&self) -> usize {
@@ -11807,6 +12058,8 @@ pub struct SleepStatsIndividualStatsValues {
     pub extra: Map<String, Value>,
 }
 
+impl super::sealed::Sealed for SleepStatsIndividualStatsValues {}
+
 impl UnknownFields for SleepStatsIndividualStatsValues {
     fn unknown_fields(&self) -> usize {
         self.extra.len()
@@ -11914,6 +12167,8 @@ pub struct SleepStatsOverallStats {
     #[serde(flatten)]
     pub extra: Map<String, Value>,
 }
+
+impl super::sealed::Sealed for SleepStatsOverallStats {}
 
 impl UnknownFields for SleepStatsOverallStats {
     fn unknown_fields(&self) -> usize {
@@ -12097,6 +12352,8 @@ pub struct Spo2Data {
     pub extra: Map<String, Value>,
 }
 
+impl super::sealed::Sealed for Spo2Data {}
+
 impl UnknownFields for Spo2Data {
     fn unknown_fields(&self) -> usize {
         self.extra.len()
@@ -12148,6 +12405,8 @@ pub struct Spo2DataSpO2ValueDescriptorsDTOList {
     #[serde(flatten)]
     pub extra: Map<String, Value>,
 }
+
+impl super::sealed::Sealed for Spo2DataSpO2ValueDescriptorsDTOList {}
 
 impl UnknownFields for Spo2DataSpO2ValueDescriptorsDTOList {
     fn unknown_fields(&self) -> usize {
@@ -12250,6 +12509,8 @@ pub struct StressData {
     pub extra: Map<String, Value>,
 }
 
+impl super::sealed::Sealed for StressData {}
+
 impl UnknownFields for StressData {
     fn unknown_fields(&self) -> usize {
         self.extra.len()
@@ -12292,6 +12553,8 @@ pub struct StressDataBodyBatteryValueDescriptorsDTOList {
     pub extra: Map<String, Value>,
 }
 
+impl super::sealed::Sealed for StressDataBodyBatteryValueDescriptorsDTOList {}
+
 impl UnknownFields for StressDataBodyBatteryValueDescriptorsDTOList {
     fn unknown_fields(&self) -> usize {
         self.extra.len()
@@ -12311,6 +12574,8 @@ pub struct StressDataStressValueDescriptorsDTOList {
     #[serde(flatten)]
     pub extra: Map<String, Value>,
 }
+
+impl super::sealed::Sealed for StressDataStressValueDescriptorsDTOList {}
 
 impl UnknownFields for StressDataStressValueDescriptorsDTOList {
     fn unknown_fields(&self) -> usize {
@@ -12341,6 +12606,8 @@ pub struct TrainingLoadBalance {
     pub extra: Map<String, Value>,
 }
 
+impl super::sealed::Sealed for TrainingLoadBalance {}
+
 impl UnknownFields for TrainingLoadBalance {
     fn unknown_fields(&self) -> usize {
         self.extra.len()
@@ -12363,6 +12630,8 @@ pub struct TrainingLoadBalanceMetricsTrainingLoadBalanceDTOMap {
     #[serde(flatten)]
     pub extra: Map<String, Value>,
 }
+
+impl super::sealed::Sealed for TrainingLoadBalanceMetricsTrainingLoadBalanceDTOMap {}
 
 impl UnknownFields for TrainingLoadBalanceMetricsTrainingLoadBalanceDTOMap {
     fn unknown_fields(&self) -> usize {
@@ -12452,6 +12721,8 @@ pub struct TrainingLoadBalanceMetricsTrainingLoadBalanceDTOMap3479855686 {
     pub extra: Map<String, Value>,
 }
 
+impl super::sealed::Sealed for TrainingLoadBalanceMetricsTrainingLoadBalanceDTOMap3479855686 {}
+
 impl UnknownFields for TrainingLoadBalanceMetricsTrainingLoadBalanceDTOMap3479855686 {
     fn unknown_fields(&self) -> usize {
         self.extra.len()
@@ -12491,6 +12762,8 @@ pub struct TrainingLoadBalanceRecordedDevices {
     pub extra: Map<String, Value>,
 }
 
+impl super::sealed::Sealed for TrainingLoadBalanceRecordedDevices {}
+
 impl UnknownFields for TrainingLoadBalanceRecordedDevices {
     fn unknown_fields(&self) -> usize {
         self.extra.len()
@@ -12520,6 +12793,8 @@ pub struct TrainingPlans {
     #[serde(flatten)]
     pub extra: Map<String, Value>,
 }
+
+impl super::sealed::Sealed for TrainingPlans {}
 
 impl UnknownFields for TrainingPlans {
     fn unknown_fields(&self) -> usize {
@@ -12588,6 +12863,8 @@ pub struct TrainingPlansSearchFilter {
     #[serde(flatten)]
     pub extra: Map<String, Value>,
 }
+
+impl super::sealed::Sealed for TrainingPlansSearchFilter {}
 
 impl UnknownFields for TrainingPlansSearchFilter {
     fn unknown_fields(&self) -> usize {
@@ -12769,6 +13046,8 @@ pub struct TrainingReadiness {
     pub extra: Map<String, Value>,
 }
 
+impl super::sealed::Sealed for TrainingReadiness {}
+
 impl UnknownFields for TrainingReadiness {
     fn unknown_fields(&self) -> usize {
         self.extra.len()
@@ -12838,6 +13117,8 @@ pub struct TrainingStatus {
     pub extra: Map<String, Value>,
 }
 
+impl super::sealed::Sealed for TrainingStatus {}
+
 impl UnknownFields for TrainingStatus {
     fn unknown_fields(&self) -> usize {
         self.extra.len()
@@ -12872,6 +13153,8 @@ pub struct TrainingStatusMostRecentTrainingLoadBalance {
     pub extra: Map<String, Value>,
 }
 
+impl super::sealed::Sealed for TrainingStatusMostRecentTrainingLoadBalance {}
+
 impl UnknownFields for TrainingStatusMostRecentTrainingLoadBalance {
     fn unknown_fields(&self) -> usize {
         self.extra.len()
@@ -12895,6 +13178,11 @@ pub struct TrainingStatusMostRecentTrainingLoadBalanceMetricsTrainingLoadBalance
     /// Keys the shape does not know.
     #[serde(flatten)]
     pub extra: Map<String, Value>,
+}
+
+impl super::sealed::Sealed
+    for TrainingStatusMostRecentTrainingLoadBalanceMetricsTrainingLoadBalanceDTOMap
+{
 }
 
 impl UnknownFields for TrainingStatusMostRecentTrainingLoadBalanceMetricsTrainingLoadBalanceDTOMap {
@@ -12985,6 +13273,11 @@ pub struct TrainingStatusMostRecentTrainingLoadBalanceMetricsTrainingLoadBalance
     pub extra: Map<String, Value>,
 }
 
+impl super::sealed::Sealed
+    for TrainingStatusMostRecentTrainingLoadBalanceMetricsTrainingLoadBalanceDTOMap3479855686
+{
+}
+
 impl UnknownFields
     for TrainingStatusMostRecentTrainingLoadBalanceMetricsTrainingLoadBalanceDTOMap3479855686
 {
@@ -13025,6 +13318,8 @@ pub struct TrainingStatusMostRecentTrainingLoadBalanceRecordedDevices {
     #[serde(flatten)]
     pub extra: Map<String, Value>,
 }
+
+impl super::sealed::Sealed for TrainingStatusMostRecentTrainingLoadBalanceRecordedDevices {}
 
 impl UnknownFields for TrainingStatusMostRecentTrainingLoadBalanceRecordedDevices {
     fn unknown_fields(&self) -> usize {
@@ -13071,6 +13366,8 @@ pub struct TrainingStatusMostRecentTrainingStatus {
     pub extra: Map<String, Value>,
 }
 
+impl super::sealed::Sealed for TrainingStatusMostRecentTrainingStatus {}
+
 impl UnknownFields for TrainingStatusMostRecentTrainingStatus {
     fn unknown_fields(&self) -> usize {
         self.extra.len()
@@ -13096,6 +13393,8 @@ pub struct TrainingStatusMostRecentTrainingStatusLatestTrainingStatusData {
     #[serde(flatten)]
     pub extra: Map<String, Value>,
 }
+
+impl super::sealed::Sealed for TrainingStatusMostRecentTrainingStatusLatestTrainingStatusData {}
 
 impl UnknownFields for TrainingStatusMostRecentTrainingStatusLatestTrainingStatusData {
     fn unknown_fields(&self) -> usize {
@@ -13143,6 +13442,11 @@ pub struct TrainingStatusMostRecentTrainingStatusLatestTrainingStatusData3479855
     /// Keys the shape does not know.
     #[serde(flatten)]
     pub extra: Map<String, Value>,
+}
+
+impl super::sealed::Sealed
+    for TrainingStatusMostRecentTrainingStatusLatestTrainingStatusData3479855686
+{
 }
 
 impl UnknownFields for TrainingStatusMostRecentTrainingStatusLatestTrainingStatusData3479855686 {
@@ -13225,6 +13529,11 @@ pub struct TrainingStatusMostRecentTrainingStatusLatestTrainingStatusData3479855
     pub extra: Map<String, Value>,
 }
 
+impl super::sealed::Sealed
+    for TrainingStatusMostRecentTrainingStatusLatestTrainingStatusData3479855686AcuteTrainingLoadDTO
+{
+}
+
 impl UnknownFields
     for TrainingStatusMostRecentTrainingStatusLatestTrainingStatusData3479855686AcuteTrainingLoadDTO
 {
@@ -13261,6 +13570,8 @@ pub struct TrainingStatusMostRecentTrainingStatusRecordedDevices {
     pub extra: Map<String, Value>,
 }
 
+impl super::sealed::Sealed for TrainingStatusMostRecentTrainingStatusRecordedDevices {}
+
 impl UnknownFields for TrainingStatusMostRecentTrainingStatusRecordedDevices {
     fn unknown_fields(&self) -> usize {
         self.extra.len()
@@ -13290,6 +13601,8 @@ pub struct TrainingStatusMostRecentVO2Max {
     #[serde(flatten)]
     pub extra: Map<String, Value>,
 }
+
+impl super::sealed::Sealed for TrainingStatusMostRecentVO2Max {}
 
 impl UnknownFields for TrainingStatusMostRecentVO2Max {
     fn unknown_fields(&self) -> usize {
@@ -13348,6 +13661,8 @@ pub struct TrainingStatusMostRecentVO2MaxGeneric {
     #[serde(flatten)]
     pub extra: Map<String, Value>,
 }
+
+impl super::sealed::Sealed for TrainingStatusMostRecentVO2MaxGeneric {}
 
 impl UnknownFields for TrainingStatusMostRecentVO2MaxGeneric {
     fn unknown_fields(&self) -> usize {
@@ -13462,6 +13777,8 @@ pub struct TrainingStatusMostRecentVO2MaxHeatAltitudeAcclimation {
     #[serde(flatten)]
     pub extra: Map<String, Value>,
 }
+
+impl super::sealed::Sealed for TrainingStatusMostRecentVO2MaxHeatAltitudeAcclimation {}
 
 impl UnknownFields for TrainingStatusMostRecentVO2MaxHeatAltitudeAcclimation {
     fn unknown_fields(&self) -> usize {
@@ -14039,6 +14356,8 @@ pub struct UserSummary {
     pub extra: Map<String, Value>,
 }
 
+impl super::sealed::Sealed for UserSummary {}
+
 impl UnknownFields for UserSummary {
     fn unknown_fields(&self) -> usize {
         self.extra.len()
@@ -14212,6 +14531,8 @@ pub struct UserSummaryBodyBatteryActivityEventList {
     pub extra: Map<String, Value>,
 }
 
+impl super::sealed::Sealed for UserSummaryBodyBatteryActivityEventList {}
+
 impl UnknownFields for UserSummaryBodyBatteryActivityEventList {
     fn unknown_fields(&self) -> usize {
         self.extra.len()
@@ -14262,6 +14583,8 @@ pub struct UserSummaryBodyBatteryDynamicFeedbackEvent {
     pub extra: Map<String, Value>,
 }
 
+impl super::sealed::Sealed for UserSummaryBodyBatteryDynamicFeedbackEvent {}
+
 impl UnknownFields for UserSummaryBodyBatteryDynamicFeedbackEvent {
     fn unknown_fields(&self) -> usize {
         self.extra.len()
@@ -14283,6 +14606,8 @@ pub struct UserSummaryRule {
     #[serde(flatten)]
     pub extra: Map<String, Value>,
 }
+
+impl super::sealed::Sealed for UserSummaryRule {}
 
 impl UnknownFields for UserSummaryRule {
     fn unknown_fields(&self) -> usize {
@@ -14325,6 +14650,8 @@ pub struct WeeklyStatEntry {
     #[serde(flatten)]
     pub extra: Map<String, Value>,
 }
+
+impl super::sealed::Sealed for WeeklyStatEntry {}
 
 impl UnknownFields for WeeklyStatEntry {
     fn unknown_fields(&self) -> usize {
@@ -14418,6 +14745,8 @@ pub struct WeeklyStatEntryValues {
     pub extra: Map<String, Value>,
 }
 
+impl super::sealed::Sealed for WeeklyStatEntryValues {}
+
 impl UnknownFields for WeeklyStatEntryValues {
     fn unknown_fields(&self) -> usize {
         self.extra.len()
@@ -14459,6 +14788,8 @@ pub struct WeighIns {
     #[serde(flatten)]
     pub extra: Map<String, Value>,
 }
+
+impl super::sealed::Sealed for WeighIns {}
 
 impl UnknownFields for WeighIns {
     fn unknown_fields(&self) -> usize {
@@ -14515,6 +14846,8 @@ pub struct WeighInsTotalAverage {
     #[serde(flatten)]
     pub extra: Map<String, Value>,
 }
+
+impl super::sealed::Sealed for WeighInsTotalAverage {}
 
 impl UnknownFields for WeighInsTotalAverage {
     fn unknown_fields(&self) -> usize {

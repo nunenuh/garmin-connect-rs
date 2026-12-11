@@ -13,6 +13,7 @@ use serde_json::{json, Value};
 
 /// The unit of a weigh-in.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[non_exhaustive]
 pub enum WeightUnit {
     /// Kilograms (`kg`).
     Kilograms,

@@ -90,13 +90,11 @@ async fn editing_gear_reads_it_changes_the_given_fields_and_puts_the_whole_objec
         "images": [], "distanceUsedMeters": 123
     });
     let (server, gc) = with_gear(current.clone()).await;
-    let edit = GearEdit {
-        name: Some("New".to_owned()),
-        notes: Some("".to_owned()),
-        max_usage_distance_km: Some(0.0),
-        activity_type_keys: Some(vec!["running".to_owned()]),
-        ..GearEdit::default()
-    };
+    let edit = GearEdit::new()
+        .name("New")
+        .notes("")
+        .max_usage_distance_km(0.0)
+        .activity_type_keys(["running"]);
     let got = gc.update_gear(DASHED, &edit).await.unwrap();
     // the answer is the gear read again after the edit
     assert_eq!(got, current);
@@ -126,18 +124,17 @@ async fn editing_gear_reads_it_changes_the_given_fields_and_puts_the_whole_objec
     );
 
     // every editable field at once
-    let edit = GearEdit {
-        name: Some("N".to_owned()),
-        brand: Some("B".to_owned()),
-        model: Some("M".to_owned()),
-        gear_type: Some("bike".to_owned()),
-        first_use_date: Some(day()),
-        usage_type: Some("time".to_owned()),
-        max_usage_distance_km: Some(1.5),
-        max_usage_duration_min: Some(2.0),
-        notes: Some("x".to_owned()),
-        activity_type_keys: Some(vec![]),
-    };
+    let edit = GearEdit::new()
+        .name("N")
+        .brand("B")
+        .model("M")
+        .gear_type("bike")
+        .first_use_date(day())
+        .usage_type("time")
+        .max_usage_distance_km(1.5)
+        .max_usage_duration_min(2.0)
+        .notes("x")
+        .activity_type_keys(Vec::<String>::new());
     gc.update_gear(DASHED, &edit).await.unwrap();
     let reqs = server.received_requests().await.unwrap();
     let put = reqs
@@ -159,10 +156,7 @@ async fn editing_gear_reads_it_changes_the_given_fields_and_puts_the_whole_objec
 #[tokio::test]
 async fn editing_gear_that_is_not_there_sends_no_edit() {
     let (server, gc) = with_gear(json!("")).await;
-    let edit = GearEdit {
-        name: Some("x".to_owned()),
-        ..GearEdit::default()
-    };
+    let edit = GearEdit::new().name("x");
     assert_eq!(
         gc.update_gear(DASHED, &edit).await.unwrap_err().to_string(),
         format!("Error in updateGear: Gear {DASHED} not found")
@@ -174,10 +168,7 @@ async fn editing_gear_that_is_not_there_sends_no_edit() {
 #[tokio::test]
 async fn gear_read_as_an_empty_object_is_not_there_either() {
     let (server, gc) = with_gear(json!({})).await;
-    let edit = GearEdit {
-        name: Some("x".to_owned()),
-        ..GearEdit::default()
-    };
+    let edit = GearEdit::new().name("x");
     assert!(gc
         .update_gear(DASHED, &edit)
         .await
@@ -193,11 +184,9 @@ async fn a_threshold_of_zero_removes_it() {
         json!({"uuid": DASHED, "maxUsageDistanceMeters": 5, "maxUsageDurationSeconds": 7}),
     )
     .await;
-    let edit = GearEdit {
-        max_usage_distance_km: Some(0.0),
-        max_usage_duration_min: Some(0.0),
-        ..GearEdit::default()
-    };
+    let edit = GearEdit::new()
+        .max_usage_distance_km(0.0)
+        .max_usage_duration_min(0.0);
     gc.update_gear(DASHED, &edit).await.unwrap();
     let reqs = server.received_requests().await.unwrap();
     assert_eq!(
@@ -340,38 +329,14 @@ async fn bad_arguments_are_rejected_before_any_request() {
         );
     }
     let edit = GearEdit::default();
-    let blank = GearEdit {
-        name: Some(" ".to_owned()),
-        ..GearEdit::default()
-    };
-    let blank_b = GearEdit {
-        brand: Some("".to_owned()),
-        ..GearEdit::default()
-    };
-    let blank_m = GearEdit {
-        model: Some("".to_owned()),
-        ..GearEdit::default()
-    };
-    let bad_t = GearEdit {
-        gear_type: Some("a b".to_owned()),
-        ..GearEdit::default()
-    };
-    let bad_u = GearEdit {
-        usage_type: Some("a b".to_owned()),
-        ..GearEdit::default()
-    };
-    let neg = GearEdit {
-        max_usage_distance_km: Some(-1.0),
-        ..GearEdit::default()
-    };
-    let neg_d = GearEdit {
-        max_usage_duration_min: Some(-1.0),
-        ..GearEdit::default()
-    };
-    let blank_k = GearEdit {
-        activity_type_keys: Some(vec!["".to_owned()]),
-        ..GearEdit::default()
-    };
+    let blank = GearEdit::new().name(" ");
+    let blank_b = GearEdit::new().brand("");
+    let blank_m = GearEdit::new().model("");
+    let bad_t = GearEdit::new().gear_type("a b");
+    let bad_u = GearEdit::new().usage_type("a b");
+    let neg = GearEdit::new().max_usage_distance_km(-1.0);
+    let neg_d = GearEdit::new().max_usage_duration_min(-1.0);
+    let blank_k = GearEdit::new().activity_type_keys([""]);
     for e in [
         &edit, &blank, &blank_b, &blank_m, &bad_t, &bad_u, &neg, &neg_d, &blank_k,
     ] {
@@ -485,15 +450,9 @@ async fn errors_name_the_method_and_an_empty_answer_is_an_empty_string() {
         ),
         (
             "updateGear",
-            gc.update_gear(
-                DASHED,
-                &GearEdit {
-                    name: Some("x".to_owned()),
-                    ..GearEdit::default()
-                },
-            )
-            .await
-            .unwrap_err(),
+            gc.update_gear(DASHED, &GearEdit::new().name("x"))
+                .await
+                .unwrap_err(),
         ),
     ] {
         assert!(

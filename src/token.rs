@@ -105,6 +105,7 @@ impl OAuth2Token {
 
 /// The tokens a client holds. Mirrors `client.oauth1Token` / `client.oauth2Token`.
 #[derive(Debug, Clone, Default, PartialEq)]
+#[non_exhaustive]
 pub struct Tokens {
     /// OAuth1 token, if logged in or loaded.
     pub oauth1: Option<OAuth1Token>,
@@ -113,6 +114,12 @@ pub struct Tokens {
 }
 
 impl Tokens {
+    /// Tokens from the two parts, either of which may be missing.
+    #[must_use]
+    pub const fn new(oauth1: Option<OAuth1Token>, oauth2: Option<OAuth2Token>) -> Self {
+        Self { oauth1, oauth2 }
+    }
+
     /// `exportTokenToFile(dir)`: create `dir` if it does not exist (not its parents), then
     /// write each token that is present. Files get mode `0600` on Unix (the original uses
     /// the process umask).

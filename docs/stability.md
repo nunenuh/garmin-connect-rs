@@ -22,8 +22,24 @@ a breaking change waits for 2.0.0:
 `Error`, the enums that may grow (`LoginOutcome`, `ExportFileType`, `GoalStatus`, `DailyStat`,
 `WeeklyStat`, `StatsAggregation`, `Workout`) and the structs that may grow (`Credentials`,
 `ActivityFilters`, `FilePart`, every generated response struct) are `#[non_exhaustive]`, so a new
-variant or field is a minor change. Build `ActivityFilters` and `FilePart` with their `new`
-functions and methods, not with a struct literal.
+variant or field is a minor change. So are `NewGear`, `GearEdit`, `GearStatus`, `WeightUnit` and
+`Tokens`. Build `ActivityFilters`, `FilePart`, `NewGear`, `GearEdit` and `Tokens` with their `new`
+functions and methods, not with a struct literal (a struct literal of a `#[non_exhaustive]` type
+does not compile outside this crate).
+
+## Types from other crates
+
+Dates are `chrono::DateTime<Utc>` and JSON is `serde_json::Value`, so those two crates are part
+of the API. This crate re-exports them (`garmin_connect::chrono`, `garmin_connect::serde_json`),
+so you can name the exact version it uses. Moving to a new **major** version of either is a
+breaking change here and waits for 2.0.0; a minor or patch update of them is not.
+
+## Traits
+
+- `Clock` is for you to implement (`Builder::clock`). A method added to it later has a default
+  body, so an existing implementation keeps compiling.
+- `types::UnknownFields` is sealed: it is implemented for the types of this crate and for no
+  other, so a method can be added to it in a minor release.
 
 ## What it does not cover
 

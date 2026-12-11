@@ -241,6 +241,7 @@ for (const name of names) {
     counts.push(`self.${ident}.unknown_fields()`);
   }
   out += `    /// Keys the declaration does not know.\n    #[serde(flatten)]\n    pub extra: Map<String, Value>,\n}\n\n`;
+  out += `impl super::sealed::Sealed for ${name} {}\n\n`;
   out += `impl UnknownFields for ${name} {\n    fn unknown_fields(&self) -> usize {\n        self.extra.len()${counts.map((c) => `\n            + ${c}`).join("")}\n    }\n}\n\n`;
 }
 writeFileSync(join(root, "src/types/generated.rs"), out);
