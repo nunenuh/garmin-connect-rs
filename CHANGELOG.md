@@ -1,6 +1,7 @@
 # Changelog
 
-## Unreleased
+## v1.0.1
+**No change to the public API** (`cargo semver-checks` runs in CI against the latest release). This release is about trust: protected `main`, code scanning, a tag-driven release workflow, docs and community files. It is the first release built and published by the release workflow: trusted publishing, attested build, SBOM and `.crate` on the GitHub release, signed tag (see `docs/releasing.md`).
 
 - A `release` workflow builds from a version tag, checks the tag against `Cargo.toml`, writes an SBOM, attests the build and publishes with trusted publishing; `docs/releasing.md` says how to verify a release. Needs the owner's crates.io trusted-publisher setting before the first tagged run.
 - `deny.toml` gives a review date for each accepted advisory, and `docs/stability.md` says what replacing `chrono` and `chrono-tz` would cost. CodeQL runs on every push and weekly; Dependabot security updates are on.
