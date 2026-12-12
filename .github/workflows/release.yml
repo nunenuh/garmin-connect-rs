@@ -33,13 +33,15 @@ jobs:
       - uses: taiki-e/install-action@b1bff72f9b577aab3eca17ec2d85fb5926c2c457 # v2
         with: { tool: cargo-cyclonedx }
       - name: SBOM
-        run: cargo cyclonedx --format json --override-filename sbom
+        run: |
+          cargo cyclonedx --format json --override-filename sbom
+          mv sbom.json target/sbom.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: release-files
           path: |
             target/package/*.crate
-            sbom.json
+            target/sbom.json
       - name: Attest build provenance
         if: github.ref_type == 'tag'
         uses: actions/attest-build-provenance@e8998f949152b193b063cb0ec769d69d929409be # v2
@@ -59,5 +61,5 @@ jobs:
         with:
           files: |
             target/package/*.crate
-            sbom.json
+            target/sbom.json
           generate_release_notes: true
