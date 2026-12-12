@@ -13,3 +13,7 @@ Running the workflow by hand (`workflow_dispatch`) is a dry run: it builds and p
 - Provenance: `gh attestation verify garmin-connect-X.Y.Z.crate --repo nunenuh/garmin-connect-rs` (download the crate from the GitHub release or from crates.io).
 - Tag signature: `git verify-tag vX.Y.Z` after importing the maintainer's public key.
 - Contents: `cargo package --list` on the tag lists what crates.io received; `sbom.json` lists every dependency and its version.
+
+## Release notes
+
+Copy `.github/release-notes-template.md` into the GitHub release and fill each section.

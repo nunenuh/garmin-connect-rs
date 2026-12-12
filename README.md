@@ -71,7 +71,7 @@ rate limits and how to test your own code.
 
 ## How this is checked
 
-Only checks that exist and run are listed here.
+Only checks that exist and run are listed here. The real-account checks were last run on 2026-12-11.
 
 | Check | What it does | Where |
 |---|---|---|
@@ -89,12 +89,12 @@ Only checks that exist and run are listed here.
 
 What is **not** checked, said plainly:
 
-- **The 14 writes behind `unverified-writes`** have only run against a fake server: the ten
+- **The 14 writes behind `unverified-writes`** ([#201](https://github.com/nunenuh/garmin-connect-rs/issues/201)) have only run against a fake server: the ten
   nutrition writes (Garmin answers 403 to the test account), `set_gear_default`, `set_daily_goal`
   and the two sleep-window writes. Try one on an account you can spare before you rely on it.
-- **The MFA login** has only run against a fake server (its requests follow garth 0.4.46's sign-in);
+- **The MFA login** ([#202](https://github.com/nunenuh/garmin-connect-rs/issues/202)) has only run against a fake server (its requests follow garth 0.4.46's sign-in);
   no account with MFA has tried it.
-- **`garmin.cn`** is checked by how each URL is built (the `garmin.com` one with the host swapped),
+- **`garmin.cn`** ([#203](https://github.com/nunenuh/garmin-connect-rs/issues/203)) is checked by how each URL is built (the `garmin.com` one with the host swapped),
   not by an answer from China's servers.
 - **Garmin can change an endpoint at any time**, and can refuse a client by its TLS fingerprint. This
   crate uses `reqwest` with rustls, which looks like no browser, and does nothing to hide that.

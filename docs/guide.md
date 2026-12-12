@@ -1,6 +1,9 @@
 
 # Guide
 
+> **Unofficial.** Not affiliated with Garmin Ltd. It talks to undocumented endpoints that can
+> change at any time; use it on your own account.
+
 An unofficial client for Garmin Connect. Every method returns a `serde_json::Value` (so nothing
 Garmin sends is lost); the ones with a declared shape also come as `*_typed`. Garmin can change
 these undocumented endpoints at any time.
