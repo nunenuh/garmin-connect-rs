@@ -5,6 +5,7 @@
 [![CI](https://github.com/nunenuh/garmin-connect-rs/actions/workflows/ci.yml/badge.svg)](https://github.com/nunenuh/garmin-connect-rs/actions/workflows/ci.yml)
 [![MSRV](https://img.shields.io/badge/MSRV-1.88-blue)](docs/stability.md)
 [![License: MIT](https://img.shields.io/crates/l/garmin-connect.svg)](LICENSE)
+[![coverage](https://img.shields.io/badge/coverage-%E2%89%A595%25%20enforced%20by%20CI-brightgreen)](https://github.com/nunenuh/garmin-connect-rs/actions/workflows/ci.yml)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/nunenuh/garmin-connect-rs/badge)](https://scorecard.dev/viewer/?uri=github.com/nunenuh/garmin-connect-rs)
 [![dependency status](https://deps.rs/crate/garmin-connect/latest/status.svg)](https://deps.rs/crate/garmin-connect/latest)
 
