@@ -10,6 +10,11 @@
 //! not part of the stable API.
 #![doc = include_str!("../docs/guide.md")]
 
+/// Compiles the README examples as doctests, so the front page cannot rot.
+#[cfg(doctest)]
+#[doc = include_str!("../README.md")]
+struct ReadmeDoctests;
+
 #[doc(hidden)]
 pub mod auth;
 pub use auth::LoginOutcome;
