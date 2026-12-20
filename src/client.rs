@@ -282,7 +282,7 @@ impl GarminConnect {
     /// refreshes: a 401 is returned as the error ([`Error::Http`]), with no extra request.
     /// Replacing the tokens (`load_token`, `login`) drops the name and the id with them.
     pub fn session_builder(access_token: &str, display_name: &str, profile_id: &str) -> Builder {
-        let mut builder = Self::builder(Credentials::new("", ""));
+        let mut builder = Self::builder(Credentials::new(String::new(), String::new()));
         builder.session = Some((
             access_token.to_owned(),
             display_name.to_owned(),
