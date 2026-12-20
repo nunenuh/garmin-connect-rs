@@ -273,7 +273,7 @@ async fn loading_tokens_from_files_drops_the_kept_name_too() {
 // --- a day does not depend on the process zone when the client has one
 
 async fn zoned(server: &MockServer, zone: Option<&str>) -> Result<GarminConnect, Error> {
-    let mut b = GarminConnect::builder(Credentials::new("u", "p")).base_urls(
+    let mut b = GarminConnect::builder(no_login()).base_urls(
         &server.uri(),
         &server.uri(),
         "https://connect.garmin.com/modern",
@@ -337,7 +337,7 @@ impl Clock for Jakarta {
 }
 
 async fn jakarta_process(server: &MockServer) -> GarminConnect {
-    let gc = GarminConnect::builder(Credentials::new("u", "p"))
+    let gc = GarminConnect::builder(no_login())
         .base_urls(
             &server.uri(),
             &server.uri(),
@@ -387,4 +387,13 @@ async fn hydration_stamps_the_entry_in_the_zone_of_its_day() {
     // the day and the stamp agree: Garmin files the entry by the stamp
     assert_eq!(body["calendarDate"], "2020-03-16");
     assert_eq!(body["timestampLocal"], "2020-03-16T03:00:00.000");
+}
+
+/// Credentials that are never used to sign in (these tests load no login and send none). Read
+/// from the environment so that no password-looking literal sits in the code.
+fn no_login() -> Credentials {
+    Credentials::new(
+        std::env::var("GC_TEST_USER").unwrap_or_default(),
+        std::env::var("GC_TEST_SECRET").unwrap_or_default(),
+    )
 }
