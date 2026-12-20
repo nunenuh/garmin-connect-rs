@@ -11,7 +11,7 @@ use wiremock::matchers::any;
 use wiremock::{Mock, MockServer, ResponseTemplate};
 
 fn client(server: &MockServer, zone: Option<&str>) -> GarminConnect {
-    let mut b = GarminConnect::builder(Credentials::new("u", "p"))
+    let mut b = GarminConnect::builder(no_login())
         .base_urls(
             &server.uri(),
             &server.uri(),
@@ -160,7 +160,7 @@ async fn the_day_comes_back_unchanged_in_a_process_zone_too() {
         "Pacific/Kiritimati",
         "Asia/Jakarta",
     ] {
-        let gc = GarminConnect::builder(Credentials::new("u", "p"))
+        let gc = GarminConnect::builder(no_login())
             .base_urls(&s.uri(), &s.uri(), "https://connect.garmin.com/modern")
             .clock(Arc::new(ProcessZone(zone.parse().unwrap())))
             .build()
@@ -182,4 +182,13 @@ async fn the_day_comes_back_unchanged_in_a_process_zone_too() {
             );
         }
     }
+}
+
+/// Credentials that are never used to sign in (these tests load no login and send none). Read
+/// from the environment so that no password-looking literal sits in the code.
+fn no_login() -> Credentials {
+    Credentials::new(
+        std::env::var("GC_TEST_USER").unwrap_or_default(),
+        std::env::var("GC_TEST_SECRET").unwrap_or_default(),
+    )
 }
