@@ -117,8 +117,10 @@ pub struct GarminConnect {
     pub(crate) urls: Urls,
     pub(crate) client: HttpClient,
     pub(crate) clock: Arc<dyn Clock>,
-    pub(crate) display_name: tokio::sync::OnceCell<String>,
-    pub(crate) profile_id: tokio::sync::OnceCell<String>,
+    /// The profile's `displayName` and `profileId`, read once and kept until the tokens are
+    /// replaced (`forget_profile`).
+    pub(crate) display_name: tokio::sync::Mutex<Option<String>>,
+    pub(crate) profile_id: tokio::sync::Mutex<Option<String>>,
     request_timeout: Duration,
     refresh_deadline: Duration,
 }
@@ -138,6 +140,7 @@ pub struct Builder {
     credentials: Credentials,
     urls: Urls,
     clock: Arc<dyn Clock>,
+    time_zone: Option<String>,
     request_timeout: Duration,
     refresh_deadline: Duration,
     rate_limit_retries: u32,
@@ -201,8 +204,27 @@ impl Builder {
         self
     }
 
-    /// Build the client. Fails only if the TLS backend cannot start.
-    pub fn build(self) -> Result<GarminConnect> {
+    /// The zone in which a date or an instant given to a method becomes a calendar day (an
+    /// IANA name such as `"UTC"` or `"Asia/Jakarta"`). By default it is the process's zone, as
+    /// the original library does, so a server's `TZ` decides which day a `DateTime<Utc>` is.
+    /// Set it to make the day independent of the process. An unknown name fails in
+    /// [`Builder::build`] with [`Error::InvalidTimeZone`].
+    pub fn time_zone(mut self, name: &str) -> Self {
+        self.time_zone = Some(name.to_owned());
+        self
+    }
+
+    /// Build the client. Fails if the TLS backend cannot start or the time zone is unknown.
+    pub fn build(mut self) -> Result<GarminConnect> {
+        if let Some(name) = self.time_zone.take() {
+            let zone: chrono_tz::Tz = name
+                .parse()
+                .map_err(|_| Error::InvalidTimeZone(name.clone()))?;
+            self.clock = Arc::new(crate::clock::ZonedClock {
+                inner: self.clock,
+                zone,
+            });
+        }
         let http = http::client(self.request_timeout)?;
         let client = HttpClient::new(
             http,
@@ -216,8 +238,8 @@ impl Builder {
             urls: self.urls,
             client,
             clock: self.clock,
-            display_name: tokio::sync::OnceCell::new(),
-            profile_id: tokio::sync::OnceCell::new(),
+            display_name: tokio::sync::Mutex::new(None),
+            profile_id: tokio::sync::Mutex::new(None),
             request_timeout: self.request_timeout,
             refresh_deadline: self.refresh_deadline,
         })
@@ -236,6 +258,7 @@ impl GarminConnect {
             credentials,
             urls: Urls::default(),
             clock: Arc::new(SystemClock),
+            time_zone: None,
             request_timeout: DEFAULT_REQUEST_TIMEOUT,
             refresh_deadline: DEFAULT_REFRESH_DEADLINE,
             rate_limit_retries: http::DEFAULT_RATE_LIMIT_RETRIES,
@@ -267,7 +290,16 @@ impl GarminConnect {
     pub async fn login(&self) -> Result<()> {
         self.client
             .login(&self.credentials.username, &self.credentials.password)
-            .await
+            .await?;
+        self.forget_profile().await;
+        Ok(())
+    }
+
+    /// Drop the kept `displayName` and `profileId`: they belong to the account the tokens were
+    /// for, so they are read again after the tokens are replaced. A token refresh keeps them.
+    async fn forget_profile(&self) {
+        *self.display_name.lock().await = None;
+        *self.profile_id.lock().await = None;
     }
 
     /// The first step of a two-step login (extension): sign in with the stored credentials.
@@ -275,16 +307,21 @@ impl GarminConnect {
     /// sent a code by email or SMS); no token is set until [`GarminConnect::resume_login`]
     /// accepts the code. Fake-server tested only: no MFA account has run it.
     pub async fn start_login(&self) -> Result<LoginOutcome> {
-        self.client
+        let outcome = self
+            .client
             .start_login(&self.credentials.username, &self.credentials.password)
-            .await
+            .await?;
+        self.forget_profile().await;
+        Ok(outcome)
     }
 
     /// The second step (extension): check `code` and finish the login. A wrong code is
     /// [`Error::MfaCodeRejected`] and `challenge` can be used again, also after saving it
     /// (`serde`) and loading it in a new process.
     pub async fn resume_login(&self, challenge: &mut MfaChallenge, code: &str) -> Result<()> {
-        self.client.resume_login(challenge, code).await
+        self.client.resume_login(challenge, code).await?;
+        self.forget_profile().await;
+        Ok(())
     }
 
     /// `login(username, password)`: like the original, replaces the stored credentials
@@ -304,7 +341,9 @@ impl GarminConnect {
     /// `loadTokenByFile(dir)`: read the files `export_token_to_file` (or the JavaScript
     /// library) wrote.
     pub async fn load_token_by_file(&self, dir: &Path) -> Result<()> {
-        self.client.load_tokens_from_dir(dir).await
+        self.client.load_tokens_from_dir(dir).await?;
+        self.forget_profile().await;
+        Ok(())
     }
 
     /// `exportToken()`: both tokens, or `exportToken: Token not found`.
@@ -315,6 +354,7 @@ impl GarminConnect {
     /// `loadToken(oauth1, oauth2)`.
     pub async fn load_token(&self, oauth1: OAuth1Token, oauth2: OAuth2Token) {
         self.client.load_tokens(oauth1, oauth2).await;
+        self.forget_profile().await;
     }
 
     /// `getUserProfile()`: GET `userprofile-service/socialProfile`.
@@ -477,6 +517,12 @@ impl GarminConnect {
         dates::to_date_string(self.clock.as_ref(), ms)
     }
 
+    /// The wall clock of the client's local zone at `ms`, to the millisecond, without a zone
+    /// (`YYYY-MM-DDTHH:MM:SS.mmm`): the zone `date_string` reads the day in.
+    pub(crate) fn local_iso_23(&self, ms: i64) -> String {
+        iso_23(ms + i64::from(self.clock.offset_at(ms).local_minus_utc()) * 1000)
+    }
+
     /// `getSteps(date)`: the day's `totalSteps` (as the answer has it; `null` if absent).
     /// Errors are not wrapped: `Can't find daily steps for this date.` when the day is
     /// missing, and the original's `TypeError` text when the answer is not a list.
@@ -634,7 +680,8 @@ impl GarminConnect {
         if let Some(id) = profile.get("profileId") {
             body.insert("userProfileId".into(), id.clone());
         }
-        body.insert("timestampLocal".into(), iso_23(ms).into());
+        // the same zone as `calendarDate`: Garmin files the entry by this stamp, not by the date
+        body.insert("timestampLocal".into(), self.local_iso_23(ms).into());
         self.client
             .put(&self.urls.hydration_log(), Some(&Value::Object(body)))
             .await

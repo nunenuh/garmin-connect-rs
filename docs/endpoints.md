@@ -72,7 +72,9 @@ Paths are relative to `https://connectapi.garmin.com`.
 | `/wellness-service/wellness/dailySummaryChart/{displayName}?date=` | 200 | list of intervals (`startGMT`, `steps`, `primaryActivityLevel`): the day's movement |
 | `/wellness-service/wellness/dailyMovement/{date}` | **403** | refused |
 | `/wellness-service/wellness/daily/im/{date}` | 200 | object (intensity minutes through the day) |
-| `/wellness-service/wellness/dailyHeartRate/{displayName}?date=` | 200 | object (what `getHeartRate` reads) |
+| `/wellness-service/wellness/dailyHeartRate?date=` | 200 | object (what `getHeartRate` reads, with no display name, as the original) |
+| `/wellness-service/wellness/dailyHeartRate/{displayName}?date=` | 200 | object (what `get_heart_rate_for_user` reads) |
+| `/wellness-service/wellness/dailySleepData/{displayName}?date=&nonSleepBufferMinutes=` | 200 | object (what `get_sleep_data_for_user` reads; `get_sleep_data` reads `/sleep-service/sleep/dailySleepData?date=`) |
 | `/usersummary-service/stats/{steps,stress,hydration,im,calories,floors,bodybattery,respiration}/daily/{start}/{end}` | 200 | list per day (`values` or named fields) |
 | `/usersummary-service/stats/heartrate/daily/{start}/{end}` | **404** | no heart rate series; resting heart rate is `userstats-service/wellness/daily` with `metricId=60` |
 | `/usersummary-service/stats/{steps,stress,floors,calories,hydration}/weekly/{end}/{weeks}` | 200 | list per week (hydration answered an empty list) |

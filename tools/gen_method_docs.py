@@ -107,7 +107,7 @@ def build(kind):
 
 def render(kind, title, intro):
     sections, total = build(kind)
-    parts = [f"# {title}\n", intro.format(total=total), ""]
+    parts = [f"# {title}\n", intro.format(total=total, extensions=total - 7), ""]
     for name, rows in sections:
         parts.append(f"## {name}\n")
         parts.append(table(rows, kind == "reads", kind == "writes"))
@@ -126,7 +126,7 @@ reads, nr = render(
 writes, nw = render(
     "writes",
     "Writes",
-    "{total} write methods: 7 of the original library and 60 extensions. The column *Real account* says whether the write was run against a real "
+    "{total} write methods: 7 of the original library and {extensions} extensions. The column *Real account* says whether the write was run against a real "
     "account, with everything reverted ([real-account.md](real-account.md)); the 14 that were not are behind "
     "the cargo feature `unverified-writes` and are outside the 1.x promise "
     "([stability.md](stability.md)). Generated from the doc comments by `tools/gen_method_docs.py`.",

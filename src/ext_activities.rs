@@ -278,7 +278,7 @@ impl GarminConnect {
                 METHOD,
                 &format!(
                     "/personalrecord-service/personalrecord/prs/{}",
-                    crate::oauth1::encode(name)
+                    crate::oauth1::encode(&name)
                 ),
                 &[],
             )

@@ -1,6 +1,6 @@
 # Reads
 
-115 read methods (the original's reads and the extensions). Every method returns a `serde_json::Value`, wraps an error as `Error in <method>: <message>`, and (where the column says so) has a `*_typed` form that returns a struct. Generated from the doc comments by `tools/gen_method_docs.py`. The paths are in [endpoints.md](endpoints.md).
+117 read methods (the original's reads and the extensions). Every method returns a `serde_json::Value`, wraps an error as `Error in <method>: <message>`, and (where the column says so) has a `*_typed` form that returns a struct. Generated from the doc comments by `tools/gen_method_docs.py`. The paths are in [endpoints.md](endpoints.md).
 
 ## The original's own members
 
@@ -97,6 +97,8 @@
 | Method | What it does | Typed |
 |---|---|---|
 | `get_user_summary` | `getUserSummary(date)`: the day's totals (steps, distance, calories, floors, stress, Body Battery, intensity minutes, sleep and more) | yes |
+| `get_sleep_data_for_user` | `getSleepDataForUser(date, nonSleepBufferMinutes)`: the day's sleep from the wellness service, keyed by the display name: GET `/wellness-service/wellness/dailySleepData/{displayName}?date=&nonSleepBufferMinutes=` |  |
+| `get_heart_rate_for_user` | `getHeartRateForUser(date)`: the day's heart rate keyed by the display name: GET `/wellness-service/wellness/dailyHeartRate/{displayName}?date=` |  |
 | `get_floors` | `getFloors(date)`: floors climbed and descended through the day | yes |
 | `get_daily_movement` | `getDailyMovement(date)`: steps and activity level for each interval of the day (a list of `startGMT`, `endGMT`, `steps`, `primaryActivityLevel`) | yes |
 | `get_daily_stats` | `getDailyStats(stat, start, end)`: one entry per day from `start` to `end` (no end means today) for the chosen series | yes |

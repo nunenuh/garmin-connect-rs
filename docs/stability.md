@@ -58,8 +58,8 @@ ignores these two advisories by ID, with this reason; any other advisory fails C
   `set_gear_default`, `set_daily_goal`, `set_sleep_window` and `create_sleep_window`. Any of them
   may change its arguments or its body in any release, and the feature may gain or lose methods,
   until it has been confirmed. A write leaves the feature (and becomes part of the promise) in a
-  minor release, after a real-account run, with a CHANGELOG note. The other 46 writes ran on
-  2026-12-11, are always available and are inside the promise like any method; Garmin can still
+  minor release, after a real-account run, with a CHANGELOG note. The other 47 writes ran on
+  2026-12-11 and 2026-12-21, are always available and are inside the promise like any method; Garmin can still
   change what it answers, which the promise does not cover (see below).
 - **The fields of the typed response structs.** They are inferred from the answers of one account
   (a read-only probe, key names and kinds). If a field turns out to have another type, it is

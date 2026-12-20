@@ -167,39 +167,42 @@ impl GarminConnect {
         .await
     }
 
-    /// The profile's `displayName`, read once with `getUserProfile` and kept. Several reads
-    /// are keyed by it.
-    pub(crate) async fn display_name(&self) -> Result<&str> {
-        self.display_name
-            .get_or_try_init(|| async {
-                let profile = self.get_user_profile().await?;
-                profile
-                    .get("displayName")
-                    .and_then(Value::as_str)
-                    .filter(|n| !n.is_empty())
-                    .map(str::to_owned)
-                    .ok_or(Error::MissingDisplayName)
-            })
-            .await
-            .map(String::as_str)
+    /// The profile's `displayName`, read once with `getUserProfile` and kept until the tokens
+    /// are replaced. Several reads are keyed by it.
+    pub(crate) async fn display_name(&self) -> Result<String> {
+        let mut kept = self.display_name.lock().await;
+        if let Some(name) = kept.as_ref() {
+            return Ok(name.clone());
+        }
+        let profile = self.get_user_profile().await?;
+        let name = profile
+            .get("displayName")
+            .and_then(Value::as_str)
+            .filter(|n| !n.is_empty())
+            .map(str::to_owned)
+            .ok_or(Error::MissingDisplayName)?;
+        *kept = Some(name.clone());
+        Ok(name)
     }
 
-    /// The profile's `profileId`, read once with `getUserProfile` and kept.
-    pub(crate) async fn profile_id(&self) -> Result<&str> {
-        self.profile_id
-            .get_or_try_init(|| async {
-                let profile = self.get_user_profile().await?;
-                profile
-                    .get("profileId")
-                    .and_then(|v| match v {
-                        Value::Number(n) => Some(n.to_string()),
-                        Value::String(s) if !s.is_empty() => Some(s.clone()),
-                        _ => None,
-                    })
-                    .ok_or(Error::MissingProfileId)
+    /// The profile's `profileId`, read once with `getUserProfile` and kept until the tokens are
+    /// replaced.
+    pub(crate) async fn profile_id(&self) -> Result<String> {
+        let mut kept = self.profile_id.lock().await;
+        if let Some(id) = kept.as_ref() {
+            return Ok(id.clone());
+        }
+        let profile = self.get_user_profile().await?;
+        let id = profile
+            .get("profileId")
+            .and_then(|v| match v {
+                Value::Number(n) => Some(n.to_string()),
+                Value::String(s) if !s.is_empty() => Some(s.clone()),
+                _ => None,
             })
-            .await
-            .map(String::as_str)
+            .ok_or(Error::MissingProfileId)?;
+        *kept = Some(id.clone());
+        Ok(id)
     }
 
     /// `getMaxMetrics(start, end)`: the VO2 max entries from `start` to `end` (no end means
@@ -238,7 +241,7 @@ impl GarminConnect {
             "getRacePredictions",
             &format!(
                 "/metrics-service/metrics/racepredictions/latest/{}",
-                crate::oauth1::encode(name)
+                crate::oauth1::encode(&name)
             ),
             &[],
         )

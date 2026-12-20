@@ -1,6 +1,8 @@
 //! Time, randomness and time zone, behind one trait so tests can replay a capture.
 
 use chrono::{FixedOffset, Offset, TimeZone};
+use chrono_tz::Tz;
+use std::sync::Arc;
 
 /// Where the client gets nonces, timestamps, the current time and the local offset.
 ///
@@ -58,5 +60,33 @@ impl Clock for SystemClock {
             || FixedOffset::east_opt(0).unwrap_or_else(|| unreachable!()),
             |t| t.offset().fix(),
         )
+    }
+}
+
+/// Another clock, with the local zone replaced by an IANA zone (`Builder::time_zone`): the
+/// calendar day of an instant is read in that zone, whatever zone the process runs in.
+pub(crate) struct ZonedClock {
+    pub(crate) inner: Arc<dyn Clock>,
+    pub(crate) zone: Tz,
+}
+
+impl Clock for ZonedClock {
+    fn nonce(&self) -> String {
+        self.inner.nonce()
+    }
+
+    fn timestamp(&self) -> u64 {
+        self.inner.timestamp()
+    }
+
+    fn now_ms(&self) -> i64 {
+        self.inner.now_ms()
+    }
+
+    fn offset_at(&self, ms: i64) -> FixedOffset {
+        self.zone
+            .timestamp_millis_opt(ms)
+            .single()
+            .map_or_else(|| self.inner.offset_at(ms), |t| t.offset().fix())
     }
 }
