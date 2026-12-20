@@ -517,6 +517,45 @@ impl GarminConnect {
         dates::to_date_string(self.clock.as_ref(), ms)
     }
 
+    /// An instant inside the calendar day `day` (`YYYY-MM-DD`): noon of that day in the
+    /// client's zone (the process's zone, or the one set with [`Builder::time_zone`]). Pass it
+    /// to any date-taking method and that method reads exactly this day, whatever the zone:
+    ///
+    /// ```no_run
+    /// # async fn run(gc: garmin_connect::GarminConnect) -> garmin_connect::Result<()> {
+    /// let hrv = gc.get_hrv_data(Some(gc.day_instant("2025-12-09")?)).await?;
+    /// # Ok(()) }
+    /// ```
+    ///
+    /// For a method that sends a time of day (`add_weigh_in`, `update_weight`, the naps) the
+    /// day is not enough: give it the instant of the entry.
+    ///
+    /// The text must be a real calendar date written as `YYYY-MM-DD`; anything else is
+    /// `Error in dayInstant: ...`.
+    pub fn day_instant(&self, day: &str) -> Result<DateTime<Utc>> {
+        const METHOD: &str = "dayInstant";
+        let bytes = day.as_bytes();
+        let shaped = bytes.len() == 10
+            && bytes.iter().enumerate().all(|(i, b)| match i {
+                4 | 7 => *b == b'-',
+                _ => b.is_ascii_digit(),
+            });
+        let date = shaped
+            .then(|| chrono::NaiveDate::parse_from_str(day, "%Y-%m-%d").ok())
+            .flatten()
+            .ok_or_else(|| {
+                Error::in_method(
+                    METHOD,
+                    format!("day must be a date as YYYY-MM-DD (got {day:?})"),
+                )
+            })?;
+        let wall_ms = date
+            .and_hms_opt(12, 0, 0)
+            .map_or(0, |t| t.and_utc().timestamp_millis());
+        DateTime::from_timestamp_millis(self.clock.local_to_ms(wall_ms))
+            .ok_or_else(|| Error::in_method(METHOD, format!("day is out of range (got {day:?})")))
+    }
+
     /// The wall clock of the client's local zone at `ms`, to the millisecond, without a zone
     /// (`YYYY-MM-DDTHH:MM:SS.mmm`): the zone `date_string` reads the day in.
     pub(crate) fn local_iso_23(&self, ms: i64) -> String {

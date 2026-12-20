@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.2.0
+Additive: one new method, nothing else changes (`cargo semver-checks` against 1.1.0).
+
+- **`day_instant(day: &str) -> Result<DateTime<Utc>>`**: turns a `YYYY-MM-DD` string into the instant at noon of that calendar day in the client's zone (the process zone, or the one from `Builder::time_zone`), so a caller that keeps its days as text can pass `Some(gc.day_instant("2025-12-09")?)` to any date-taking method and get exactly that day, in any zone and across a clock change. The text must be a real date written as `YYYY-MM-DD`; anything else is `Error in dayInstant: ...`. A method that sends a time of day (`add_weigh_in`, `update_weight`, the naps) still takes the instant of the entry.
+
 ## v1.1.0
 Additive: new methods, one builder option, and two fixes that change what a write sends. Everything in 1.0.x keeps its signature (`cargo semver-checks` against 1.0.1 passes).
 

@@ -80,7 +80,10 @@ courses, menstrual data and nutrition. The README lists each with what it return
 A day argument is an `Option<DateTime<Utc>>`; `None` is now. The day it names is the **local
 calendar day** of that instant in the client's clock zone (the process's zone, unless
 `Builder::clock` sets another), as in the original. `Builder::time_zone("UTC")` (any IANA name)
-makes the day independent of the process, which a server should prefer to relying on `TZ`. The same rule holds for every read and for the
+makes the day independent of the process, which a server should prefer to relying on `TZ`.
+A caller that holds its days as `YYYY-MM-DD` text turns one into the instant a method wants with
+`gc.day_instant("2025-12-09")?` (noon of that day in the client's zone), so the method reads
+exactly that day. The same rule holds for every read and for the
 writes that take a day (calendar, nutrition, goals, sleep notes). A write that sends a time of day
 (a weigh-in, a blood pressure reading, a nap or a night's sleep) also takes an explicit IANA
 `time_zone`, because its body holds the local wall clock, the GMT one and the local day;
