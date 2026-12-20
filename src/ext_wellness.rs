@@ -103,7 +103,7 @@ impl StatsAggregation {
 
 impl GarminConnect {
     /// The profile's display name, with a failure named under `method`.
-    async fn display_name_for(&self, method: &'static str) -> Result<&str> {
+    async fn display_name_for(&self, method: &'static str) -> Result<String> {
         self.display_name()
             .await
             .map_err(|e| Error::wrapped(method, e))
@@ -119,9 +119,58 @@ impl GarminConnect {
             METHOD,
             &format!(
                 "/usersummary-service/usersummary/daily/{}",
-                crate::oauth1::encode(name)
+                crate::oauth1::encode(&name)
             ),
             &[("calendarDate", Some(day.as_str()))],
+        )
+        .await
+    }
+
+    /// `getSleepDataForUser(date, nonSleepBufferMinutes)`: the day's sleep from the wellness
+    /// service, keyed by the display name: GET
+    /// `/wellness-service/wellness/dailySleepData/{displayName}?date=&nonSleepBufferMinutes=`.
+    /// `non_sleep_buffer_minutes` is how long a waking spell may last inside the night before it
+    /// ends the sleep (Garmin Connect's own page sends 60). This is another request than
+    /// `get_sleep_data` (the sleep service, no name, no buffer); it returns Garmin's answer as
+    /// it is, an empty day included (an empty string), and reads the profile once for the name.
+    pub async fn get_sleep_data_for_user(
+        &self,
+        date: Option<DateTime<Utc>>,
+        non_sleep_buffer_minutes: u32,
+    ) -> Result<Value> {
+        const METHOD: &str = "getSleepDataForUser";
+        let name = self.display_name_for(METHOD).await?;
+        let day = self.date_string(date);
+        let buffer = non_sleep_buffer_minutes.to_string();
+        self.read(
+            METHOD,
+            &format!(
+                "/wellness-service/wellness/dailySleepData/{}",
+                crate::oauth1::encode(&name)
+            ),
+            &[
+                ("date", Some(day.as_str())),
+                ("nonSleepBufferMinutes", Some(buffer.as_str())),
+            ],
+        )
+        .await
+    }
+
+    /// `getHeartRateForUser(date)`: the day's heart rate keyed by the display name: GET
+    /// `/wellness-service/wellness/dailyHeartRate/{displayName}?date=`. `get_heart_rate` sends
+    /// no name, as the original does. This returns Garmin's answer as it is (an empty day is an
+    /// empty string) and reads the profile once for the name.
+    pub async fn get_heart_rate_for_user(&self, date: Option<DateTime<Utc>>) -> Result<Value> {
+        const METHOD: &str = "getHeartRateForUser";
+        let name = self.display_name_for(METHOD).await?;
+        let day = self.date_string(date);
+        self.read(
+            METHOD,
+            &format!(
+                "/wellness-service/wellness/dailyHeartRate/{}",
+                crate::oauth1::encode(&name)
+            ),
+            &[("date", Some(day.as_str()))],
         )
         .await
     }
@@ -146,7 +195,7 @@ impl GarminConnect {
             METHOD,
             &format!(
                 "/wellness-service/wellness/dailySummaryChart/{}",
-                crate::oauth1::encode(name)
+                crate::oauth1::encode(&name)
             ),
             &[("date", Some(day.as_str()))],
         )
@@ -420,7 +469,7 @@ impl GarminConnect {
             METHOD,
             &format!(
                 "/userstats-service/wellness/daily/{}",
-                crate::oauth1::encode(name)
+                crate::oauth1::encode(&name)
             ),
             &[
                 ("fromDate", Some(from.as_str())),

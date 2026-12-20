@@ -1,6 +1,6 @@
 # Writes
 
-67 write methods: 7 of the original library and 60 extensions. The column *Real account* says whether the write was run against a real account, with everything reverted ([real-account.md](real-account.md)); the 14 that were not are behind the cargo feature `unverified-writes` and are outside the 1.x promise ([stability.md](stability.md)). Generated from the doc comments by `tools/gen_method_docs.py`.
+68 write methods: 7 of the original library and 61 extensions. The column *Real account* says whether the write was run against a real account, with everything reverted ([real-account.md](real-account.md)); the 14 that were not are behind the cargo feature `unverified-writes` and are outside the 1.x promise ([stability.md](stability.md)). Generated from the doc comments by `tools/gen_method_docs.py`.
 
 ## The original's own members
 
@@ -33,6 +33,7 @@
 | Method | What it does | Real account |
 |---|---|---|
 | `update_activity` | `updateActivity(activityId, fields)`: change one or more fields of an activity in one call (`activityName`, `description`, `activityTypeDTO`, `eventTypeDTO`, `metadataDTO`, `accessControlRuleDTO`, ...), with the value shapes `get_activity` shows | yes, reverted |
+| `put_activity_raw` | `putActivityRaw(activityId, body)`: PUT `/activity-service/activity/{id}` with `body` exactly as given: no key is added, checked or reordered (`update_activity` puts `activityId` into the body and refuses an empty key) | yes, reverted |
 | `set_activity_name` | `setActivityName(activityId, title)` | yes, reverted |
 | `set_activity_description` | `setActivityDescription(activityId, description)` | yes, reverted |
 | `set_activity_type` | `setActivityType(activityId, typeId, typeKey, parentTypeId)`: the ids and keys are the ones `get_activity_types` lists | yes, reverted |

@@ -71,6 +71,24 @@ impl GarminConnect {
         self.put_activity(METHOD, activity_id, body).await
     }
 
+    /// `putActivityRaw(activityId, body)`: PUT `/activity-service/activity/{id}` with `body`
+    /// exactly as given: no key is added, checked or reordered (`update_activity` puts
+    /// `activityId` into the body and refuses an empty key). For a caller that builds Garmin's
+    /// own payload, such as a name, a description, a type or a session edit. The request is
+    /// the one `update_activity` sends (**checked against a real account**); what Garmin does
+    /// with a payload it does not know is up to Garmin.
+    pub async fn put_activity_raw(&self, activity_id: u64, body: &Value) -> Result<Value> {
+        const METHOD: &str = "putActivityRaw";
+        checked_id(METHOD, "activityId", activity_id)?;
+        self.write(
+            METHOD,
+            Verb::Put,
+            &format!("/activity-service/activity/{activity_id}"),
+            Some(body),
+        )
+        .await
+    }
+
     /// `setActivityName(activityId, title)`. **Checked against a real account.**
     pub async fn set_activity_name(&self, activity_id: u64, title: &str) -> Result<Value> {
         const METHOD: &str = "setActivityName";

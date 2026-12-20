@@ -89,3 +89,16 @@ no other zone was tried. A write that passed here may still behave differently o
 settings, and Garmin can change an endpoint at any time. A same-value rewrite (settings, zones,
 the primary device) shows the call is accepted and changes nothing; it does not show that a
 different value is accepted.
+
+## Added in 1.1.0 (run on 2026-12-21)
+
+- `get_sleep_data_for_user` and `get_heart_rate_for_user` (reads, three recent days each): both
+  answered 200 with an object. The sleep answer has the same top-level keys as `get_sleep_data`'s
+  (21), with `dailySleepDTO` filled in; the heart-rate answer has the same top-level keys as
+  `get_heart_rate`'s (12). Values were not compared, and none were printed.
+- `put_activity_raw` (a write): sent the newest activity's own `activityId` and `activityName`
+  back, got 200 with an empty body, and read the name back unchanged. It is the request
+  `set_activity_name` sends; what Garmin does with a payload it does not know was not tried.
+- The two fixes that change a write (`update_weight`'s `dateTimestamp`, `update_hydration_log_ounces`'s
+  `timestampLocal`) were tested against the fake server only; the 2026-12-12 run on a real
+  account is what found the shift, and it was not repeated.

@@ -21,6 +21,15 @@ This crate is a port of [`garmin-connect`](https://github.com/Pythe1337N/garmin-
   original reports the plain HTTP error.
 - `update_weight` requires the time zone; the JavaScript library, given none, uses the
   process's zone.
+- `update_weight`'s `dateTimestamp` is the wall clock of the given zone whatever zone the
+  process runs in. The JavaScript library reads the UTC wall clock as a local time of the
+  process and back, so in a process that is not in UTC its stamp is shifted (the instant
+  2026-12-11T20:00Z for `Asia/Tokyo` came out as `2026-12-11T11:00:00.000` in a Tokyo process,
+  not `2026-12-12T05:00:00.000`, and Garmin filed the weigh-in on the wrong day). In a UTC
+  process the two agree.
+- `update_hydration_log_ounces` sends `timestampLocal` in the same zone as `calendarDate`; the
+  original sends the UTC time with the local day, and Garmin files the entry by the time, so
+  east of UTC an early-morning entry landed on the day before.
 
 ## Same on disk
 

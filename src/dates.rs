@@ -25,28 +25,25 @@ pub fn calculate_time_difference(start_ms: f64, end_ms: f64) -> (f64, f64) {
     )
 }
 
-/// `getLocalTimestamp(date, timezone)`, step for step as the original does it:
-/// 1. take the UTC wall clock to milliseconds, and read it as a *local* time of the
-///    process (`new Date("2025-12-10T00:00:00.000")`);
-/// 2. write that instant as the wall clock of `timezone` (`toLocaleString`, which drops
-///    the milliseconds);
-/// 3. read that wall clock as a local time of the process again (`new Date(text)`) and
-///    print it in UTC.
+/// `getLocalTimestamp(date, timezone)`: the wall clock of `timezone` at the instant `ms`, to
+/// the second, as `YYYY-MM-DDTHH:MM:SS.000`.
 ///
-/// With a process in UTC this is the wall clock of `timezone`; in any other zone the
-/// answer shifts, which is how the original behaves.
-pub fn get_local_timestamp(clock: &dyn Clock, ms: i64, timezone: &str) -> Result<String> {
+/// The original library computes this by reading the UTC wall clock as a *local* time of the
+/// process and back, so in any process zone but UTC its answer is shifted (the instant
+/// 2026-12-11T20:00Z in `Asia/Tokyo` came out as 11:00 instead of 05:00 the next day when the
+/// process ran in Tokyo). This function does not read the process zone: the answer is the
+/// same everywhere, and equal to the original's in a UTC process. `clock` is kept for the
+/// signature; it is not used.
+pub fn get_local_timestamp(_clock: &dyn Clock, ms: i64, timezone: &str) -> Result<String> {
     let tz: Tz = timezone
         .parse()
         .map_err(|_| Error::InvalidTimeZone(timezone.to_owned()))?;
-    let instant = clock.local_to_ms(ms);
     let wall = tz
-        .timestamp_millis_opt(instant)
+        .timestamp_millis_opt(ms)
         .single()
         .ok_or_else(|| Error::InvalidTimeZone(timezone.to_owned()))?;
     let wall_ms = wall.naive_local().and_utc().timestamp_millis() / 1000 * 1000;
-    let back = clock.local_to_ms(wall_ms);
-    Ok(DateTime::from_timestamp_millis(back)
+    Ok(DateTime::from_timestamp_millis(wall_ms)
         .map(|t| t.format("%Y-%m-%dT%H:%M:%S%.3f").to_string())
         .unwrap_or_default())
 }

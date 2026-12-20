@@ -73,13 +73,14 @@ the code can be entered in another process.
 ## Reads
 
 The 33 methods of the original (`get_activities`, `get_steps`, `get_sleep_data`, ...) are followed
-by 96 extension reads: health and training metrics, activities in detail, daily and weekly
+by 98 extension reads: health and training metrics, activities in detail, daily and weekly
 statistics, body measurements, gear, devices, records, badges, goals, the calendar, plans,
 courses, menstrual data and nutrition. The README lists each with what it returns.
 
 A day argument is an `Option<DateTime<Utc>>`; `None` is now. The day it names is the **local
 calendar day** of that instant in the client's clock zone (the process's zone, unless
-`Builder::clock` sets another), as in the original. The same rule holds for every read and for the
+`Builder::clock` sets another), as in the original. `Builder::time_zone("UTC")` (any IANA name)
+makes the day independent of the process, which a server should prefer to relying on `TZ`. The same rule holds for every read and for the
 writes that take a day (calendar, nutrition, goals, sleep notes). A write that sends a time of day
 (a weigh-in, a blood pressure reading, a nap or a night's sleep) also takes an explicit IANA
 `time_zone`, because its body holds the local wall clock, the GMT one and the local day;
@@ -169,9 +170,9 @@ with `wiremock`.
 ## Writes
 
 The four writes of the original (`update_weight`, `update_hydration_log_ounces`,
-`upload_activity`, `delete_activity`) and 46 of the extension writes (the calendar, activities,
+`upload_activity`, `delete_activity`) and 47 of the extension writes (the calendar, activities,
 gear, weigh-ins and blood pressure, sleep notes and naps, the step goal and the zones, courses
-and devices) are always available. Each of the 46 ran against a real account, written, read back,
+and devices) are always available. Each of the 47 ran against a real account, written, read back,
 reverted and read back again. A time of day needs an IANA zone because the body holds the local
 wall clock, the GMT one and the local day.
 

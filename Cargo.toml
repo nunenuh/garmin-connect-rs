@@ -1,6 +1,6 @@
 [package]
 name = "garmin-connect"
-version = "1.0.1"
+version = "1.1.0"
 edition = "2021"
 rust-version = "1.88"
 description = "Unofficial Rust client for Garmin Connect, ported from the garmin-connect JavaScript library (not affiliated with Garmin)"
@@ -22,7 +22,7 @@ required-features = ["unverified-writes"]
 [features]
 # The 14 extension writes that have not run against a real account (the nutrition writes,
 # set_gear_default, set_daily_goal and the two sleep-window writes; see docs/real-account.md).
-# They are outside the 1.x semver promise. The other 46 writes need no feature.
+# They are outside the 1.x semver promise. The other 47 writes need no feature.
 unverified-writes = []
 
 [package.metadata.docs.rs]

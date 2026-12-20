@@ -68,7 +68,7 @@ fn checked_device(method: &'static str, device_id: u64) -> Result<u64> {
 
 impl GarminConnect {
     /// The profile's `profileId`, read once with `getUserProfile` and kept. Gear is keyed by it.
-    async fn profile_id_for(&self, method: &'static str) -> Result<&str> {
+    async fn profile_id_for(&self, method: &'static str) -> Result<String> {
         self.profile_id()
             .await
             .map_err(|e| Error::wrapped(method, e))
@@ -82,7 +82,7 @@ impl GarminConnect {
         self.read(
             METHOD,
             "/gear-service/gear/filterGear",
-            &[("userProfilePk", Some(id))],
+            &[("userProfilePk", Some(id.as_str()))],
         )
         .await
     }
@@ -228,7 +228,7 @@ impl GarminConnect {
             METHOD,
             &format!(
                 "/personalrecord-service/personalrecord/prs/{}",
-                crate::oauth1::encode(name)
+                crate::oauth1::encode(&name)
             ),
             &[],
         )

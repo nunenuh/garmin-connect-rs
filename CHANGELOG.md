@@ -1,5 +1,18 @@
 # Changelog
 
+## v1.1.0
+Additive: new methods, one builder option, and two fixes that change what a write sends. Everything in 1.0.x keeps its signature (`cargo semver-checks` against 1.0.1 passes).
+
+- **`get_sleep_data_for_user(date, non_sleep_buffer_minutes)`**: `GET /wellness-service/wellness/dailySleepData/{displayName}?date=&nonSleepBufferMinutes=`, the sleep request Garmin Connect's own page sends. `get_sleep_data` is unchanged and still reads `/sleep-service/sleep/dailySleepData`. The answer is returned as it is (an empty day is an empty string). Run on a real account.
+- **`get_heart_rate_for_user(date)`**: `GET /wellness-service/wellness/dailyHeartRate/{displayName}?date=`. `get_heart_rate` is unchanged and sends no name, as the original does. `docs/endpoints.md` said it did; that is corrected. Run on a real account.
+- **`put_activity_raw(activity_id, body)`**: `PUT /activity-service/activity/{id}` with `body` exactly as given. `update_activity` still adds `activityId` and checks the keys. Run on a real account (a no-op edit).
+- **`Builder::time_zone("UTC")`**: the zone in which a `DateTime<Utc>` becomes a calendar day. The default is the process's zone, as before, so nothing changes unless you set it; set it on a server instead of relying on `TZ`. An unknown name fails in `build()` with `Error::InvalidTimeZone`.
+- **Fix: the kept `displayName` and `profileId` belong to the tokens.** They were read once and kept for the life of the client, so after `load_token`, `load_token_by_file`, `login`, `login_with` or `resume_login` for another account, name- and id-keyed reads and writes (personal records, race predictions, gear, naps, the daily summary, ...) used the previous account's name and id. They are now read again after the tokens are replaced. A token refresh keeps them. A call that was already in flight when the tokens were replaced may still use the old ones.
+- **Behaviour change: `update_weight`'s `dateTimestamp`** is the wall clock of the given zone whatever zone the process runs in. It was shifted in any process that was not in UTC (the instant 2026-12-11T20:00Z for `Asia/Tokyo` was sent as `2026-12-11T11:00:00.000` from a Tokyo process, not `2026-12-12T05:00:00.000`, and Garmin filed the weigh-in on the wrong day). In a UTC process nothing changes. The original JavaScript library has the shift; `docs/from-javascript.md` lists the difference. `add_weigh_in` was never affected.
+- **Behaviour change: `update_hydration_log_ounces`'s `timestampLocal`** is the wall clock in the same zone as `calendarDate` (the client's local zone). It was the UTC time, and Garmin files an entry by that time, so east of UTC an entry made between local midnight and the offset landed on the day before. In a UTC process nothing changes.
+- Docs: `docs/endpoints.md`, `docs/from-javascript.md`, `docs/guide.md` and `docs/real-account.md` updated; the README counts are 98 reads and 61 writes.
+
+
 ## v1.0.1
 **No change to the public API** (`cargo semver-checks` runs in CI against the latest release). This release is about trust: protected `main`, code scanning, a tag-driven release workflow, docs and community files. It is the first release built and published by the release workflow: trusted publishing, attested build, SBOM and `.crate` on the GitHub release, signed tag (see `docs/releasing.md`).
 
