@@ -100,6 +100,21 @@ impl GarminConnect {
         .await
     }
 
+    /// `addWeighInRaw(body)`: POST `/weight-service/user-weight` with `body` exactly as given
+    /// (`add_weigh_in` builds Garmin's payload and adds `date` and `sourceType`). For a
+    /// caller that sends its own, such as `{dateTimestamp, gmtTimestamp, unitKey, value}`. The
+    /// endpoint is the one `add_weigh_in` uses (checked against a real account); a body without
+    /// `date` and `sourceType` was only run against the fake server.
+    pub async fn add_weigh_in_raw(&self, body: &Value) -> Result<Value> {
+        self.write(
+            "addWeighInRaw",
+            Verb::Post,
+            "/weight-service/user-weight",
+            Some(body),
+        )
+        .await
+    }
+
     /// `deleteWeighIn(weightPk, date)`: delete one weigh-in; `weight_pk` is the `samplePk` of
     /// the weigh-in. **Checked against a real account.**
     /// `date` is any instant on the entry's day and `time_zone` the zone the entry was added

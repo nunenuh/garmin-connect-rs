@@ -1,5 +1,14 @@
 # Changelog
 
+## v1.3.0
+Additive: one way to build a client from a session you already hold, and two methods. Nothing that exists changes (`cargo semver-checks` against 1.2.0).
+
+- **`GarminConnect::session_builder(access_token, display_name, profile_id)`** returns a `Builder` (so `base_urls`, `time_zone`, `rate_limit_retries`, `request_timeout` all apply), and **`GarminConnect::from_access_token(access_token, display_name, profile_id)`** is `session_builder(..).build()`. The client holds an `OAuth2` token made of only the access token and sends exactly `Authorization: Bearer <access_token>`. The name and the id are kept as the profile would give them, so `get_user_summary`, `get_gear_list`, `get_race_predictions`, `get_personal_records`, `get_sleep_data_for_user`, `get_heart_rate_for_user` and the other name- or id-keyed methods read no profile first. There is no `OAuth1` token, so nothing refreshes: a 401 comes back as the error (`Error::Http`, "ERROR: (401) ...") with no extra request. Replacing the tokens (`load_token`, `login`, ...) drops the name and the id, as before. A client with an `OAuth1` token still refreshes on a 401, and now a client with no `OAuth1` token no longer fetches the OAuth consumer before failing.
+- **`get_user_settings_no_slash()`**: `GET /userprofile-service/userprofile/user-settings` with no trailing slash. `get_user_settings` is unchanged and keeps the slash, as the original does.
+- **`add_weigh_in_raw(body)`**: `POST /weight-service/user-weight` with `body` exactly as given. `add_weigh_in` still builds Garmin's payload (adds `date` and `sourceType`). Fake-server tested only.
+- `get_user_settings_no_slash` ran on a real account (same 6 keys as `get_user_settings`).
+- Tests: `tests/exact_targets.rs` sends every target a Rust backend compares against a recording from a seeded client and checks method, path, raw query, the `Bearer` header and that nothing else is sent.
+
 ## v1.2.0
 Additive: one new method, nothing else changes (`cargo semver-checks` against 1.1.0).
 

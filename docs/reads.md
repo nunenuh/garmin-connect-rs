@@ -1,6 +1,6 @@
 # Reads
 
-117 read methods (the original's reads and the extensions). Every method returns a `serde_json::Value`, wraps an error as `Error in <method>: <message>`, and (where the column says so) has a `*_typed` form that returns a struct. Generated from the doc comments by `tools/gen_method_docs.py`. The paths are in [endpoints.md](endpoints.md).
+118 read methods (the original's reads and the extensions). Every method returns a `serde_json::Value`, wraps an error as `Error in <method>: <message>`, and (where the column says so) has a `*_typed` form that returns a struct. Generated from the doc comments by `tools/gen_method_docs.py`. The paths are in [endpoints.md](endpoints.md).
 
 ## The original's own members
 
@@ -8,6 +8,7 @@
 |---|---|---|
 | `get_user_profile` | `getUserProfile()`: GET `userprofile-service/socialProfile` | yes |
 | `get_user_settings` | `getUserSettings()`: GET `userprofile-service/userprofile/user-settings/` (the original keeps the trailing slash) | yes |
+| `get_user_settings_no_slash` | `getUserSettings()` at the address without the trailing slash: GET `userprofile-service/userprofile/user-settings` |  |
 | `get_activities` | `getActivities(start, limit, activityType, subActivityType)`: GET the activities search with those params; values left `None` are not sent, the way axios drops `undefined` | yes |
 | `get_activity` | `getActivity({ activityId })`: GET one activity | yes |
 | `count_activities` | `countActivities()`: GET the lifetime totals |  |

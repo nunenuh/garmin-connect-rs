@@ -20,7 +20,7 @@ calendar, nutrition and more). Async, built on `reqwest` and `tokio`.
 It began as a port of the JavaScript library
 [`garmin-connect`](https://github.com/Pythe1337N/garmin-connect) 1.6.2 (MIT): all 33 members of its
 `GarminConnect` class are here, and the token files are the same ones, so a session started by one
-keeps working in the other. On top of that it adds **98 reads** and **61 writes** the original does
+keeps working in the other. On top of that it adds **99 reads** and **62 writes** the original does
 not have, most with typed responses.
 
 ## Install
@@ -65,9 +65,9 @@ rate limits and how to test your own code.
 |---|---|
 | Login | SSO with username and password; OAuth1 to OAuth2 exchange and refresh; token export and import; two-step MFA login (**experimental**, see below) |
 | The original's 33 methods | profile and settings, activities (list, get, count, delete, download as ZIP, TCX, GPX or KML, upload FIT, GPX or TCX), workouts, steps, sleep, heart rate, weight, hydration, golf, and `get` / `post` / `put` / `delete` |
-| 98 extension reads | HRV, stress, Body Battery, respiration, SpO2, Training Readiness and Status, VO2 max, race predictions, activity search and detail, daily and weekly statistics, sleep, weight and blood pressure, lifetime totals, gear, devices, personal records, badges, goals, the calendar, plans, courses, menstrual data, nutrition. [Full list](docs/reads.md) |
+| 99 extension reads | HRV, stress, Body Battery, respiration, SpO2, Training Readiness and Status, VO2 max, race predictions, activity search and detail, daily and weekly statistics, sleep, weight and blood pressure, lifetime totals, gear, devices, personal records, badges, goals, the calendar, plans, courses, menstrual data, nutrition. [Full list](docs/reads.md) |
 | 75 typed forms | `*_typed` methods return structs generated from the original's TypeScript declarations or from real answers; every field is optional and unknown keys are kept |
-| 61 extension writes | the calendar, activities, gear, weigh-ins and blood pressure, sleep, goals and zones, courses, nutrition, devices. 47 always available; 14 behind the `unverified-writes` feature. [Full list](docs/writes.md) |
+| 62 extension writes | the calendar, activities, gear, weigh-ins and blood pressure, sleep, goals and zones, courses, nutrition, devices. 48 always available (47 run on a real account); 14 behind the `unverified-writes` feature. [Full list](docs/writes.md) |
 | Rate limits | 429 and 427 are retried with a backoff; a login is never retried |
 
 ## How this is checked
@@ -77,7 +77,7 @@ Only checks that exist and run are listed here. The real-account checks were las
 | Check | What it does | Where |
 |---|---|---|
 | Tests on three systems | Over 400 tests on Ubuntu, macOS and Windows, with and without the `unverified-writes` feature. Each method is tested for its verb, path, query, body bytes, error and empty answer against a fake server; the original's requests are compared with golden captures of the real JavaScript library | [CI](https://github.com/nunenuh/garmin-connect-rs/actions/workflows/ci.yml) |
-| A real account | Every read was run against a real account. **47 of the 61 extension writes** were run there too: written, read back, reverted, read back again (`examples/writes_check.rs`). That run found a delete that silently did nothing on the wrong day, now fixed | [docs/real-account.md](docs/real-account.md) |
+| A real account | Every read was run against a real account. **47 of the 62 extension writes** were run there too: written, read back, reverted, read back again (`examples/writes_check.rs`). That run found a delete that silently did nothing on the wrong day, now fixed | [docs/real-account.md](docs/real-account.md) |
 | Coverage | `cargo llvm-cov` over the whole suite: 98% of lines, 96% of functions, 95% of regions (measured on 2026-12-11, `--all-features`). CI fails below 95% of lines | CI job `coverage` |
 | Static analysis | GitHub CodeQL for Rust on every push and pull request, and weekly | [Code scanning](https://github.com/nunenuh/garmin-connect-rs/security/code-scanning) |
 | Lints | `cargo fmt`, `clippy` with `pedantic` and warnings as errors, `rustdoc` warnings as errors, `unsafe_code = "forbid"`, `missing_docs` | [CI](https://github.com/nunenuh/garmin-connect-rs/actions/workflows/ci.yml), `[lints]` in `Cargo.toml` |

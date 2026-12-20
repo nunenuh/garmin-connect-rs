@@ -44,6 +44,23 @@ Use `"garmin.cn"` as the domain for the Chinese service. `GarminConnect::builder
 sets the request timeout (default 45 s), the refresh deadline (default 90 s), the rate-limit
 retries, other hosts and a fixed clock for tests.
 
+## A client from a session you already hold
+
+If another part of your system keeps the `OAuth2` access token, the display name and the profile id, build the client from them (1.3.0). No login, no profile read: requests carry exactly `Authorization: Bearer <token>`, and the methods keyed by the name or the id use the two you gave.
+
+```rust,no_run
+# use garmin_connect::GarminConnect;
+# fn f(access_token: String) -> garmin_connect::Result<()> {
+let gc = GarminConnect::session_builder(&access_token, "display-name", "4141")
+    .time_zone("UTC")
+    .rate_limit_retries(0)
+    .build()?;
+// or, with the default options: GarminConnect::from_access_token(&access_token, "display-name", "4141")?
+# Ok(()) }
+```
+
+There is no `OAuth1` token, so nothing refreshes: when Garmin answers 401 the call fails with `Error::Http` ("ERROR: (401) ...") and nothing else is sent. Give the client tokens (`load_token`) if you want refresh back; that also forgets the name and the id.
+
 ## An account with multi-factor login (experimental)
 
 `login()` on an MFA account is `Error::MfaRequired`. Use the two steps instead: Garmin sends the
@@ -73,7 +90,7 @@ the code can be entered in another process.
 ## Reads
 
 The 33 methods of the original (`get_activities`, `get_steps`, `get_sleep_data`, ...) are followed
-by 98 extension reads: health and training metrics, activities in detail, daily and weekly
+by 99 extension reads: health and training metrics, activities in detail, daily and weekly
 statistics, body measurements, gear, devices, records, badges, goals, the calendar, plans,
 courses, menstrual data and nutrition. The README lists each with what it returns.
 

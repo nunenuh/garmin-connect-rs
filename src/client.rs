@@ -145,6 +145,7 @@ pub struct Builder {
     refresh_deadline: Duration,
     rate_limit_retries: u32,
     rate_limit_backoff: Duration,
+    session: Option<(String, String, String)>,
 }
 
 impl Builder {
@@ -226,20 +227,27 @@ impl Builder {
             });
         }
         let http = http::client(self.request_timeout)?;
-        let client = HttpClient::new(
+        let mut client = HttpClient::new(
             http,
             self.urls.clone(),
             self.clock.clone(),
             self.refresh_deadline,
         )
         .with_rate_limit(self.rate_limit_retries, self.rate_limit_backoff);
+        let (display_name, profile_id) = match self.session {
+            Some((token, name, id)) => {
+                client.seed_access_token(&token);
+                (Some(name), Some(id))
+            }
+            None => (None, None),
+        };
         Ok(GarminConnect {
             credentials: self.credentials,
             urls: self.urls,
             client,
             clock: self.clock,
-            display_name: tokio::sync::Mutex::new(None),
-            profile_id: tokio::sync::Mutex::new(None),
+            display_name: tokio::sync::Mutex::new(display_name),
+            profile_id: tokio::sync::Mutex::new(profile_id),
             request_timeout: self.request_timeout,
             refresh_deadline: self.refresh_deadline,
         })
@@ -263,7 +271,34 @@ impl GarminConnect {
             refresh_deadline: DEFAULT_REFRESH_DEADLINE,
             rate_limit_retries: http::DEFAULT_RATE_LIMIT_RETRIES,
             rate_limit_backoff: http::DEFAULT_RATE_LIMIT_BACKOFF,
+            session: None,
         }
+    }
+
+    /// Options for a client that starts from a session you already hold: the `OAuth2`
+    /// access token, the account's `displayName` and its `profileId`. Requests carry exactly
+    /// `Authorization: Bearer <access_token>`, and the methods keyed by the name or the id use
+    /// these two and never read the profile first. There is no `OAuth1` token, so nothing
+    /// refreshes: a 401 is returned as the error ([`Error::Http`]), with no extra request.
+    /// Replacing the tokens (`load_token`, `login`) drops the name and the id with them.
+    pub fn session_builder(access_token: &str, display_name: &str, profile_id: &str) -> Builder {
+        let mut builder = Self::builder(Credentials::new(String::new(), String::new()));
+        builder.session = Some((
+            access_token.to_owned(),
+            display_name.to_owned(),
+            profile_id.to_owned(),
+        ));
+        builder
+    }
+
+    /// A client from a session you hold, with the default options:
+    /// `session_builder(..).build()`.
+    pub fn from_access_token(
+        access_token: &str,
+        display_name: &str,
+        profile_id: &str,
+    ) -> Result<Self> {
+        Self::session_builder(access_token, display_name, profile_id).build()
     }
 
     /// The stored credentials.
@@ -366,6 +401,15 @@ impl GarminConnect {
     /// (the original keeps the trailing slash).
     pub async fn get_user_settings(&self) -> Result<Value> {
         self.client.get(&self.urls.user_settings()).await
+    }
+
+    /// `getUserSettings()` at the address without the trailing slash:
+    /// GET `userprofile-service/userprofile/user-settings`. Same answer; for a caller that
+    /// must send this address (`get_user_settings` keeps the original's slash).
+    pub async fn get_user_settings_no_slash(&self) -> Result<Value> {
+        self.client
+            .get(self.urls.user_settings().trim_end_matches('/'))
+            .await
     }
 
     /// `getActivities(start, limit, activityType, subActivityType)`: GET the

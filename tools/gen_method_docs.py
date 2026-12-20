@@ -12,6 +12,8 @@ ORIGINAL_WRITES = {
     "delete_activity", "delete_workout", "update_weight", "update_hydration_log_ounces",
     "add_workout", "add_running_workout", "upload_activity",
 }
+# methods in a verified file whose own request was only run against the fake server
+FAKE_SERVER_ONLY = {"add_weigh_in_raw"}
 UNVERIFIED_FILES = {"ext_write_unverified.rs", "ext_write_nutrition.rs"}
 
 
@@ -98,6 +100,8 @@ def build(kind):
                 status = "captures of the original only"
             elif is_write:
                 status = "no (feature `unverified-writes`)" if base in UNVERIFIED_FILES else "yes, reverted"
+                if name in FAKE_SERVER_ONLY:
+                    status = "endpoint yes, this body fake server only"
             rows.append((name, doc, name in typed, status))
         if rows:
             total += len(rows)
