@@ -277,6 +277,16 @@ impl HttpClient {
         }
     }
 
+    /// Hold an `OAuth2` token made of only this access token (no `OAuth1` token).
+    pub fn seed_access_token(&mut self, access_token: &str) {
+        let mut map = serde_json::Map::new();
+        map.insert(
+            "access_token".to_owned(),
+            Value::String(access_token.to_owned()),
+        );
+        self.state.get_mut().auth.tokens_mut().oauth2 = Some(OAuth2Token::from_map(map));
+    }
+
     /// Retry a 429 or 427 up to `retries` times, waiting `backoff`, then twice that, and so on
     /// (or what `Retry-After` says). Only API requests are retried, never the sign-in, the
     /// code check or the token refresh.
@@ -462,6 +472,10 @@ impl HttpClient {
         let Some(sent) = sent else {
             return Err(Error::NotLoggedIn);
         };
+        // without an `OAuth1` token there is nothing to refresh with: the 401 is the answer
+        if self.state.lock().await.auth.tokens().oauth1.is_none() {
+            return Ok(response);
+        }
         let fresh = self.token_after_401(&sent, epoch).await?;
         self.send_limited(&method, url, &body, delete, Some(&fresh))
             .await

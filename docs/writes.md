@@ -1,6 +1,6 @@
 # Writes
 
-68 write methods: 7 of the original library and 61 extensions. The column *Real account* says whether the write was run against a real account, with everything reverted ([real-account.md](real-account.md)); the 14 that were not are behind the cargo feature `unverified-writes` and are outside the 1.x promise ([stability.md](stability.md)). Generated from the doc comments by `tools/gen_method_docs.py`.
+69 write methods: 7 of the original library and 62 extensions. The column *Real account* says whether the write was run against a real account, with everything reverted ([real-account.md](real-account.md)); the 14 that were not are behind the cargo feature `unverified-writes` and are outside the 1.x promise ([stability.md](stability.md)). Generated from the doc comments by `tools/gen_method_docs.py`.
 
 ## The original's own members
 
@@ -48,6 +48,7 @@
 | Method | What it does | Real account |
 |---|---|---|
 | `add_weigh_in` | `addWeighIn(weight, unit, when, timeZone)`: add a weigh-in (no `when` means now) | yes, reverted |
+| `add_weigh_in_raw` | `addWeighInRaw(body)`: POST `/weight-service/user-weight` with `body` exactly as given (`add_weigh_in` builds Garmin's payload and adds `date` and `sourceType`) | endpoint yes, this body fake server only |
 | `delete_weigh_in` | `deleteWeighIn(weightPk, date)`: delete one weigh-in; `weight_pk` is the `samplePk` of the weigh-in | yes, reverted |
 | `set_blood_pressure` | `setBloodPressure(systolic, diastolic, pulse, when, timeZone, notes)`: add a reading (no `when` means now) | yes, reverted |
 | `update_blood_pressure` | `updateBloodPressure(measurement, notes)`: change the note of a reading | yes, reverted |
